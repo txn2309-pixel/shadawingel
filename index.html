@@ -550,7 +550,7 @@ const fd=new FormData();fd.append('file',blob,'speech.'+ext);fd.append('model','
 const c=new AbortController(),tm=setTimeout(()=>c.abort(),30000);let r;
 try{r=await fetch('https://api.groq.com/openai/v1/audio/transcriptions',{method:'POST',signal:c.signal,headers:{Authorization:'Bearer '+k},body:fd})}finally{clearTimeout(tm)}
 const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(r.status+' '+String((j.error&&j.error.message)||''));return String(j.text||'').trim()}
-const sttErr=e=>{const m=String((e&&e.message)||e);return /nokey/.test(m)?'Cần Groq API Key (miễn phí) trong ⚙️ Key để nhận dạng giọng nói.':/^401|invalid api key/i.test(m)?'Groq API Key chưa hợp lệ. Hãy kiểm tra lại trong ⚙️ Key.':/^429|rate|limit/i.test(m)?'Groq đang hết lượt miễn phí, thử lại sau ít phút.':'Chưa nhận dạng được giọng nói ('+m.slice(0,80)+').'};
+const sttErr=e=>{const m=String((e&&e.message)||e);return /nokey/.test(m)?'Cần Groq API Key (miễn phí) trong ⚙️ Key để nhận dạng giọng nói.':/^401|invalid api key/i.test(m)?'Groq từ chối key đang dùng (…'+getGroq().slice(-4)+', '+getGroq().length+' ký tự). Nếu đúng key của bạn, hãy dán lại trong ⚙️ Key rồi Lưu.':/^429|rate|limit/i.test(m)?'Groq đang hết lượt miễn phí, thử lại sau ít phút.':'Chưa nhận dạng được giọng nói ('+m.slice(0,80)+').'};
 const micErr=e=>(e&&e.name==='LockError')?'':(e&&e.name==='NotAllowedError')?'Safari đang chặn Micro. Vào Cài đặt → Safari (hoặc ứng dụng) → Micro và cho phép trang này.':'Không bật được micro ('+((e&&e.name)||'lỗi')+').';
 function showResult(cands){const ref=pr.split(/\s+/);let best=null;
 cands.forEach(said=>{const ok=cmp(ref,said.split(/\s+/).filter(Boolean)),c=ok.filter(Boolean).length;if(!best||c>best.c)best={said,ok,c}});
@@ -737,7 +737,7 @@ case'fab':if(auto){auto=false}else{auto=true;const n=document.querySelector('#li
 case'kid':S.kid=!S.kid;unl={};$('#cov').classList.remove('off');save();lines();break;
 case'key':{const k=$('#kbox'),o=k.style.display==='none';k.style.display=o?'block':'none';if(o){const f=fbCfg();$('#ktxt').value=getKey();$('#gtxt').value=getGem();$('#qtxt').value=getGroq();$('#stxt').value=syncId();$('#fkey').value=f.apiKey;$('#fapp').value=f.appId;$('#kmsg').textContent=FBOK(f.apiKey)?'✅ Firebase apiKey hợp lệ':'⚠️ Firebase apiKey chưa đủ 39 ký tự — hãy dán đầy đủ để bật đồng bộ Cloud'}break}
 case'ksave':{const oldKey=getKey(),v=$('#ktxt').value.trim()||KEYDEF,sid=$('#stxt').value.trim()||'duchu-english-2026',fk=$('#fkey').value.trim(),fa=$('#fapp').value.trim(),of=fbCfg(),sidCh=sid!==syncId();
-setKey(v);lsSet('gem_key',$('#gtxt').value.trim());lsSet('groq_key',$('#qtxt').value.trim());lsSet('sync_id',sid);save();cloudPush(true);lsSet('fb_api',fk||FBDEF.apiKey);lsSet('fb_app',fa||FBDEF.appId);$('#kbox').style.display='none';
+setKey(v);lsSet('gem_key',$('#gtxt').value.trim());lsSet('groq_key',cleanKey($('#qtxt').value));lsSet('sync_id',sid);save();cloudPush(true);lsSet('fb_api',fk||FBDEF.apiKey);lsSet('fb_app',fa||FBDEF.appId);$('#kbox').style.display='none';
 const nf=fbCfg();if(nf.apiKey!==of.apiKey||nf.appId!==of.appId){toast('Đang áp dụng cấu hình Firebase…');setTimeout(()=>location.reload(),600);break}
 if(sidCh){cloud.first=false;cloudStart();toast('Đã đổi Sync ID')}else toast('Đã lưu cài đặt');
 if(v!==oldKey&&!L().some(l=>l.time!=null))fetchSubs(S.cur);break}
@@ -1863,7 +1863,7 @@ function applyRemote(r,ts){const prev=S.cur;
 const dv=new Set([].concat(r.dv||[],S.delv||[])),df=new Set([].concat(r.df||[],S.delf||[]));S.delv=[...dv].slice(-300);S.delf=[...df].slice(-100);
 if(r.videos&&r.videos.length){const loc=new Map((S.videos||[]).map(v=>[v.id,v])),rem=new Set(r.videos.map(v=>v.id)),mg=r.videos.filter(v=>!dv.has(v.id)).map(v=>Object.assign({},loc.get(v.id)||{},v));(S.videos||[]).forEach(v=>{if(!rem.has(v.id)&&!dv.has(v.id)&&v.id!=='arj7oStGLkU')mg.push(v)});S.videos=mg.length?mg:r.videos}if(r.cur)S.cur=r.cur;S.kid=!!r.kid;S.cards=(r.cards&&r.cards.length)?r.cards:(S.cards||[]);S.hist=(r.hist&&r.hist.length)?r.hist:(S.hist||[]);S.stats=r.stats||S.stats||{days:{},words:{}};S.goal=r.goal||S.goal;S.pod=r.pod||S.pod;if(r.hvr){const a=S.hvr||(S.hvr={});for(const x in r.hvr){if(!a[x]||(r.hvr[x].t||0)>(a[x].t||0))a[x]=r.hvr[x]}}S.videoProgress=r.vp||S.videoProgress||{};S.plan=r.plan||S.plan;{const rf=(r.folders||[]).filter(f=>!df.has(f.id)),ids=new Set(rf.map(f=>f.id));S.folders=rf.concat((S.folders||[]).filter(f=>!ids.has(f.id)&&!df.has(f.id)))}S.libMode=r.lm||S.libMode;S.appVer=r.av||S.appVer;S.lastScannedLevel=r.ls||S.lastScannedLevel;S.activeSeg=r.as||S.activeSeg||null;S.planHist=r.ph||S.planHist||[];S.bonusSessions=r.bs||S.bonusSessions||[];
 const oldL=S.lines||{};S.lines={};for(const k in (r.lines||{}))S.lines[k]=r.lines[k].map(l=>Object.assign({},l,{ipa:ipaS(l.en)}));for(const k in oldL)if(!S.lines[k]&&S.videos.some(v=>v.id===k))S.lines[k]=oldL[k];
-S._ts=ts;if(r.keys){if(r.keys.sd)setKey(r.keys.sd);if(r.keys.gem)lsSet('gem_key',r.keys.gem);if(r.keys.groq)lsSet('groq_key',r.keys.groq)}saveLocal();
+S._ts=ts;if(r.keys){if(r.keys.sd)setKey(r.keys.sd);if(r.keys.gem&&!getGem())lsSet('gem_key',r.keys.gem);if(r.keys.groq&&!getGroq())lsSet('groq_key',r.keys.groq)}saveLocal();
 if(S.cur!==prev)player();
 if(!(document.activeElement&&document.activeElement.tagName==='TEXTAREA'))lines();
 try{repairLibrary()}catch(e){}cards();lib();if($('#s-hist').classList.contains('on'))hist()}
@@ -1890,7 +1890,7 @@ if(first)setTimeout(()=>{try{checkRescan()}catch(e){}},1500)},
 err=>{cs('err','Lỗi Cloud');console.error(err)})}
 catch(e){cs('err','Lỗi Cloud');console.error(e)}}
 const getGem=()=>lsGet('gem_key','').trim();
-const getGroq=()=>lsGet('groq_key','').trim();
+const cleanKey=v=>String(v||'').replace(/^\s*bearer\s+/i,'').replace(/[^\x21-\x7E]/g,'').replace(/["'`]/g,''); const getGroq=()=>cleanKey(lsGet('groq_key',''));
 const toOA=(contents,sys)=>[{role:'system',content:sys}].concat(contents.map(c=>({role:c.role==='model'?'assistant':'user',content:(c.parts||[]).map(p=>p.text||'').join('')})));
 async function oai(url,key,models,msgs){let err=null;
 for(const m of models){try{const c=new AbortController(),k=setTimeout(()=>c.abort(),25000);let r;

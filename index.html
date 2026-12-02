@@ -195,6 +195,10 @@ button.ts{border:0;font-family:inherit;cursor:pointer}
 .pgst{border-radius:12px;background:var(--sf);margin:8px 0;overflow:hidden}.pgh{display:flex;align-items:center;gap:8px;padding:10px 12px;cursor:pointer;font-weight:600;font-size:14px}.pgh .bar{flex:0 0 70px;margin:0}.pgh .mu{font-size:12px;font-weight:400}.pgb{padding:0 8px 8px}.pgd{display:flex;gap:6px;align-items:center;padding:8px 6px;border-bottom:1px solid var(--ln);font-size:13px;cursor:pointer}.pgd b{flex:none}.pgd span.g{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mu)}.vcd{border-radius:10px;border:1px solid var(--ln);padding:8px 10px;margin:8px 0;background:var(--bg)}.vcd.dn{background:rgba(52,168,83,.14);border-color:var(--ok);padding:8px 10px;font-size:14px}.vst{padding:5px 0;font-size:14px}.vst .mu{font-size:12px}#stk{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;justify-content:space-between;background:var(--bg);border-bottom:1px solid var(--ln);padding:6px 4px;font-size:13px}.goalx{font-size:14px;margin:4px 0;color:var(--pr);font-weight:600}
 .vok .mu{color:#047857}.vok .btn{background:#fff;color:#065F46;border:1px solid #10B981;min-height:40px;font-size:13px}
 textarea,input[type=text],input:not([type]){-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+
+.emo{font-size:56px;line-height:1.15;letter-spacing:4px;margin:12px 0 4px;min-height:64px;text-align:center;-webkit-user-select:none;user-select:none}
+.emo.sm{font-size:32px;min-height:0;margin:6px 0 2px;letter-spacing:3px}
+.big.sm{width:48px;height:48px;font-size:22px}
 </style></head><body>
 <div id="main" class="fix">
 <section id="s-study" class="on">
@@ -349,6 +353,16 @@ let r=/[.!?]/.test(ls.join(' '))?ls.join(' ').split(/(?<=[.!?])\s+/):ls;return r
 let ci=0,flip=false,ap=null;
 const deck=()=>S.cards.filter(c=>!c.dn&&!c.grad).sort((a,b)=>(a.due||0)-(b.due||0));
 let listView=false;
+
+/* ===== Emoji mô tả hành động/cảm xúc của thẻ ===== */
+const EMO_MAP=[[/\b(thank|thanks|grateful|appreciate)/,'🙏😊'],[/\b(sorry|apolog|forgive|my bad)/,'🙏😔'],[/\b(please|may i|can i|could i|permission|allowed)/,'🙋🙏'],[/\b(hello|hi|hey|good morning|good afternoon|good evening|nice to meet)\b/,'👋😊'],[/\b(goodbye|bye|see you|take care)/,'👋🙂'],[/\b(love|adore|favorite)/,'❤️😍'],[/\b(happy|glad|great|awesome|wonderful|excited|yay|fun)\b/,'😄🎉'],[/\b(sad|cry|crying|miss you|lonely|upset)/,'😢'],[/\b(angry|mad|annoyed|hate|furious)/,'😠'],[/\b(scared|afraid|fear|nervous|worried|worry)/,'😨😰'],[/\b(tired|sleepy|sleep|bed|nap|yawn)/,'😴🛏️'],[/\b(hungry|eat|eating|lunch|dinner|breakfast|food|cook|pizza|cake)/,'🍽️😋'],[/\b(thirsty|drink|water|juice|milk|tea|coffee)/,'🥤'],[/\b(school|class|teacher|homework|exam|test|study|math|learn)/,'📚✏️'],[/\b(wrong|mistake|error|incorrect)/,'❌😅'],[/\b(right|correct|answer|answers|sure)\b/,'✅🙂'],[/\b(run|running|race|jump|play|game|soccer|ball)/,'🏃⚽'],[/\b(walk|trip|travel|bus|car|train)/,'🚶🚌'],[/\b(rain|raining|snow|weather|cold|sunny|hot|wind)/,'🌦️'],[/\b(dog|puppy|cat|kitten|pet|animal)/,'🐶🐱'],[/\b(help|need|can you|could you)/,'🆘🙋'],[/\b(wait|hurry|quick|late|time|clock)/,'⏰'],[/\b(look|see|watch|show|picture)/,'👀'],[/\b(listen|hear|sound|music|song|sing)/,'👂🎵'],[/\b(phone|call|text|message)/,'📱'],[/\b(money|buy|price|cost|pay|shop|store)/,'💰🛒'],[/\b(sick|ill|doctor|hospital|hurt|pain|medicine|cough|sneeze|achoo)/,'🤒🤧'],[/\b(home|house|room|door|open|close)/,'🏠🚪'],[/\b(friend|together|share|family|mom|dad|mother|father|brother|sister)/,'🤝👨‍👩‍👧'],[/\b(bigger|smaller|taller|faster|better|than)\b/,'⚖️🔍'],[/\b(think|wonder|maybe|probably|guess|idea|reconsider)/,'🤔💡']];
+function emoLocal(en){const t=String(en||'').toLowerCase();for(const [re,e] of EMO_MAP)if(re.test(t))return e;if(/\?\s*$/.test(t))return '❓🤔';if(/!\s*$/.test(t))return '😮❗';return '💬'}
+const EMO_RE=/\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*/gu;
+function cardEmo(c){return (c&&c.emo)||emoLocal(c&&c.en)}
+let _emoBusy=false;
+async function emoFill(list){if(_emoBusy)return;const need=(list||[]).filter(c=>c&&c.en&&!c.emo&&(!c.emoT||Date.now()-c.emoT>864e5)).slice(0,12);if(!need.length||(!getGroq()&&!getGem()))return;_emoBusy=true;need.forEach(c=>{c.emoT=Date.now()});
+try{const msg='Với mỗi câu tiếng Anh dưới đây, chọn 2–3 emoji MÔ TẢ CHI TIẾT hành động hoặc cảm xúc chính của câu (không dùng chữ, không lặp emoji, ưu tiên gợi hình đúng ngữ cảnh). Trả về DUY NHẤT JSON: {\"items\":[{\"i\":số,\"emo\":\"😢🍼\"}]}\nCâu: '+JSON.stringify(need.map((c,i)=>({i,en:String(c.en).slice(0,160)}))),
+t=await aiFast([{role:'user',parts:[{text:msg}]}],'Bạn là trợ lý minh họa thẻ học tiếng Anh cho người Việt. Chỉ trả về một JSON object.'),j=JSON.parse(t.match(/\{[\s\S]*\}/)[0]);let n=0;(j.items||[]).forEach(x=>{const c=need[+x.i],m=String(x.emo||'').match(EMO_RE);if(c&&m&&m.length){c.emo=m.slice(0,3).join('');n++}});save();if(n&&typeof flip!=='undefined'&&!flip&&$('#s-cards')&&$('#s-cards').classList.contains('on'))try{cards()}catch(e){}}catch(e){}_emoBusy=false}
 function cards(){gradSweep();const d=deck(),el=$('#deck');lvSummary();podUI();
 if(!S.cards.length){el.innerHTML='<div class="card mu">Chưa có thẻ nào. Ở màn hình Học Video, bấm ⭐ Lưu để thêm câu.</div>';return}
 if(listView){el.innerHTML=khoHtml();khoRender();return}
@@ -357,7 +371,7 @@ if(ci>=d.length)ci=0;const c=d[ci],lv=c.lv||1,due=(c.due||0)<=Date.now();
 const vb=c.vid&&c.time!=null?'<div class="row"><button class="btn" data-a="mini">🎬 Nghe từ Video gốc</button></div>':'';
 el.innerHTML='<div class="mu" style="text-align:center">Thẻ '+(ci+1)+'/'+d.length+' · '+(due?'⏰ đến hạn ôn':'chưa đến hạn')+'</div><div class="card fc"><button class="lstb" data-a="clist">☰ Danh sách</button><div class="mu" style="font-size:13px;margin:8px 0 6px">Cấp '+lv+' · '+LV[lv]+' <span style="color:var(--pr);letter-spacing:2px">'+dots(lv)+'</span></div>'+(flip?
 '<div class="en">'+gramHtml(c.en)+'</div>'+gramTag(c.en)+'<div class="ipa">'+esc(c.ipa||ipaS(c.en))+'<br>'+esc(c.vi||'—')+'</div>'+vb+(gLv()>=7?'<div class="row"><button class="btn" data-a="shift" data-src="card">🔄 Đổi góc nhìn (15s)</button></div>':'')+'<div class="row"><button class="btn" data-a="nx">➡️ Tiếp</button><button class="btn" data-a="fl">↩︎ Mặt trước</button><button class="btn" data-a="delc">🗑</button></div>':
-'<div class="mu">Nghe và nhắc lại</div><div style="margin:18px 0"><button class="big" data-a="spk">🔊</button></div>'+vb+'<div class="row"><button class="btn" data-a="cprac">🎙️ Luyện đọc</button><button class="btn pri" data-a="fl">Lật thẻ</button></div>')+'</div>'}
+'<div class="emo">'+esc(cardEmo(c))+'</div><div class="mu">Nghe và nhắc lại</div><div style="margin:8px 0 12px"><button class="big sm" data-a="spk" aria-label="Nghe">🔊</button></div>'+vb+'<div class="row"><button class="btn" data-a="cprac">🎙️ Luyện đọc</button><button class="btn pri" data-a="fl">Lật thẻ</button></div>')+'</div>';setTimeout(()=>emoFill(d.slice(ci,ci+12)),0)}
 function lib(){libRender()}
 const dayKey=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function touchDay(k){const ST=S.stats||(S.stats={days:{},words:{}}),dk=dayKey(Date.now()),d=ST.days[dk]||(ST.days[dk]={});d[k]=(d[k]||0)+1}
@@ -400,8 +414,29 @@ function segGroups(d){const g=[],mp={};(d.tasks||[]).forEach((t,ti)=>{if(t.k!=='
 function hvRecFor(t){const H=S.hvr||{};let r=H[t.vid+'|'+t.st];if(r)return r;const p=t.vid+'|';for(const k in H){if(k.indexOf(p)===0&&Math.abs(+k.slice(p.length)-t.st)<=2)return H[k]}return null}
 function hvHasData(rec){if(!rec)return false;if(String(rec.ans||'').trim().length>0)return true;const r=rec.r;return !!(r&&((r.caught||[]).length+(r.misheard||[]).length+(r.missed||[]).length)>0)}
 function hvRecValid(rec){return !!(rec&&(rec.done||rec.status==='completed')&&hvHasData(rec))}
+/* ===== Sắp xếp lại giáo án: mỗi ngày 1 video mới; bài đã đạt chuẩn chỉ ôn qua "Chạm lại ký ức" ===== */
+function hvPassedKeys(){const set=new Set(),H=(S&&S.hvr)||{};for(const k of Object.keys(H)){const r=H[k];if(hvRecValid(r)||hvRecPassed(r)){const i=k.lastIndexOf('|');set.add(k.slice(0,i)+'|'+Math.floor(+k.slice(i+1)))}}return set}
+function blKeyOf(b){return b.key||(b.type==='pron'?'pron:'+b.w:'trap:'+(b.heard||'')+'>'+(b.text||''))}
+function planFillDay(d,used){const lq=typeof LOWQ!=='undefined'?LOWQ.slice():null;try{const L=lvState().L,pk=hvPassedKeys(),cand=segCandidates(segDoneSet(S.plan),L.n);for(const c of cand)for(const sg of c.segs){const k=c.v.id+'|'+Math.floor(sg.st);if(pk.has(k)||used.has(k))continue;const mk=m=>({k:'seg',vid:c.v.id,vt:c.v.title,sn:'Đoạn '+(sg.si+1)+' · '+String(sg.text||'').slice(0,28),st:Math.floor(sg.st),en:Math.ceil(sg.en),m,note:'',done:0});d.tasks=(d.tasks||[]).filter(t=>t.k!=='seg').concat(L.n<=6?[mk('cover'),mk('eyes')]:[mk('eyes')]);used.add(k);return true}}catch(e){}finally{if(lq)LOWQ=lq}return false}
+function planDedupe(){const P=S.plan;if(!P||!P.ai)return 0;const t0=new Date();t0.setHours(0,0,0,0);const T0=t0.getTime(),slots=[];
+Object.keys(P.ai).forEach(w=>{const a=P.ai[w];((a&&a.days)||[]).forEach((d,di)=>{if(d)slots.push({w:+w,di,d,ms:P.start+((+w-1)*7+di)*864e5})})});slots.sort((a,b)=>a.ms-b.ms);
+const gk=t=>t.vid+'|'+Math.floor(t.st),pk=hvPassedKeys(),first={},used=new Set();let ch=0;
+slots.forEach(s0=>(s0.d.tasks||[]).forEach(t=>{if(t.k==='seg'){const k=gk(t);used.add(k);if(first[k]==null)first[k]=s0.ms}}));
+S.blindDone=S.blindDone||{};slots.forEach(s0=>{const b=s0.d.blind;if(b&&b.done){const kk=blKeyOf(b);if(!S.blindDone[kk]){S.blindDone[kk]=b.done;ch++}}});
+const prog=g=>g.all.some(x=>x.heard||x.coverageScore!=null||x.passed||(x.done&&x.status!=='completed'));
+slots.filter(s0=>s0.ms>=T0).forEach(s0=>{const d=s0.d,groups=segGroups(d);if(!groups.length)return;
+const rp=g=>pk.has(gk(g.t))&&first[gk(g.t)]!==s0.ms,cands=groups.filter(g=>!(rp(g)&&!prog(g)));
+if(!cands.length){const before=JSON.stringify(d.tasks);if(planFillDay(d,used)&&JSON.stringify(d.tasks)!==before)ch++;else if(JSON.stringify(d.tasks)!==before)ch++;else{d.tasks=(d.tasks||[]).filter(t=>t.k!=='seg');ch++}return}
+const main=cands.find(g=>!rp(g))||cands[0],keepK=new Set(cands.filter(g=>g===main||prog(g)).map(g=>gk(g.t)));
+const nt=(d.tasks||[]).filter(t=>t.k!=='seg'||keepK.has(gk(t)));if(nt.length!==(d.tasks||[]).length){d.tasks=nt;ch++}});
+if(ch)save();return ch}
+function hvBackfill(){const H=S&&S.hvr;if(!H)return 0;let n=0;for(const k of Object.keys(H)){const rec=H[k];if(!rec||!hvHasData(rec))continue;if(!(rec.passed===true||(rec.r&&rec.r.pass===true)))continue;const i=k.lastIndexOf('|'),vid=k.slice(0,i),st=+k.slice(i+1),cov=rec.cov!=null?rec.cov:(rec.r&&rec.r.cov!=null?rec.r.cov:null);let ch=false;
+if(!(rec.status==='completed'&&rec.done&&rec.passed===true)){rec.status='completed';rec.done=1;rec.passed=true;if(rec.cov==null&&cov!=null)rec.cov=cov;ch=true}
+const P=S.plan;let fs=null;Object.entries((P&&P.ai)||{}).forEach(([w,x])=>((x&&x.days)||[]).forEach((d,di)=>{if(!d)return;const ms=P.start+((+w-1)*7+di)*864e5;if((d.tasks||[]).some(t=>t.k==='seg'&&t.vid===vid&&Math.floor(t.st)===Math.floor(st))&&(!fs||ms<fs.ms))fs={d,ms}}));if(fs)(fs.d.tasks||[]).forEach(t=>{if(t.k==='seg'&&t.vid===vid&&Math.floor(t.st)===Math.floor(st)&&!(t.status==='completed'&&t.passed)){t.status='completed';if(!t.done)t.done=Date.now();t.passed=true;if(cov!=null)t.coverageScore=cov;ch=true}});if(ch)n++}
+if(n){save();try{cloudPush()}catch(e){}}return n}
 function hvSanitize(){const H=S&&S.hvr;if(!H)return 0;let n=0;for(const k of Object.keys(H)){const r=H[k];if(!r)continue;if((r.done||r.status==='completed')&&!hvHasData(r)){delete r.done;delete r.status;delete r.cov;delete r.missed;n++;if(!r.r&&!String(r.ans||'').trim())delete H[k]}}if(n)save();return n}
-function gpDone(gp){const r=hvRecFor(gp.t);return hvRecValid(r)||gp.all.some(x=>x.status==='completed'&&x.coverageScore!=null)}
+function hvRecPassed(rec){return !!rec&&hvHasData(rec)&&(rec.passed===true||!!(rec.r&&rec.r.pass===true))}
+function gpDone(gp){const r=hvRecFor(gp.t);return hvRecValid(r)||hvRecPassed(r)||gp.all.some(x=>x.passed===true||(x.status==='completed'&&x.coverageScore!=null))}
 function vidCard(gp,w,di,d,off){const t=gp.t,done=gpDone(gp),mn=Math.round((t.en-t.st)/6)/10;const n=RHD[di]||1,st=NSTEP[n],ks=w+'-'+di+'-'+gp.ti;if(done){const rc=hvRecFor(t)||{},rr=rc.r||{},cov=t.coverageScore!=null?t.coverageScore:(rc.cov!=null?rc.cov:(rr.cov!=null?rr.cov:null)),ms=t.missedCount!=null?t.missedCount:(rc.missed!=null?rc.missed:(rr.missed?rr.missed.length:0)),op=pgVc[ks],ttl=esc(String(t.vt).replace(/^\s*\[?\s*NEW\s*\]?\s*[-:.]?\s*/i,'')),da='data-w="'+w+'" data-di="'+di+'" data-ti="'+gp.ti+'"';
 let h='<div class="vcd vok" style="background:#ECFDF5;border:2px solid #10B981;color:#065F46;padding:0"><div data-a="pgvc" data-k="'+ks+'" style="padding:10px;cursor:pointer;display:flex;gap:8px;align-items:flex-start"><div style="flex:1;min-width:0"><span style="background:#10B981;color:#fff;border-radius:6px;padding:1px 6px;font-size:12px;font-weight:700">[ĐẠT CHUẨN]</span> <b>'+ttl+'</b><div style="font-size:13px;margin-top:4px">🏆 Đã vượt qua'+(cov!=null?' • Độ bao phủ: '+cov+'%':'')+'</div></div><span style="font-size:20px;line-height:1">'+(op?'⌃':'⌄')+'</span></div>';
 if(op)h+='<div style="padding:0 10px"><div class="mu" style="font-size:12px">📍 '+esc(t.sn)+' · ⏱ '+fmt(t.st)+'–'+fmt(t.en)+'</div>'+st.map((x,i)=>'<div class="vst vpi" data-a="tk" data-k="seg" '+da+' data-m="'+x[2]+'" style="padding:5px 0"><span style="font-size:15px">'+(i+1)+'.</span><div>'+x[0]+'<div class="mu">'+x[1]+'</div></div></div>').join('')+'</div>';
@@ -419,7 +454,7 @@ return Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||b.length-a.length).slice(0,5)
 function brHtml(d,vid){const b=d&&d.bridge;if(!b||b.vid!==vid)return '';return '<div class="vst" style="background:var(--sf);border-radius:8px;padding:6px 8px;margin:6px 0"><b>🌉 Khởi động bắc cầu (2 phút)</b><div class="mu">Nghe trước các từ mới, đoán nghĩa qua câu chứa nó.</div>'+b.ws.map(x=>'<div style="margin-top:4px"><button class="chip" data-a="brsay" data-t="'+esc(x.w)+'">🔊 '+esc(x.w)+'</button> <span class="mu" data-a="brsay" data-t="'+esc(x.c)+'">▶ '+esc(x.c)+'</span></div>').join('')+'</div>'}
 function AHL(){const lp=lastPendingDate(S.plan),d=lp?new Date(lp):null;return (S.aheadTotal?'<div class="mu" style="font-size:12px;margin-top:4px">🚀 Đã tiến trước '+S.aheadTotal+' ngày</div>':'')+(d?'<div class="mu" style="font-size:12px;margin-top:4px">📅 Giáo án hiện tại dự kiến xong: '+d.getDate()+'/'+(d.getMonth()+1)+'</div>':'')}
 function KNL(){const n=knownWords().size;return n<150?'<div class="mu" style="font-size:12px;margin-top:4px">🌱 Khởi đầu: '+n+'/150 từ đã làm chủ — ưu tiên video nói chậm, câu ngắn.</div>':'<div class="mu" style="font-size:12px;margin-top:4px">📚 '+n+' từ đã làm chủ — ưu tiên video hiểu sẵn 85–92%.</div>'}
-function ensureExtras(P){const t0=new Date();t0.setHours(0,0,0,0);const T0=t0.getTime(),TM=T0+864e5,all=[],dn=[],seen=new Set();let ch=0;
+function ensureExtras(P){try{planDedupe()}catch(e){}const t0=new Date();t0.setHours(0,0,0,0);const T0=t0.getTime(),TM=T0+864e5,all=[],dn=[],seen=new Set();let ch=0;
 Object.keys(P.ai||{}).map(Number).sort((a,b)=>a-b).forEach(w=>{((P.ai[w]||{}).days||[]).forEach((d,di)=>{const ms=P.start+((w-1)*7+di)*864e5;all.push({d,ms,w,di});(d.tasks||[]).forEach(t=>{if(t.k==='seg'&&!t.done){const rc=hvRecFor(t);if(rc&&(rc.status==='completed'||(rc.r&&rc.r.pass))&&ms<=T0){t.done=rc.t||Date.now();t.status='completed';ch++}}if(t.k!=='seg'||!t.done)return;if(ms<=T0)seen.add(t.vid);const x=new Date(t.done);x.setHours(0,0,0,0);dn.push({t,day:x.getTime()})})})});
 const rep=S.revRep||(S.revRep=[]),kn=knownWords();let carry=[],cand=null;
 all.sort((a,b)=>a.ms-b.ms).forEach(o=>{if(o.ms===T0&&o.d.rev&&o.d.rev.length){const sv={},nr=[];o.d.rev.forEach(r=>{const v=sv[r.vid];if(v){v.done=v.done||r.done;v.Ds=v.Ds||[v.D];if(!v.Ds.includes(r.D))v.Ds.push(r.D);v.D=Math.max(v.D,r.D)}else{sv[r.vid]=r;nr.push(r)}});if(nr.length!==o.d.rev.length){o.d.rev=nr;ch++}}if(o.ms<=T0)return;const d=o.d;let q=carry.slice();carry=[];
@@ -437,14 +472,14 @@ if(!(d.tasks||[]).some(t=>t.k==='seg'))return;
 const before=JSON.stringify(d.tasks)+d.min;d.tasks=d.tasks.filter(t=>!t.extra);d.tasks.forEach(t=>{if(t.k==='seg')t.rep=1});
 const mn=t=>(t.en-t.st)/60,base=()=>d.tasks.filter(t=>t.k==='seg').reduce((n,t)=>n+mn(t)*(t.rep||1),0)+(d.rev||[]).reduce((n,r)=>n+(r.en-r.st)*3/60,0)+(d.blind?1.5:0)+(d.bridge?2:0);
 let tot=base(),g=0;while(tot<12&&g++<8){let best=null;d.tasks.forEach(t=>{if(t.k!=='seg'||(t.rep||1)>=3)return;if(tot+mn(t)<=15&&(!best||mn(t)>mn(best)))best=t});
-if(best)best.rep=(best.rep||1)+1;else{if(d.tasks.filter(t=>t.k==='seg').length>=4)break;cand=cand||segCandidates(segDoneSet(P),lvState().L.n);let ex=null,em=99;cand.forEach(c=>c.segs.forEach(sg=>{const m=(sg.en-sg.st)/60;if(tot+m<=15&&m<em&&!d.tasks.some(t=>t.k==='seg'&&t.vid===c.v.id)){ex={c,sg};em=m}}));
+if(best)best.rep=(best.rep||1)+1;else{break;cand=cand||segCandidates(segDoneSet(P),lvState().L.n);let ex=null,em=99;cand.forEach(c=>c.segs.forEach(sg=>{const m=(sg.en-sg.st)/60;if(tot+m<=15&&m<em&&!d.tasks.some(t=>t.k==='seg'&&t.vid===c.v.id)){ex={c,sg};em=m}}));
 if(!ex)break;d.tasks.push({k:'seg',vid:ex.c.v.id,vt:ex.c.v.title,sn:'Đoạn bổ sung · '+String(ex.sg.text||'').slice(0,24),st:Math.floor(ex.sg.st),en:Math.ceil(ex.sg.en),m:'eyes',note:'Bổ sung cho đủ 12 phút',done:0,extra:1,rep:1})}tot=base()}
 d.min=Math.round(tot*10)/10;if(JSON.stringify(d.tasks)+d.min!==before)ch++});
 if(ch)save()}
 
-function pickBlind(){try{vaultRelease()}catch(e){}const Q0=(S.blindQ||[]).filter(x=>(x.readyAt||nextLocalDay(x.t||Date.now()))<=Date.now()).sort((a,b)=>(a.readyAt||nextLocalDay(a.t||Date.now()))-(b.readyAt||nextLocalDay(b.t||Date.now()))||(a.t||0)-(b.t||0));if(Q0.length){const e=Q0[0],tk=String(e.text).split(/\s+/),mi=tk.findIndex(w=>(e.words||[]).includes(w.toLowerCase().replace(/[^a-z]/g,''))),b0=Math.max(0,mi-3);return{type:'listen',heard:'',text:tk.length<=10?e.text:tk.slice(b0,b0+9).join(' '),cause:e.cause||'',tip:e.tip||'',key:e.k,minutes:1.5}}
-const dayStart=new Date();dayStart.setHours(0,0,0,0);const hv=((S.stats||{}).hv||[]).slice().reverse().find(x=>!x.ok&&x.trap&&x.t<dayStart.getTime()&&Date.now()-x.t<3*864e5);if(hv){const p=hv.trap.split(';')[0].split('→');if(p[1]&&p[1].trim().split(/\s+/).length<=6)return{type:'listen',heard:(p[0]||'').trim(),text:p[1].trim()}}
-const b=blindList()[0];return b?{type:'pron',w:b[0]}:null}
+function pickBlind(){try{vaultRelease()}catch(e){}const Q0=(S.blindQ||[]).filter(x=>!((S.blindDone||{})[x.k])&&(x.readyAt||nextLocalDay(x.t||Date.now()))<=Date.now()).sort((a,b)=>(a.readyAt||nextLocalDay(a.t||Date.now()))-(b.readyAt||nextLocalDay(b.t||Date.now()))||(a.t||0)-(b.t||0));if(Q0.length){const e=Q0[0],tk=String(e.text).split(/\s+/),mi=tk.findIndex(w=>(e.words||[]).includes(w.toLowerCase().replace(/[^a-z]/g,''))),b0=Math.max(0,mi-3);return{type:'listen',heard:'',text:tk.length<=10?e.text:tk.slice(b0,b0+9).join(' '),cause:e.cause||'',tip:e.tip||'',key:e.k,minutes:1.5}}
+const dayStart=new Date();dayStart.setHours(0,0,0,0);const bdD=k=>{const t=(S.blindDone||{})[k];return !!t&&Date.now()-t<30*864e5},trapK=tr=>{const p=String(tr).split(';')[0].split('→');return 'trap:'+(p[0]||'').trim()+'>'+(p[1]||'').trim()};const hv=((S.stats||{}).hv||[]).slice().reverse().find(x=>!x.ok&&x.trap&&x.t<dayStart.getTime()&&Date.now()-x.t<3*864e5&&!bdD(trapK(x.trap)));if(hv){const p=hv.trap.split(';')[0].split('→');if(p[1]&&p[1].trim().split(/\s+/).length<=6)return{type:'listen',heard:(p[0]||'').trim(),text:p[1].trim(),key:trapK(hv.trap)}}
+const b=blindList().find(x=>!bdD('pron:'+x[0]));return b?{type:'pron',w:b[0],key:'pron:'+b[0]}:null}
 function blindLoop(t){let n=0;const f=()=>{if(n>=10)return;const r=n%2?1:0.7;n++;say(t,r,f)};f()}
 function blHtml(d,w,di){const b=d.blind;if(!b)return '';let h='<div class="vcd"><b>🩹 Vá điểm mù</b> <span class="mu">· ~1,5 phút</span>';
 if(b.type==='listen')h+='<div class="vst">'+(b.heard?'Bạn từng nghe «'+esc(b.heard)+'» nhưng thực tế là ':'Câu bạn nghe sót: ')+'<b>'+esc(b.text)+'</b>'+(b.cause?'<div class="mu">🔎 '+esc(b.cause)+'</div>':'')+(b.tip?'<div class="mu">💡 '+esc(b.tip)+'</div>':'')+'<div class="mu">Nghe chậm 0.7x rồi tự nhiên 1.0x, lặp 5 vòng, sau đó thử bắt lại cụm này trong câu mới.</div><button class="chip" data-a="blloop" data-t="'+esc(b.text)+'" style="margin-top:4px">🔁 Nghe 5 vòng (0.7x → 1.0x)</button></div>';
@@ -456,10 +491,10 @@ const pm=/\b(gonna|wanna|gotta|kind of|sort of|a lot of|going to|want to|got to|
 tr.forEach((l,i)=>{const s0=l.t;let e0=s0,tot=0;for(let j=i;j<tr.length&&ee(tr[j])-s0<=40;j++){tot+=sc(tr[j]);e0=ee(tr[j])}if(e0-s0>=15&&(!best||tot>best.tot))best={st:Math.max(st,Math.floor(s0-0.3)),en:Math.min(en,Math.ceil(e0+0.5)),tot}});return best?{st:best.st,en:best.en}:{st,en:Math.min(en,st+40)}}
 function revUnclearCard(r){const a=(S.lines[r.vid]||[]).filter(l=>l.time!=null&&l.time>=r.st-0.5&&l.time<r.en),wc=l=>String(l.en||'').trim().split(/\s+/).length,g=a.filter(l=>wc(l)>=4&&wc(l)<=14),p=(g.length?g:a.filter(l=>wc(l)>=2));if(!p.length)return false;const l=p.reduce((x,y)=>String(y.en).length>String(x.en).length?y:x),en=String(l.en).trim();if(!en)return false;if(!(S.cards||[]).find(c=>c.en===en)){S.cards=S.cards||[];S.cards.push({en,vi:'',ipa:ipaS(en),rv:false,dn:false,added:Date.now(),vid:r.vid,time:l.time});try{touchDay('c')}catch(e){}}return true}
 function revPlay(r,w,di,i){const rt=r.again?0.75:RVL[r.D][1];if(S.cur!==r.vid){S.cur=r.vid;save();player();lines()}goTab(0);
-SEG={w:0,di:0,ti:0,vid:r.vid,st:r.st,en:r.en,m:'',ok:0,go:0,n:0,ls:0,slow:rt<1?1:0,noPlan:1,loop:0,maxLoops:3,loops:0,nm:'🔄 Chạm lại ký ức ('+(r.Ds||[r.D]).map(x=>'D+'+x).join(' · ')+')',rev:{w,di,i}};segBarUI();
+SEG={w:0,di:0,ti:0,vid:r.vid,st:r.st,en:r.en,m:'',ok:0,go:0,n:0,ls:0,slow:rt<1?1:0,noPlan:1,loop:1,maxLoops:3,loops:0,nm:'🔄 Chạm lại ký ức ('+(r.Ds||[r.D]).map(x=>'D+'+x).join(' · ')+')',rev:{w,di,i}};segBarUI();
 waitYt(()=>{if(!SEG||SEG.vid!==r.vid)return;rate=rt;yt('setPlaybackRate',[rt]);$('#spd').textContent=rt+'x';$('#spd').classList.toggle('on',rt!==1);SEG.go=1;SEG.ls=Date.now();yt('seekTo',[r.st,true]);yt('playVideo');T=r.st;toast('🔁 Lặp đoạn '+fmtc(r.st)+'–'+fmtc(r.en)+' · 3 vòng · '+rt+'x',2200)});
 setTimeout(()=>{if(SEG&&SEG.vid===r.vid)segMode(r.again?'':(r.D>=7?'eyes':'cover'))},200)}
-function revHtml(d,w,di){if(!d.rev||!d.rev.length)return '';const sv={};let rows='';d.rev.forEach((r,i)=>{if(sv[r.vid])return;sv[r.vid]=1;const Ds=r.Ds||[r.D];rows+='<div class="vst">'+(r.done?'✅':'⬜')+' <b>'+esc(r.vt)+'</b> <span class="mu">('+Ds.map(x=>'D+'+x).join(' · ')+')</span><div class="mu">⏱ '+fmtc(r.st)+'–'+fmtc(r.en)+' · '+(r.again?'Nghe chậm 0.75x, có chữ':RVL[r.D][0])+(r.again?' · lặp lại vì lần trước nghe chưa rõ':'')+'</div>'+('<div class="row" style="margin-top:4px"><button class="chip" data-a="revgo" data-w="'+w+'" data-di="'+di+'" data-i="'+i+'">'+(r.done?'▶ Nghe lại':'▶ Nghe (lặp 3 vòng)')+'</button><button class="chip" data-a="revok" data-w="'+w+'" data-di="'+di+'" data-i="'+i+'">✅ Nghe rõ</button><button class="chip" data-a="revno" data-w="'+w+'" data-di="'+di+'" data-i="'+i+'">❓ Chưa rõ</button></div>')+'</div>'});
+function revHtml(d,w,di){if(!d.rev||!d.rev.length)return '';const sv={};let rows='';d.rev.forEach((r,i)=>{if(sv[r.vid])return;sv[r.vid]=1;const Ds=r.Ds||[r.D];rows+='<div class="vst" style="min-width:0;overflow-wrap:anywhere;border-top:1px solid rgba(128,128,128,.18);margin-top:8px;padding-top:8px">'+(r.done?'✅':'⬜')+' <b>'+esc(r.vt)+'</b> <span class="mu">('+Ds.map(x=>'D+'+x).join(' · ')+')</span><div class="mu">⏱ '+fmtc(r.st)+'–'+fmtc(r.en)+' · '+(r.again?'Nghe chậm 0.75x, có chữ':RVL[r.D][0])+(r.again?' · lặp lại vì lần trước nghe chưa rõ':'')+'</div>'+('<div class="row" style="margin-top:6px;flex-wrap:wrap;gap:6px"><button class="chip" data-a="revgo" data-w="'+w+'" data-di="'+di+'" data-i="'+i+'" style="flex:1 1 auto">'+(r.done?'▶ Nghe lại':'▶ Lặp 3 vòng')+'</button><button class="chip" data-a="revok" data-w="'+w+'" data-di="'+di+'" data-i="'+i+'" style="flex:0 1 auto">✅ Rõ</button><button class="chip" data-a="revno" data-w="'+w+'" data-di="'+di+'" data-i="'+i+'" style="flex:0 1 auto">❓ Chưa rõ</button></div>')+'</div>'});
 return '<div class="vcd"><b>🔄 Chạm lại ký ức</b> <span class="mu">· ~'+Math.round(d.rev.reduce((n,r)=>n+(r.en-r.st)*3/60,0)*10)/10+' phút</span>'+rows+'</div>'}
 function relaxHtml(){return '<div class="vcd"><b>🛁 Ngày Tắm Thư Giãn</b><div class="mu" style="font-size:13px;margin-top:4px">Nghe tự do 1 video bạn thích. Hôm nay không có thu hoạch hay sát hạch.</div><button class="btn pri" data-a="gmx2" style="width:100%;margin-top:6px" onclick="goTab(0)">🎧 Mở video để nghe</button></div>'}
 function dayMix(d){try{const sg=(d.tasks||[]).filter(t=>t.k==='seg'),nw=sg.reduce((n,t)=>n+(t.en-t.st)/60*(t.rep||1),0),rv=(d.rev||[]).reduce((n,r)=>n+(r.en-r.st)*3/60,0);if(!sg.length&&!rv)return '';return '<div class="mu" style="font-size:12px">📊 Hôm nay: bài mới ~'+Math.round(nw)+' phút · ôn cũ ~'+Math.round(rv)+' phút (ôn nhiều thì bài mới tự giảm)</div>'}catch(e){return ''}}
@@ -829,7 +864,7 @@ save();hist();break}
 case'blloop':blindLoop(b.dataset.t);break;
 case'blslow':{const t=b.dataset.t;say(t,0.75,()=>say(t,1));break}
 case'blstart':blindStart();break;
-case'bldone':{const d=S.plan.ai[+b.dataset.w].days[+b.dataset.di];if(d.blind){d.blind.done=Date.now();if(d.blind.key)S.blindQ=(S.blindQ||[]).filter(x=>x.k!==d.blind.key);save();hist()}break}
+case'bldone':{const d=S.plan.ai[+b.dataset.w].days[+b.dataset.di];if(d.blind){d.blind.done=Date.now();const kk=blKeyOf(d.blind);d.blind.key=d.blind.key||kk;(S.blindDone=S.blindDone||{})[kk]=Date.now();S.blindQ=(S.blindQ||[]).filter(x=>x.k!==kk);save();hist()}break}
 case'brsay':say(b.dataset.t,0.9);break;
 case'vidreplay':segGo(+b.dataset.w,+b.dataset.di,+b.dataset.ti,undefined,'pause');break;
 case'pgvc':{const k=b.dataset.k;pgVc[k]=!pgVc[k];hist();break}
@@ -858,7 +893,7 @@ case'hvre':hvRe();break;
 case'hvsay':{const x=HV&&HV.x&&HV.x[+b.dataset.k];if(x)say(x.en);break}
 case'hvsave':{const x=HV&&HV.x&&HV.x[+b.dataset.k];if(!x)break;if(S.cards.find(c=>c.en===x.en)){toast('Cụm này đã có trong kho');break}const nc={en:x.en,vi:x.vi||'',ipa:ipaS(x.en),rv:false,dn:false,added:Date.now()};if(HV.vid){nc.vid=HV.vid;nc.time=HV.st}S.cards.push(nc);touchDay('c');save();toast('⭐ Đã lưu vào Thẻ nhớ');break}
 case'harv':{const P=S.plan,wk=+b.dataset.w,dy=+b.dataset.di,tk=+b.dataset.ti,t=P&&P.ai&&P.ai[wk]&&P.ai[wk].days[dy]&&P.ai[wk].days[dy].tasks[tk];if(t)hvOpen({vid:t.vid,vt:t.vt,sn:t.sn,st:t.st,en:t.en,w:wk,di:dy,ti:tk,m:t.m});break}
-case'seglp':{if(!SEG)break;SEG.loop=b.dataset.v==='1';if(SEG.fin&&SEG.loop){SEG.fin=0;SEG.ok=0;SEG.go=1;SEG.n=0;SEG.ls=Date.now();SEG.cool=Date.now()+1500;yt('seekTo',[SEG.st,true]);yt('playVideo');T=SEG.st}segBarUI();break}
+case'seglp':{if(!SEG)break;SEG.loop=b.dataset.v==='1';if(SEG.rev){SEG.maxLoops=SEG.loop?3:0;if(SEG.loop)SEG.loops=0}if(SEG.fin&&SEG.loop){SEG.fin=0;SEG.ok=0;SEG.go=1;SEG.n=0;SEG.ls=Date.now();SEG.cool=Date.now()+1500;yt('seekTo',[SEG.st,true]);yt('playVideo');T=SEG.st}segBarUI();break}
 case'segun':{if(SEG&&SEG.slow){rate=1;yt('setPlaybackRate',[1]);$('#spd').textContent='🐢 1.0x';$('#spd').classList.remove('on')}SEG=null;segBarUI();toast('🔓 Đã mở khóa — xem toàn bộ video');break}
 case'rescan':rescanAll(true);break;
 case'cloudpull':forcePull();break;
@@ -1026,7 +1061,7 @@ g.addEventListener('touchcancel',()=>{if(t0&&t0.mode==='down'){sh.style.transiti
 function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function jigNew(c){const w=c.en.split(/\s+/).filter(Boolean);let pool=w.map((x,k)=>({k,w:x}));if(w.length>1){let n=0;do{pool=shuf(pool);n++}while(n<8&&pool.every((t,i)=>t.k===i))}return{c,words:w,pool,built:[],graded:false,res:'',ok:false,note:'',checked:false,hinted:false,shown:false}}
 function jigHtml(j,quick){const cl=j.checked?j.built.map((t,i)=>nw(t.w)===nw(j.words[i]||'')?'okt':'badt'):[];
-return '<div class="mu" style="text-align:center">Nghe câu mẫu rồi chạm các mảnh để ghép đúng trật tự</div><div class="row"><button class="btn" data-a="jsay">🔊 Nghe lại</button><button class="btn" data-a="jreset">🔀 Xáo lại</button></div>'
+return '<div class="emo sm">'+esc(cardEmo(j.c))+'</div><div class="mu" style="text-align:center">Nghe câu mẫu rồi chạm các mảnh để ghép đúng trật tự</div><div class="row"><button class="btn" data-a="jsay">🔊 Nghe lại</button><button class="btn" data-a="jreset">🔀 Xáo lại</button></div>'
 +'<div class="built">'+(j.built.map((t,i)=>'<button class="tile '+(cl[i]||'')+'" data-a="btile" data-k="'+i+'">'+esc(t.w)+'</button>').join('')||'<span class="mu">Chạm mảnh bên dưới để xếp vào đây…</span>')+'</div>'
 +'<div style="text-align:center">'+j.pool.map((t,i)=>'<button class="tile" data-a="tile" data-k="'+i+'">'+esc(t.w)+'</button>').join('')+'</div>'
 +'<div class="row" style="flex-wrap:wrap"><button class="btn" data-a="jhint">💡 Gợi ý</button><button class="btn" data-a="jans">👁️ Xem đáp án</button><button class="btn" data-a="jchk">✓ Kiểm tra</button>'+(quick?'<button class="btn" data-a="jskip">⏭ Bỏ qua</button>':'')+'</div><div style="text-align:center;margin-top:10px">'+j.res+'</div>'}
@@ -1223,23 +1258,13 @@ arr.push({v,sc:fp+(fp>=75?10:0)+(isNew?8:0)+(fresh.length===sg.length?4:0)-(fp<5
 const kn=knownWords(),cold=kn.size<150;arr.forEach(x=>{x.i1=i1Info(x.v.id,kn)});
 if(cold)arr.sort((a,b)=>(b.i1.slow-a.i1.slow)||(a.i1.len-b.i1.len)||(a.i1.wpm-b.i1.wpm)||(b.sc-a.sc));else arr.sort((a,b)=>(b.i1.band-a.i1.band)||(a.i1.dist-b.i1.dist)||(b.sc-a.sc));
 return arr.slice(0,6)}
-function buildSegDays(pool,L,keep,learned){const N=pool.length,low=L.n<=6;let ptr=0,pending=[];
-const idk=x=>x.c.v.id+'|'+Math.floor(x.sg.st);
+function buildSegDays(pool,L,keep,learned){const N=pool.length,low=L.n<=6;let ptr=0;
+const idk=x=>x.c.v.id+'|'+Math.floor(x.sg.st),pkS=hvPassedKeys();
 const mk=(it,m)=>({k:'seg',vid:it.c.v.id,vt:it.c.v.title,sn:it.name,st:Math.floor(it.sg.st),en:Math.ceil(it.sg.en),m,note:it.note||'',done:0});
-const nxt=av=>{for(let k=0;k<N;k++){const c=pool[(ptr+k)%N];if(c.c.v.id!==av||k===N-1){ptr=(ptr+k+1)%N;return c}}return pool[0]};
-const lr=(av,ex,di)=>{const f=x=>!ex.some(e=>idk(e)===idk(x)),a=learned.filter(x=>x.c.v.id!==av&&f(x)),b=a.length?a:learned.filter(f);return b.length?b[(di*2+1)%b.length]:null};
+const nxt=()=>{for(let k=0;k<N;k++){const c=pool[(ptr+k)%N],key=idk(c);if(!pkS.has(key)&&!learned.some(x=>idk(x)===key)){ptr=(ptr+k+1)%N;return c}}for(let k=0;k<N;k++){const c=pool[(ptr+k)%N];if(!pkS.has(idk(c))){ptr=(ptr+k+1)%N;return c}}const c=pool[ptr%N];ptr=(ptr+1)%N;return c};
 const days=[];
 for(let di=0;di<7;di++){if(keep[di]){days.push(keep[di]);continue}
-const rh=RHD[di],ts=[],A=nxt(null);
-if(low){ts.push(mk(A,'cover'),mk(A,'eyes'));learned.push(A);
-let th;if(pending.length)th=mk(pending.shift(),'eyes');
-else if(rh<=2&&di<6){const B=nxt(A.c.v.id);pending.push(B);th=mk(B,'cover')}
-else{const R=lr(A.c.v.id,[A],di)||nxt(A.c.v.id);th=mk(R,'pause')}
-ts.push(th);if(th.m==='eyes'){const e=learned.find(x=>x.c.v.id===th.vid&&Math.floor(x.sg.st)===th.st);if(!e)learned.push(pool.find(x=>x.c.v.id===th.vid&&Math.floor(x.sg.st)===th.st)||A)}}
-else{ts.push(mk(A,'eyes'));learned.push(A);
-if(rh<=2){const B=nxt(A.c.v.id);ts.push(mk(B,'eyes'));learned.push(B);if(rh===2){const R=lr(A.c.v.id,[A,B],di);if(R)ts.push(mk(R,'pause'))}}
-else{const R1=lr(A.c.v.id,[A],di)||nxt(A.c.v.id);ts.push(mk(R1,'pause'));if(rh===3){const R2=lr(A.c.v.id,[A,R1],di);if(R2)ts.push(mk(R2,'pause'))}}}
-days.push({tasks:ts.slice(0,3)})}
+const A=nxt(),ts=low?[mk(A,'cover'),mk(A,'eyes')]:[mk(A,'eyes')];learned.push(A);days.push({tasks:ts})}
 return days}
 function planDate(P,w,di){return new Date(P.start+((w-1)*7+di)*864e5)}
 function weekOf(P,ms){return Math.floor((ms-P.start)/(7*864e5))+1}
@@ -1458,7 +1483,7 @@ function hvLock(nd){const ta=$('#hvt');if(ta)ta.readOnly=true;const g=document.q
 function hvUnlock(){const ta=$('#hvt');if(ta){ta.readOnly=false;ta.removeAttribute('readonly')}const g=document.querySelector('#gmb [data-a="hvgo"]'),m=$('#hvmic');if(g)g.style.display='';if(m)m.style.display='';const s4=$('#hvs');if(s4)s4.textContent='✏️ Đã mở khóa — chỉnh sửa hoặc dán nội dung rồi bấm chấm lại';if(HV){HV.done=0}if(ta)setTimeout(()=>{try{ta.focus()}catch(e){}},50)}
 function hvSyncTasks(h,r){const P=S.plan;Object.values((P&&P.ai)||{}).forEach(x=>((x&&x.days)||[]).forEach(d=>(d.tasks||[]).forEach(t=>{if(t.k==='seg'&&t.vid===h.vid&&Math.floor(t.st)===Math.floor(h.st)&&t.status==='completed'){t.coverageScore=r.cov;t.missedCount=r.missed.length}})))}
 function hvShow(r,restored){const box=$('#hvr');if(!box)return;HV.r=r;HV.x=r.expand||[];
-if(!restored){hvLog(HV,{ok:r.pass,trap:r.trap});if(r.pass&&!HV.add)touchDay('hv');const H=S.hvr||(S.hvr={}),k=hvKey(HV),o=H[k]||{};H[k]=Object.assign(o,{r,ans:HVA[k]||o.ans||'',t:Date.now()});if(HV.add||o.done){H[k].cov=r.cov;H[k].missed=r.missed.length;hvSyncTasks(HV,r)}save();hvQueueBlind(HV,r)}
+if(!restored){hvLog(HV,{ok:r.pass,trap:r.trap});if(r.pass&&!HV.add)touchDay('hv');const H=S.hvr||(S.hvr={}),k=hvKey(HV),o=H[k]||{};H[k]=Object.assign(o,{r,ans:HVA[k]||o.ans||'',t:Date.now()});if(HV.add||o.done){H[k].cov=r.cov;H[k].missed=r.missed.length;hvSyncTasks(HV,r)}save();if(!HV.add&&r.pass&&hvHasData(H[k])){try{hvCommit(HV,false,r.cov,r.missed.length);hvSyncTasks(HV,r);save();try{cloudPush(true)}catch(e){}if($('#s-hist')&&$('#s-hist').classList.contains('on'))hist()}catch(e){}}hvQueueBlind(HV,r)}
 if((r.pass||HV.done)&&!HV.add)hvLock();
 const n=HV.lv,L=HV.tr,nh=RHD[HV.di]||Math.min(4,Math.ceil(n/3)),sn=t=>esc(String(t).length>150?String(t).slice(0,150)+'…':String(t)),sent=(x,i)=>x.html||esc(L[x.line-1]?L[x.line-1].en:''),
 btn=k=>'<div style="display:flex;flex-direction:column;gap:4px;flex:none"><button class="chip" data-a="hvline" data-k="'+k+'" data-r="1" style="min-height:28px;padding:2px 8px">▶ Nghe (1.0x)</button><button class="chip" data-a="hvline" data-k="'+k+'" data-r="0.8" style="min-height:28px;padding:2px 8px">🐢 Chậm (0.8x)</button></div>';
@@ -1472,9 +1497,13 @@ if(HV.done){h+=HV.add?'<div class="mu" style="text-align:center;margin:10px 0">�
 else if(r.pass)h+='<div class="row"><button class="btn pri" data-a="hvok" style="box-shadow:0 0 0 3px rgba(46,158,91,.35)">✅ Xác nhận Nghiệm thu</button></div>';
 else h+='<div class="row"><button class="btn" data-a="hvmiss">🔁 Nghe lại chỗ bị sót</button><button class="btn pri" data-a="hvok" data-v="force">✅ Xác nhận Nghiệm thu</button></div>';
 box.innerHTML=h}
-function hvConfirm(force){const h=HV;if(!h)return;if((h.ahead||(S.plan&&h.w&&dayOff(h.w,h.di)===1))&&force){toast('Bài vượt cần đạt chuẩn mới được nghiệm thu — hãy nghe lại chỗ sót rồi đối chiếu lại');return}const rr=h.r||((S.hvr||{})[hvKey(h)]||{}).r,cov=rr&&rr.cov!=null?rr.cov:null,mc=rr&&rr.missed?rr.missed.length:0;if(!hvHasData({ans:HVA[hvKey(h)]||(((S.hvr||{})[hvKey(h)]||{}).ans)||($('#hvt')&&$('#hvt').value)||'',r:rr})){toast('Hãy nhập nội dung thu hoạch rồi mới nghiệm thu');return}{const H=S.hvr||(S.hvr={}),k=hvKey(h);H[k]=Object.assign(H[k]||{},{status:'completed',done:1,t:Date.now(),cov,missed:mc,ans:HVA[k]||(H[k]&&H[k].ans)||''})}const P=S.plan,d=P&&P.ai&&h.w&&P.ai[h.w]&&P.ai[h.w].days&&P.ai[h.w].days[h.di];let n=0;
-if(d)(d.tasks||[]).forEach(t=>{if(t.k==='seg'&&t.vid===h.vid&&Math.floor(t.st)===Math.floor(h.st)){if(!t.done){t.done=Date.now();n++}if(force)t.forced=1;t.status='completed';t.coverageScore=cov;t.missedCount=mc}});
-if(h.ahead&&!force)aheadApply(h);else if(!h.ahead&&S.plan&&h.w&&dayOff(h.w,h.di)===1){const d2=S.plan.ai[h.w].days[h.di];if((d2.tasks||[]).filter(t=>t.k==='seg'&&!t.extra).every(t=>t.done))aheadApply(h,1)}save();gmClose();toast('✅ Đã nghiệm thu'+(n>1?' '+n+' nhiệm vụ (Che chữ + Nghe nhắm mắt)':'')+(force?' (tự xác nhận)':''));hist();try{cloudPush(true)}catch(e){}}
+function hvCommit(h,force,cov,mc){const H=S.hvr||(S.hvr={}),k=hvKey(h),was=hvRecValid(H[k]),pass=cov!=null&&cov>=hvThr(h.lv);
+H[k]=Object.assign(H[k]||{},{status:'completed',done:1,passed:!!(pass||(H[k]&&H[k].passed)),t:Date.now(),cov,missed:mc,ans:HVA[k]||(H[k]&&H[k].ans)||''});
+const P=S.plan,d=P&&P.ai&&h.w&&P.ai[h.w]&&P.ai[h.w].days&&P.ai[h.w].days[h.di];let n=0;
+if(d)(d.tasks||[]).forEach(t=>{if(t.k==='seg'&&t.vid===h.vid&&Math.floor(t.st)===Math.floor(h.st)){if(!t.done){t.done=Date.now();n++}if(force)t.forced=1;t.status='completed';t.coverageScore=cov;t.missedCount=mc;if(pass)t.passed=true}});
+if(!was){if(h.ahead&&!force)aheadApply(h);else if(!h.ahead&&S.plan&&h.w&&dayOff(h.w,h.di)===1){const d2=S.plan.ai[h.w].days[h.di];if((d2.tasks||[]).filter(t=>t.k==='seg'&&!t.extra).every(t=>t.done))aheadApply(h,1)}}
+return n}
+function hvConfirm(force){const h=HV;if(!h)return;if((h.ahead||(S.plan&&h.w&&dayOff(h.w,h.di)===1))&&force){toast('Bài vượt cần đạt chuẩn mới được nghiệm thu — hãy nghe lại chỗ sót rồi đối chiếu lại');return}const rr=h.r||((S.hvr||{})[hvKey(h)]||{}).r,cov=rr&&rr.cov!=null?rr.cov:null,mc=rr&&rr.missed?rr.missed.length:0;if(!hvHasData({ans:HVA[hvKey(h)]||(((S.hvr||{})[hvKey(h)]||{}).ans)||($('#hvt')&&$('#hvt').value)||'',r:rr})){toast('Hãy nhập nội dung thu hoạch rồi mới nghiệm thu');return}const n=hvCommit(h,force,cov,mc);save();gmClose();toast('✅ Đã nghiệm thu'+(n>1?' '+n+' nhiệm vụ (Che chữ + Nghe nhắm mắt)':'')+(force?' (tự xác nhận)':''));hist();try{cloudPush(true)}catch(e){}}
 function hvPlayLine(k,rt){rt=rt||1;const h=HV;if(!h||!h.tr[k])return;const l=h.tr[k],st=Math.max(0,Math.floor(l.t-0.6)),en=Math.ceil(l.end+1);gmClose();
 if(S.cur!==h.vid){S.cur=h.vid;save();player();lines()}goTab(0);
 SEG={w:0,di:0,ti:0,vid:h.vid,st,en,m:'',ok:0,go:0,n:0,ls:0,slow:rt<1?1:0,noPlan:1,loop:1,nm:'🔁 Nghe lại câu bị sót',hvInfo:{vid:h.vid,vt:h.vt,sn:h.sn,st:h.st,en:h.en,w:h.w,di:h.di,ti:h.ti,m:h.m}};segBarUI();
@@ -2006,5 +2035,6 @@ md.addEventListener('touchcancel',()=>{if(t0&&t0.mode==='down'){sh.style.transit
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href')||'';if(/^https?:/i.test(h)&&a.origin!==location.origin){e.preventDefault();window.open(a.href,'_blank','noopener,noreferrer')}},true);
 player();lines();cards();lib();cloudStart();
 
-try{if(typeof hvSanitize==='function')hvSanitize()}catch(e){}
+try{if(typeof hvSanitize==='function'){hvSanitize();hvBackfill()}}catch(e){}
+setTimeout(()=>{try{if(hvBackfill()&&$('#s-hist')&&$('#s-hist').classList.contains('on'))hist()}catch(e){}},4000);
 </script></body></html>

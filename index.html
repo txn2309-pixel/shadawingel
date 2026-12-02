@@ -442,7 +442,7 @@ if(!ex)break;d.tasks.push({k:'seg',vid:ex.c.v.id,vt:ex.c.v.title,sn:'Đoạn b�
 d.min=Math.round(tot*10)/10;if(JSON.stringify(d.tasks)+d.min!==before)ch++});
 if(ch)save()}
 
-function pickBlind(){const Q0=(S.blindQ||[]).filter(x=>(x.readyAt||nextLocalDay(x.t||Date.now()))<=Date.now()).sort((a,b)=>(a.readyAt||nextLocalDay(a.t||Date.now()))-(b.readyAt||nextLocalDay(b.t||Date.now()))||(a.t||0)-(b.t||0));if(Q0.length){const e=Q0[0],tk=String(e.text).split(/\s+/),mi=tk.findIndex(w=>(e.words||[]).includes(w.toLowerCase().replace(/[^a-z]/g,''))),b0=Math.max(0,mi-3);return{type:'listen',heard:'',text:tk.length<=10?e.text:tk.slice(b0,b0+9).join(' '),cause:e.cause||'',tip:e.tip||'',key:e.k,minutes:1.5}}
+function pickBlind(){try{vaultRelease()}catch(e){}const Q0=(S.blindQ||[]).filter(x=>(x.readyAt||nextLocalDay(x.t||Date.now()))<=Date.now()).sort((a,b)=>(a.readyAt||nextLocalDay(a.t||Date.now()))-(b.readyAt||nextLocalDay(b.t||Date.now()))||(a.t||0)-(b.t||0));if(Q0.length){const e=Q0[0],tk=String(e.text).split(/\s+/),mi=tk.findIndex(w=>(e.words||[]).includes(w.toLowerCase().replace(/[^a-z]/g,''))),b0=Math.max(0,mi-3);return{type:'listen',heard:'',text:tk.length<=10?e.text:tk.slice(b0,b0+9).join(' '),cause:e.cause||'',tip:e.tip||'',key:e.k,minutes:1.5}}
 const dayStart=new Date();dayStart.setHours(0,0,0,0);const hv=((S.stats||{}).hv||[]).slice().reverse().find(x=>!x.ok&&x.trap&&x.t<dayStart.getTime()&&Date.now()-x.t<3*864e5);if(hv){const p=hv.trap.split(';')[0].split('→');if(p[1]&&p[1].trim().split(/\s+/).length<=6)return{type:'listen',heard:(p[0]||'').trim(),text:p[1].trim()}}
 const b=blindList()[0];return b?{type:'pron',w:b[0]}:null}
 function blindLoop(t){let n=0;const f=()=>{if(n>=10)return;const r=n%2?1:0.7;n++;say(t,r,f)};f()}
@@ -1399,7 +1399,23 @@ async function aiTiers(sys,usr,errs){try{return await callDynamicFreeAI(sys,usr)
 function hvAIShortCode(e){const x=String((e&&e.message)||e||'').toLowerCase();if(/429|hết hạn mức|rate.?limit/.test(x))return'429';if(/404|not found|không còn khả dụng/.test(x))return'404';if(/401|403|api key/.test(x))return'KEY';if(/abort|timeout|quá thời gian/.test(x))return'TIMEOUT';if(/chưa có groq key|chưa có gemini key/.test(x))return'NO_KEY';return'NET'}
 function nextLocalDay(ts){const d=new Date(ts||Date.now());d.setHours(24,0,0,0);return d.getTime()}
 function tomorrowLocalStart(){return nextLocalDay(Date.now())}
-function hvQueueBlind(h,r){const Q=S.blindQ||(S.blindQ=[]),mk=new Set(),all=new Set(h.tr.map(l=>h.vid+'|'+Math.round(l.t)));
+/* ===== Xử lý câu nghe sót SAU KHI đạt chuẩn của Chặng/Level hiện tại (không đổi ngưỡng hvThr) ===== */
+const HV_INTJ=/^(a+h+|o+h+|oh+|u+h+|e+h+|h+m+|m+h*m*|u+m+|ha+|haha+|hehe+|wow+|yep+|yeah+|yes|yup|nope|no|yay+|oops|ouch|achoo|ahchoo|whoa+|woo+|hey+|hi|hello|ok|okay|bye|huh|aw+|ew+|ugh|phew|shh+|psst|brr+|yum+|boo+|hooray|ooh+|aah+|eek|argh)$/;
+function hvNoiseLine(t){const a=TOK(t);if(!a.length)return true;if(a.every(w=>HV_INTJ.test(w)))return true;return a.length<=2&&cwSet(t).size===0}
+function hvPassedStage(h,r){try{return !!r&&r.cov!=null&&r.cov>=hvThr(h.lv)}catch(e){return !!(r&&r.pass)}}
+function hvQueueBlindPass(h,r){const Q=S.blindQ||(S.blindQ=[]),V=S.subconsciousVault||(S.subconsciousVault=[]),ls=lvState(),stage=ls.L.st||1,hrs=Math.round((ls.m.hours||0)*10)/10,
+all=new Set(h.tr.map(l=>h.vid+'|'+Math.round(l.t))),mk=new Set(),cand=[];
+(r.missed||[]).forEach(m=>{const l=h.tr[m.line-1];if(!l)return;const text=String(l.en||'').trim();if(!text||hvNoiseLine(text))return;cand.push({m,text,wc:text.split(/\s+/).length,nw:(m.mw&&m.mw.length)||cwSet(text).size,k:h.vid+'|'+Math.round(l.t)})});
+cand.sort((a,b)=>a.wc-b.wc||a.nw-b.nw);
+let pick=cand.filter(c=>c.wc<=6).slice(0,2);if(!pick.length&&cand.length&&cand[0].wc<=10)pick=[cand[0]];
+const pk=new Set(pick.map(c=>c.k)),ck=new Set(cand.map(c=>c.k));
+pick.forEach((c,i)=>{let e=Q.find(x=>x.k===c.k);if(!e){e={k:c.k,vid:h.vid,vt:h.vt,text:c.text,words:c.m.mw||[],cause:c.m.why||'',tip:c.m.tip||'',t:Date.now()+i,readyAt:tomorrowLocalStart(),minutes:1.5};Q.push(e)}e.words=c.m.mw||e.words;if(c.m.why&&!c.m.pending){e.cause=c.m.why;e.tip=c.m.tip||e.tip}if(!e.readyAt)e.readyAt=tomorrowLocalStart();e.minutes=1.5;mk.add(c.k)});
+let V2=V.filter(x=>x.vid!==h.vid||!all.has(x.k)||ck.has(x.k));
+cand.filter(c=>!pk.has(c.k)).forEach(c=>{if(V2.some(x=>x.k===c.k))return;V2.push({k:c.k,vid:h.vid,vt:h.vt,text:c.text,words:c.m.mw||[],cause:c.m.why||'',tip:c.m.tip||'',t:Date.now(),stage,unlockAtStage:stage<4?stage+1:null,unlockAtHours:Math.round((hrs+10)*10)/10})});
+S.subconsciousVault=V2.slice(-60);
+S.blindQ=Q.filter(x=>x.vid!==h.vid||!all.has(x.k)||mk.has(x.k)).slice(-30);save()}
+function vaultRelease(){const V=S.subconsciousVault;if(!V||!V.length)return;const Q=S.blindQ||(S.blindQ=[]);if(Q.filter(x=>(x.readyAt||0)<=Date.now()).length>=3)return;const ls=lvState(),st=ls.L.st||1,hrs=ls.m.hours||0;let n=0;const keep=V.filter(x=>{const ready=x.unlockAtStage!=null?st>=x.unlockAtStage:hrs>=x.unlockAtHours;if(!ready)return true;if(Q.some(q=>q.k===x.k))return false;if(n>=2)return true;Q.push({k:x.k,vid:x.vid,vt:x.vt,text:x.text,words:x.words||[],cause:x.cause||'',tip:x.tip||'',t:Date.now()+n,readyAt:Date.now(),minutes:1.5,fromVault:1});n++;return false});if(keep.length!==V.length){S.subconsciousVault=keep;S.blindQ=Q;save()}}
+function hvQueueBlind(h,r){if(hvPassedStage(h,r)){hvQueueBlindPass(h,r);return}const Q=S.blindQ||(S.blindQ=[]),mk=new Set(),all=new Set(h.tr.map(l=>h.vid+'|'+Math.round(l.t)));
 r.missed.forEach(m=>{const l=h.tr[m.line-1];if(!l)return;const k=h.vid+'|'+Math.round(l.t);mk.add(k);let e=Q.find(x=>x.k===k);if(!e){e={k,vid:h.vid,vt:h.vt,text:l.en,words:m.mw||[],cause:m.why||'',tip:m.tip||'',t:Date.now(),readyAt:tomorrowLocalStart(),minutes:1.5};Q.push(e)}e.words=m.mw||e.words;if(m.why&&!m.pending){e.cause=m.why;e.tip=m.tip||e.tip}if(!e.readyAt)e.readyAt=tomorrowLocalStart();e.minutes=1.5});
 S.blindQ=Q.filter(x=>x.vid!==h.vid||!all.has(x.k)||mk.has(x.k)).slice(-30);save()}
 

@@ -253,7 +253,7 @@ textarea,input[type=text],input:not([type]){-webkit-user-select:text;user-select
 <div class="mu" style="margin-top:8px">Firebase apiKey (đủ 39 ký tự, bắt đầu bằng AIza)</div><input id="fkey" autocapitalize="off" autocorrect="off" spellcheck="false">
 <div class="mu" style="margin-top:8px">Firebase appId</div><input id="fapp" autocapitalize="off" autocorrect="off" spellcheck="false">
 <div id="kmsg" class="mu" style="margin-top:6px"></div>
-<div class="mu" style="margin-top:12px;font-weight:700">📘 Giáo án Shadowing bất biến (.json)</div><div id="cur-kstat" class="mu" style="font-size:12px;margin:3px 0 6px">Đang dùng giáo án chuẩn 120 ngày tích hợp sẵn</div><div class="row"><button class="btn pri" data-a="curimp">📂 Nạp giáo án mới (.json)</button><button class="btn" data-a="curexp">💾 Xuất giáo án</button></div><button class="btn" id="cur-rst" data-a="curreset" style="width:100%;margin-top:6px;min-height:36px;font-size:12.5px;display:none">↩️ Khôi phục giáo án 120 ngày gốc tích hợp sẵn</button><input type="file" id="curfile" accept=".json,application/json" style="display:none">
+<div class="mu" style="margin-top:12px;font-weight:700">📘 Giáo án Shadowing bất biến (.json)</div><div id="cur-kstat" class="mu" style="font-size:12px;margin:3px 0 6px">Đang dùng giáo án chuẩn 120 ngày tích hợp sẵn</div><div class="row"><button class="btn pri" data-a="curimp">📂 Nạp giáo án mới (.json)</button><button class="btn" data-a="curexp">💾 Xuất giáo án</button></div><button class="btn" id="cur-rst" data-a="curreset" style="width:100%;margin-top:6px;min-height:36px;font-size:12.5px;display:none">↩️ Khôi phục giáo án 120 ngày gốc tích hợp sẵn</button><input type="file" id="curfile" accept=".json,application/json" style="display:none"><input type="file" id="subpackfile" accept=".json,application/json" style="display:none">
 <div class="mu" style="margin-top:12px;font-weight:700">🛟 Dữ liệu &amp; Sao lưu</div>
 <div class="row"><button class="btn" data-a="cloudpull">📥 Kéo dữ liệu từ Cloud</button><button class="btn" data-a="cloudpush">⬆️ Đẩy máy này lên Cloud</button></div>
 <div class="row"><button class="btn" data-a="bkexp">💾 Xuất Backup (.json)</button><button class="btn" data-a="bkimp">📂 Khôi phục từ file</button></div>
@@ -317,7 +317,7 @@ textarea,input[type=text],input:not([type]){-webkit-user-select:text;user-select
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const K='shadow_v1';let S=null;
-let cardFil='learn',cardQ='',cardPg={},cardOpen={},libOpen={},PL=null,BG=null,cqT=null;const FB={},FC=new WeakMap(),SGC={},DLC={};let LOWQ=[];const APP_VERSION='2026.12.03-shd120-r3';let bonusMin=10,fitOpen=false,SEG=null,apT=null,HV=null,SH=null,RS=null,_gl={t:0,n:1},_asLast='';
+let cardFil='learn',cardQ='',cardPg={},cardOpen={},libOpen={},PL=null,BG=null,cqT=null;const FB={},FC=new WeakMap(),SGC={},DLC={};let LOWQ=[];const APP_VERSION='2026.12.03-shd120-r4';let bonusMin=10,fitOpen=false,SEG=null,apT=null,HV=null,SH=null,RS=null,_gl={t:0,n:1},_asLast='';
 function init(){return{videos:[{id:'arj7oStGLkU',title:'Video mẫu'}],cur:'arj7oStGLkU',lines:{arj7oStGLkU:[
 ['Hi, how are you doing today?','Chào, hôm nay bạn thế nào?'],
 ["I'm doing great, thanks for asking.",'Tôi khỏe lắm, cảm ơn bạn đã hỏi.'],
@@ -833,12 +833,13 @@ let subCard='<div id="bglib"></div>';
 if(totV&&(missIds.length||noSubIds.length)){
   subCard+='<div class="card" style="border:1.5px solid '+(missIds.length?'#d97706':'var(--ln)')+'"><b>📊 Phụ đề kho video ('+hasSubN+'/'+totV+' đã có phụ đề)</b>'
     +'<div class="mu" style="font-size:12.5px;margin-top:3px">'+(missIds.length?'⏳ Còn <b>'+missIds.length+' video</b> chưa tải phụ đề':'✅ Không còn video nào chờ tải')+(noSubIds.length?' · ⚪ '+noSubIds.length+' video báo không có phụ đề EN':'')+' · 🔑 '+ksN+' API Key Supadata</div>'
-    +'<div class="mu" style="font-size:11.5px;margin-top:3px">💡 App tự giãn nhịp 1.8s/video, tự xoay vòng nhiều Key và lưu ngay sau mỗi 3 video. Nếu hết lượt, dán thêm Key mới vào ⚙️ Cài đặt rồi bấm Tải bù tiếp!</div>'
-    +'<div class="row" style="margin-top:8px">'+(BG?'<button class="btn" data-a="bgstop" style="color:var(--bad);border-color:var(--bad)">⏹ Dừng tải phụ đề</button>':(missIds.length?'<button class="btn pri" data-a="fetchmiss">📥 Tải bù phụ đề thiếu ('+missIds.length+')</button>':''))+'<button class="btn" data-a="openkey" style="flex:0 0 auto;padding:0 12px">🔑 Thêm Key</button></div>'
-    +(noSubIds.length&&!BG?'<button class="btn" data-a="retrynosub" style="width:100%;margin-top:6px;min-height:36px;font-size:12.5px">🔄 Thử tải lại '+noSubIds.length+' video báo không có phụ đề</button>':'')
+    +'<div class="cur-ph" style="margin:6px 0"><b>💻 Tải miễn phí hàng loạt trên Windows (0 cần API Key):</b><br>1) Bấm <b>📤 Xuất DS thiếu (.txt)</b> → 2) Nhấp đúp <code>tai_phu_de.bat</code> → 3) Bấm <b>📦 Nhập gói phụ đề (.json)</b>.</div>'
+    +'<div class="row" style="margin-top:6px"><button class="btn pri" data-a="expmiss">📤 Xuất DS thiếu ('+(missIds.length||noSubIds.length)+')</button><button class="btn pri" data-a="impsub">📦 Nhập gói phụ đề (.json)</button></div>'
+    +'<div class="row" style="margin-top:6px">'+(BG?'<button class="btn" data-a="bgstop" style="color:var(--bad);border-color:var(--bad)">⏹ Dừng tải API</button>':(missIds.length?'<button class="btn" data-a="fetchmiss" style="min-height:38px;font-size:13px">📥 Tải bù bằng Key ('+missIds.length+')</button>':''))+'<button class="btn" data-a="openkey" style="flex:0 0 auto;padding:0 12px;min-height:38px;font-size:13px">🔑 Thêm Key</button></div>'
+    +(noSubIds.length&&!BG?'<button class="btn" data-a="retrynosub" style="width:100%;margin-top:6px;min-height:34px;font-size:12px">🔄 Thử tải lại '+noSubIds.length+' video báo không có phụ đề</button>':'')
     +'</div>';
 }
-let h=subCard+'<div class="card"><div class="tb"><input id="nfn" placeholder="Tên danh sách mới…" maxlength="60"><button class="btn pri" data-a="newfold" style="font-size:13px">➕ Tạo danh sách</button></div><div class="opt" style="margin:8px 0 0"><button class="chip'+(mode==='ch'?' sel':'')+'" data-a="lmode" data-v="ch">📺 Theo Kênh / Album</button><button class="chip'+(mode==='fit'?' sel':'')+'" data-a="lmode" data-v="fit">🎯 Theo độ vừa sức</button></div></div>';
+let h=subCard+'<div class="card"><div class="tb"><input id="nfn" placeholder="Tên danh sách mới…" maxlength="60"><button class="btn pri" data-a="newfold" style="font-size:13px">➕ Tạo danh sách</button></div><div class="opt" style="margin:8px 0 0"><button class="chip'+(mode==='ch'?' sel':'')+'" data-a="lmode" data-v="ch">📺 Theo Kênh / Album</button><button class="chip'+(mode==='fit'?' sel':'')+'" data-a="lmode" data-v="fit">🎯 Theo độ vừa sức</button><button class="chip" data-a="impsub">📦 Nhập gói phụ đề</button></div></div>';
 F.forEach(f=>{const vs=f.vids.map(id=>S.videos.findIndex(v=>v.id===id)).filter(k=>k>=0);
 const tools='<div class="row" style="margin-top:8px"><button class="btn" data-a="renf" data-f="'+f.id+'" style="min-height:38px;font-size:13px">✏️ Đổi tên</button><button class="btn" data-a="delf" data-f="'+f.id+'" style="min-height:38px;font-size:13px;color:var(--bad)">🗑 Xóa thư mục</button></div>';
 h+=acc('f:'+f.id,(f.type==='album'?'💿 ':'📁 ')+esc(f.name),vs.length,(vs.length?vs.map(k=>vcard(S.videos[k],k,f.id)).join(''):'<div class="mu" style="padding:10px 0">Chưa có video. Chạm 📁 ở một video để thêm vào đây.</div>')+tools)});
@@ -3106,6 +3107,10 @@ document.addEventListener('change', e => {
     const f = e.target.files && e.target.files[0];
     e.target.value = '';
     if(f) curImportFile(f);
+  } else if(e.target && e.target.id === 'subpackfile'){
+    const f = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if(f) subPackImportFile(f);
   }
 });
 
@@ -3257,7 +3262,88 @@ document.addEventListener('click', e => {
   else if(a === 'pastesubgo'){
     pasteSubApply(b.dataset.v);
   }
+  else if(a === 'expmiss'){
+    exportMissingTxt();
+  }
+  else if(a === 'impsub'){
+    const inp = $('#subpackfile');
+    if(inp) inp.click();
+  }
 });
+
+function exportMissingTxt(){
+  let list = S.videos.filter(v => (S.lines[v.id] || []).length < 3 && !v.noSub);
+  if(!list.length) list = S.videos.filter(v => (S.lines[v.id] || []).length < 3);
+  if(!list.length){ toast('✅ Tất cả video trong thư viện đều đã có phụ đề!'); return; }
+  const header = '# Shadowing English — Danh sach video chua co phu de (' + list.length + ' video)\n# Luu file nay roi nhap dup tai_phu_de.bat tren Windows de tai mien phi (0 can API Key)\n\n';
+  const body = list.map(v => 'https://www.youtube.com/watch?v=' + v.id + (v.title ? ('  # ' + String(v.title).replace(/[\r\n]+/g, ' ')) : '')).join('\n');
+  const blob = new Blob([header + body + '\n'], {type:'text/plain;charset=utf-8'});
+  const url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = 'missing_videos.txt';
+  document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); }, 3000);
+  toast('📤 Đã xuất missing_videos.txt (' + list.length + ' video) — nhấp đúp tai_phu_de.bat để tải miễn phí!', 4500);
+}
+
+function subPackImportFile(file){
+  const fr = new FileReader();
+  fr.onerror = () => toast('Không đọc được file gói phụ đề');
+  fr.onload = () => {
+    try{
+      const obj = JSON.parse(String(fr.result || ''));
+      const items = (obj && obj.items && typeof obj.items === 'object') ? obj.items : null;
+      if(!items){ toast('❌ File không đúng định dạng subtitles_pack.json', 3500); return; }
+      let okN = 0, addedV = 0, noSubN = 0;
+      const titles = (obj.titles && typeof obj.titles === 'object') ? obj.titles : {};
+      Object.keys(items).forEach(vid => {
+        const raw = items[vid];
+        if(!Array.isArray(raw) || !raw.length) return;
+        let parsed;
+        if(raw[0] && typeof raw[0] === 'object' && raw[0].en != null){
+          parsed = raw;
+        } else {
+          parsed = timedLines(chunks(raw));
+        }
+        if(!parsed || !parsed.length) return;
+        let v = S.videos.find(x => x.id === vid);
+        if(!v){
+          v = {id: vid, title: titles[vid] || ('Video ' + vid), date: Date.now()};
+          S.videos.push(v);
+          S.delv = (S.delv || []).filter(x => x !== vid);
+          addedV++;
+        }
+        S.lines[vid] = parsed.map(x => {
+          const en = typeof x === 'string' ? x : x.en;
+          const o = {en, vi: '', ipa: ipaS(en)};
+          if(typeof x !== 'string'){
+            if(x.time != null) o.time = x.time;
+            if(x.end != null) o.end = x.end;
+            if(x.eos) o.eos = 1;
+          }
+          return o;
+        });
+        if(v.noSub) delete v.noSub;
+        localAssess(vid);
+        okN++;
+      });
+      (obj.noSub || []).forEach(vid => {
+        const v = S.videos.find(x => x.id === vid);
+        if(v && (S.lines[vid] || []).length < 3){ v.noSub = true; noSubN++; }
+      });
+      if(!okN && !noSubN){ toast('⚠️ Gói phụ đề không có câu mới nào hợp lệ', 3200); return; }
+      save();
+      try{ cloudPush(true); }catch(e){}
+      if(S.cur && items[S.cur]){ open = {}; unl = {}; act = -1; lines(); sst(''); }
+      lib();
+      if($('#hbox') && $('#hbox').style.display === 'block') hlist();
+      if($('#s-hist') && $('#s-hist').classList.contains('on')) hist();
+      toast('✅ Đã nhập phụ đề cho ' + okN + ' video' + (addedV ? (' (+' + addedV + ' video mới)') : '') + (noSubN ? (' · ' + noSubN + ' video không có sub EN') : '') + ' — đã tách câu, đo WPM & đồng bộ Cloud!', 5500);
+    }catch(e){
+      toast('❌ Lỗi đọc file gói phụ đề: ' + String((e && e.message) || e).slice(0, 80), 4000);
+    }
+  };
+  fr.readAsText(file);
+}
 
 function pasteSubOpen(vid){
   const v = S.videos.find(x => x.id === vid);

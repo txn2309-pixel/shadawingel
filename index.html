@@ -261,14 +261,14 @@ textarea,input[type=text],input:not([type]){-webkit-user-select:text;user-select
   <div class="tl"><button id="pinb" data-a="pin" aria-label="Ghim đoạn">🚩 Ghim</button><div class="tlw"><input type="range" id="prog" min="0" max="1000" step="1" value="0"><div id="pins"></div></div><button id="pinall" data-a="pinall" style="display:none">✕ Xóa hết</button><button data-a="eye" aria-label="Nghe nhắm mắt">🎧</button></div>
 </div>
 <div id="lwrap"><div id="chips"></div><div id="lines"></div><button id="fab" class="on" data-a="fab">🔄 Tự cuộn</button></div>
-<div id="kbox" style="display:none"><div class="mu" style="font-weight:700">⚙️ Cài đặt &amp; Đồng bộ Cloud</div><div id="cloud"><i></i><span>Local</span></div><div class="mu" style="font-weight:700">🤖 Tự Động Đồng Bộ (Máy tính ↔ Cloud ↔ Điện thoại)</div><div id="brstat" class="mu" style="font-size:12px;margin:3px 0 6px">⏳ Đang kết nối tự động…</div><div id="offpackst" class="mu" style="font-size:11.5px;margin:2px 0 6px"></div><input type="file" id="offdir" webkitdirectory directory multiple style="display:none"><input id="ktxt" type="hidden">
+<div id="kbox" style="display:none"><div class="mu" style="font-weight:700">⚙️ Cài đặt &amp; Đồng bộ Cloud</div><div id="cloud"><i></i><span>Local</span></div><div class="mu" style="font-weight:700">⚡ Trạm Phụ Đề AI 3 Tầng (0 cần Supadata · Tự nghe tạo sub mọi video)</div><div id="brstat" class="mu" style="font-size:12px;margin:3px 0 6px">⏳ Đang kiểm tra kết nối Trạm AI Local (127.0.0.1:8765)…</div><div class="row"><button class="btn pri" data-a="brcheck">🔄 Kiểm tra Trạm AI</button><button class="btn" data-a="bulk120">📥 Nạp 120 Ngày</button></div><div id="offpackst" class="mu" style="font-size:11.5px;margin:6px 0 4px"></div><div class="row"><button class="btn" data-a="offadd">📂 Nạp MP3/MP4 lẻ</button><button class="btn" data-a="offfolder">🗂️ Gắn thư mục audio/</button></div><input type="file" id="offdir" webkitdirectory directory multiple style="display:none"><input id="ktxt" type="hidden">
 <div class="mu" style="margin-top:8px">Groq API Key (miễn phí, ổn định hơn — lấy tại console.groq.com/keys, để trống cũng dùng được)</div><input id="qtxt" autocapitalize="off" autocorrect="off" spellcheck="false">
 <div class="mu" style="margin-top:8px">Gemini API Key (Gia sư AI — lấy miễn phí tại aistudio.google.com/apikey)</div><input id="gtxt" autocapitalize="off" autocorrect="off" spellcheck="false">
 <div class="mu" style="margin-top:8px">Mã đồng bộ cá nhân (Sync ID)</div><input id="stxt" autocapitalize="off" autocorrect="off" spellcheck="false">
 <div class="mu" style="margin-top:8px">Firebase apiKey (đủ 39 ký tự, bắt đầu bằng AIza)</div><input id="fkey" autocapitalize="off" autocorrect="off" spellcheck="false">
 <div class="mu" style="margin-top:8px">Firebase appId</div><input id="fapp" autocapitalize="off" autocorrect="off" spellcheck="false">
 <div id="kmsg" class="mu" style="margin-top:6px"></div>
-<div class="mu" style="margin-top:12px;font-weight:700">📘 Giáo án &amp; Nhập JSON (Tự lưu + Tự đẩy điện thoại)</div><div id="cur-kstat" class="mu" style="font-size:12px;margin:3px 0 6px">Đang dùng giáo án chuẩn 120 ngày tích hợp sẵn</div><div class="row"><button class="btn pri" data-a="curimp">📂 Nhập file .json</button><button class="btn" data-a="curexp">💾 Xuất giáo án</button></div><button class="btn" id="cur-rst" data-a="curreset" style="width:100%;margin-top:6px;min-height:36px;font-size:12.5px;display:none">↩️ Khôi phục giáo án 120 ngày gốc</button><input type="file" id="curfile" accept=".json,application/json" style="display:none">
+<div class="mu" style="margin-top:12px;font-weight:700">📘 Giáo án Shadowing bất biến (.json)</div><div id="cur-kstat" class="mu" style="font-size:12px;margin:3px 0 6px">Đang dùng giáo án chuẩn 120 ngày tích hợp sẵn</div><div class="row"><button class="btn pri" data-a="curimp">📂 Nạp giáo án mới (.json)</button><button class="btn" data-a="curexp">💾 Xuất giáo án</button></div><button class="btn" id="cur-rst" data-a="curreset" style="width:100%;margin-top:6px;min-height:36px;font-size:12.5px;display:none">↩️ Khôi phục giáo án 120 ngày gốc tích hợp sẵn</button><input type="file" id="curfile" accept=".json,application/json" style="display:none">
 <div class="mu" style="margin-top:12px;font-weight:700">🛟 Dữ liệu &amp; Sao lưu</div>
 <div class="row"><button class="btn" data-a="cloudpull">📥 Kéo dữ liệu từ Cloud</button><button class="btn" data-a="cloudpush">⬆️ Đẩy máy này lên Cloud</button></div>
 <div class="row"><button class="btn" data-a="bkexp">💾 Xuất Backup (.json)</button><button class="btn" data-a="bkimp">📂 Khôi phục từ file</button></div>
@@ -333,23 +333,19 @@ textarea,input[type=text],input:not([type]){-webkit-user-select:text;user-select
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const K='shadow_v1';let S=null;
-let cardFil='learn',cardQ='',cardPg={},cardOpen={},libOpen={},PL=null,BG=null,cqT=null;const FB={},FC=new WeakMap(),SGC={},DLC={};let LOWQ=[];const APP_VERSION='2026.12.04-shd120-autopilot-v7.0';let bonusMin=10,fitOpen=false,SEG=null,apT=null,HV=null,SH=null,RS=null,_gl={t:0,n:1},_asLast='';
+let cardFil='learn',cardQ='',cardPg={},cardOpen={},libOpen={},PL=null,BG=null,cqT=null;const FB={},FC=new WeakMap(),SGC={},DLC={};let LOWQ=[];const APP_VERSION='2026.12.04-shd120-syncfix-v3.3';let bonusMin=10,fitOpen=false,SEG=null,apT=null,HV=null,SH=null,RS=null,_gl={t:0,n:1},_asLast='';
 function init(){return{videos:[],cur:'day_001',lines:{},cards:[],hist:[],kid:false,folders:[],offMedia:[]}}
 try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
 if(!S||!S.videos)S=init();
-if(S._split&&S.cur){try{const t=localStorage.getItem(K+'_L_'+S.cur);if(t){S.lines=S.lines||{};S.lines[S.cur]=JSON.parse(t)}}catch(e){}}
+if(S._split){const L0={};S.videos.forEach(v=>{try{const t=localStorage.getItem(K+'_L_'+v.id);if(t)L0[v.id]=JSON.parse(t)}catch(e){}});S.lines=Object.assign(S.lines||{},L0)}
 Object.values(S.lines||{}).forEach(a=>a.forEach(l=>{if(l.time==null&&l.t!=null)l.time=l.t;delete l.t}));
 const LSC={};let _lsw=0,_lsn=0;
-let _lsPurged=false,_lsIdbT=null;
-function lsPurgeLegacy(){if(_lsPurged)return;_lsPurged=true;try{const P=K+'_L_';for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&(k.indexOf(P)===0||k==='shd_cur_v1'))localStorage.removeItem(k)}}catch(e){}}
-function lsWarn(){}
-const saveLocal=()=>{lsPurgeLegacy();clearTimeout(_lsIdbT);_lsIdbT=setTimeout(()=>{if(typeof idbSaveStateNow==='function')idbSaveStateNow()},600);
-try{const pri=typeof _cloudPriIds==='function'?_cloudPriIds():[],priSet=new Set(pri),byId=new Map((S.videos||[]).map(v=>[v.id,v])),compactV=[];
-const slimV=v=>{const o={id:v.id,title:String(v.title||'').slice(0,90),date:v.date||0};if(v.ch)o.ch=String(v.ch).slice(0,40);if(v.dur)o.dur=v.dur;if(v.subSrc)o.subSrc=v.subSrc;if(v.cls)o.cls={stage:v.cls.stage,wpm:v.cls.wpm,isSong:!!v.cls.isSong};return o};
-pri.forEach(id=>{const v=byId.get(id);if(v)compactV.push(slimV(v))});
-for(let i=(S.videos||[]).length-1;i>=0&&compactV.length<180;i--){const v=S.videos[i];if(v&&!priSet.has(v.id))compactV.push(slimV(v))}
-const m={_ts:S._ts||Date.now(),_idb:1,cur:S.cur,kid:S.kid,kidMode:S.kidMode||0,rollWin:S.rollWin||20,preferRollMp3:!!S.preferRollMp3,rollLocal:S.rollLocal||{},videos:compactV,lines:{},cards:(S.cards||[]).slice(-350),hist:(S.hist||[]).slice(-150),stats:typeof _compactStats==='function'?_compactStats(S.stats):(S.stats||{days:{},words:{}}),goal:S.goal||null,pod:S.pod||null,hvr:typeof _compactHvr==='function'?_compactHvr(S.hvr):{},curState:S.curState||{},curMeta:S.curMeta||null,offPins:S.offPins||{},offMedia:(S.offMedia||[]).slice(0,30),delv:(S.delv||[]).slice(-3000),delf:(S.delf||[]).slice(-60),folders:(S.folders||[]).slice(0,15)};
-localStorage.setItem(K,JSON.stringify(m))}catch(e){try{localStorage.removeItem(K);localStorage.setItem(K,JSON.stringify({_ts:S._ts||Date.now(),_idb:1,cur:S.cur,curState:S.curState||{},curMeta:S.curMeta||null}))}catch(e2){}}};
+function lsWarn(metaOk,fail){const n=Date.now();if(n-_lsw<20000)return;_lsw=n;try{toast(metaOk?'⚠️ Bộ nhớ trình duyệt đầy: '+fail+' video chưa lưu được lời thoại cục bộ':'⚠️ Không lưu được dữ liệu cục bộ — hãy giải phóng bộ nhớ Safari')}catch(e){}}
+const saveLocal=()=>{let ok=true,fail=0;
+try{const m=Object.assign({},S);m.lines={};m._split=1;localStorage.setItem(K,JSON.stringify(m))}catch(e){ok=false}
+if(ok){for(const id in S.lines){try{const js=JSON.stringify(S.lines[id].map(l=>{const o=Object.assign({},l);delete o.ipa;return o}));if(LSC[id]!==js){localStorage.setItem(K+'_L_'+id,js);LSC[id]=js}}catch(e){fail++}}
+if(++_lsn%25===0){try{const P=K+'_L_';for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&k.indexOf(P)===0&&!S.lines[k.slice(P.length)]){localStorage.removeItem(k);delete LSC[k.slice(P.length)]}}}catch(e){}}}
+if(!ok||fail)lsWarn(ok,fail);if(typeof idbSaveStateDebounced==='function')idbSaveStateDebounced()};
 const save=()=>{S._ts=Date.now();saveLocal();if(typeof cloudPush==='function')cloudPush()};
 let tm;const toast=(m,d)=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tm);tm=setTimeout(()=>t.style.display='none',d||2600)};
 /* IPA */
@@ -1657,7 +1653,8 @@ try{checkDialogueAll(n)}catch(e){}S.appVer=APP_VERSION;S.lastScannedLevel=n;try{
 try{await aiReplan(true)}catch(e){}}
 catch(e){}
 RS=null;rsUI();lib();if($('#hbox').style.display==='block')hlist();toast('✅ Đã quét lại '+vs.length+' video & làm mới giáo án');if($('#s-hist').classList.contains('on'))hist()}
-function checkRescan(){}
+function checkRescan(){if(RS||!S)return;if(!cloudReady())return;let n=0;try{n=lvState().L.n}catch(e){return}
+if(S.appVer!==APP_VERSION||!S.lastScannedLevel||S.lastScannedLevel!==n)rescanAll(false)}
 function restoreSeg(){const a=S.activeSeg;if(SEG||!a||a.vid!==S.cur||!(a.end>a.start))return;SEG={w:a.w,di:a.di,ti:a.ti,vid:a.vid,st:a.start,en:a.end,m:'',ok:0,go:0,n:0,ls:0,loop:!!a.isLooping};segBarUI()}
 setTimeout(()=>{try{restoreSeg()}catch(e){}},2500);
 setTimeout(()=>{try{lockPast(planBase(lvState()))}catch(e){}},3000);
@@ -2007,58 +2004,29 @@ const byteLen=t=>{try{return new TextEncoder().encode(t).length}catch(e){return 
 function restoreKeys(k){k=k||{};window._ckeys={sd:k.sd||'',gem:k.gem||'',groq:k.groq||''};let ch=false;
 if(!getGroq()&&k.groq){lsSet('groq_key',k.groq);ch=true}if(!getGem()&&k.gem){lsSet('gem_key',k.gem);ch=true}if(!getKey()&&k.sd){setKey(k.sd);ch=true}
 const q=$('#qtxt'),g=$('#gtxt');if(q&&!q.value&&getGroq())q.value=getGroq();if(g&&!g.value&&getGem())g.value=getGem();return ch}
-let _overflowLineIds=[],_lastCloudInfo={kb:0,chunks:0,vids:0},_cloudStartP=null;
-function _withTimeout(p,ms){return Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms||18000))])}
-function _cloudPriIds(){const set=new Set(),ord=[];const add=id=>{if(id&&!set.has(id)){set.add(id);ord.push(id)}};
-add(S.cur);
-Object.values(S.curState||{}).forEach(st=>{Object.values((st&&st.days)||{}).forEach(r=>{if(r&&r.vid)add(r.vid);if(r&&r.trVid)add(r.trVid)})});
-(S.cards||[]).forEach(c=>{if(c&&c.vid)add(c.vid)});
-return ord}
-function _compactCloudVid(v){const o={id:v.id,title:String(v.title||'').slice(0,90),date:v.date||0};if(v.ch)o.ch=String(v.ch).slice(0,40);if(v.dur)o.dur=v.dur;if(v.subSrc)o.subSrc=v.subSrc;if(v.cls)o.cls={stage:v.cls.stage,wpm:v.cls.wpm,isSong:!!v.cls.isSong};return o}
-function _compactStats(st){st=st||{};const dKeys=Object.keys(st.days||{}).sort().slice(-120),days={};dKeys.forEach(k=>{days[k]=st.days[k]});
-const wEnt=Object.entries(st.words||{}).sort((a,b)=>((b[1]&&b[1].t)||0)-((a[1]&&a[1].t)||0)).slice(0,120),words={};wEnt.forEach(([k,v])=>{words[k]=v});
-return{days,words,hv:(st.hv||[]).slice(-40)}}
-function _compactHvr(hvr){const ent=Object.entries(hvr||{}).sort((a,b)=>((b[1]&&b[1].t)||0)-((a[1]&&a[1].t)||0)).slice(0,40),out={};
-ent.forEach(([k,v])=>{if(v)out[k]={t:v.t||0,ok:!!v.ok,done:!!v.done,status:v.status||'',cov:v.cov||0}});return out}
-function _compactCards(cs){return(cs||[]).slice(-350).map(c=>{const o=Object.assign({},c);delete o.ipa;return o})}
+let _overflowLineIds=[];
 function pack(){const hasAny=(S.videos&&S.videos.length)||(S.cards&&S.cards.length)||(S.curState&&Object.keys(S.curState).length);if(!hasAny)return '';
-const pri=_cloudPriIds(),priSet=new Set(pri),allV=S.videos||[],byId=new Map(allV.map(v=>[v.id,v]));
-const pickedV=[];pri.forEach(id=>{const v=byId.get(id);if(v)pickedV.push(_compactCloudVid(v))});
-for(let i=allV.length-1;i>=0&&pickedV.length<260;i--){const v=allV[i];if(v&&!priSet.has(v.id)&&(S.lines[v.id]&&S.lines[v.id].length>=2)&&!(v.cls&&v.cls.isSong))pickedV.push(_compactCloudVid(v))}
-const pickedSet=new Set(pickedV.map(v=>v.id));
-const o={cleanList:true,videos:pickedV,cur:S.cur,kid:S.kid,kidMode:S.kidMode||0,rollWin:S.rollWin||20,cards:_compactCards(S.cards),hist:(S.hist||[]).slice(-150),lines:{},keys:{sd:getKey()||(window._ckeys||{}).sd||'',gem:getGem()||(window._ckeys||{}).gem||'',groq:getGroq()||(window._ckeys||{}).groq||''},stats:_compactStats(S.stats),goal:S.goal||null,pod:S.pod||null,hvr:_compactHvr(S.hvr),vp:{},plan:null,folders:(S.folders||[]).slice(0,12).map(f=>({id:f.id,name:f.name,type:f.type,vids:(f.vids||[]).filter(id=>pickedSet.has(id)).slice(0,60)})).filter(f=>f.vids.length),lm:S.libMode||'ch',av:S.appVer||'',ls:S.lastScannedLevel||0,as:null,ph:[],bs:[],dv:(S.delv||[]).slice(-120),df:(S.delf||[]).slice(-30),curState:S.curState||{},curMeta:S.curMeta||null,offPins:S.offPins||{},om:(S.offMedia||[]).slice(0,30)};
-if(byteLen(JSON.stringify(o))>520000){o.hvr={};o.hist=o.hist.slice(-60);o.cards=o.cards.slice(-200);o.videos=pickedV.filter(v=>priSet.has(v.id))}
-let room=Math.max(0,780000-byteLen(JSON.stringify(o))),omit=0;_overflowLineIds=[];
-const ord=pri.concat(pickedV.map(v=>v.id).filter(x=>!priSet.has(x)));
-for(const id of ord){const a=S.lines[id];if(!a||!a.length)continue;const arr=a.map(l=>{const x={en:l.en,time:l.time};if(l.end!=null)x.end=l.end;if(l.vi)x.vi=l.vi;if(l.eos)x.eos=1;return x}),sz=byteLen(JSON.stringify(arr))+id.length+8;if(sz<=room){o.lines[id]=arr;room-=sz}else{omit++;_overflowLineIds.push(id)}}
-let out=JSON.stringify(o);
-while(byteLen(out)>880000&&Object.keys(o.lines).length){const ks=Object.keys(o.lines),drop=ks[ks.length-1];delete o.lines[drop];if(!_overflowLineIds.includes(drop)){_overflowLineIds.push(drop);omit++}out=JSON.stringify(o)}
-_omit=omit;_lastCloudInfo={kb:Math.round(byteLen(out)/1024),chunks:0,vids:o.videos.length};return out}
-async function cloudSaveNow(){if(!cloud.ref)return false;if(!cloud.first&&!cloud.allow)return false;if(!pushAllowed()){if(cloudLoaded)pushBlocked();return false}clearTimeout(cloud.timer);const j=pack();if(!j)return false;if(byteLen(j)>950000){cs('err','Dữ liệu quá lớn');return false}
-S._ts=S._ts||Date.now();cs('busy','Đang đồng bộ…');try{await _withTimeout(cloud.fs.setDoc(cloud.ref,{json:j,by:CID,ts:S._ts,v:4}),18000);cloud.rv=(S.videos||[]).length;cloud.allow=false;if(_omit&&typeof cloudPushExtraLines==='function'){cs('ok','Cloud · đang đẩy phụ đề…');const nCh=await _withTimeout(cloudPushExtraLines(),25000).catch(()=>0);_lastCloudInfo.chunks=nCh||0}cs('ok','Cloud');return true}catch(e){cs('err','Lỗi Cloud');return false}}
-function pushAllowed(){if(cloud.allow)return true;if(!cloudLoaded)return false;const hasCur=!!(S.curState&&Object.keys(S.curState).length);const hasData=(S.videos&&S.videos.length)||(S.cards&&S.cards.length)||hasCur;if(!hasData)return false;return true}
-function pushBlocked(){cs('err','Chờ đồng bộ');}
+const o={videos:S.videos||[],cur:S.cur,kid:S.kid,kidMode:S.kidMode||0,cards:S.cards||[],hist:S.hist||[],lines:{},keys:{sd:getKey()||(window._ckeys||{}).sd||'',gem:getGem()||(window._ckeys||{}).gem||'',groq:getGroq()||(window._ckeys||{}).groq||''},stats:S.stats||{days:{},words:{}},goal:S.goal||null,pod:S.pod||null,hvr:S.hvr||{},vp:S.videoProgress||{},plan:S.plan||null,folders:S.folders||[],lm:S.libMode||'ch',av:S.appVer||'',ls:S.lastScannedLevel||0,as:S.activeSeg||null,ph:S.planHist||[],bs:S.bonusSessions||[],dv:S.delv||[],df:S.delf||[],curState:S.curState||{},curMeta:S.curMeta||null,offPins:S.offPins||{},om:S.offMedia||[]};
+let room=860000-byteLen(JSON.stringify(o)),omit=0;_overflowLineIds=[];
+const ord=[S.cur].concat((S.videos||[]).map(v=>v.id).filter(x=>x!==S.cur));
+for(const id of ord){const a=S.lines[id];if(!a||!a.length)continue;const arr=a.map(l=>{const x=Object.assign({},l);delete x.ipa;return x}),sz=byteLen(JSON.stringify(arr))+id.length+8;if(sz<=room){o.lines[id]=arr;room-=sz}else{omit++;_overflowLineIds.push(id)}}
+_omit=omit;return JSON.stringify(o)}
+async function cloudSaveNow(){if(!cloud.ref)return false;if(!cloud.first&&!cloud.allow)return false;if(!pushAllowed()){if(cloudLoaded)pushBlocked();return false}clearTimeout(cloud.timer);const j=pack();if(!j)return false;if(byteLen(j)>980000){cs('err','Dữ liệu quá lớn');return false}
+S._ts=S._ts||Date.now();cs('busy','Đang đồng bộ…');try{await cloud.fs.setDoc(cloud.ref,{json:j,by:CID,ts:S._ts,v:2});cloud.rv=(S.videos||[]).length;cloud.allow=false;cs('ok',_omit?'Cloud · đồng bộ thêm '+_omit+' bộ phụ đề…':'Cloud');if(_omit&&typeof cloudPushExtraLines==='function')cloudPushExtraLines().then(()=>cs('ok','Cloud'));return true}catch(e){cs('err','Lỗi Cloud');return false}}
+function pushAllowed(){if(cloud.allow)return true;if(!cloudLoaded)return false;const n=(S.videos||[]).length;const hasCur=!!(S.curState&&Object.keys(S.curState).length);if(n===0&&!hasCur&&!(S.cards&&S.cards.length))return false;if(cloud.rv>=6&&n<cloud.rv*0.5&&!cloud.allow)return false;return true}
+function pushBlocked(){cs('err','Đã chặn ghi đè Cloud');const t=Date.now();if(t-(cloud.bt||0)>30000){cloud.bt=t;try{toast('🛡️ Đã chặn đồng bộ lên Cloud để bảo vệ dữ liệu: kho video trên máy ít hơn Cloud. Hãy dùng ⚙️ › 📥 Kéo dữ liệu từ Cloud.')}catch(e){}}}
 function cloudPush(now){clearTimeout(cloud.timer);if(!cloud.ref||!cloud.first)return;
-cloud.timer=setTimeout(async()=>{if(!pushAllowed())return;const j=pack();if(!j)return;if(byteLen(j)>950000){cs('err','Dữ liệu quá lớn');return}
+cloud.timer=setTimeout(async()=>{if(!pushAllowed()){if(cloudLoaded)pushBlocked();return}const j=pack();if(!j)return;if(byteLen(j)>980000){cs('err','Dữ liệu quá lớn');return}
 S._ts=S._ts||Date.now();cs('busy','Đang đồng bộ…');
-try{await _withTimeout(cloud.fs.setDoc(cloud.ref,{json:j,by:CID,ts:S._ts,v:4}),18000);cloud.rv=(S.videos||[]).length;cloud.allow=false;if(_omit&&typeof cloudPushExtraLines==='function')await _withTimeout(cloudPushExtraLines(),25000).catch(()=>{});cs('ok','Cloud')}catch(e){cs('err','Lỗi Cloud')}},now===true?0:1100)}
+try{await cloud.fs.setDoc(cloud.ref,{json:j,by:CID,ts:S._ts,v:2});cloud.rv=(S.videos||[]).length;cloud.allow=false;cs('ok','Cloud');if(_omit&&typeof cloudPushExtraLines==='function')cloudPushExtraLines()}catch(e){cs('err','Lỗi Cloud')}},now===true?0:900)}
 function applyRemote(r,ts){const prev=S.cur;
-const dv=new Set([].concat(r.dv||[],S.delv||[])),df=new Set([].concat(r.df||[],S.delf||[]));S.delv=[...dv].slice(-5000);S.delf=[...df].slice(-100);
-const isBridgeHost=typeof _BR_INFO==='object'&&_BR_INFO&&_BR_INFO.ok;
-if(r.videos&&r.videos.length){
-  const loc=new Map((S.videos||[]).map(v=>[v.id,v])),rem=new Set(r.videos.map(v=>v.id));
-  const mg=r.videos.filter(v=>!dv.has(v.id)).map(v=>Object.assign({},loc.get(v.id)||{},v));
-  if(isBridgeHost||!r.cleanList){
-    (S.videos||[]).forEach(v=>{if(!rem.has(v.id)&&!dv.has(v.id)&&v.id!=='arj7oStGLkU')mg.push(v)});
-  }
-  S.videos=mg.length?mg:r.videos;
-}
-if(r.cur)S.cur=r.cur;S.kid=!!r.kid;if(r.kidMode!=null)S.kidMode=r.kidMode;if(r.rollWin)S.rollWin=r.rollWin;S.cards=(r.cards&&r.cards.length)?r.cards:(S.cards||[]);S.hist=(r.hist&&r.hist.length)?r.hist:(S.hist||[]);S.stats=r.stats||S.stats||{days:{},words:{}};S.goal=r.goal||S.goal;S.pod=r.pod||S.pod;if(r.hvr){const a=S.hvr||(S.hvr={});for(const x in r.hvr){if(!a[x]||(r.hvr[x].t||0)>(a[x].t||0))a[x]=r.hvr[x]}}if(r.vp&&Object.keys(r.vp).length)S.videoProgress=Object.assign({},S.videoProgress||{},r.vp);if(r.plan)S.plan=r.plan;{const rf=(r.folders||[]).filter(f=>!df.has(f.id)),ids=new Set(rf.map(f=>f.id));S.folders=rf.concat((S.folders||[]).filter(f=>!ids.has(f.id)&&!df.has(f.id)))}S.libMode=r.lm||S.libMode;S.appVer=r.av||S.appVer;S.lastScannedLevel=r.ls||S.lastScannedLevel;S.activeSeg=r.as||S.activeSeg||null;
+const dv=new Set([].concat(r.dv||[],S.delv||[])),df=new Set([].concat(r.df||[],S.delf||[]));S.delv=[...dv].slice(-300);S.delf=[...df].slice(-100);
+if(r.videos&&r.videos.length){const loc=new Map((S.videos||[]).map(v=>[v.id,v])),rem=new Set(r.videos.map(v=>v.id)),mg=r.videos.filter(v=>!dv.has(v.id)).map(v=>Object.assign({},loc.get(v.id)||{},v));(S.videos||[]).forEach(v=>{if(!rem.has(v.id)&&!dv.has(v.id)&&v.id!=='arj7oStGLkU')mg.push(v)});S.videos=mg.length?mg:r.videos}if(r.cur)S.cur=r.cur;S.kid=!!r.kid;if(r.kidMode!=null)S.kidMode=r.kidMode;S.cards=(r.cards&&r.cards.length)?r.cards:(S.cards||[]);S.hist=(r.hist&&r.hist.length)?r.hist:(S.hist||[]);S.stats=r.stats||S.stats||{days:{},words:{}};S.goal=r.goal||S.goal;S.pod=r.pod||S.pod;if(r.hvr){const a=S.hvr||(S.hvr={});for(const x in r.hvr){if(!a[x]||(r.hvr[x].t||0)>(a[x].t||0))a[x]=r.hvr[x]}}S.videoProgress=r.vp||S.videoProgress||{};S.plan=r.plan||S.plan;{const rf=(r.folders||[]).filter(f=>!df.has(f.id)),ids=new Set(rf.map(f=>f.id));S.folders=rf.concat((S.folders||[]).filter(f=>!ids.has(f.id)&&!df.has(f.id)))}S.libMode=r.lm||S.libMode;S.appVer=r.av||S.appVer;S.lastScannedLevel=r.ls||S.lastScannedLevel;S.activeSeg=r.as||S.activeSeg||null;S.planHist=r.ph||S.planHist||[];S.bonusSessions=r.bs||S.bonusSessions||[];
 const remCS=r.curState||r.cs;if(remCS)S.curState=typeof mergeCurState==='function'?mergeCurState(S.curState,remCS):remCS;
 const remCM=r.curMeta||r.cm;if(remCM&&(!S.curMeta||(remCM.importedAt||0)>=(S.curMeta.importedAt||0)))S.curMeta=remCM;
 if(Array.isArray(r.om)&&(!S.offMedia||!S.offMedia.length))S.offMedia=r.om;
 if(r.offPins)S.offPins=Object.assign({},r.offPins,S.offPins||{});
-const oldL=S.lines||{};S.lines={};for(const k in (r.lines||{}))S.lines[k]=r.lines[k];for(const k in oldL)if(!S.lines[k]&&(S.videos.some(v=>v.id===k)||/^off_/.test(k)))S.lines[k]=oldL[k];
+const oldL=S.lines||{};S.lines={};for(const k in (r.lines||{}))S.lines[k]=r.lines[k].map(l=>Object.assign({},l,{ipa:ipaS(l.en)}));for(const k in oldL)if(!S.lines[k]&&(S.videos.some(v=>v.id===k)||/^off_/.test(k)))S.lines[k]=oldL[k];
 S._ts=ts;if(r.keys){if(r.keys.sd)setKey(r.keys.sd);if(r.keys.gem&&!getGem())lsSet('gem_key',r.keys.gem);if(r.keys.groq&&!getGroq())lsSet('groq_key',r.keys.groq)}saveLocal();if(typeof idbSaveStateNow==='function')idbSaveStateNow();
 if(S.cur!==prev)player();
 if(!(document.activeElement&&document.activeElement.tagName==='TEXTAREA'))lines();
@@ -2071,7 +2039,7 @@ if(!/^https?:/.test(location.protocol)){cs('','Local');return}
 cs('busy','Đang kết nối…');
 try{if(!cloud.fs){const A='https://www.gstatic.com/firebasejs/10.12.2/';
 const m=await Promise.all([import(A+'firebase-app.js'),import(A+'firebase-firestore.js')]);
-cloud.fs=m[1];const _app=(m[0].getApps&&m[0].getApps().length)?m[0].getApp():m[0].initializeApp(cfg);cloud.db=m[1].getFirestore(_app)}
+cloud.fs=m[1];cloud.db=m[1].getFirestore(m[0].initializeApp(cfg))}
 const ref=cloud.fs.doc(cloud.db,'users',syncId(),'appData','main');cloud.ref=ref;
 cloud.unsub=cloud.fs.onSnapshot(ref,snap=>{if(snap.metadata.hasPendingWrites)return;const first=!cloud.first;cloud.first=true;
 if(!snap.exists()){cloud.rv=0;cloudLoaded=true;cloudPush(true);return}
@@ -2080,9 +2048,9 @@ let rj=null;try{rj=JSON.parse(d.json)}catch(e){}
 if(!rj){cs('err','Dữ liệu Cloud không đọc được — đã chặn ghi đè');return}
 restoreKeys(rj.keys);const rn=(rj.videos||[]).length;cloud.rv=rn;
 const rt=d.ts||0,lt=S._ts||0,localLess=first&&rn>(S.videos||[]).length;
-if(rt>lt||localLess||(rj.cleanList&&!(typeof _BR_INFO==='object'&&_BR_INFO&&_BR_INFO.ok)&&(S.videos||[]).length>250&&(rj.videos||[]).length<=200)){const _forceClean=!!(rj.cleanList&&!(typeof _BR_INFO==='object'&&_BR_INFO&&_BR_INFO.ok)&&(S.videos||[]).length>250&&(rj.videos||[]).length<=200);try{applyRemote(rj,Math.max(rt,lt))}catch(e){}cloudLoaded=true;cs('ok','Cloud');if(lt>rt&&!_forceClean)cloudPush(true);setTimeout(()=>{if(typeof cloudPullExtraLines==='function')cloudPullExtraLines();if(typeof cloudPullCurriculum==='function')cloudPullCurriculum(false)},300)}
+if(rt>lt||localLess){try{applyRemote(rj,Math.max(rt,lt))}catch(e){}cloudLoaded=true;cs('ok','Cloud');if(lt>rt)cloudPush(true);setTimeout(()=>{if(typeof cloudPullExtraLines==='function')cloudPullExtraLines();if(typeof cloudPullCurriculum==='function')cloudPullCurriculum(false)},300)}
 else{cloudLoaded=true;if(lt>rt)cloudPush(true);else cs('ok','Cloud')}
-if(first){setTimeout(()=>{try{checkRescan()}catch(e){}},1500);setTimeout(()=>{if(typeof cloudPullExtraLines==='function')cloudPullExtraLines();if(typeof cloudPullCurriculum==='function')cloudPullCurriculum(false);if(typeof rollStartCloudWatch==='function')rollStartCloudWatch()},400)}},
+if(first){setTimeout(()=>{try{checkRescan()}catch(e){}},1500);setTimeout(()=>{if(typeof cloudPullExtraLines==='function')cloudPullExtraLines();if(typeof cloudPullCurriculum==='function')cloudPullCurriculum(false)},400)}},
 err=>{cs('err','Lỗi Cloud');console.error(err)})}
 catch(e){cs('err','Lỗi Cloud');console.error(e)}}
 const getGem=()=>lsGet('gem_key','').trim();
@@ -2321,6 +2289,7 @@ async function idbHydrateOnBoot(){
       const differs = !curNow || curNow.curriculum_id !== idbCur.curriculum_id || curNow.version !== idbCur.version || curNow.title !== idbCur.title;
       if(differs){
         _CUR = idbCur;
+        try{ localStorage.setItem(CUR_KEY, JSON.stringify(idbCur)); }catch(e){}
         changed = true;
       }
     }
@@ -2339,7 +2308,7 @@ async function idbHydrateOnBoot(){
       for(const id in (idbS.lines || {})){
         const a = idbS.lines[id];
         if(Array.isArray(a) && a.length > (S.lines[id] || []).length){
-          S.lines[id] = a;
+          S.lines[id] = a.map(l => Object.assign({}, l, {ipa: ipaS(l.en)}));
           addedL++;
         }
       }
@@ -2411,24 +2380,9 @@ async function idbGetMedia(id){
 async function idbDelMedia(id){
   try{
     const db = await abIDB();
-    return await new Promise(res => {
-      const tx = db.transaction('media', 'readwrite');
-      tx.objectStore('media').delete(id);
-      tx.oncomplete = () => res(true);
-      tx.onerror = () => res(false);
-    });
-  }catch(e){ return false; }
-}
-async function idbListMediaKeys(){
-  try{
-    const db = await abIDB();
-    return await new Promise(res => {
-      const tx = db.transaction('media', 'readonly');
-      const r = tx.objectStore('media').getAllKeys();
-      r.onsuccess = () => res(Array.isArray(r.result) ? r.result : []);
-      r.onerror = () => res([]);
-    });
-  }catch(e){ return []; }
+    const tx = db.transaction('media', 'readwrite');
+    tx.objectStore('media').delete(id);
+  }catch(e){}
 }
 
 /* --- Built-in Curriculum Pack + Script Lookup --- */
@@ -2455,7 +2409,7 @@ function getCurPack(){
         const missingScripts = !obj.days[0].lesson_script;
         if(sameId && missingScripts && def.days[0].lesson_script){
           _CUR = def;
-          try{ localStorage.removeItem(CUR_KEY); }catch(e){}
+          try{ localStorage.setItem(CUR_KEY, JSON.stringify(def)); }catch(e){}
           S.curMeta = {id: def.curriculum_id, version: def.version || '2.0.0', title: def.title, totalDays: def.days.length, importedAt: Date.now(), builtin: true};
           curStateOf(def);
           return _CUR;
@@ -2467,7 +2421,7 @@ function getCurPack(){
   }catch(e){}
   if(def){
     _CUR = def;
-    try{ localStorage.removeItem(CUR_KEY); }catch(e){}
+    try{ localStorage.setItem(CUR_KEY, JSON.stringify(def)); }catch(e){}
     if(!S.curMeta){
       S.curMeta = {id: def.curriculum_id, version: def.version || '2.0.0', title: def.title, totalDays: def.days.length, importedAt: Date.now(), builtin: true};
     }
@@ -2683,9 +2637,8 @@ function offMountTtsPlayer(id, meta, a){
   };
 }
 
-function offMountHtmlMedia(id, meta, srcUrl, isVideo, badgeText, offsetSec){
+function offMountHtmlMedia(id, meta, srcUrl, isVideo, badgeText){
   offStopTts();
-  const offS = +offsetSec || 0;
   const box = $('#player');
   box.className = isVideo ? 'vid vfile' : 'vid au';
   if(isVideo){
@@ -2697,7 +2650,6 @@ function offMountHtmlMedia(id, meta, srcUrl, isVideo, badgeText, offsetSec){
       + '<div class="au-title">' + esc((meta && meta.title) || id) + '</div>'
       + '<div class="au-sub" id="offtime">00:00 / ' + fmt((meta && meta.duration) || 30) + (meta && meta.accents ? (' · ' + esc(meta.accents.join(' + '))) : '') + '</div>'
       + '<span class="au-badge">' + esc(badgeText) + '</span>'
-      + (isYtId(id) ? ' <button class="chip" data-a="rolluseyt" style="min-height:22px;padding:1px 7px;font-size:11px;margin-left:4px">🎬 Video YT</button>' : '')
       + '</div></div>'
       + '<audio id="offmedia" controls playsinline preload="metadata" src="' + srcUrl + '" style="width:100%;height:34px"></audio>';
   }
@@ -2707,12 +2659,13 @@ function offMountHtmlMedia(id, meta, srcUrl, isVideo, badgeText, offsetSec){
     if(b) b.textContent = el.paused ? '▶' : '⏸';
     if(tm) tm.textContent = fmt(el.currentTime || 0) + ' / ' + fmt(isFinite(el.duration) ? el.duration : ((meta && meta.duration) || 30)) + (meta && meta.accents ? (' · ' + esc(meta.accents.join(' + '))) : '');
   };
-  el.onloadedmetadata = () => { if(isFinite(el.duration) && el.duration > 0){ DUR = offS + el.duration; renderPins(); syncBtn(); } };
+  el.onloadedmetadata = () => { if(isFinite(el.duration) && el.duration > 0){ DUR = el.duration; renderPins(); syncBtn(); } };
   el.onplay = () => { PS = 1; syncBtn(); };
   el.onpause = () => { PS = 2; syncBtn(); };
   el.onended = () => { PS = 0; syncBtn(); };
-  el.ontimeupdate = () => { T = offS + (el.currentTime || 0); syncBtn(); };
+  el.ontimeupdate = () => { T = el.currentTime || 0; syncBtn(); };
   el.onerror = () => {
+    // If built-in relative MP3 file is not generated yet, seamlessly switch to Instant Offline Speech!
     if(meta && meta.builtin){
       offMountTtsPlayer(id, meta, offLinesOf(id));
     }
@@ -2720,12 +2673,12 @@ function offMountHtmlMedia(id, meta, srcUrl, isVideo, badgeText, offsetSec){
   ytp = {
     ready: 1,
     mode: isVideo ? 'video' : 'mp3',
-    getCurrentTime: () => offS + (el.currentTime || 0),
-    getDuration: () => offS + ((isFinite(el.duration) && el.duration > 0) ? el.duration : ((meta && meta.duration) || 30)),
+    getCurrentTime: () => el.currentTime || 0,
+    getDuration: () => (isFinite(el.duration) && el.duration > 0) ? el.duration : ((meta && meta.duration) || 30),
     getPlayerState: () => el.ended ? 0 : (el.paused ? 2 : 1),
     playVideo: () => { el.play().catch(()=>{}); },
     pauseVideo: () => { el.pause(); },
-    seekTo: (sec) => { try{ el.currentTime = Math.max(0, (+sec || 0) - offS); T = offS + el.currentTime; }catch(e){} },
+    seekTo: (sec) => { try{ el.currentTime = Math.max(0, +sec || 0); T = el.currentTime; }catch(e){} },
     setPlaybackRate: (r) => { try{ el.playbackRate = r || 1; }catch(e){} }
   };
 }
@@ -2738,361 +2691,16 @@ function bridgeBase(){
   if(/^https?:/.test(location.protocol) && String(location.port) === '8765') return '';
   return 'http://127.0.0.1:8765';
 }
-let _BR_INFO = null, _BG_STOP = false, _BG_RUN = null, _CACHE_IDX = {}, _LIB_SHOW_N = 40, _LIB_Q = '';
-function vidHasSubs(id){
-  return !!((S.lines[id] && S.lines[id].length >= 2) || _CACHE_IDX[id]);
-}
+let _BR_INFO = null, _BG_STOP = false, _BG_RUN = null;
 async function bridgeJson(path, opts){
   const ctrl = new AbortController();
   const to = setTimeout(() => ctrl.abort(), (opts && opts.timeout) || 30000);
   try{
     const headers = Object.assign({}, (opts && opts.headers) || {});
-    const fetchOpts = {method: (opts && opts.method) || 'GET', headers, signal: ctrl.signal};
-    if(opts && opts.body !== undefined){
-      headers['Content-Type'] = 'application/json';
-      fetchOpts.body = typeof opts.body === 'string' ? opts.body : JSON.stringify(opts.body);
-    }
-    const r = await fetch(bridgeBase() + path, fetchOpts);
+    const r = await fetch(bridgeBase() + path, {method: (opts && opts.method) || 'GET', headers, signal: ctrl.signal});
     const j = await r.json().catch(() => null);
     return {ok: r.ok, status: r.status, j};
   } finally { clearTimeout(to); }
-}
-async function syncCacheIndexFromBridge(quiet){
-  try{
-    const r = await bridgeJson('/api/cache_index', {timeout: 45000});
-    if(!r.ok || !r.j || !r.j.ok || !r.j.items) return 0;
-    _CACHE_IDX = r.j.items;
-    const byId = new Map((S.videos || []).map(v => [v.id, v]));
-    const delSet = new Set(S.delv || []);
-    let added = 0, updated = 0;
-    Object.keys(_CACHE_IDX).forEach(id => {
-      const c = _CACHE_IDX[id];
-      if(!c) return;
-      let v = byId.get(id);
-      if(!v){
-        if(delSet.has(id)) return;
-        v = {id, title: c.title || ('Video ' + id), ch: c.ch || '', dur: c.dur || 0, date: Date.now()};
-        S.videos.push(v);
-        byId.set(id, v);
-        added++;
-      } else {
-        if(c.title && /^Video /.test(v.title)) v.title = c.title;
-        if(c.ch && !v.ch) v.ch = c.ch;
-        if(c.dur && !v.dur) v.dur = c.dur;
-      }
-      v.hasCache = true;
-      v.cacheN = c.n || 0;
-      if(c.src) v.subSrc = c.src;
-      // Apply real subtitle-measured classification from server cache (zero 25MB browser download!)
-      const topNames = (c.topicTags || ['daily']).slice(0, 2).map(k => SHD_TOPIC_LABELS[k] || k).join(', ');
-      const reasonVi = c.isSong
-        ? ('🎵 ' + (c.songReason || 'Bài hát / Ít hội thoại') + ' — tự động tách khỏi giáo trình Shadowing')
-        : ('~' + c.wpm + ' WPM · ' + (c.accent && c.accent !== 'US' ? ('Giọng ' + c.accent + ' · ') : '') + 'Chủ đề: ' + topNames + ' · Đã có phụ đề sạch trong Cache');
-      v.cls = {
-        ver: 3, stage: c.stage, diffScore: c.diffScore, wpm: c.wpm, lexDiff: c.lexDiff,
-        avgSentLen: c.avgSentLen, dialogueRatio: c.dialogueRatio,
-        words: c.words || Math.max(40, (c.n || 10) * 8), spanSec: c.spanSec || c.dur || 0,
-        eslMeta: c.eslMeta || 0, turnScore: c.turnScore || 45,
-        isSong: !!c.isSong, songReason: c.songReason || '',
-        topicTags: c.topicTags || ['daily'], accent: c.accent || 'US',
-        phonoHits: c.phonoHits || {}, reasonVi,
-        fromSubs: true, lineCount: c.n || 0, ts: Date.now()
-      };
-      updated++;
-    });
-    if(added || updated){
-      saveLocal();
-      lib();
-      if($('#hbox') && $('#hbox').style.display === 'block') hlist();
-      if($('#s-hist') && $('#s-hist').classList.contains('on')) hist();
-    }
-    if(!quiet && updated) toast('✅ Đã nhận diện ngay ' + updated + ' video có sẵn phụ đề từ subtitles_cache.json (không cần tải lại!)', 3600);
-    return updated;
-  }catch(e){ return 0; }
-}
-async function hydrateBatchFromCache(ids){
-  const need = (ids || []).filter(id => isYtId(id) && !(S.lines[id] && S.lines[id].length >= 2) && _CACHE_IDX[id]);
-  if(!need.length) return 0;
-  let ok = 0;
-  const CHUNK = 15;
-  for(let off = 0; off < need.length; off += CHUNK){
-    const sub = need.slice(off, off + CHUNK);
-    try{
-      const r = await bridgeJson('/api/transcript_batch', {method: 'POST', body: {ids: sub}, timeout: 25000});
-      if(!r.ok || !r.j || !r.j.ok || !r.j.items) continue;
-      for(const id of Object.keys(r.j.items)){
-        const chunks = r.j.items[id];
-        if(!Array.isArray(chunks) || !chunks.length) continue;
-        const segs = chunks.map(c => ({t: (+c.offset || 0) / 1000, end: ((+c.offset || 0) + (+c.duration || 2000)) / 1000, x: c.text || ''}));
-        const a = timedLines(segs);
-        if(a.length){
-          S.lines[id] = a.map(x => ({en: x.en, vi: '', time: x.time, end: x.end, eos: x.eos ? 1 : 0}));
-          clearDlc(id);
-          curRefineBoundSegs(id);
-          ok++;
-        }
-      }
-    }catch(e){}
-    await sleep(25);
-  }
-  if(ok){
-    saveLocal();
-    await idbSaveStateNow();
-  }
-  return ok;
-}
-let _AUTO_PILOT_RUNNING = false, _AUTO_PILOT_DONE = false, _AUTO_STATUS = '', _BG_USER_STOPPED = false, _LIB_BUCKET = 'sched', _SCHED_SORT_LOW = true, _RANK_CACHE = null, _RANK_SIG = '';
-function invalidateRankCache(){ _RANK_CACHE = null; _RANK_SIG = ''; }
-
-function getMissingSpokenQueue(){
-  const pack = getCurPack(), st = curStateOf(pack);
-  const stgNeed = [0, 0, 0, 0, 0, 0];
-  const boundSet = new Set();
-  if(pack && st && st.days){
-    pack.days.forEach(d => {
-      const r = st.days[d.day];
-      if(r && r.vid && isYtId(r.vid)) boundSet.add(r.vid);
-      else stgNeed[d.stage] = (stgNeed[d.stage] || 0) + 1;
-      if(r && r.trVid && isYtId(r.trVid)) boundSet.add(r.trVid);
-    });
-  }
-  const cand = [];
-  (S.videos || []).forEach(v => {
-    if(!v || !isYtId(v.id)) return;
-    if(vidHasSubs(v.id)) return;
-    const c = v.cls || classifyVideoSmart(v.id, false);
-    if(c && c.isSong) return;
-    const sg = c && c.stage != null ? c.stage : 2;
-    const pri = boundSet.has(v.id) ? 3 : ((stgNeed[sg] || 0) > 0 ? 2 : 1);
-    cand.push({id: v.id, pri, sg});
-  });
-  cand.sort((a, b) => b.pri - a.pri || b.sg - a.sg);
-  return cand.map(x => x.id);
-}
-
-function rankAllVideosForCurriculum(force){
-  const pack = getCurPack(), st = curStateOf(pack);
-  const vids = (S.videos || []).filter(v => v && isYtId(v.id));
-  const sig = vids.length + ':' + Object.keys(S.lines || {}).length + ':' + Object.keys(_CACHE_IDX || {}).length + ':' + (st && st.days ? Object.keys(st.days).filter(k => st.days[k] && st.days[k].vid).length : 0);
-  if(!force && _RANK_CACHE && _RANK_SIG === sig) return _RANK_CACHE;
-
-  const boundMap = new Map();
-  const stgEmpty = [0, 0, 0, 0, 0, 0];
-  const daysByStg = [[], [], [], [], [], []];
-  if(pack){
-    pack.days.forEach(d => {
-      daysByStg[Math.max(0, Math.min(5, d.stage || 0))].push(d);
-      const r = st && st.days && st.days[d.day];
-      if(r && r.vid && isYtId(r.vid)){
-        if(!boundMap.has(r.vid)) boundMap.set(r.vid, {day: d.day, stage: d.stage, dayTitle: d.title, isTr: false, matchPct: r.matchPct, matchWhy: r.matchWhy});
-      } else {
-        stgEmpty[d.stage] = (stgEmpty[d.stage] || 0) + 1;
-      }
-      if(r && r.trVid && isYtId(r.trVid) && !boundMap.has(r.trVid)){
-        boundMap.set(r.trVid, {day: d.day, stage: d.stage, dayTitle: d.title, isTr: true, no: d.assessment && d.assessment.transfer_milestone_no, matchPct: 85, matchWhy: 'Mốc kiểm tra Chuyển giao (Unseen Transfer)'});
-      }
-    });
-  }
-
-  const sched = [], spokenPool = [], songs = [];
-  vids.forEach(v => {
-    const cls = v.cls || classifyVideoSmart(v.id, false) || {stage: 2, wpm: 135, isSong: false, reasonVi: ''};
-    const hasSub = vidHasSubs(v.id);
-    const b = boundMap.get(v.id);
-    if(b){
-      const dObj = getCurDayObj(b.day);
-      let sc = b.matchPct, why = b.matchWhy, axesLine = '', weakNote = '', segWpm = null;
-      if(dObj){
-        const hasLoc = !!(S.lines[v.id] && S.lines[v.id].length >= 2);
-        const segInfo = hasLoc ? curAutoPickSeg(v.id, dObj) : null;
-        if(segInfo && segInfo.segWpm) segWpm = segInfo.segWpm;
-        const r = scoreVideoForDay(cls, dObj, segInfo);
-        sc = r.score; why = r.why; axesLine = r.axesLine || ''; weakNote = r.weakNote || '';
-      }
-      sched.push({
-        v, cls, hasSub, bucket: 'sched',
-        bestDay: b.day, bestStage: b.stage, bestDayTitle: b.dayTitle, isTr: b.isTr, trNo: b.no,
-        score: sc || 70, why: why || cls.reasonVi || '', axesLine, weakNote, segWpm,
-        verdict: b.isTr
-          ? ('✅ GIỮ LẠI — Mốc Chuyển giao UT#' + (b.no || '') + ' (Ngày ' + b.day + ')')
-          : (sc >= 72 ? ('✅ ĐẠT CHUẨN — Đang học Ngày ' + b.day + ' (GĐ' + b.stage + ')') : ('⚠️ ĐIỂM THẤP (' + sc + '/100) — Ngày ' + b.day + ' (GĐ' + b.stage + ')' + (weakNote ? (' · ' + weakNote) : '')))
-      });
-      return;
-    }
-    if(cls.isSong){
-      songs.push({
-        v, cls, hasSub, bucket: 'song',
-        bestDay: 0, bestStage: -1, bestDayTitle: '', score: 0, axesLine: '', weakNote: '',
-        why: cls.songReason || 'Bài hát / Ít hội thoại',
-        verdict: '🗑️ NÊN XÓA — ' + (cls.songReason || 'Bài hát / ít hội thoại, không hợp Shadowing')
-      });
-      return;
-    }
-    // Find best matching day (fast: only days in same stage + 3 neighbor samples)
-    const sg = Math.max(0, Math.min(5, cls.stage != null ? cls.stage : 2));
-    let bestDay = 0, bestStage = sg, bestDayTitle = '', bestScore = 0, bestWhy = '', bestAxes = '', bestWeak = '';
-    const testDays = [].concat(
-      daysByStg[sg],
-      sg > 0 ? daysByStg[sg - 1].slice(0, 3) : [],
-      sg < 5 ? daysByStg[sg + 1].slice(0, 3) : []
-    );
-    for(let i = 0; i < testDays.length; i++){
-      const d = testDays[i];
-      const r = scoreVideoForDay(cls, d);
-      if(r.score > bestScore){
-        bestScore = r.score; bestDay = d.day; bestStage = d.stage; bestDayTitle = d.title;
-        bestWhy = r.why; bestAxes = r.axesLine || ''; bestWeak = r.weakNote || '';
-      }
-    }
-    spokenPool.push({v, cls, hasSub, sg, bestDay, bestStage, bestDayTitle, score: bestScore, why: bestWhy, axesLine: bestAxes, weakNote: bestWeak});
-  });
-
-  // Sort spokenPool by subtitled first, then score desc, then split into 'good' (top backups) vs 'excess' (low fit or surplus)
-  spokenPool.sort((a, b) => (b.hasSub ? 1 : 0) - (a.hasSub ? 1 : 0) || b.score - a.score);
-  const stgKeptCnt = [0, 0, 0, 0, 0, 0];
-  const good = [], excess = [];
-  spokenPool.forEach(item => {
-    const sg = item.sg;
-    const needHere = (stgEmpty[sg] || 0) > 0;
-    const cap = needHere ? 30 : 12;
-    if(item.score >= 65 && stgKeptCnt[sg] < cap){
-      stgKeptCnt[sg]++;
-      item.bucket = 'good';
-      item.verdict = '⭐ DỰ PHÒNG TỐT — Hợp nhất Ngày ' + item.bestDay + ' (GĐ' + item.bestStage + ' · ' + item.score + '/100 điểm)';
-      good.push(item);
-    } else if(item.score < 65){
-      item.bucket = 'excess';
-      const issue = item.cls.wpm < 95 ? 'nói quá chậm' : (item.cls.wpm > 185 ? 'nói quá nhanh' : 'lệch tốc độ/chủ đề');
-      item.verdict = '⚠️ KHÔNG KHỚP TIÊU CHÍ BÀI NÀO — Gần nhất Ngày ' + item.bestDay + ' chỉ đạt ' + item.score + '/100 (' + issue + ')';
-      excess.push(item);
-    } else {
-      item.bucket = 'excess';
-      item.verdict = '📦 DƯ THỪA GĐ' + sg + ' — Gần nhất Ngày ' + item.bestDay + ' (' + item.score + '/100), nhưng giai đoạn này đã thừa video tốt hơn';
-      excess.push(item);
-    }
-  });
-
-  sched.sort((a, b) => a.bestDay - b.bestDay || (a.isTr ? 1 : 0) - (b.isTr ? 1 : 0));
-  excess.sort((a, b) => a.score - b.score);
-
-  _RANK_CACHE = {sched, good, excess, songs, boundMap, stgEmpty, total: vids.length};
-  _RANK_SIG = sig;
-  return _RANK_CACHE;
-}
-
-async function pruneVideosByIds(ids, label){
-  const rk = rankAllVideosForCurriculum(true);
-  const safeIds = (ids || []).filter(id => id && isYtId(id) && !rk.boundMap.has(id));
-  if(!safeIds.length){ toast('Không có video nào cần xóa (toàn bộ bài trong lịch 120 ngày được bảo vệ)'); return 0; }
-  const rmSet = new Set(safeIds);
-  S.videos = (S.videos || []).filter(v => !rmSet.has(v.id));
-  safeIds.forEach(id => {
-    delete S.lines[id];
-    delete _CACHE_IDX[id];
-  });
-  const dv = new Set([].concat(S.delv || [], safeIds));
-  S.delv = [...dv].slice(-5000);
-  (S.folders || []).forEach(f => { f.vids = (f.vids || []).filter(id => !rmSet.has(id)); });
-  S.folders = (S.folders || []).filter(f => f.vids && f.vids.length);
-  invalidateRankCache();
-  S._ts = Date.now();
-  saveLocal();
-  await idbSaveStateNow();
-  // Persist pruned list on local bridge so restarting mo_app.bat never re-imports deleted junk/songs
-  if(_BR_INFO && _BR_INFO.ok){
-    bridgeJson('/api/prune_ids', {method: 'POST', body: {ids: safeIds, mode: 'add'}, timeout: 10000}).catch(()=>{});
-  }
-  lib();
-  if($('#s-hist') && $('#s-hist').classList.contains('on')) hist();
-  toast('🧹 Đã dọn ' + safeIds.length + ' ' + (label || 'video') + ' · Đang đồng bộ kho gọn lên Cloud…', 3800);
-  const cr = await cloudSyncAfterImport({forceMain: true});
-  if(cr && cr.synced){
-    const inf = _lastCloudInfo || {};
-    _AUTO_STATUS = '🟢 Kho đã gọn · ' + rk.sched.length + ' bài lịch 120 ngày · ☁️ Cloud (' + (inf.kb || 0) + ' KB' + (inf.chunks ? (' + ' + inf.chunks + ' mảnh phụ đề') : '') + ')';
-    brStatUI();
-    toast('✅ Đã dọn xong & đồng bộ sang điện thoại (còn ' + S.videos.length + ' video tinh gọn)!', 3800);
-  }
-  return safeIds.length;
-}
-
-async function autoPilotRun(force){
-  if(_AUTO_PILOT_RUNNING) return;
-  if(_AUTO_PILOT_DONE && !force) return;
-  _AUTO_PILOT_RUNNING = true;
-  try{
-    _AUTO_STATUS = '⏳ Đang tự động đọc Cache & xếp hạng video…';
-    brStatUI();
-    await syncCacheIndexFromBridge(true);
-
-    // Auto-match empty days + 15 Unseen Transfers from cached spoken videos (skipping songs, never touching passed days)
-    const plan = buildSmartMatchPlan({mode: 'empty', skipSongs: true, includeTransfer: true});
-    let newMatched = 0;
-    if(plan && (plan.assignments.length || (plan.trAssignments && plan.trAssignments.length))){
-      plan.assignments.forEach(a => {
-        const rec = curDayRec(a.day);
-        rec.vid = a.vid; rec.st = a.st; rec.en = a.en;
-        rec.autoSeg = !(S.lines[a.vid] && S.lines[a.vid].length >= 2);
-        rec.matchPct = a.score; rec.matchWhy = a.why;
-      });
-      (plan.trAssignments || []).forEach(t => {
-        const rec = curDayRec(t.day);
-        rec.trVid = t.vid; rec.trSt = t.st; rec.trEn = t.en;
-        rec.trAutoSeg = !(S.lines[t.vid] && S.lines[t.vid].length >= 2);
-      });
-      newMatched = plan.assignments.length;
-    }
-
-    // Hydrate clean subtitles from disk cache for ALL bound 120-day + Transfer videos in smooth non-blocking chunks
-    const packObj = getCurPack(), st = curStateOf(packObj);
-    const boundIds = [];
-    if(packObj && st && st.days){
-      packObj.days.forEach(d => {
-        const r = st.days[d.day];
-        if(r && r.vid && isYtId(r.vid) && !boundIds.includes(r.vid)) boundIds.push(r.vid);
-        if(r && r.trVid && isYtId(r.trVid) && !boundIds.includes(r.trVid)) boundIds.push(r.trVid);
-      });
-    }
-    const nHyd = await hydrateBatchFromCache(boundIds);
-    invalidateRankCache();
-    S._ts = Date.now();
-    saveLocal();
-    await idbSaveStateNow();
-
-    // Auto-push compact curated 120-day schedule + sharded subtitles to Firebase Cloud for Phone!
-    _AUTO_STATUS = '☁️ Đang tự đẩy dữ liệu sạch lên Cloud cho điện thoại…';
-    brStatUI();
-    const cr = await cloudSyncAfterImport({forceMain: true});
-    _AUTO_PILOT_DONE = true;
-    const ytDays = packObj && st ? packObj.days.filter(d => st.days[d.day] && st.days[d.day].vid && isYtId(st.days[d.day].vid)).length : 0;
-    const inf = _lastCloudInfo || {};
-    const cloudTag = (cr && cr.synced)
-      ? (' · ☁️ Cloud (' + (inf.kb || 0) + ' KB' + (inf.chunks ? (' + ' + inf.chunks + ' mảnh sub') : '') + ')')
-      : ' · ⏳ Cloud chờ kết nối';
-    _AUTO_STATUS = '🟢 Tự động hoàn tất · ' + ytDays + '/120 ngày sẵn sàng' + cloudTag;
-    brStatUI();
-    lib();
-    if($('#s-hist') && $('#s-hist').classList.contains('on')) hist();
-    if(newMatched || nHyd || (cr && cr.synced)){
-      toast('🤖 Tự động xong: ' + ytDays + '/120 ngày sẵn sàng' + (cr && cr.synced ? ' · ☁️ Đã đẩy sang điện thoại!' : ''), 3800);
-    }
-
-    // Auto-continue downloading remaining un-subtitled spoken videos in the background (prioritizing missing stages!)
-    const missQ = getMissingSpokenQueue();
-    if(missQ.length && !_BG_USER_STOPPED && !_BG_RUN){
-      setTimeout(() => {
-        if(!_BG_USER_STOPPED && !_BG_RUN) bgStartQueue(missQ, {auto: true});
-      }, 1200);
-    }
-    // Auto-sync Rolling-Window MP3 clips (e.g. Days 1-20) to Firebase Cloud for Phone Offline Listening!
-    if(_BR_INFO && _BR_INFO.roll_audio && !_ROLL_RUNNING){
-      setTimeout(() => { if(!_ROLL_RUNNING) rollSyncPC({quiet: true}); }, 2500);
-    }
-  }catch(e){
-    _AUTO_STATUS = '🟢 Đã tải dữ liệu cục bộ (IndexedDB)';
-    brStatUI();
-  } finally {
-    _AUTO_PILOT_RUNNING = false;
-  }
 }
 async function checkBridge(quiet){
   try{
@@ -3100,9 +2708,6 @@ async function checkBridge(quiet){
     if(r.ok && r.j && r.j.ok){
       _BR_INFO = r.j;
       brStatUI();
-      if(!_AUTO_PILOT_DONE && !_AUTO_PILOT_RUNNING){
-        setTimeout(() => { autoPilotRun(false); }, 1000);
-      }
       return _BR_INFO;
     }
   }catch(e){}
@@ -3113,9 +2718,9 @@ async function checkBridge(quiet){
 }
 function brStatUI(){
   const el = $('#brstat'), lb = $('#libbrstat');
-  const txt = _AUTO_STATUS || ((_BR_INFO && _BR_INFO.ok)
-    ? ('🟢 Tự động kết nối Trạm AI · Cache: ' + (_BR_INFO.cached || 0) + ' video · ☁️ Tự đẩy điện thoại')
-    : '☁️ Chế độ đồng bộ Cloud (Điện thoại tự cập nhật bài học & phụ đề từ máy tính)');
+  const txt = (_BR_INFO && _BR_INFO.ok)
+    ? ('🟢 Trạm Phụ Đề AI 3 Tầng đang chạy · ' + (_BR_INFO.engine || 'YouTube CC → Groq Whisper → Whisper Offline') + ' · Cache: ' + (_BR_INFO.cached || 0) + ' video')
+    : '🔴 Trạm Phụ Đề AI chưa bật — hãy nhấp đúp file mo_app.bat (trong thư mục dự án) để tự động tải phụ đề mọi video YouTube!';
   if(el) el.textContent = txt;
   if(lb) lb.textContent = txt;
 }
@@ -3168,49 +2773,39 @@ const SHD_TOPIC_LABELS = Object.fromEntries(SHD_TOPIC_RULES.map(r => [r[0], r[1]
 let _LIB_STAGE_FIL = 'all';
 let _SMART_PREVIEW = null;
 
-const SHD_ESL_META_RE = /\b(repeat after me|listen and repeat|number one|number two|sentence number|grammar rule|in this lesson we will|subscribe to (?:our|my) channel|english lesson|part one|part two|shadowing practice|slowly then normal|slow speed|normal speed)\b/gi;
-const SHD_UK_LEX_RE = /\b(colour|favourite|brilliant|cheers|rubbish|queue|flat|holiday|telly|lorry|biscuit|trousers|autumn|uni|bloke|bloody|proper|fortnight|lovely|whilst)\b/gi;
-const SHD_AU_LEX_RE = /\b(mate|reckon|heaps|arvo|barbie|brekkie|no worries|aussie|australia|sydney|melbourne|brisbane|perth|crikey)\b/gi;
-const _DAY_PROFILE_CACHE = {};
-
 function classifyVideoSmart(vid, force){
   const v = (S.videos || []).find(x => x.id === vid);
   if(!v) return null;
   const a = S.lines[vid] || [];
   const hasSubs = a.length >= 2 && a.some(l => l.time != null);
-  if(!hasSubs && _CACHE_IDX[vid] && v.cls && v.cls.fromSubs && v.cls.ver === 3){
-    return v.cls;
-  }
-  if(!force && v.cls && v.cls.lineCount === a.length && v.cls.fromSubs === hasSubs && v.cls.ver === 3){
+  if(!force && v.cls && v.cls.lineCount === a.length && v.cls.fromSubs === hasSubs && v.cls.ver === 2){
     return v.cls;
   }
   const title = String(v.title || '');
   const ch = String(v.ch || '');
   const metaTxt = (title + ' ' + ch).toLowerCase();
 
+  // Accent detection from title / channel
+  let accent = 'US';
+  if(/\b(british|uk|bbc|london|oxford|cambridge|england|english with lucy|6 minute english|bbclearningenglish)\b/i.test(metaTxt)) accent = 'UK';
+  else if(/\b(australian|aussie|australia|sydney|melbourne)\b/i.test(metaTxt)) accent = 'AU';
+  else if(/\b(irish|ireland|dublin)\b/i.test(metaTxt)) accent = 'IE';
+  else if(/\b(canadian|canada|toronto|vancouver)\b/i.test(metaTxt)) accent = 'CA';
+
   let isSong = SHD_SONG_RE.test(title);
   let songReason = isSong ? 'Tiêu đề bài hát / nhạc' : '';
-  let wpm = 132, lexDiff = 18, avgSentLen = 7.5, dialogueRatio = 1, diffScore = 45, stage = 2;
-  let totWords = 0, spanSec = v.dur || 0, eslMeta = 0, turnScore = 45;
-  const phonoHits = {
-    final_s: 0, final_ed: 0, final_stop: 0, th_sh: 0, cv_link: 0,
-    weak_forms: 0, linking: 0, contractions: 0, connectors: 0,
-    questions: 0, natural_fillers: 0, multi_syl: 0
-  };
+  let wpm = 132, lexDiff = 22, avgSentLen = 7, dialogueRatio = 1, diffScore = 42, stage = 2;
+  const phonoHits = {final_s: 0, final_ed: 0, weak_forms: 0, linking: 0, contractions: 0, questions: 0, natural_fillers: 0};
   const allTxtParts = [title, ch];
-  let accent = 'US';
 
   if(hasSubs){
     const spoken = a.filter(l => !isNoiseLine(l.en));
     const meaningful = spoken.filter(l => (String(l.en).match(/[a-z']+/gi) || []).length >= 3);
     dialogueRatio = Math.round((meaningful.length / Math.max(1, a.length)) * 100) / 100;
 
-    let hardWords = 0, sentLenSum = 0, youTurns = 0;
+    let totWords = 0, voicedSec = 0, hardWords = 0, sentLenSum = 0;
     const uniq = new Set();
     const spokenTxtArr = [];
-    // Active speech windows (10-22s continuous spans excluding gaps > 1.8s) -> Trimmed-Median WPM (immune to CC jitter!)
-    const winWpms = [];
-    let wWords = 0, wSec = 0, prevEnd = null, firstT = null, lastE = null;
 
     for(let i = 0; i < spoken.length; i++){
       const l = spoken[i];
@@ -3226,58 +2821,21 @@ function classifyVideoSmart(vid, force){
         if(cl.length >= 7 && !SHD_BASIC_W.has(cl)) hardWords++;
         if(cl.length >= 4 && /s$/.test(cl) && !/(ss|us|is|this|was|has|yes)$/.test(cl)) phonoHits.final_s++;
         if(cl.length >= 4 && /ed$/.test(cl) && !/(bed|red|fed|led|need)$/.test(cl)) phonoHits.final_ed++;
-        if(cl.length >= 3 && /[ptkf]$/.test(cl)) phonoHits.final_stop++;
-        if(cl.length >= 6 && ((cl.match(/[aeiouy]+/g) || []).length >= 3)) phonoHits.multi_syl++;
       });
-      if(/\b(you|your|you're|yeah|right|really|exactly|hey)\b/i.test(txt)) youTurns++;
-      if(/\?\s*$/.test(txt) || /^(what|where|when|why|who|how|do|does|did|can|could|would|will|is|are|have)\b/i.test(txt)) phonoHits.questions++;
-
       const st = l.time != null ? l.time : 0;
       const nx = (i + 1 < spoken.length && spoken[i + 1].time != null) ? spoken[i + 1].time : null;
-      const rawEnd = (l.end != null && l.end > st) ? l.end : (nx != null && nx > st ? nx : st + ws.length * 0.42 + 0.35);
-      const effD = Math.max(0.25, Math.min((nx != null && nx > st ? Math.min(rawEnd - st, nx - st) : rawEnd - st), ws.length * 0.72 + 1.0));
-      const en = st + effD;
-      if(firstT === null) firstT = st;
-      lastE = en;
-      if(prevEnd !== null && (st - prevEnd) > 1.8){
-        if(wSec >= 5 && wWords >= 8) winWpms.push(wWords / (wSec / 60));
-        wWords = 0; wSec = 0;
-      }
-      prevEnd = en;
-      wWords += ws.length; wSec += effD;
-      if(wSec >= 14 && wWords >= 15){
-        winWpms.push(wWords / (wSec / 60));
-        wWords = 0; wSec = 0;
-      }
-    }
-    if(wSec >= 4 && wWords >= 6) winWpms.push(wWords / (wSec / 60));
-    if(firstT !== null && lastE !== null) spanSec = Math.max(0, Math.round(lastE - firstT));
-
-    if(winWpms.length){
-      winWpms.sort((x, y) => x - y);
-      const lo = Math.floor(winWpms.length / 4);
-      const hi = Math.max(lo + 1, winWpms.length - lo);
-      let sm = 0; for(let k = lo; k < hi; k++) sm += winWpms[k];
-      wpm = Math.max(72, Math.min(220, Math.round(sm / (hi - lo))));
-    } else {
-      wpm = 130;
+      const rawEnd = (l.end != null && l.end > st) ? l.end : (nx != null && nx > st ? Math.min(nx, st + ws.length * 0.55 + 0.6) : st + ws.length * 0.42 + 0.4);
+      const segDur = Math.max(0.35, Math.min(rawEnd - st, ws.length * 0.65 + 0.7));
+      voicedSec += segDur;
+      if(/\?\s*$/.test(txt) || /^(what|where|when|why|who|how|do|does|did|can|could|would|will|is|are|have)\b/i.test(txt)) phonoHits.questions++;
     }
 
     const joined = spokenTxtArr.join(' ');
-    allTxtParts.push(joined.slice(0, 4500));
-    phonoHits.weak_forms = (joined.match(/\b(gonna|wanna|gotta|kinda|sorta|outta|going to|want to|got to|have to|a lot of|kind of|sort of|of the|in the|to the|for a|at the|from the|for the)\b/gi) || []).length;
+    allTxtParts.push(joined.slice(0, 4000));
+    phonoHits.weak_forms = (joined.match(/\b(gonna|wanna|gotta|kinda|sorta|outta|going to|want to|got to|have to|a lot of|kind of|sort of|of the|in the|to the|for a|at the)\b/gi) || []).length;
     phonoHits.linking = (joined.match(/\b(did you|would you|could you|what do you|don't you|can't you|about it|out of|get up|pick up|turn off|come on|look at|right away|not at all|check it out|put it on|take it)\b/gi) || []).length;
-    phonoHits.cv_link = (joined.match(/[bcdfghjklmnpqrstvwxyz]\s+[aeiou]/gi) || []).length;
     phonoHits.contractions = (joined.match(/\b(i'm|you're|we're|they're|he's|she's|it's|that's|there's|don't|doesn't|didn't|won't|can't|couldn't|wouldn't|shouldn't|isn't|aren't|wasn't|weren't|i've|you've|we've|i'll|we'll|let's)\b/gi) || []).length;
-    phonoHits.natural_fillers = (joined.match(/\b(uh-huh|uh huh|mm-hmm|totally|exactly|right|yeah|actually|basically|honestly|literally|well,|you know|i mean|by the way|anyway|sort of|kind of)\b/gi) || []).length;
-    phonoHits.connectors = (joined.match(/\b(but|however|instead|so|although|though|because|while|whereas|therefore|meanwhile|moreover|otherwise|unless|even though)\b/gi) || []).length;
-    phonoHits.th_sh = (joined.match(/\b[a-z]*(?:th|sh|ch)[a-z]*\b/gi) || []).length;
-
-    // Accent detection: title/channel + British/Australian lexical markers in transcript
-    if(/\b(british|uk|bbc|london|oxford|cambridge|england|english with lucy|6 minute english|bbclearningenglish|luke's english)\b/i.test(metaTxt) || (joined.slice(0, 4000).match(SHD_UK_LEX_RE) || []).length >= 4) accent = 'UK';
-    else if(/\b(australian|aussie|australia|sydney|melbourne|abc australia)\b/i.test(metaTxt) || (joined.slice(0, 4000).match(SHD_AU_LEX_RE) || []).length >= 3) accent = 'AU';
-    else if(/\b(irish|ireland|dublin|scottish|scotland|edinburgh)\b/i.test(metaTxt)) accent = 'IE';
-    else if(/\b(canadian|canada|toronto|vancouver|cbc)\b/i.test(metaTxt)) accent = 'CA';
+    phonoHits.natural_fillers = (joined.match(/\b(actually|basically|honestly|literally|well,|you know|i mean|by the way|anyway|sort of|kind of)\b/gi) || []).length;
 
     const uniqRatio = totWords ? (uniq.size / totWords) : 0;
     if(!isSong && (meaningful.length < 3 || dialogueRatio < 0.34 || (totWords >= 30 && uniqRatio < 0.24))){
@@ -3285,52 +2843,43 @@ function classifyVideoSmart(vid, force){
       songReason = meaningful.length < 3 ? 'Quá ít câu hội thoại (<3 câu)' : (uniqRatio < 0.24 ? 'Lặp lời nhiều (nhạc/điệp khúc)' : 'Tỷ lệ lời thoại thấp');
     }
 
-    const eslHits = ((title + ' ' + joined.slice(0, 3500)).match(SHD_ESL_META_RE) || []).length;
-    eslMeta = Math.min(100, eslHits * 22);
-    let turnRate = (phonoHits.questions * 2.2 + phonoHits.natural_fillers * 1.4 + youTurns * 0.7) / Math.max(1, spoken.length);
-    if(/\b(conversation|dialogue|podcast|interview|debate|2 speakers|panel|talk show|co-host)\b/i.test(metaTxt)) turnRate += 0.35;
-    turnScore = Math.max(0, Math.min(100, Math.round(turnRate * 75)));
-
+    wpm = voicedSec > 1 ? Math.max(70, Math.min(235, Math.round(totWords / (voicedSec / 60)))) : 130;
     lexDiff = totWords ? Math.round((hardWords / totWords) * 100) : 15;
     avgSentLen = spoken.length ? Math.round((sentLenSum / spoken.length) * 10) / 10 : 7;
 
     const connRate = totWords ? ((phonoHits.weak_forms + phonoHits.linking * 1.5 + phonoHits.contractions * 0.6 + phonoHits.natural_fillers * 1.2) / totWords) : 0;
-    const wpmScore = Math.max(0, Math.min(100, (wpm - 88) / 92 * 100));
-    const lexScore = Math.max(0, Math.min(100, lexDiff * 2.4 + Math.max(0, avgSentLen - 5) * 3.8));
-    const connScore = Math.max(0, Math.min(100, connRate * 200));
-    diffScore = Math.max(0, Math.min(100, Math.round(wpmScore * 0.65 + lexScore * 0.22 + connScore * 0.13)));
+    const wpmScore = Math.max(0, Math.min(100, (wpm - 85) / 110 * 100));
+    const lexScore = Math.max(0, Math.min(100, lexDiff * 2.5 + Math.max(0, avgSentLen - 5) * 4.2));
+    const connScore = Math.max(0, Math.min(100, connRate * 220));
+    let prior = 0;
+    if(/\b(kids|singsing|beginner|a1|phonics|slow english|basic|easy english)\b/i.test(metaTxt)) prior -= 10;
+    else if(/\b(ted|interview|debate|stand.?up|unscripted|native|late night|podcast|comedy)\b/i.test(metaTxt)) prior += 9;
+    diffScore = Math.max(0, Math.min(100, Math.round(wpmScore * 0.56 + lexScore * 0.28 + connScore * 0.16 + prior)));
 
-    // Exact calibration to curriculum_shadowing_120d.json WPM stage bands:
-    // GD0: 90-105 | GD1: 105-120 | GD2: 118-138 | GD3: 132-154 | GD4: 146-170 | GD5: 155-176+
-    if(wpm <= 106) stage = 0;
-    else if(wpm <= 121) stage = 1;
-    else if(wpm <= 138) stage = 2;
-    else if(wpm <= 153) stage = 3;
-    else if(wpm <= 168) stage = 4;
+    if(diffScore <= 22 || (wpm <= 108 && lexDiff <= 14)) stage = 0;
+    else if(diffScore <= 39 || (wpm <= 128 && lexDiff <= 20)) stage = 1;
+    else if(diffScore <= 56 || wpm <= 148) stage = 2;
+    else if(diffScore <= 72 || wpm <= 166) stage = 3;
+    else if(diffScore <= 86 || wpm <= 185) stage = 4;
     else stage = 5;
   } else {
-    if(/\b(british|uk|bbc|london|oxford|cambridge|england|english with lucy|6 minute english|bbclearningenglish)\b/i.test(metaTxt)) accent = 'UK';
-    else if(/\b(australian|aussie|australia|sydney|melbourne)\b/i.test(metaTxt)) accent = 'AU';
-    else if(/\b(irish|ireland|dublin|scottish)\b/i.test(metaTxt)) accent = 'IE';
-    else if(/\b(canadian|canada|toronto|vancouver)\b/i.test(metaTxt)) accent = 'CA';
-
+    // Fast pre-classification from title + channel + duration before subtitles finish downloading
     if(/\b(kids|singsing|phonics|abc|a1|beginner|super easy|very slow|basic english|starter)\b/i.test(metaTxt)){
       stage = /\b(dialogue|conversation|story|greeting|daily)\b/i.test(metaTxt) ? 1 : 0;
-      wpm = stage === 0 ? 98 : 112; diffScore = stage === 0 ? 15 : 28;
+      wpm = stage === 0 ? 102 : 118; diffScore = stage === 0 ? 18 : 30;
     } else if(/\b(slow|voa learning|a2|easy english|simple english|short stor|everyday english|daily conversation)\b/i.test(metaTxt)){
-      stage = 1; wpm = 114; diffScore = 30;
-    } else if(/\b(elllo|b1|intermediate|real life|english conversation|speaking practice|phrasal|linking|all ears|vanessa)\b/i.test(metaTxt)){
-      stage = 2; wpm = 130; diffScore = 46;
-    } else if(/\b(6 minute english|bbc learning|b2|podcast|vlog|storytelling|ted-ed|documentary)\b/i.test(metaTxt)){
-      stage = 3; wpm = 144; diffScore = 62;
+      stage = 1; wpm = 122; diffScore = 34;
+    } else if(/\b(elllo|b1|intermediate|real life|english conversation|speaking practice|phrasal|linking)\b/i.test(metaTxt)){
+      stage = 2; wpm = 138; diffScore = 48;
+    } else if(/\b(6 minute english|bbc learning|b2|podcast|vlog|storytelling|documentary)\b/i.test(metaTxt)){
+      stage = 3; wpm = 156; diffScore = 64;
     } else if(/\b(ted|interview|talk show|british|australian|irish|business|tech|news|c1)\b/i.test(metaTxt)){
-      stage = 4; wpm = 158; diffScore = 76;
+      stage = 4; wpm = 174; diffScore = 78;
     } else if(/\b(stand.?up|comedy|debate|unscripted|fast|native speed|c2|movie clip|sitcom)\b/i.test(metaTxt)){
-      stage = 5; wpm = 172; diffScore = 90;
+      stage = 5; wpm = 188; diffScore = 90;
     } else {
-      stage = 2; wpm = 130; diffScore = 46;
+      stage = 2; wpm = 136; diffScore = 48;
     }
-    if(/\b(conversation|dialogue|podcast|interview|debate|talk show)\b/i.test(metaTxt)) turnScore = 72;
   }
 
   // Topic tags from title + transcript
@@ -3343,19 +2892,17 @@ function classifyVideoSmart(vid, force){
 
   const topNames = topicTags.slice(0, 2).map(k => SHD_TOPIC_LABELS[k] || k).join(', ');
   const feats = [];
-  if(phonoHits.linking >= 2 || phonoHits.cv_link >= 15) feats.push('giàu nối âm');
-  if(phonoHits.weak_forms >= 4 || phonoHits.contractions >= 5) feats.push('nhiều giảm âm');
-  if(phonoHits.final_ed >= 4 || phonoHits.final_s >= 6) feats.push('đậm âm cuối -s/-ed');
-  if(phonoHits.questions >= 3) feats.push('hỏi-đáp');
+  if(phonoHits.linking >= 2 || phonoHits.weak_forms >= 4) feats.push('giàu nối âm/giảm âm');
+  if(phonoHits.final_ed >= 4 || phonoHits.final_s >= 6) feats.push('nhiều âm cuối -s/-ed');
+  if(phonoHits.questions >= 3) feats.push('hội thoại hỏi-đáp');
   if(phonoHits.natural_fillers >= 3) feats.push('tự nhiên bản xứ');
 
   const reasonVi = isSong
     ? ('🎵 ' + songReason + ' — tự động tách khỏi giáo trình Shadowing')
-    : ('~' + wpm + ' WPM · ' + (accent !== 'US' ? ('Giọng ' + accent + ' · ') : '') + 'Chủ đề: ' + topNames + (feats.length ? (' · ' + feats.slice(0, 2).join(', ')) : '') + (eslMeta >= 44 ? ' · ⚠️ Dạng bài giảng ESL' : '') + (hasSubs ? '' : ' (chưa có sub)'));
+    : ('~' + wpm + ' WPM · ' + (accent !== 'US' ? ('Giọng ' + accent + ' · ') : '') + 'Chủ đề: ' + topNames + (feats.length ? (' · ' + feats.slice(0, 2).join(', ')) : '') + (hasSubs ? '' : ' (ước tính từ tiêu đề, sẽ tinh chỉnh sau khi tải sub)'));
 
   v.cls = {
-    ver: 3, stage, diffScore, wpm, lexDiff, avgSentLen, dialogueRatio,
-    words: totWords || Math.max(40, a.length * 8), spanSec, eslMeta, turnScore,
+    ver: 2, stage, diffScore, wpm, lexDiff, avgSentLen, dialogueRatio,
     isSong, songReason, topicTags, accent, phonoHits, reasonVi,
     fromSubs: hasSubs, lineCount: a.length, ts: Date.now()
   };
@@ -3370,229 +2917,104 @@ function classifyAllVideos(force){
   return cnt;
 }
 
-function getDayProfile(dayObj){
-  if(!dayObj) return null;
-  const k = dayObj.day;
-  if(_DAY_PROFILE_CACHE[k]) return _DAY_PROFILE_CACHE[k];
-  const sp = dayObj.input_spec || {};
-  const ptTxt = ((dayObj.title || '') + ' ' + ((dayObj.objective && dayObj.objective.primary) || '') + ' ' + (dayObj.phonological_targets || []).map(x => (x.feature || '') + ' ' + (x.examples || []).join(' ')).join(' ')).toLowerCase();
-  const dayTxt = ((dayObj.title || '') + ' ' + ((dayObj.objective && dayObj.objective.primary) || '') + ' ' + ((dayObj.lesson_script && dayObj.lesson_script.title) || '')).toLowerCase();
-  const accStr = (sp.accents || []).join(' ').toLowerCase();
-  const wantAcc = [];
-  if(/american|us/i.test(accStr)) wantAcc.push('US');
-  if(/british|uk|rp/i.test(accStr)) wantAcc.push('UK');
-  if(/australian/i.test(accStr)) wantAcc.push('AU');
-  if(/irish|scottish/i.test(accStr)) wantAcc.push('IE');
-  if(/canadian/i.test(accStr)) wantAcc.push('CA');
-  if(/international|elf/i.test(accStr)) wantAcc.push('ELF');
-  if(!wantAcc.length) wantAcc.push('US');
-
-  const wantTopics = [];
-  SHD_TOPIC_RULES.forEach(([key, lab, re]) => { if(re.test(dayTxt)) wantTopics.push({key, lab}); });
-
-  const prof = {
-    wMin: sp.wpm_min || 100,
-    wMax: sp.wpm_max || 140,
-    wMid: ((sp.wpm_min || 100) + (sp.wpm_max || 140)) / 2,
-    dMin: sp.duration_min_sec || 25,
-    dMax: sp.duration_max_sec || 60,
-    spk: sp.speaker_count || 1,
-    stage: dayObj.stage != null ? dayObj.stage : 2,
-    wantAcc,
-    wantTopics,
-    wantCvLink: /c-v|link|nối|elision|assimilation|rhythm|nhịp|liền mạch|\/r\//i.test(ptTxt),
-    wantWeak: /weak|schwa|giảm âm|nén|contraction|rút gọn|gonna|wanna|mạo từ|giới từ/i.test(ptTxt),
-    wantFinal: /âm cuối|final|-ed|-s|vô thanh|hữu thanh|consonant|cluster/i.test(ptTxt),
-    wantThSh: /θ|ð|ʃ|tʃ|dʒ|đầu lưỡi|nguyên âm|căng/i.test(ptTxt),
-    wantConn: /từ nối|chuyển ý|connector|however|instead|but|although|discourse/i.test(ptTxt),
-    wantQ: /question|hỏi|intonation|ngữ điệu|lên giọng|hạ giọng|liệt kê|cao độ/i.test(ptTxt),
-    wantBack: /backchannel|unscripted|tự nhiên|filler|tranh luận|phản biện|uh-huh|hàm ý|không kịch bản/i.test(ptTxt),
-    wantStress: /trọng âm|stress|đa âm tiết|cụm|chunk/i.test(ptTxt)
-  };
-  _DAY_PROFILE_CACHE[k] = prof;
-  return prof;
-}
-
 function curAutoPickSeg(vid, dayObj){
   const a = S.lines[vid] || [];
-  const prof = getDayProfile(dayObj);
-  const minS = (prof && prof.dMin) || 25;
-  const maxS = (prof && prof.dMax) || 55;
+  if(!a.length) return {st: 0, en: (dayObj && dayObj.input_spec ? dayObj.input_spec.duration_max_sec : 45) || 45};
+  const minS = (dayObj && dayObj.input_spec && dayObj.input_spec.duration_min_sec) || 25;
+  const maxS = (dayObj && dayObj.input_spec && dayObj.input_spec.duration_max_sec) || 55;
   const target = Math.round((minS + maxS) / 2);
-  if(!a.length) return {st: 0, en: maxS, segWpm: null, maxGap: 0, segDur: maxS};
   const tl = a.filter(l => l.time != null && !isNoiseLine(l.en));
-  if(!tl.length) return {st: 0, en: target, segWpm: null, maxGap: 0, segDur: target};
+  if(!tl.length) return {st: 0, en: target};
 
-  const wMin = prof ? prof.wMin : 100, wMax = prof ? prof.wMax : 140, wMid = prof ? prof.wMid : 120;
+  // Build target phonological regex from Day's objective & phonological targets
+  const ptText = dayObj ? ((dayObj.title || '') + ' ' + ((dayObj.objective && dayObj.objective.primary) || '') + ' ' + (dayObj.phonological_targets || []).map(x => (x.feature || '') + ' ' + (x.examples || []).join(' ')).join(' ')).toLowerCase() : '';
+  const wantLink = /link|nối|weak|giảm|gonna|wanna|reduc/i.test(ptText);
+  const wantEnd = /-ed|-s|âm cuối|final|ending|cluster/i.test(ptText);
+  const wantQ = /question|hỏi|intonation|ngữ điệu/i.test(ptText);
+  const wantNat = /natural|unscripted|filler|discourse|tự nhiên|tranh luận/i.test(ptText);
   const totalDur = tl[tl.length - 1].end || (tl[tl.length - 1].time + 3);
-  const skipIntro = totalDur > (maxS + 25) ? 10 : 0;
 
   let best = null;
   for(let i = 0; i < tl.length; i++){
     const s0 = tl[i].time;
-    if(s0 < skipIntro && i < tl.length - 4) continue;
-    let e0 = tl[i].end || (s0 + 3), cnt = 0, wCnt = 0, voiced = 0, maxGap = 0, bonus = 0, eslPen = 0;
-    let prevE = null;
+    let e0 = tl[i].end || (s0 + 3), cnt = 0, bonus = 0;
     for(let j = i; j < tl.length; j++){
-      const lj = tl[j];
-      const sj = lj.time;
-      const ej = (lj.end != null && lj.end > sj) ? lj.end : (sj + 3);
-      if(ej - s0 > maxS + 6) break;
-      if(prevE !== null){
-        const g = sj - prevE;
-        if(g > maxGap) maxGap = g;
-      }
-      const tx = lj.en || '';
-      const ws = tx.match(/[a-z']+/gi) || [];
-      const wc = ws.length;
-      const dLine = Math.max(0.25, Math.min(ej - sj, wc * 0.72 + 1.0));
-      voiced += dLine; wCnt += wc; cnt++; e0 = ej; prevE = sj + dLine;
-
-      if(prof){
-        if(prof.wantCvLink && /[bcdfghjklmnpqrstvwxyz]\s+[aeiou]/i.test(tx)) bonus += 1.2;
-        if(prof.wantWeak && /\b(gonna|wanna|gotta|going to|want to|have to|of the|to the|in the|for a|kind of)\b/i.test(tx)) bonus += 1.4;
-        if(prof.wantFinal && /\b[a-z]{3,}(?:ed|s|t|k|p)\b/i.test(tx)) bonus += 0.8;
-        if(prof.wantThSh && /\b[a-z]*(?:th|sh|ch)[a-z]*\b/i.test(tx)) bonus += 1.0;
-        if(prof.wantConn && /\b(but|however|instead|so|although|because|while)\b/i.test(tx)) bonus += 1.5;
-        if(prof.wantQ && /\?/.test(tx)) bonus += 1.4;
-        if(prof.wantBack && /\b(uh-huh|right|yeah|totally|actually|basically|honestly|you know|i mean|well)\b/i.test(tx)) bonus += 1.6;
-        if(/\b(repeat after me|subscribe|number one|number two|welcome back to my channel)\b/i.test(tx)) eslPen += 5;
-      }
-      if(e0 - s0 >= target) break;
+      const ej = tl[j].end || (tl[j].time + 3);
+      if(ej - s0 > maxS + 8) break;
+      e0 = ej; cnt++;
+      const tx = tl[j].en || '';
+      if(wantLink && /\b(gonna|wanna|gotta|going to|want to|have to|did you|would you|could you|kind of|a lot of|about it|out of)\b/i.test(tx)) bonus += 1.4;
+      if(wantEnd && /\b[a-z]{3,}(ed|s)\b/i.test(tx)) bonus += 0.6;
+      if(wantQ && /\?/.test(tx)) bonus += 1.2;
+      if(wantNat && /\b(actually|basically|honestly|well,|you know|i mean|anyway)\b/i.test(tx)) bonus += 1.5;
+      if(e0 - s0 >= minS) break;
     }
     const dur = e0 - s0;
-    if(dur >= Math.min(12, minS * 0.65) && cnt >= 3 && voiced >= 5){
-      const segWpm = Math.max(70, Math.min(220, Math.round(wCnt / (voiced / 60))));
-      const wpmDist = segWpm < wMin ? (wMin - segWpm) : (segWpm > wMax ? (segWpm - wMax) : Math.abs(segWpm - wMid) * 0.25);
-      const gapPen = maxGap > 4.5 ? (maxGap - 3.5) * 3.5 : 0;
-      const durPen = Math.abs(dur - target) * 0.2;
-      const introPen = (totalDur > 65 && s0 < 8 && /\b(welcome|subscribe|channel|hello everyone|today's video)\b/i.test(tl[i].en || '')) ? 6 : 0;
-      const sc = 50 - wpmDist * 1.15 + Math.min(20, bonus) - gapPen - durPen - introPen - eslPen;
-      if(!best || sc > best.sc) best = {st: Math.max(0, Math.floor(s0)), en: Math.ceil(e0 + 0.4), segWpm, maxGap: Math.round(maxGap * 10) / 10, segDur: Math.round(dur), sc};
+    if(dur >= Math.min(12, minS * 0.6) && cnt >= 3){
+      // Avoid channel intro ("welcome back to my channel") when video is longer than 65s
+      const introPen = (totalDur > 65 && s0 < 6 && /\b(welcome|subscribe|channel|hello everyone|today's video)\b/i.test(tl[i].en || '')) ? 4 : 0;
+      const score = cnt * 2 + bonus - Math.abs(dur - target) * 0.25 - introPen;
+      if(!best || score > best.score) best = {st: Math.max(0, Math.floor(s0)), en: Math.ceil(e0 + 0.5), score};
     }
   }
-  if(best) return {st: best.st, en: best.en, segWpm: best.segWpm, maxGap: best.maxGap, segDur: best.segDur};
-  const fallbackEn = Math.min(Math.ceil(totalDur), Math.floor(tl[0].time) + maxS);
-  return {st: Math.max(0, Math.floor(tl[0].time)), en: fallbackEn, segWpm: null, maxGap: 0, segDur: Math.max(10, fallbackEn - Math.floor(tl[0].time))};
+  if(best) return {st: best.st, en: best.en};
+  return {st: Math.max(0, Math.floor(tl[0].time)), en: Math.min(Math.ceil(totalDur), Math.floor(tl[0].time) + maxS)};
 }
 
-function scoreVideoForDay(cls, dayObj, segInfo){
-  if(!cls || !dayObj) return {score: 0, why: '', axes: null, axesLine: '', weakNote: ''};
-  const prof = getDayProfile(dayObj);
-  const effWpm = (segInfo && segInfo.segWpm) ? segInfo.segWpm : (cls.wpm || 130);
-  const words = Math.max(40, cls.words || 120);
-  const per100 = n => ((n || 0) * 100) / words;
+function scoreVideoForDay(cls, dayObj){
+  if(!cls || !dayObj) return {score: 0, why: ''};
+  const sp = dayObj.input_spec || {};
+  const wMin = sp.wpm_min || 100, wMax = sp.wpm_max || 140;
+  const wMid = (wMin + wMax) / 2;
 
-  // AXIS 1: WPM Accuracy vs Exact Day Target [wMin, wMax] (0-30 pts)
-  let wpmPts = 30;
-  let wpmDiff = 0;
-  if(effWpm < prof.wMin){
-    wpmDiff = prof.wMin - effWpm;
-    wpmPts = Math.max(0, 30 - Math.max(0, wpmDiff - 3) * 1.15);
-  } else if(effWpm > prof.wMax){
-    wpmDiff = effWpm - prof.wMax;
-    wpmPts = Math.max(0, 30 - Math.max(0, wpmDiff - 3) * 1.2);
-  } else {
-    wpmPts = 30 - Math.abs(effWpm - prof.wMid) * 0.15;
-  }
-  const stgGap = Math.abs((cls.stage != null ? cls.stage : 2) - prof.stage);
-  if(stgGap >= 2) wpmPts = Math.max(0, wpmPts - (stgGap - 1) * 5);
-  wpmPts = Math.round(Math.max(0, Math.min(30, wpmPts)));
+  // 1. WPM & Stage Fit (0-48 pts)
+  let wpmPts = 48;
+  if(cls.wpm < wMin) wpmPts = Math.max(0, 48 - (wMin - cls.wpm) * 1.35);
+  else if(cls.wpm > wMax) wpmPts = Math.max(0, 48 - (cls.wpm - wMax) * 1.45);
+  else wpmPts = 48 - Math.abs(cls.wpm - wMid) * 0.2;
 
-  // AXIS 2: Phonological Target Density per 100 words (0-22 pts)
+  const stgDiff = Math.abs((cls.stage != null ? cls.stage : 2) - (dayObj.stage != null ? dayObj.stage : 2));
+  if(stgDiff === 0) wpmPts = Math.min(48, wpmPts + 6);
+  else if(stgDiff === 2) wpmPts = Math.max(0, wpmPts - 14);
+  else if(stgDiff >= 3) wpmPts = Math.max(0, wpmPts - 28);
+
+  // 2. Phonological Target Overlap (0-22 pts)
+  const ptTxt = ((dayObj.title || '') + ' ' + ((dayObj.objective && dayObj.objective.primary) || '') + ' ' + (dayObj.phonological_targets || []).map(x => (x.feature || '') + ' ' + (x.examples || []).join(' ')).join(' ')).toLowerCase();
   const ph = cls.phonoHits || {};
-  const checks = [];
+  let phPts = 8; // baseline
   const hitNotes = [];
-  if(prof.wantCvLink){ const r = per100((ph.cv_link || 0) + (ph.linking || 0) * 3); checks.push(Math.min(1, r / 14)); if(r >= 9) hitNotes.push('giàu nối âm C-V'); }
-  if(prof.wantWeak){ const r = per100((ph.weak_forms || 0) * 1.6 + (ph.contractions || 0)); checks.push(Math.min(1, r / 7)); if(r >= 4) hitNotes.push('nhiều giảm âm/dạng yếu'); }
-  if(prof.wantFinal){ const r = per100((ph.final_s || 0) + (ph.final_ed || 0) * 1.5 + (ph.final_stop || 0) * 0.5); checks.push(Math.min(1, r / 18)); if(r >= 12) hitNotes.push('đậm âm cuối -s/-ed'); }
-  if(prof.wantThSh){ const r = per100(ph.th_sh || 0); checks.push(Math.min(1, r / 11)); if(r >= 7) hitNotes.push('nhiều /θ,ð,ʃ,tʃ/'); }
-  if(prof.wantConn){ const r = per100(ph.connectors || 0); checks.push(Math.min(1, r / 4.5)); if(r >= 2.5) hitNotes.push('giàu từ nối chuyển ý'); }
-  if(prof.wantQ){ const r = per100((ph.questions || 0) * 3); checks.push(Math.min(1, r / 5)); if(r >= 3) hitNotes.push('ngữ điệu hỏi-đáp'); }
-  if(prof.wantBack){ const r = per100((ph.natural_fillers || 0) * 2); checks.push(Math.min(1, r / 4.5)); if(r >= 2.5) hitNotes.push('phản hồi tự nhiên bản xứ'); }
-  if(prof.wantStress){ const r = per100(ph.multi_syl || 0); checks.push(Math.min(1, r / 9)); if(r >= 5) hitNotes.push('giàu từ đa âm tiết'); }
-  let phPts = 11;
-  if(cls.fromSubs){
-    const avgHit = checks.length ? (checks.reduce((a, b) => a + b, 0) / checks.length) : Math.min(1, per100((ph.cv_link || 0) + (ph.weak_forms || 0) * 2 + (ph.final_s || 0)) / 20);
-    phPts = Math.round(5 + avgHit * 17);
-  } else {
-    phPts = 9;
-  }
-  phPts = Math.max(0, Math.min(22, phPts));
+  if(/link|nối|elision|assimilation|rhythm|nhịp/i.test(ptTxt) && (ph.linking >= 1 || ph.weak_forms >= 3)){ phPts += 8; hitNotes.push('giàu nối âm'); }
+  if(/weak|schwa|giảm âm|contraction|rút gọn|gonna|wanna/i.test(ptTxt) && (ph.weak_forms >= 2 || ph.contractions >= 3)){ phPts += 7; hitNotes.push('nhiều dạng yếu/rút gọn'); }
+  if(/âm cuối|final|-ed|-s|consonant|cluster/i.test(ptTxt) && (ph.final_ed >= 2 || ph.final_s >= 4)){ phPts += 7; hitNotes.push('đậm âm cuối -s/-ed'); }
+  if(/question|intonation|ngữ điệu|hỏi|stress|trọng âm/i.test(ptTxt) && ph.questions >= 2){ phPts += 6; hitNotes.push('giàu ngữ điệu hỏi-đáp'); }
+  if(/unscripted|tự nhiên|filler|discourse|debate|tranh luận|phản biện/i.test(ptTxt) && ph.natural_fillers >= 2){ phPts += 8; hitNotes.push('lối nói tự nhiên bản xứ'); }
+  phPts = Math.min(22, phPts);
 
-  // AXIS 3: Accent + Speaker Count / Dialogue Turn-Taking (0-16 pts)
-  let accPts = 5;
-  const vAcc = cls.accent || 'US';
-  if(prof.wantAcc.includes(vAcc) || prof.wantAcc.includes('ELF')){
-    accPts = 10;
-  } else if(prof.stage <= 2 && (vAcc === 'US' || vAcc === 'CA' || vAcc === 'UK')){
-    accPts = 6;
-  } else {
-    accPts = 3;
-  }
-  const tSc = cls.turnScore != null ? cls.turnScore : 45;
-  let spkPts = 5;
-  if(prof.spk >= 2){
-    spkPts = tSc >= 55 ? 6 : (tSc >= 35 ? 4 : 1);
-  } else {
-    spkPts = 5 + (tSc <= 75 ? 1 : 0);
-  }
-  const accSpkPts = Math.max(0, Math.min(16, accPts + spkPts));
-
-  // AXIS 4: Natural Shadowing Discourse Quality & ESL Drill Penalty (0-16 pts)
-  let qualPts = cls.fromSubs ? 14 : 6;
-  if(cls.dialogueRatio != null && cls.dialogueRatio < 0.72) qualPts -= Math.round((0.72 - cls.dialogueRatio) * 14);
-  const eslM = cls.eslMeta || 0;
-  if(eslM > 0){
-    const eslWt = prof.stage >= 2 ? 0.14 : 0.06; // GĐ2-GĐ5 strictly penalize robotic ESL "repeat after me" drills!
-    qualPts -= Math.round(eslM * eslWt);
-  }
-  if(cls.fromSubs && cls.avgSentLen >= 4.5 && cls.avgSentLen <= 16) qualPts += 2;
-  qualPts = Math.max(0, Math.min(16, qualPts));
-
-  // AXIS 5: Lexical Complexity Fit + Topic Overlap (0-10 pts)
-  const idealLex = prof.stage <= 0 ? 8 : prof.stage === 1 ? 13 : prof.stage === 2 ? 18 : prof.stage === 3 ? 23 : prof.stage === 4 ? 27 : 30;
-  const lexGap = Math.abs((cls.lexDiff != null ? cls.lexDiff : 18) - idealLex);
-  const lexPts = Math.max(1, Math.min(6, Math.round(6 - Math.max(0, lexGap - 5) * 0.28)));
-  let topPts = 1;
+  // 3. Topic / Domain Relevance (0-18 pts)
+  let topPts = 4;
+  const dayTxt = ((dayObj.title || '') + ' ' + ((dayObj.objective && dayObj.objective.primary) || '') + ' ' + ((dayObj.lesson_script && dayObj.lesson_script.title) || '')).toLowerCase();
   const matchedTopics = [];
-  prof.wantTopics.forEach(({key, lab}) => {
-    if((cls.topicTags || []).includes(key)){ topPts += 2; matchedTopics.push(lab); }
+  SHD_TOPIC_RULES.forEach(([key, lab, re]) => {
+    if((cls.topicTags || []).includes(key) && re.test(dayTxt)){
+      topPts += 9;
+      matchedTopics.push(lab);
+    }
   });
-  const lexTopPts = Math.max(0, Math.min(10, lexPts + Math.min(4, topPts)));
+  topPts = Math.min(18, topPts);
 
-  // AXIS 6: Segment Continuity & Target Duration Fit (0-6 pts)
-  let segPts = 4;
-  const span = (segInfo && segInfo.segDur) || cls.spanSec || 0;
-  if(segInfo && segInfo.segDur){
-    const dOk = segInfo.segDur >= prof.dMin * 0.8 && segInfo.segDur <= prof.dMax * 1.25;
-    segPts = dOk ? 6 : 4;
-    if(segInfo.maxGap > 5) segPts = Math.max(1, segPts - 3);
-    else if(segInfo.maxGap > 3.2) segPts = Math.max(2, segPts - 1);
-  } else if(span > 0){
-    segPts = span >= prof.dMin ? 5 : 2;
+  // 4. Accent & Verified Subtitles Bonus (0-12 pts)
+  let accPts = cls.fromSubs ? 7 : 3;
+  const accStr = (sp.accents || []).join(' ').toLowerCase();
+  if((cls.accent === 'UK' && /british|uk|rp/i.test(accStr)) || (cls.accent === 'AU' && /australian/i.test(accStr)) || (cls.accent === 'IE' && /irish/i.test(accStr)) || (cls.accent === 'CA' && /canadian/i.test(accStr)) || (cls.accent === 'US' && /american|us/i.test(accStr))){
+    accPts += 5;
   }
 
-  const total = Math.max(8, Math.min(99, wpmPts + phPts + accSpkPts + qualPts + lexTopPts + segPts));
-  const axes = {wpm: wpmPts, phono: phPts, accSpk: accSpkPts, qual: qualPts, lexTop: lexTopPts, seg: segPts};
-  const axesLine = '⚡' + wpmPts + '/30 · 🔊' + phPts + '/22 · 🌍' + accSpkPts + '/16 · 🎙️' + qualPts + '/16 · 📚' + lexTopPts + '/10 · ✂️' + segPts + '/6';
-
-  // Exact bottleneck diagnosis if video scores below ideal
-  const issues = [];
-  if(wpmDiff > 12) issues.push(effWpm < prof.wMin ? ('chậm hơn ' + Math.round(wpmDiff) + ' WPM') : ('nhanh hơn ' + Math.round(wpmDiff) + ' WPM'));
-  if(accPts <= 3) issues.push('khác giọng (' + vAcc + ' ≠ ' + prof.wantAcc.join('/') + ')');
-  if(prof.spk >= 2 && spkPts <= 1) issues.push('ít tương tác 2 người');
-  if(eslM >= 44 && prof.stage >= 2) issues.push('dạng bài giảng ESL');
-  if(!cls.fromSubs) issues.push('chưa đo phụ đề thật');
-  const weakNote = issues.join(' · ');
-
-  const reasons = ['~' + effWpm + ' WPM (mục tiêu ' + prof.wMin + '–' + prof.wMax + ')'];
+  const total = Math.max(10, Math.min(99, Math.round(wpmPts + phPts + topPts + accPts)));
+  const reasons = ['~' + cls.wpm + ' WPM (' + SHD_STAGE_NAMES[cls.stage].split('·')[0].trim() + ')'];
+  if(matchedTopics.length) reasons.push('đúng chủ đề ' + matchedTopics[0]);
   if(hitNotes.length) reasons.push(hitNotes[0]);
-  if(matchedTopics.length) reasons.push('chủ đề ' + matchedTopics[0]);
-  if(vAcc !== 'US') reasons.push('giọng ' + vAcc);
-  if(weakNote && total < 72) reasons.push('⚠️ ' + weakNote);
-
-  return {score: total, why: reasons.join(' · '), axes, axesLine, weakNote};
+  if(cls.accent && cls.accent !== 'US') reasons.push('giọng ' + cls.accent);
+  return {score: total, why: reasons.join(' · ')};
 }
 
 function buildSmartMatchPlan(opts){
@@ -3640,24 +3062,13 @@ function buildSmartMatchPlan(opts){
   }
 
   const candPool = validVids.filter(v => !usedVids.has(v.id));
-  // Fast stage-indexed candidate cap: prioritize verified-subtitled videos and only score videos within +/-1 stage of each day (< 15ms!)
-  const byStg = [[], [], [], [], [], []];
-  candPool.forEach(v => {
-    const sg = Math.max(0, Math.min(5, (v.cls && v.cls.stage != null) ? v.cls.stage : 2));
-    byStg[sg].push(v);
-  });
-  byStg.forEach(arr => {
-    arr.sort((a, b) => (b.cls && b.cls.fromSubs ? 1 : 0) - (a.cls && a.cls.fromSubs ? 1 : 0));
-    if(arr.length > 80) arr.length = 80;
-  });
   const edges = [];
-  targetDays.forEach(d => {
-    const s = Math.max(0, Math.min(5, d.stage || 0));
-    const near = [].concat(byStg[s], s > 0 ? byStg[s - 1].slice(0, 35) : [], s < 5 ? byStg[s + 1].slice(0, 35) : []);
-    near.forEach(v => {
-      const sc = scoreVideoForDay(v.cls, d);
+  candPool.forEach(v => {
+    const c = v.cls;
+    targetDays.forEach(d => {
+      const sc = scoreVideoForDay(c, d);
       if(sc.score >= 34){
-        edges.push({vid: v.id, title: v.title, day: d.day, dayTitle: d.title, stage: d.stage, score: sc.score, why: sc.why, cls: v.cls});
+        edges.push({vid: v.id, title: v.title, day: d.day, dayTitle: d.title, stage: d.stage, score: sc.score, why: sc.why, cls: c});
       }
     });
   });
@@ -3686,12 +3097,10 @@ function buildSmartMatchPlan(opts){
       if(mode === 'empty' && r && r.trVid && isYtId(r.trVid)) return false;
       return true;
     });
+    const trPool = candPool.filter(v => !pickedVids.has(v.id));
     const trEdges = [];
-    trDays.forEach(d => {
-      const s = Math.max(0, Math.min(5, d.stage || 0));
-      const near = [].concat(byStg[s], s > 0 ? byStg[s - 1].slice(0, 25) : [], s < 5 ? byStg[s + 1].slice(0, 25) : []);
-      near.forEach(v => {
-        if(pickedVids.has(v.id)) return;
+    trPool.forEach(v => {
+      trDays.forEach(d => {
         const sc = scoreVideoForDay(v.cls, d);
         if(sc.score >= 38){
           trEdges.push({vid: v.id, title: v.title, day: d.day, no: d.assessment.transfer_milestone_no, score: sc.score, why: sc.why});
@@ -3742,39 +3151,27 @@ function applySmartMatchPlan(plan){
     });
   }
   const needSubs = [];
-  const allMatched = [];
   plan.assignments.forEach(a => {
     const rec = curDayRec(a.day);
-    const missLocal = !(S.lines[a.vid] && S.lines[a.vid].length >= 2);
+    const miss = !(S.lines[a.vid] && S.lines[a.vid].length >= 2);
     rec.vid = a.vid; rec.st = a.st; rec.en = a.en;
-    rec.autoSeg = missLocal;
+    rec.autoSeg = miss;
     rec.matchPct = a.score;
     rec.matchWhy = a.why;
-    if(!allMatched.includes(a.vid)) allMatched.push(a.vid);
-    if(missLocal && !_CACHE_IDX[a.vid] && !needSubs.includes(a.vid)) needSubs.push(a.vid);
+    if(miss && !needSubs.includes(a.vid)) needSubs.push(a.vid);
   });
   (plan.trAssignments || []).forEach(t => {
     const rec = curDayRec(t.day);
-    const missLocal = !(S.lines[t.vid] && S.lines[t.vid].length >= 2);
+    const miss = !(S.lines[t.vid] && S.lines[t.vid].length >= 2);
     rec.trVid = t.vid; rec.trSt = t.st; rec.trEn = t.en;
-    rec.trAutoSeg = missLocal;
-    if(!allMatched.includes(t.vid)) allMatched.push(t.vid);
-    if(missLocal && !_CACHE_IDX[t.vid] && !needSubs.includes(t.vid)) needSubs.push(t.vid);
+    rec.trAutoSeg = miss;
+    if(miss && !needSubs.includes(t.vid)) needSubs.push(t.vid);
   });
   save();
   if($('#gm') && $('#gm').classList.contains('on')) gmClose();
   lib(); hist();
   const msg = '🧠 Đã tự phân loại & ghép ' + plan.assignments.length + ' ngày' + (plan.trAssignments.length ? (' + ' + plan.trAssignments.length + ' mốc Chuyển giao') : '') + '!' + (plan.songCount ? (' (Đã lọc bỏ ' + plan.songCount + ' video nhạc)') : '');
   toast(msg, 4200);
-  // Instantly hydrate all matched 120-day videos from disk cache (0ms!) and push cleanly to Phone Cloud!
-  hydrateBatchFromCache(allMatched).then(async nHyd => {
-    await idbSaveStateNow();
-    lib(); hist();
-    const cr = await cloudSyncAfterImport({forceMain: true});
-    if(nHyd || (cr && cr.synced)){
-      toast('✅ Đã nạp ngay ' + nHyd + ' bộ phụ đề từ Cache vào 120 ngày' + (cr && cr.synced ? ' & ☁️ Đã đẩy lên Cloud cho điện thoại!' : '!'), 4200);
-    }
-  });
   if(needSubs.length) bgStartQueue(needSubs);
   return plan.assignments.length;
 }
@@ -3933,111 +3330,28 @@ const SHD_STAGE_KEYWORDS = {
   }
 };
 
-function buildSmartYtQueriesForDay(dayObj, roundNo){
-  if(!dayObj) return ['BBC 6 Minute English', 'All Ears English podcast conversation'];
-  const prof = getDayProfile(dayObj);
-  const sg = prof.stage;
-  const r = roundNo || 0;
-  const qs = [];
-  const add = q => { if(q && !qs.includes(q)) qs.push(q); };
-
-  // Topic hint for variety in deeper optimization rounds (round >= 1)
-  const topicWords = ['life', 'work', 'travel', 'technology', 'psychology', 'food', 'culture', 'science', 'habits', 'future'];
-  const tHint = r > 0 ? (' ' + topicWords[(dayObj.day + r * 3) % topicWords.length]) : '';
-
-  // 1. Accent + Speaker-Count synchronized real YouTube queries (NO artificial "150 wpm" ESL drill keywords on GD2-GD5!)
-  if(prof.wantAcc.includes('UK')){
-    if(prof.spk >= 2){
-      add('BBC Learning English 6 Minute English' + tHint);
-      add('British English podcast conversation UK' + tHint);
-      add('Luke English Podcast conversation' + tHint);
-      add('BBC Radio 4 short interview' + tHint);
-    } else {
-      add('BBC 6 Minute English British' + tHint);
-      add('English with Lucy British vlog' + tHint);
-      add('British English TED Talk short' + tHint);
-    }
-  }
-  if(prof.wantAcc.includes('AU')){
-    add('Aussie English podcast natural conversation' + tHint);
-    add('Australian English interview ABC' + tHint);
-    add('Australian podcast 2 hosts' + tHint);
-  }
-  if(prof.wantAcc.includes('CA')){
-    add('Canadian English podcast interview CBC' + tHint);
-    add('Canadian English natural conversation' + tHint);
-  }
-  if(prof.wantAcc.includes('IE')){
-    add('Irish English interview conversation podcast' + tHint);
-    add('Scottish Irish English natural interview' + tHint);
-  }
-
-  // 2. Stage-calibrated natural YouTube queries matching curriculum_shadowing_120d.json WPM bands
-  if(sg <= 0){
-    add('VOA Learning English slow clear story' + tHint);
-    add('slow clear English listening story beginner' + tHint);
-    add('easy English short story slow narration' + tHint);
-  } else if(sg === 1){
-    if(prof.spk >= 2) add('ELLLO English listening dialogue beginner' + tHint);
-    add('VOA Learning English everyday conversation' + tHint);
-    add('daily English conversation short story clear' + tHint);
-    add('ELLLO English conversation level 2' + tHint);
-  } else if(sg === 2){
-    if(prof.spk >= 2) add('All Ears English podcast natural conversation' + tHint);
-    add('Speak English With Vanessa real life conversation' + tHint);
-    add('ELLLO intermediate natural English dialogue' + tHint);
-    add('RealLife English podcast conversation' + tHint);
-  } else if(sg === 3){
-    add('BBC Learning English 6 Minute English' + tHint);
-    add('TED-Ed short explanation narration' + tHint);
-    if(prof.spk >= 2) add('All Ears English podcast 2 hosts' + tHint);
-    add('NPR short interview conversation story' + tHint);
-  } else if(sg === 4){
-    if(prof.spk >= 2){
-      add('English podcast natural conversation interview 2 hosts' + tHint);
-      add('talk show interview funny short clip English' + tHint);
-    }
-    add('TED Talks short 5 minutes' + tHint);
-    add('Vox short explainer narration English' + tHint);
-    add('BBC 6 Minute English British conversation' + tHint);
-  } else {
-    add('unscripted podcast native speakers conversation' + tHint);
-    add('panel discussion debate English native speakers short' + tHint);
-    add('late night talk show interview clip English' + tHint);
-    add('clean stand up comedy English short clip' + tHint);
-  }
-  return qs;
-}
-
 function buildDaySearchKeyword(dayObj){
-  const qs = buildSmartYtQueriesForDay(dayObj);
-  return qs[0] || 'English natural conversation podcast';
-}
+  if(!dayObj) return 'English conversation shadowing practice';
+  const sp = dayObj.input_spec || {};
+  const midWpm = Math.round(((sp.wpm_min || 110) + (sp.wpm_max || 140)) / 2);
+  const accStr = (sp.accents || []).join(' ').toLowerCase();
+  let accKw = '';
+  if(/british|uk|rp/i.test(accStr)) accKw = 'British ';
+  else if(/australian/i.test(accStr)) accKw = 'Australian ';
+  else if(/irish/i.test(accStr)) accKw = 'Irish ';
+  else if(/canadian/i.test(accStr)) accKw = 'Canadian ';
 
-function preScoreYtCandidate(cand, dayObj){
-  if(!cand || !cand.title) return -100;
-  const prof = getDayProfile(dayObj);
-  const t = (String(cand.title || '') + ' ' + String(cand.ch || '')).toLowerCase();
-  const dur = cand.dur || 0;
-  // Reject robotic ESL drills / sleep loops / giant compilations on natural stages GD2-GD5!
-  if(prof.stage >= 2 && /\b(repeat after me|listen and repeat|1000 phrases|500 phrases|while sleeping|sleep learning|slow speed|shadowing practice|learn english in \d+ hours|full course|grammar lesson)\b/i.test(t)){
-    return -50;
-  }
-  if(SHD_SONG_RE.test(cand.title)) return -100;
-  let sc = 20;
-  // Ideal duration (2 to 12 minutes -> rich continuous segments, fast CC download)
-  if(dur >= 120 && dur <= 720) sc += 18;
-  else if(dur >= 65 && dur <= 1000) sc += 10;
-  else if(dur > 1000) sc -= 8;
-  // Trusted accent & native quality channels
-  if(prof.wantAcc.includes('UK') && /\b(bbc|6 minute english|lucy|luke|british|uk|oxford|london|graham norton)\b/i.test(t)) sc += 25;
-  if(prof.wantAcc.includes('AU') && /\b(aussie|australian|australia|abc australia|sydney|melbourne)\b/i.test(t)) sc += 28;
-  if(prof.wantAcc.includes('CA') && /\b(canadian|canada|cbc)\b/i.test(t)) sc += 25;
-  if(prof.wantAcc.includes('IE') && /\b(irish|ireland|scottish|scotland)\b/i.test(t)) sc += 25;
-  if(prof.stage <= 1 && /\b(voa|elllo|easy english|story|dialogue|slow)\b/i.test(t)) sc += 20;
-  if(prof.stage >= 2 && /\b(all ears|vanessa|bbc|ted-ed|ted|npr|vox|podcast|interview|conversation|talk show|reallife)\b/i.test(t)) sc += 20;
-  if(prof.spk >= 2 && /\b(podcast|conversation|dialogue|interview|debate|2 speakers|hosts|talk show|chat)\b/i.test(t)) sc += 14;
-  return sc;
+  const ptTxt = ((dayObj.title || '') + ' ' + ((dayObj.objective && dayObj.objective.primary) || '') + ' ' + (dayObj.phonological_targets || []).map(x => x.feature || '').join(' ')).toLowerCase();
+  let focusKw = 'English conversation';
+  if(/unscripted|tranh luận|debate|phản biện/i.test(ptTxt)) focusKw = 'unscripted English podcast debate';
+  else if(/interview|phỏng vấn/i.test(ptTxt)) focusKw = 'English interview natural conversation';
+  else if(/link|nối âm|reduction|giảm âm|weak|gonna|wanna/i.test(ptTxt)) focusKw = 'English connected speech natural dialogue';
+  else if(/question|ngữ điệu|intonation|stress|trọng âm/i.test(ptTxt)) focusKw = 'English dialogue intonation practice';
+  else if(/âm cuối|final|schwa|cluster|-ed|-s/i.test(ptTxt)) focusKw = 'slow clear English pronunciation dialogue';
+  else if((sp.speaker_count || 1) >= 2) focusKw = 'English 2 speakers podcast conversation';
+
+  const lvKw = dayObj.stage <= 0 ? 'beginner A1 slow' : dayObj.stage === 1 ? 'beginner A2 clear' : dayObj.stage === 2 ? 'intermediate B1 shadowing' : dayObj.stage === 3 ? 'intermediate B2' : dayObj.stage === 4 ? 'native fast' : 'native unscripted fast';
+  return (accKw + focusKw + ' ' + lvKw + ' ' + midWpm + ' wpm').replace(/\s+/g, ' ').trim();
 }
 
 function copyTextSafe(txt){
@@ -4215,44 +3529,28 @@ function bgBarUI(){
     + '<button class="chip" data-a="bgstop" style="min-height:26px;padding:2px 8px;color:var(--bad)">⏹ Dừng</button></div>'
     + '<div style="height:5px;border-radius:3px;background:var(--ln);margin-top:4px"><div style="height:5px;border-radius:3px;background:var(--pr);width:' + pc + '%"></div></div>';
 }
-async function bgStartQueue(ids, opts){
-  opts = opts || {};
-  const list = (ids || []).filter(id => isYtId(id) && !vidHasSubs(id));
-  if(!list.length){ if(!opts.auto) toast('✅ Tất cả video hội thoại đã có phụ đề sạch!'); return; }
+async function bgStartQueue(ids){
+  const list = (ids || []).filter(id => isYtId(id) && !(S.lines[id] && S.lines[id].length >= 2));
+  if(!list.length){ toast('✅ Tất cả video đã có phụ đề sạch!'); return; }
   if(_BG_RUN){
     list.forEach(id => { if(!_BG_RUN.q.includes(id)){ _BG_RUN.q.push(id); _BG_RUN.tot++; } });
     bgBarUI();
     return;
   }
-  const br = await checkBridge(!!opts.auto);
+  const br = await checkBridge(false);
   if(!br || !br.ok) return;
   _BG_STOP = false;
-  if(!opts.auto) _BG_USER_STOPPED = false;
   _BG_RUN = {q: list.slice(), n: 0, tot: list.length, ok: 0, curTitle: ''};
   bgBarUI();
-  let sinceSync = 0;
   while(_BG_RUN && _BG_RUN.q.length && !_BG_STOP){
     const id = _BG_RUN.q.shift();
     const v = S.videos.find(x => x.id === id);
-    if(!v) continue; // skip if user pruned it while queue was running!
     _BG_RUN.n++;
     _BG_RUN.curTitle = (v && v.title) || id;
     bgBarUI();
-    if(!vidHasSubs(id)){
+    if(!(S.lines[id] && S.lines[id].length >= 2)){
       const ok = await fetchSubsAuto(id, {quiet: true});
-      if(ok){
-        _BG_RUN.ok++;
-        sinceSync++;
-        invalidateRankCache();
-        if(sinceSync >= 12){
-          sinceSync = 0;
-          const p = buildSmartMatchPlan({mode: 'empty', skipSongs: true, includeTransfer: true});
-          if(p && p.assignments.length) applySmartMatchPlan(p);
-          saveLocal();
-          idbSaveStateNow();
-          cloudPush(true);
-        }
-      }
+      if(ok) _BG_RUN.ok++;
     } else {
       _BG_RUN.ok++;
     }
@@ -4262,297 +3560,9 @@ async function bgStartQueue(ids, opts){
   const doneTot = _BG_RUN ? _BG_RUN.tot : 0;
   _BG_RUN = null;
   bgBarUI();
-  invalidateRankCache();
   lib();
   if($('#s-hist') && $('#s-hist').classList.contains('on')) hist();
-  toast(_BG_STOP ? ('⏸ Đã tạm dừng tải phụ đề (xong ' + doneOk + '/' + doneTot + ' video)') : ('✅ Đã tải xong phụ đề cho ' + doneOk + '/' + doneTot + ' video! Đang tự ghép & đồng bộ…'), 3600);
-  if(!_BG_STOP && doneOk > 0){
-    setTimeout(() => { autoPilotRun(true); }, 400);
-  }
-}
-
-/* --- Auto Video Hunter & Upgrader (Zero-Key yt-dlp YouTube Search + Real WPM Scoring) --- */
-const SHD_HUNT_QUERIES = {
-  0: [
-    'VOA Learning English slow clear speaking',
-    'slow English listening practice beginner A1 clear pronunciation',
-    'English shadowing practice slow speed beginner',
-    'easy English short dialogue slow speed'
-  ],
-  1: [
-    'ELLLO English listening dialogue beginner intermediate',
-    'daily English conversation practice slow A2',
-    'English Easy Practice shadowing conversation',
-    'real life English dialogue cafe travel shopping A2'
-  ],
-  2: [
-    'All Ears English podcast natural conversation',
-    'Speak English With Vanessa natural conversation',
-    'English shadowing practice intermediate connected speech',
-    'everyday English conversation native speakers B1 B2'
-  ],
-  3: [
-    'BBC Learning English 6 Minute English',
-    'TED-Ed English narration short',
-    'English podcast intermediate natural conversation 2 speakers',
-    'Luke English Podcast short natural speaking'
-  ],
-  4: [
-    'BBC 6 Minute English British English conversation',
-    'TED Talks short 5 minutes English',
-    'Australian English podcast natural conversation',
-    'British English natural conversation podcast UK',
-    'English interview natural native speakers short'
-  ],
-  5: [
-    'unscripted English podcast native speakers conversation',
-    'talk show interview funny short clip English',
-    'panel discussion debate English native speakers',
-    'clean stand up comedy English short clip',
-    'street interview English native speakers natural'
-  ]
-};
-
-let _HUNT_STOP = false, _HUNT_RUN = null;
-function huntBarUI(){
-  const el = $('#bgbar');
-  if(!el) return;
-  if(!_HUNT_RUN){ bgBarUI(); return; }
-  el.style.display = 'block';
-  el.innerHTML = '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">'
-    + '<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">🌐 Săn tối ưu YT: đã nâng <b>' + _HUNT_RUN.up + '</b> bài (quét ' + _HUNT_RUN.tested + ') · ' + esc(_HUNT_RUN.msg || '') + '</span>'
-    + '<button class="chip" data-a="huntstop" style="min-height:28px;padding:3px 10px;background:var(--bad);color:#fff;border-color:var(--bad);font-weight:700">⏹ Dừng săn</button></div>'
-    + '<div style="height:5px;border-radius:3px;background:var(--ln);margin-top:4px"><div style="height:5px;border-radius:3px;background:var(--ok);width:' + Math.min(100, Math.max(12, (_HUNT_RUN.minScNow || 20))) + '%"></div></div>';
-}
-
-async function huntAndUpgradeLessons(opts){
-  opts = opts || {};
-  if(_HUNT_RUN){ toast('⏳ Đang săn tối ưu trên YouTube — bấm ⏹ Dừng săn để dừng bất cứ lúc nào!'); return; }
-  const br = await checkBridge(false);
-  if(!br || !br.ok) return;
-  if(!br.yt_search){
-    toast('⚠️ Cửa sổ đen mo_app.bat đang chạy bản cũ (chưa có chức năng tìm YouTube)! Hãy bấm dấu X TẮT cửa sổ đen cũ rồi nhấp đúp mở lại mo_app.bat.', 6500);
-    return;
-  }
-  if(_BG_RUN){ _BG_STOP = true; await sleep(400); }
-
-  const pack = getCurPack(), st = curStateOf(pack);
-  if(!pack || !st) return;
-  const maxGoal = opts.maxGoal || 93; // Continuous optimizer keeps pushing lowest slots upward until user clicks Stop or all slots >= 93đ!
-  const onlyDay = opts.day != null ? +opts.day : null;
-  const onlyTr = opts.isTr != null ? !!opts.isTr : null; // null = both main & UT#
-  const onlyStage = opts.stage != null ? +opts.stage : null;
-  const continuous = onlyDay == null; // Single-slot hunt stops after upgrading that slot or 18 tries; global/stage hunt runs continuously until user clicks Stop!
-
-  const scoreSlot = (vid, dObj) => {
-    if(!vid || !isYtId(vid)) return 0;
-    const vObj = (S.videos || []).find(x => x.id === vid);
-    const cls = vObj && (vObj.cls || classifyVideoSmart(vid, false));
-    const hasLoc = !!(S.lines[vid] && S.lines[vid].length >= 2);
-    const segInfo = hasLoc ? curAutoPickSeg(vid, dObj) : null;
-    return cls ? scoreVideoForDay(cls, dObj, segInfo).score : 0;
-  };
-
-  // Include ALL 135 slots (120 Main Days + 15 Unseen Transfers UT#1..UT#15) — ALWAYS sorted strictly LOWEST SCORE FIRST!
-  const getTargets = () => {
-    const out = [];
-    pack.days.forEach(d => {
-      if(onlyDay != null && d.day !== onlyDay) return;
-      if(onlyStage != null && d.stage !== onlyStage) return;
-      const r = st.days[d.day] || {};
-      if(r.status === 'passed') return;
-      if(onlyTr !== true){
-        const curSc = scoreSlot(r.vid, d);
-        if(curSc < maxGoal){
-          out.push({key: 'd:' + d.day, day: d.day, isTr: false, trNo: 0, label: 'Ngày ' + d.day, stage: d.stage, d, curSc, curVid: r.vid || ''});
-        }
-      }
-      if(onlyTr !== false && d.assessment && d.assessment.is_transfer_milestone){
-        const trSc = scoreSlot(r.trVid, d);
-        if(trSc < maxGoal){
-          const no = d.assessment.transfer_milestone_no || '';
-          out.push({key: 't:' + d.day, day: d.day, isTr: true, trNo: no, label: 'UT#' + no + ' (N' + d.day + ')', stage: d.stage, d, curSc: trSc, curVid: r.trVid || ''});
-        }
-      }
-    });
-    out.sort((a, b) => a.curSc - b.curSc || a.day - b.day || (a.isTr ? 1 : 0) - (b.isTr ? 1 : 0));
-    return out;
-  };
-
-  let targets = getTargets();
-  if(!targets.length){
-    toast('🎉 Xuất sắc! Toàn bộ bài trong mục này đã đạt mức ≥ ' + maxGoal + '/100 điểm!', 3600);
-    return;
-  }
-
-  _HUNT_STOP = false;
-  _HUNT_RUN = {up: 0, tot: targets.length, tested: 0, minScNow: targets[0].curSc, msg: 'Ưu tiên yếu nhất: ' + targets[0].label + ' (' + targets[0].curSc + 'đ)…'};
-  huntBarUI();
-  lib(); // immediately show Stop button inside Kho Video card!
-
-  const alreadyTried = new Set((S.videos || []).map(v => v.id).concat(S.delv || []));
-  const boundSet = new Set();
-  pack.days.forEach(d => {
-    const r = st.days[d.day];
-    if(r && r.vid && isYtId(r.vid)) boundSet.add(r.vid);
-    if(r && r.trVid && isYtId(r.trVid)) boundSet.add(r.trVid);
-  });
-
-  const queryPoolCache = {};
-  let sinceCloud = 0;
-  let roundNo = 0;
-  const maxRounds = continuous ? 12 : 2;
-
-  while(!_HUNT_STOP && roundNo < maxRounds){
-    const triedThisRound = new Set();
-    let anySlotTried = false;
-
-    while(!_HUNT_STOP){
-      targets = getTargets();
-      if(!targets.length) break;
-      _HUNT_RUN.minScNow = targets[0].curSc;
-      const worstT = targets.find(t => !triedThisRound.has(t.key));
-      if(!worstT) break;
-      triedThisRound.add(worstT.key);
-      anySlotTried = true;
-
-      const queries = buildSmartYtQueriesForDay(worstT.d, roundNo);
-      let testedForSlot = 0;
-      const maxForSlot = onlyDay != null ? 16 : 8;
-      const startSc = worstT.curSc;
-
-      for(const q of queries){
-        if(_HUNT_STOP || testedForSlot >= maxForSlot) break;
-        const curNow = scoreSlot(worstT.isTr ? (curDayRec(worstT.day).trVid) : (curDayRec(worstT.day).vid), worstT.d);
-        // If this lowest slot already jumped nicely in this turn, immediately re-sort to find the NEW lowest slot!
-        if(curNow >= Math.max(startSc + 12, 76)) break;
-
-        _HUNT_RUN.msg = 'Vòng ' + (roundNo + 1) + ' · Ưu tiên ' + worstT.label + ' (' + curNow + 'đ): tìm YT "' + q.slice(0, 24) + '"…';
-        huntBarUI();
-
-        let foundVids = queryPoolCache[q];
-        if(!foundVids){
-          let oldServer404 = false;
-          foundVids = [];
-          try{
-            const sr = await bridgeJson('/api/yt_search?limit=18&min_dur=65&max_dur=1200&q=' + encodeURIComponent(q), {timeout: 30000});
-            if(sr.status === 404){ oldServer404 = true; }
-            else if(sr.ok && sr.j && sr.j.ok && Array.isArray(sr.j.vids)) foundVids = sr.j.vids;
-          }catch(e){}
-          if(oldServer404){
-            _HUNT_STOP = true;
-            toast('⚠️ Cửa sổ đen mo_app.bat đang chạy bản cũ! Hãy bấm dấu X TẮT cửa sổ đen cũ rồi nhấp đúp mở lại mo_app.bat.', 6500);
-            break;
-          }
-          queryPoolCache[q] = foundVids;
-        }
-
-        const rankedCands = foundVids
-          .filter(c => c && isYtId(c.id) && !alreadyTried.has(c.id) && !boundSet.has(c.id))
-          .map(c => ({c, pre: preScoreYtCandidate(c, worstT.d)}))
-          .filter(x => x.pre >= 0)
-          .sort((a, b) => b.pre - a.pre)
-          .map(x => x.c);
-
-        for(const cand of rankedCands){
-          if(_HUNT_STOP || testedForSlot >= maxForSlot) break;
-          if(alreadyTried.has(cand.id) || boundSet.has(cand.id)) continue;
-          alreadyTried.add(cand.id);
-          testedForSlot++;
-          _HUNT_RUN.tested++;
-          _HUNT_RUN.msg = worstT.label + ' (' + curNow + 'đ) · đo 6 trục: ' + String(cand.title || cand.id).slice(0, 32);
-          huntBarUI();
-
-          const tempVid = {id: cand.id, title: cand.title || ('Video ' + cand.id), ch: cand.ch || '', dur: cand.dur || 0, date: Date.now()};
-          S.videos.push(tempVid);
-          const subOk = await fetchSubsAuto(cand.id, {quiet: true});
-          if(!subOk){
-            S.videos = S.videos.filter(x => x.id !== cand.id);
-            delete S.lines[cand.id];
-            continue;
-          }
-          const cls = classifyVideoSmart(cand.id, true);
-          if(!cls || cls.isSong){
-            S.videos = S.videos.filter(x => x.id !== cand.id);
-            delete S.lines[cand.id];
-            continue;
-          }
-
-          // Evaluate exact best segment against ALL eligible slots (Main + UT#), strictly preferring the lowest-scoring slot!
-          targets = getTargets();
-          let bestT = null, bestSc = null, bestSeg = null, bestPri = -1;
-          for(const t of targets){
-            if(t.stage >= 2 && (cls.eslMeta || 0) >= 66) continue;
-            const recCheck = curDayRec(t.day);
-            // Never bind same video to both main Day and UT# of the same day!
-            if(t.isTr && recCheck.vid === cand.id) continue;
-            if(!t.isTr && recCheck.trVid === cand.id) continue;
-            const sgSeg = curAutoPickSeg(cand.id, t.d);
-            const sc = scoreVideoForDay(cls, t.d, sgSeg);
-            // Dynamic threshold: if slot is weak (<72), require +8pts & >=66; if already >=72, require strict improvement >= +5pts!
-            const minNeeded = t.curSc < 72 ? Math.max(t.curSc + 8, 66) : (t.curSc + 5);
-            if(sc.score >= minNeeded){
-              const pri = sc.score + (100 - t.curSc) * 0.45 + (t.key === worstT.key ? 20 : 0);
-              if(pri > bestPri){
-                bestPri = pri; bestT = t; bestSc = sc; bestSeg = sgSeg;
-              }
-            }
-          }
-
-          if(bestT && bestSc && bestSeg){
-            const rec = curDayRec(bestT.day);
-            if(bestT.isTr){
-              rec.trVid = cand.id; rec.trSt = bestSeg.st; rec.trEn = bestSeg.en;
-              rec.trAutoSeg = false; rec.trMatchPct = bestSc.score; rec.trMatchWhy = bestSc.why;
-            } else {
-              rec.vid = cand.id; rec.st = bestSeg.st; rec.en = bestSeg.en;
-              rec.autoSeg = false; rec.matchPct = bestSc.score; rec.matchWhy = bestSc.why;
-              rec.segWpm = bestSeg.segWpm || cls.wpm;
-            }
-            boundSet.add(cand.id);
-            _HUNT_RUN.up++;
-            sinceCloud++;
-            invalidateRankCache();
-            saveLocal();
-            lib();
-            if($('#s-hist') && $('#s-hist').classList.contains('on')) hist();
-            toast('✨ Nâng cấp ' + bestT.label + ' (GĐ' + bestT.stage + '): ' + bestT.curSc + 'đ → ' + bestSc.score + 'đ (đoạn ' + fmt(bestSeg.st) + '–' + fmt(bestSeg.en) + ' · ~' + (bestSeg.segWpm || cls.wpm) + ' WPM)!', 3400);
-            if(sinceCloud >= 2){
-              sinceCloud = 0;
-              await idbSaveStateNow();
-              cloudPush(true);
-            }
-            if(bestT.key === worstT.key) break; // immediately re-evaluate and jump to the NEXT lowest-scoring slot!
-          } else {
-            S.videos = S.videos.filter(x => x.id !== cand.id);
-            delete S.lines[cand.id];
-          }
-        }
-        if(onlyDay != null && scoreSlot(worstT.isTr ? (curDayRec(worstT.day).trVid) : (curDayRec(worstT.day).vid), worstT.d) > startSc) break;
-      }
-      if(!continuous) break;
-    }
-    if(!anySlotTried || !continuous) break;
-    roundNo++;
-  }
-
-  const totalUp = _HUNT_RUN ? _HUNT_RUN.up : 0;
-  const totalTested = _HUNT_RUN ? _HUNT_RUN.tested : 0;
-  _HUNT_RUN = null;
-  huntBarUI();
-  invalidateRankCache();
-  S._ts = Date.now();
-  saveLocal();
-  await idbSaveStateNow();
-  if(totalUp > 0){
-    const cr = await cloudSyncAfterImport({forceMain: true});
-    lib();
-    if($('#s-hist') && $('#s-hist').classList.contains('on')) hist();
-    toast((_HUNT_STOP ? '⏹ Đã dừng săn — ' : '🎉 Hoàn tất săn — ') + 'nâng cấp ' + totalUp + ' bài (quét ' + totalTested + ' video)' + (cr && cr.synced ? ' · ☁️ Đã đồng bộ sang điện thoại!' : ''), 4500);
-  } else {
-    lib();
-    toast(_HUNT_STOP ? '⏹ Đã dừng săn YouTube' : ('Đã quét ' + totalTested + ' video mới — bấm 🌐 Săn tiếp nếu muốn tìm thêm vòng sâu hơn.'), 3600);
-  }
+  toast(_BG_STOP ? ('⏹ Đã dừng hàng đợi (xong ' + doneOk + '/' + doneTot + ' video)') : ('✅ Hoàn tất tự tải phụ đề cho ' + doneOk + '/' + doneTot + ' video!'), 3600);
 }
 
 /* --- Zero-Key Playlist / Album Loader (up to 200 videos via Local Bridge) --- */
@@ -4759,26 +3769,8 @@ function offMountPlayer(id){
   if($('#spd')) $('#spd').textContent = '🐢 1.0x';
   if($('#lp')) $('#lp').classList.remove('on');
 
-  // Case 0: Real YouTube Video — seamlessly play cached Rolling-Window MP3 when offline or when user prefers Offline MP3!
+  // Case 0: Real YouTube Video!
   if(isYtId(id)){
-    const useRoll = !!(S.preferRollMp3 || !navigator.onLine) && !_FORCE_YT_ONCE;
-    _FORCE_YT_ONCE = false;
-    if(useRoll){
-      const hit = rollFindCachedForVid(id);
-      if(hit){
-        idbGetMedia('roll_d' + hit.day).then(rec => {
-          if(S.cur !== id) return;
-          if(rec && rec.blob){
-            _OFF_URL = URL.createObjectURL(rec.blob);
-            const m0 = offMetaOf(id) || {title: 'Ngày ' + hit.day, duration: Math.max(15, (hit.en || 45) - (hit.st || 0))};
-            offMountHtmlMedia(id, Object.assign({}, m0, {duration: Math.max(15, (hit.en || 45) - (hit.st || 0))}), _OFF_URL, false, '🎧 MP3 Cuốn chiếu Offline · Ngày ' + hit.day + ' (' + Math.round(hit.kb || 0) + ' KB)', hit.st || 0);
-          } else {
-            ytMountPlayer(id);
-          }
-        }).catch(() => ytMountPlayer(id));
-        return;
-      }
-    }
     ytMountPlayer(id);
     return;
   }
@@ -4805,371 +3797,24 @@ function offMountPlayer(id){
     return;
   }
 
-  // Case 2: User-imported Real Native MP3/MP4 stored in IndexedDB (auto-falls back to Cloud Rolling MP3 on Phone!)
+  // Case 2: User-imported Real Native MP3/MP4 stored in IndexedDB
   if(meta && meta.isLocalMedia){
-    idbGetMedia(id).then(async rec => {
+    idbGetMedia(id).then(rec => {
       if(S.cur !== id) return;
       if(rec && rec.blob){
         _OFF_URL = URL.createObjectURL(rec.blob);
         const isVid = /^video\//i.test(rec.mime || '') || /\.(mp4|webm|mov|m4v)$/i.test(rec.name || '');
         offMountHtmlMedia(id, meta, _OFF_URL, isVid, '🎬 File Người Thật Offline · ' + (rec.name || 'Local'));
-        return;
+      } else {
+        offMountTtsPlayer(id, meta, a);
+        toast('Không tìm thấy tệp âm thanh gốc trong bộ nhớ máy — tạm phát bằng giọng tích hợp', 3200);
       }
-      const hit = rollFindCachedForVid(id);
-      if(hit){
-        const r2 = await idbGetMedia('roll_d' + hit.day).catch(() => null);
-        if(S.cur !== id) return;
-        if(r2 && r2.blob){
-          _OFF_URL = URL.createObjectURL(r2.blob);
-          offMountHtmlMedia(id, Object.assign({}, meta, {duration: Math.max(15, (hit.en || 60) - (hit.st || 0))}), _OFF_URL, false, '🎧 MP3 Cuốn chiếu từ PC · Ngày ' + hit.day + ' (' + Math.round(hit.kb || 0) + ' KB)', hit.st || 0);
-          return;
-        }
-      }
-      offMountTtsPlayer(id, meta, a);
-      toast('Không tìm thấy tệp âm thanh gốc trong bộ nhớ máy — tạm phát bằng giọng tích hợp', 3200);
     }).catch(()=> offMountTtsPlayer(id, meta, a));
     return;
   }
 
   // Fallback
   offMountTtsPlayer(id, meta || {title: 'Bài nghe Offline'}, a);
-}
-
-/* --- Rolling-Window ("Cuốn chiếu") MP3 Cloud & Phone Offline Sync Engine --- */
-let _ROLL_RUNNING = false, _ROLL_STOP = false, _ROLL_STATUS = '', _ROLL_UNSUB = null, _FORCE_YT_ONCE = false;
-
-function rollWinSize(){ return Math.max(5, Math.min(40, +(S.rollWin || 20) || 20)); }
-function rollWindowRange(){
-  const pack = getCurPack(), st = curStateOf(pack);
-  const tot = (pack && pack.days && pack.days.length) || 120;
-  const W = rollWinSize();
-  // Exact sliding formula: W=20 -> keepBehind=9 -> Day 1..10 => [1..20]; finish Day 10 (maxUnlocked=11) => [2..21] (evicts Day 1, loads Day 21!)
-  const anchor = Math.max(1, (st && st.maxUnlocked) || (st && st.activeDay) || 1);
-  const keepBehind = Math.max(1, Math.floor(W / 2) - 1);
-  let start = Math.max(1, anchor - keepBehind);
-  let end = Math.min(tot, start + W - 1);
-  start = Math.max(1, end - W + 1);
-  return {start, end, W, anchor, tot};
-}
-function rollLocalMap(){ return S.rollLocal || (S.rollLocal = {}); }
-function rollFindCachedForVid(vid){
-  const mp = rollLocalMap();
-  const st = curStateOf();
-  const prefDay = (SEG && SEG.curDay) || (st && st.activeDay) || 0;
-  if(prefDay && mp[prefDay] && mp[prefDay].vid === vid) return Object.assign({day: prefDay}, mp[prefDay]);
-  const ks = Object.keys(mp);
-  for(let i = 0; i < ks.length; i++){
-    const d = +ks[i];
-    if(mp[d] && mp[d].vid === vid) return Object.assign({day: d}, mp[d]);
-  }
-  return null;
-}
-function _b64ToBlob(b64, mime){
-  const bin = atob(b64);
-  const len = bin.length;
-  const u8 = new Uint8Array(len);
-  for(let i = 0; i < len; i++) u8[i] = bin.charCodeAt(i);
-  return new Blob([u8], {type: mime || 'audio/mpeg'});
-}
-function _blobToB64(blob){
-  return new Promise((res, rej) => {
-    const fr = new FileReader();
-    fr.onload = () => {
-      const s = String(fr.result || '');
-      const idx = s.indexOf(',');
-      res(idx >= 0 ? s.slice(idx + 1) : s);
-    };
-    fr.onerror = () => rej(fr.error);
-    fr.readAsDataURL(blob);
-  });
-}
-function _pad3(n){ return String(n).padStart(3, '0'); }
-function rollStatUI(){
-  const el = $('#rollstat');
-  if(el) el.textContent = _ROLL_STATUS || rollSummaryText();
-}
-function rollSummaryText(){
-  const rg = rollWindowRange();
-  const mp = rollLocalMap();
-  let ready = 0, totKb = 0;
-  for(let d = rg.start; d <= rg.end; d++){
-    if(mp[d]){ ready++; totKb += (mp[d].kb || 0); }
-  }
-  const mb = (totKb / 1024).toFixed(1);
-  return '🎧 Cuốn chiếu Ngày ' + rg.start + '–' + rg.end + ' (' + ready + '/' + rg.W + ' bài sẵn sàng Offline · ~' + mb + ' MB)';
-}
-function rollCardHtml(){
-  const rg = rollWindowRange();
-  const mp = rollLocalMap();
-  let ready = 0, totKb = 0;
-  for(let d = rg.start; d <= rg.end; d++){
-    if(mp[d]){ ready++; totKb += (mp[d].kb || 0); }
-  }
-  const isPC = !!(_BR_INFO && _BR_INFO.ok);
-  const nextEvict = rg.start + 1;
-  const nextLoad = Math.min(rg.tot, rg.end + 1);
-  let h = '<div class="card" style="border:1.5px solid #0ea5e9"><b>🎧 MP3 Cuốn Chiếu Cho Điện Thoại (Nhẹ bộ nhớ · Nghe Offline)</b>'
-    + '<div id="rollstat" class="mu" style="font-size:12.5px;margin:4px 0 6px">' + esc(_ROLL_STATUS || rollSummaryText()) + '</div>'
-    + '<div class="mu" style="font-size:11.5px;margin-bottom:6px">Cửa sổ hiện tại: <b>Ngày ' + rg.start + ' → ' + rg.end + '</b> (' + ready + '/' + rg.W + ' bài · ' + (totKb / 1024).toFixed(1) + ' MB). Khi học qua mốc giữa, app tự bỏ Ngày ' + rg.start + ' và tải cuốn chiếu lên Ngày ' + nextLoad + ' đồng bộ Cloud sang điện thoại!</div>'
-    + '<div class="cfil" style="margin:4px 0 8px"><span class="mu" style="font-size:11.5px;align-self:center">Số ngày cuốn chiếu:</span>'
-    + [10, 15, 20, 30].map(n => '<button class="chip' + (rg.W === n ? ' sel' : '') + '" data-a="rollwin" data-v="' + n + '">' + n + ' ngày</button>').join('')
-    + '<button class="chip' + (S.preferRollMp3 ? ' sel' : '') + '" data-a="rollpref">' + (S.preferRollMp3 ? '✅ Ưu tiên MP3 Offline' : '🎧 Bật phát MP3 Offline') + '</button>'
-    + '</div>';
-  if(_ROLL_RUNNING){
-    h += '<div class="row"><button class="btn" disabled style="flex:1;opacity:.85;font-size:12.5px">⏳ Đang đồng bộ MP3 cuốn chiếu…</button><button class="btn" data-a="rollstop" style="flex:0 0 auto;padding:0 14px;background:var(--bad);color:#fff;border-color:var(--bad);font-weight:700">⏹ Dừng</button></div>';
-  } else {
-    h += '<div class="row"><button class="btn pri" data-a="rollsync">' + (isPC ? ('🔄 Tải &amp; Đẩy MP3 cuốn chiếu (Ngày ' + rg.start + '–' + rg.end + ')') : ('📥 Kéo MP3 cuốn chiếu về điện thoại (Ngày ' + rg.start + '–' + rg.end + ')')) + '</button></div>';
-  }
-  h += '</div>';
-  return h;
-}
-
-async function rollEvictOutsideWindow(start, end, cloudDelete){
-  const mp = rollLocalMap();
-  const keys = await idbListMediaKeys();
-  const keepSet = new Set();
-  for(let d = start; d <= end; d++) keepSet.add(d);
-  let evicted = 0;
-  for(const k of keys){
-    const m = String(k).match(/^roll_d(\d+)$/);
-    if(!m) continue;
-    const d = +m[1];
-    if(!keepSet.has(d)){
-      await idbDelMedia(k);
-      delete mp[d];
-      evicted++;
-      if(cloudDelete && cloud.db && cloud.fs && cloud.fs.deleteDoc){
-        try{
-          const ref = cloud.fs.doc(cloud.db, 'users', syncId(), 'appData', 'audio_d' + _pad3(d));
-          await _withTimeout(cloud.fs.deleteDoc(ref), 8000).catch(()=>{});
-        }catch(e){}
-      }
-    }
-  }
-  Object.keys(mp).forEach(k => { if(!keepSet.has(+k)) delete mp[k]; });
-  if(cloudDelete && _BR_INFO && _BR_INFO.ok){
-    bridgeJson('/api/prune_audio_window', {method: 'POST', body: {keep_days: [...keepSet]}, timeout: 8000}).catch(()=>{});
-  }
-  return evicted;
-}
-
-async function rollSyncPC(opts){
-  opts = opts || {};
-  if(_ROLL_RUNNING) return;
-  const br = await checkBridge(!!opts.quiet);
-  if(!br || !br.ok) return;
-  if(!br.roll_audio){
-    if(!opts.quiet) toast('⚠️ Hãy tắt cửa sổ đen mo_app cũ rồi mở lại mo_app.bat (bản v7.0) để bật cắt nén MP3 cuốn chiếu!', 5000);
-    return;
-  }
-  if(cloudWanted() && (!cloud.db || !cloud.fs)){
-    for(let i = 0; i < 15 && (!cloud.db || !cloud.fs); i++) await sleep(200);
-    if(!cloud.db || !cloud.fs) await _withTimeout(cloudStart(), 10000).catch(()=>{});
-  }
-  _ROLL_RUNNING = true;
-  _ROLL_STOP = false;
-  const rg = rollWindowRange();
-  const pack = getCurPack();
-  const mp = rollLocalMap();
-  const sid = syncId();
-  let remoteDays = {};
-
-  try{
-    _ROLL_STATUS = '⏳ Kiểm tra cửa sổ cuốn chiếu Ngày ' + rg.start + '–' + rg.end + '…';
-    rollStatUI();
-    lib();
-
-    // Load current remote audio_meta from Firestore
-    if(cloud.db && cloud.fs){
-      try{
-        const mref = cloud.fs.doc(cloud.db, 'users', sid, 'appData', 'audio_meta');
-        const ms = await _withTimeout(cloud.fs.getDoc(mref), 10000);
-        if(ms && ms.exists()){
-          const md = ms.data() || {};
-          if(md.days && typeof md.days === 'object') remoteDays = Object.assign({}, md.days);
-        }
-      }catch(e){}
-    }
-
-    // 1. Evict old days outside [rg.start .. rg.end] from Cloud + PC Disk + IndexedDB
-    let evicted = await rollEvictOutsideWindow(rg.start, rg.end, true);
-    for(const dk of Object.keys(remoteDays)){
-      const d = +dk;
-      if(d < rg.start || d > rg.end){
-        delete remoteDays[dk];
-        if(cloud.db && cloud.fs && cloud.fs.deleteDoc){
-          try{
-            const ref = cloud.fs.doc(cloud.db, 'users', sid, 'appData', 'audio_d' + _pad3(d));
-            await _withTimeout(cloud.fs.deleteDoc(ref), 8000).catch(()=>{});
-          }catch(e){}
-        }
-        evicted++;
-      }
-    }
-
-    // 2. Fill missing or changed days inside [rg.start .. rg.end]
-    let uploaded = 0;
-    const totalW = rg.end - rg.start + 1;
-    for(let day = rg.start; day <= rg.end; day++){
-      if(_ROLL_STOP) break;
-      const dObj = getCurDayObj(day);
-      if(!dObj) continue;
-      const bd = curResolveLesson(dObj, false);
-      if(!bd || !bd.vid) continue;
-      const stI = Math.max(0, Math.round(bd.st || 0));
-      const enI = Math.max(stI + 8, Math.round(bd.en || (stI + 45)));
-      const rm = remoteDays[String(day)];
-      const loc = mp[day];
-      const remSame = !!(rm && rm.vid === bd.vid && Math.abs((rm.st || 0) - stI) <= 2 && Math.abs((rm.en || 0) - enI) <= 2);
-      const locSame = !!(loc && loc.vid === bd.vid && Math.abs((loc.st || 0) - stI) <= 2 && Math.abs((loc.en || 0) - enI) <= 2);
-      if(remSame && locSame) continue;
-
-      _ROLL_STATUS = '🎧 Đang cắt nén & đẩy MP3 Ngày ' + day + '/' + rg.end + ' (' + (day - rg.start + 1) + '/' + totalW + ')…';
-      rollStatUI();
-
-      let b64 = '', mime = 'audio/mpeg', kb = 0;
-      if(isYtId(bd.vid)){
-        try{
-          const cr = await bridgeJson('/api/clip_audio?id=' + encodeURIComponent(bd.vid) + '&st=' + stI + '&en=' + enI + '&day=' + day, {timeout: 60000});
-          if(cr.ok && cr.j && cr.j.ok && cr.j.b64){
-            b64 = cr.j.b64; mime = cr.j.mime || 'audio/mpeg'; kb = cr.j.kb || Math.round(b64.length * 0.75 / 1024);
-          }
-        }catch(e){}
-      } else if(/^off_/.test(bd.vid)){
-        const rec = await idbGetMedia(bd.vid).catch(() => null);
-        if(rec && rec.blob){
-          try{
-            const rawB64 = await _blobToB64(rec.blob);
-            if(rec.blob.size <= 480000 && /mpeg|mp3|mp4|m4a/i.test(rec.mime || '')){
-              b64 = rawB64; mime = rec.mime || 'audio/mpeg'; kb = Math.round(rec.blob.size / 1024);
-            } else {
-              const ext = (rec.name || 'mp3').split('.').pop() || 'mp3';
-              const tr = await bridgeJson('/api/transcode_clip', {method: 'POST', body: {b64: rawB64, ext, st: stI, en: enI, day}, timeout: 60000});
-              if(tr.ok && tr.j && tr.j.ok && tr.j.b64){
-                b64 = tr.j.b64; mime = 'audio/mpeg'; kb = tr.j.kb || Math.round(b64.length * 0.75 / 1024);
-              }
-            }
-          }catch(e){}
-        }
-      }
-      if(!b64 || b64.length > 760000) continue; // safety guard < 1MB Firestore cap
-
-      // Save locally in PC IndexedDB
-      const blob = _b64ToBlob(b64, mime);
-      await idbPutMedia('roll_d' + day, blob, mime, 'day_' + _pad3(day) + '.mp3').catch(()=>{});
-      const entry = {vid: bd.vid, st: stI, en: enI, kb: Math.round(kb), ts: Date.now()};
-      mp[day] = entry;
-      remoteDays[String(day)] = entry;
-
-      // Upload clip doc + update audio_meta on Firebase Cloud for Phone!
-      if(cloud.db && cloud.fs){
-        try{
-          const dref = cloud.fs.doc(cloud.db, 'users', sid, 'appData', 'audio_d' + _pad3(day));
-          await _withTimeout(cloud.fs.setDoc(dref, {day, vid: bd.vid, st: stI, en: enI, mime, b64, kb: Math.round(kb), ts: entry.ts, by: CID}), 20000);
-          const mref = cloud.fs.doc(cloud.db, 'users', sid, 'appData', 'audio_meta');
-          await _withTimeout(cloud.fs.setDoc(mref, {winSize: rg.W, winStart: rg.start, winEnd: rg.end, days: remoteDays, ts: Date.now(), by: CID}), 12000);
-        }catch(e){}
-      }
-      uploaded++;
-      saveLocal();
-    }
-
-    // Ensure audio_meta reflects evictions even if no new uploads happened
-    if(evicted > 0 && cloud.db && cloud.fs){
-      try{
-        const mref = cloud.fs.doc(cloud.db, 'users', sid, 'appData', 'audio_meta');
-        await _withTimeout(cloud.fs.setDoc(mref, {winSize: rg.W, winStart: rg.start, winEnd: rg.end, days: remoteDays, ts: Date.now(), by: CID}), 12000);
-      }catch(e){}
-    }
-
-    _ROLL_STATUS = rollSummaryText();
-    saveLocal();
-    await idbSaveStateNow();
-    if(!opts.quiet || uploaded > 0 || evicted > 0){
-      toast('🎧 Cuốn chiếu xong (Ngày ' + rg.start + '–' + rg.end + '): +' + uploaded + ' MP3 mới' + (evicted ? (', tự dọn ' + evicted + ' ngày cũ') : '') + ' · ☁️ Sẵn sàng cho điện thoại!', 4200);
-    }
-  } finally {
-    _ROLL_RUNNING = false;
-    rollStatUI();
-    lib();
-  }
-}
-
-async function rollPullPhone(opts){
-  opts = opts || {};
-  if(_ROLL_RUNNING || !cloud.db || !cloud.fs) return;
-  _ROLL_RUNNING = true;
-  _ROLL_STOP = false;
-  const sid = syncId();
-  const mp = rollLocalMap();
-  try{
-    const mref = cloud.fs.doc(cloud.db, 'users', sid, 'appData', 'audio_meta');
-    const ms = await _withTimeout(cloud.fs.getDoc(mref), 12000);
-    if(!ms || !ms.exists()){
-      if(!opts.quiet) toast('Cloud chưa có gói MP3 cuốn chiếu — hãy mở mo_app.bat trên máy tính để tự tạo!', 3800);
-      return;
-    }
-    const md = ms.data() || {};
-    const start = md.winStart || 1, end = md.winEnd || 20;
-    if(md.winSize) S.rollWin = md.winSize;
-    const daysObj = md.days || {};
-
-    // 1. Auto-evict old days outside [start..end] on Phone IndexedDB to save phone storage!
-    const evicted = await rollEvictOutsideWindow(start, end, false);
-    // 2. Download ONLY missing or updated MP3 clips inside [start..end]
-    let downloaded = 0;
-    const dayKeys = Object.keys(daysObj).map(Number).filter(d => d >= start && d <= end).sort((a, b) => a - b);
-    for(const day of dayKeys){
-      if(_ROLL_STOP) break;
-      const rm = daysObj[String(day)];
-      if(!rm) continue;
-      const loc = mp[day];
-      if(loc && loc.vid === rm.vid && loc.st === rm.st && loc.en === rm.en){
-        const ex = await idbGetMedia('roll_d' + day).catch(() => null);
-        if(ex && ex.blob) continue;
-      }
-      _ROLL_STATUS = '📥 Đang tải MP3 Offline Ngày ' + day + '/' + end + ' (' + (rm.kb || 200) + ' KB)…';
-      rollStatUI();
-      try{
-        const dref = cloud.fs.doc(cloud.db, 'users', sid, 'appData', 'audio_d' + _pad3(day));
-        const ds = await _withTimeout(cloud.fs.getDoc(dref), 15000);
-        if(ds && ds.exists()){
-          const dd = ds.data() || {};
-          if(dd.b64){
-            const blob = _b64ToBlob(dd.b64, dd.mime || 'audio/mpeg');
-            await idbPutMedia('roll_d' + day, blob, dd.mime || 'audio/mpeg', 'day_' + _pad3(day) + '.mp3');
-            mp[day] = {vid: dd.vid || rm.vid, st: dd.st || rm.st || 0, en: dd.en || rm.en || 45, kb: dd.kb || rm.kb || 200, ts: dd.ts || Date.now()};
-            downloaded++;
-          }
-        }
-      }catch(e){}
-    }
-    _ROLL_STATUS = rollSummaryText();
-    if(downloaded || evicted){
-      saveLocal();
-      await idbSaveStateNow();
-      toast('🎧 Điện thoại đã cập nhật MP3 cuốn chiếu (Ngày ' + start + '–' + end + '): +' + downloaded + ' bài mới' + (evicted ? (', tự xóa ' + evicted + ' ngày cũ') : '') + '!', 3800);
-    }
-  } finally {
-    _ROLL_RUNNING = false;
-    rollStatUI();
-    lib();
-  }
-}
-
-function rollStartCloudWatch(){
-  if(!cloud.db || !cloud.fs) return;
-  if(_ROLL_UNSUB){ try{ _ROLL_UNSUB(); }catch(e){} _ROLL_UNSUB = null; }
-  try{
-    const mref = cloud.fs.doc(cloud.db, 'users', syncId(), 'appData', 'audio_meta');
-    _ROLL_UNSUB = cloud.fs.onSnapshot(mref, snap => {
-      if(!snap || !snap.exists()) return;
-      const isPC = !!(_BR_INFO && _BR_INFO.ok);
-      if(!isPC && !_ROLL_RUNNING){
-        setTimeout(() => { rollPullPhone({quiet: true}); }, 500);
-      }
-    }, () => {});
-  }catch(e){}
 }
 
 /* --- Folder picker for audio/*.mp3 + User Offline MP3/MP4 Importer --- */
@@ -5281,154 +3926,74 @@ libRender = function(){
   if(!el) return;
   const pack = getCurPack(), st = curStateOf(pack);
   classifyAllVideos(false);
-  const rk = rankAllVideosForCurriculum(false);
+  const ytVids = (S.videos || []).filter(v => isYtId(v.id));
+  const haveSub = ytVids.filter(v => (S.lines[v.id] || []).length >= 2).length;
+  const missSub = ytVids.length - haveSub;
   const custom = offMediaList();
-  const totalDays = pack ? pack.days.length : 120;
-  let boundDaysCnt = 0;
+
+  // Compute stage distribution & bound day lookup
+  const stgCnt = [0, 0, 0, 0, 0, 0];
+  let songCnt = 0;
+  ytVids.forEach(v => {
+    const c = v.cls;
+    if(c && c.isSong) songCnt++;
+    else if(c) stgCnt[c.stage] = (stgCnt[c.stage] || 0) + 1;
+  });
+  const vidDayMap = {};
   if(st && st.days){
     Object.keys(st.days).forEach(dk => {
       const r = st.days[dk];
-      if(r && r.vid && isYtId(r.vid)) boundDaysCnt++;
+      if(r && r.vid && isYtId(r.vid)) vidDayMap[r.vid] = +dk;
     });
   }
-  const missDays = Math.max(0, totalDays - boundDaysCnt);
-  const weakSched = rk.sched.filter(it => it.score < 72);
-  const minSchedSc = rk.sched.length ? Math.min(...rk.sched.map(it => it.score)) : 0;
-  const avgSchedSc = rk.sched.length ? Math.round(rk.sched.reduce((s, it) => s + it.score, 0) / rk.sched.length) : 0;
-  const weakTotal = weakSched.length + missDays;
-  const pruneTotal = rk.excess.length + rk.songs.length;
-  const missSubQ = (_BR_INFO && _BR_INFO.ok) ? getMissingSpokenQueue() : [];
 
-  let h = '<div class="card" style="border:1.5px solid var(--pr)"><b>🤖 Kho Video &amp; Xếp Hạng Tự Động</b>'
+  let h = '<div class="card" style="border:1.5px solid var(--pr)"><b>⚡ Trạm Phụ Đề AI 3 Tầng &amp; Phân Loại Tự Động</b>'
     + '<div id="libbrstat" class="mu" style="font-size:12.5px;margin:4px 0 6px">'
-    + esc(_AUTO_STATUS || ((_BR_INFO && _BR_INFO.ok) ? ('🟢 Đã kết nối Trạm AI · Tự đọc Cache, xếp hạng &amp; đẩy Cloud') : '☁️ Tự động đồng bộ từ Cloud (những bài đã giữ trên máy tính tự hiện ở đây)'))
+    + ((_BR_INFO && _BR_INFO.ok) ? ('🟢 Đang kết nối · ' + esc(_BR_INFO.engine || 'YouTube CC → Groq Whisper → Whisper Offline') + ' · Cache: ' + (_BR_INFO.cached || 0) + ' video') : '🔴 Chưa bật Trạm AI — hãy nhấp đúp <code>mo_app.bat</code> trong thư mục dự án để tự động tải phụ đề mọi video (kể cả kênh tắt CC)!')
     + '</div>'
-    + '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 8px;text-align:center">'
-    + '<div data-a="libbkt" data-v="sched" style="cursor:pointer;padding:6px 4px;border-radius:10px;background:' + (_LIB_BUCKET==='sched'?'rgba(46,158,91,.18);border:1.5px solid var(--ok)':'var(--sf)') + '"><div style="font-size:16px;font-weight:700;color:var(--ok)">' + rk.sched.length + '</div><div style="font-size:11px">📘 Lịch học</div></div>'
-    + '<div data-a="libbkt" data-v="good" style="cursor:pointer;padding:6px 4px;border-radius:10px;background:' + (_LIB_BUCKET==='good'?'rgba(59,130,246,.16);border:1.5px solid var(--pr)':'var(--sf)') + '"><div style="font-size:16px;font-weight:700;color:var(--pr)">' + rk.good.length + '</div><div style="font-size:11px">⭐ Dự phòng</div></div>'
-    + '<div data-a="libbkt" data-v="excess" style="cursor:pointer;padding:6px 4px;border-radius:10px;background:' + (_LIB_BUCKET==='excess'?'rgba(230,126,34,.18);border:1.5px solid #d97706':'var(--sf)') + '"><div style="font-size:16px;font-weight:700;color:#d97706">' + rk.excess.length + '</div><div style="font-size:11px">⚠️ Dư/Lệch</div></div>'
-    + '<div data-a="libbkt" data-v="song" style="cursor:pointer;padding:6px 4px;border-radius:10px;background:' + (_LIB_BUCKET==='song'?'rgba(239,68,68,.16);border:1.5px solid var(--bad)':'var(--sf)') + '"><div style="font-size:16px;font-weight:700;color:var(--bad)">' + rk.songs.length + '</div><div style="font-size:11px">🎵 Nhạc</div></div>'
-    + '</div>'
-    + '<div class="row"><button class="btn pri" data-a="bulk120">📥 Thêm Video / Album</button>'
-    + (missDays > 0 ? '<button class="btn" data-a="missguide">🔍 Bù ' + missDays + ' ngày thiếu</button>' : '<button class="btn" data-a="smartmatch">🧠 Xem lại lịch</button>')
+    + '<div class="mu" style="font-size:12.5px;margin-bottom:6px">🎬 Kho YouTube: <b>' + ytVids.length + '</b> video · ✅ Phụ đề sạch: <b>' + haveSub + '</b> · ⏳ Thiếu: <b>' + missSub + '</b>' + (songCnt ? (' · 🎵 Nhạc: <b>' + songCnt + '</b>') : '') + '</div>'
+    + '<div class="row"><button class="btn pri" data-a="smartmatch">🧠 Tự phân loại &amp; Ghép 120 Ngày</button><button class="btn" data-a="bulk120">📥 Nạp Album/DS</button></div>'
+    + '<div class="row" style="margin-top:6px"><button class="btn" data-a="missguide" style="min-height:34px;font-size:12.5px">🔍 Bù bài thiếu &amp; Từ khóa</button><button class="btn" data-a="reclassify" style="min-height:34px;font-size:12.5px">🔄 Phân loại lại</button><button class="btn" data-a="brcheck" style="flex:0 0 42px;min-height:34px;font-size:12.5px" title="Kiểm tra Trạm AI">🔌</button></div>'
+    + (missSub > 0 ? '<button class="btn pri" data-a="fetchmiss" style="width:100%;margin-top:6px">⚡ Tự động tải phụ đề AI cho ' + missSub + ' video thiếu</button>' : '')
     + '</div>';
-  if(_BR_INFO && _BR_INFO.ok){
-    if(_HUNT_RUN){
-      h += '<div class="row" style="margin-top:6px"><button class="btn" disabled style="flex:1;opacity:.85;font-size:12.5px">⏳ Đang săn YT (nâng ' + _HUNT_RUN.up + ' bài · thấp nhất ' + (_HUNT_RUN.minScNow || minSchedSc) + 'đ)</button><button class="btn" data-a="huntstop" style="flex:0 0 auto;padding:0 14px;background:var(--bad);color:#fff;border-color:var(--bad);font-weight:700">⏹ Dừng săn</button></div>';
-    } else {
-      const hLab = weakTotal > 0
-        ? ('🌐 Săn YouTube thay bài yếu nhất trước (' + weakTotal + ' bài < 72đ · thấp nhất ' + minSchedSc + 'đ)')
-        : ('🌐 Săn YouTube nâng điểm cao hơn nữa (thấp nhất ' + minSchedSc + 'đ · TB ' + avgSchedSc + 'đ)');
-      h += '<div class="row" style="margin-top:6px"><button class="btn pri" data-a="huntall" style="flex:1;background:linear-gradient(135deg,#2563eb,#059669);border:none;font-weight:700">' + hLab + '</button></div>';
-    }
-  }
-  if(pruneTotal > 0){
-    h += '<button class="btn" data-a="pruneall" style="width:100%;margin-top:6px;background:rgba(230,126,34,.14);border:1px solid #d97706;color:var(--tx);font-weight:700">🧹 Dọn gọn kho: Xóa ' + pruneTotal + ' video thừa &amp; nhạc (Giữ nguyên 100% lịch học + dự phòng)</button>';
-  }
-  if(missSubQ.length > 0 && !_BG_RUN && !_HUNT_RUN){
-    h += '<button class="btn" data-a="bgresume" style="width:100%;margin-top:6px;min-height:36px;font-size:12.5px">⚡ Tiếp tục tự tải phụ đề AI cho ' + missSubQ.length + ' video hội thoại chưa có sub</button>';
-  }
-  h += '</div>';
-  h += rollCardHtml();
 
-  // Bucket tabs & contextual stage filter / bulk prune bar
-  const bktList = _LIB_BUCKET === 'sched' ? rk.sched : (_LIB_BUCKET === 'good' ? rk.good : (_LIB_BUCKET === 'excess' ? rk.excess : rk.songs));
-  const bktTitles = {
-    sched: '📘 Đang trong lịch 120 ngày & Chuyển giao — ĐƯỢC BẢO VỆ (' + rk.sched.length + ')',
-    good: '⭐ Video dự phòng tốt (Khớp ≥ 65/100 điểm) (' + rk.good.length + ')',
-    excess: '⚠️ Video dư thừa hoặc không khớp tiêu chí bài nào — NÊN XÓA (' + rk.excess.length + ')',
-    song: '🎵 Video nhạc / Ít hội thoại — NÊN XÓA ĐỂ NHẸ BỘ NHỚ (' + rk.songs.length + ')'
-  };
+  const filBtns = [
+    ['all', 'Tất cả (' + ytVids.length + ')'],
+    ['0', 'GĐ0 (' + stgCnt[0] + ')'],
+    ['1', 'GĐ1 (' + stgCnt[1] + ')'],
+    ['2', 'GĐ2 (' + stgCnt[2] + ')'],
+    ['3', 'GĐ3 (' + stgCnt[3] + ')'],
+    ['4', 'GĐ4 (' + stgCnt[4] + ')'],
+    ['5', 'GĐ5 (' + stgCnt[5] + ')'],
+    ['song', '🎵 Nhạc (' + songCnt + ')']
+  ];
+  const filteredYt = ytVids.filter(v => {
+    const c = v.cls;
+    if(_LIB_STAGE_FIL === 'all') return true;
+    if(_LIB_STAGE_FIL === 'song') return !!(c && c.isSong);
+    return !!(c && !c.isSong && String(c.stage) === _LIB_STAGE_FIL);
+  });
 
-  let filtered = bktList;
-  if(_LIB_BUCKET !== 'song' && _LIB_STAGE_FIL !== 'all'){
-    filtered = bktList.filter(it => String(it.bestStage != null ? it.bestStage : (it.cls && it.cls.stage)) === _LIB_STAGE_FIL);
-  }
-  if(_LIB_BUCKET === 'sched'){
-    filtered = filtered.slice().sort(_SCHED_SORT_LOW ? ((a, b) => a.score - b.score || a.bestDay - b.bestDay) : ((a, b) => a.bestDay - b.bestDay));
-  }
-  const shown = filtered.slice(0, _LIB_SHOW_N);
-
-  h += '<div class="card"><b>' + bktTitles[_LIB_BUCKET] + '</b>';
-  if(_LIB_BUCKET !== 'song'){
-    h += '<div class="mu" style="font-size:11px;margin:3px 0 4px">Thang 6 trục (100đ): ⚡Tốc độ WPM (30) · 🔊Ngữ âm (22) · 🌍Giọng/Hội thoại (16) · 🎙️Chất lượng (16) · 📚Từ/Chủ đề (10) · ✂️Đoạn cắt (6)</div>';
-  }
-  if(_LIB_BUCKET === 'sched' && _LIB_STAGE_FIL !== 'all' && _BR_INFO && _BR_INFO.ok){
-    const sgWeak = filtered.filter(it => it.score < 72).length + ((rk.stgEmpty && rk.stgEmpty[+_LIB_STAGE_FIL]) || 0);
-    const sgMin = filtered.length ? Math.min(...filtered.map(it => it.score)) : 0;
-    if(_HUNT_RUN){
-      h += '<button class="btn" data-a="huntstop" style="width:100%;margin:6px 0;background:var(--bad);color:#fff;border-color:var(--bad);font-weight:700">⏹ Dừng săn YouTube ngay</button>';
-    } else {
-      h += '<button class="btn pri" data-a="huntstg" data-v="' + _LIB_STAGE_FIL + '" style="width:100%;margin:6px 0;background:linear-gradient(135deg,#2563eb,#059669);border:none;font-weight:700">'
-        + (sgWeak > 0 ? ('🌐 Săn YouTube thay ' + sgWeak + ' bài yếu ở GĐ' + _LIB_STAGE_FIL + ' (thấp nhất ' + sgMin + 'đ)') : ('🌐 Săn YouTube nâng điểm GĐ' + _LIB_STAGE_FIL + ' cao hơn nữa (thấp nhất ' + sgMin + 'đ)'))
-        + '</button>';
-    }
-  }
-  if(_LIB_BUCKET === 'excess' && rk.excess.length){
-    h += '<div class="cur-ph" style="margin:6px 0">Những video dưới đây được chấm điểm thấp (<b>&lt; 65/100</b> — không khớp tiêu chí WPM/chủ đề bài học) hoặc bị dư thừa quá nhiều ở cùng giai đoạn. Bấm nút dưới để xóa nhanh mà vẫn giữ nguyên 100% lịch 120 ngày:</div>'
-      + '<button class="btn" data-a="pruneex" style="width:100%;margin-bottom:6px;color:var(--bad);border-color:var(--bad)">🗑️ Xóa toàn bộ ' + rk.excess.length + ' video dư thừa / không khớp bài</button>';
-  } else if(_LIB_BUCKET === 'song' && rk.songs.length){
-    h += '<div class="cur-ph" style="margin:6px 0">Các bài hát thiếu nhi / video nhạc không phù hợp luyện Shadowing hội thoại. Xóa nhóm này sẽ giải phóng ngay phần lớn bộ nhớ!</div>'
-      + '<button class="btn" data-a="prunesong" style="width:100%;margin-bottom:6px;color:var(--bad);border-color:var(--bad)">🗑️ Xóa toàn bộ ' + rk.songs.length + ' video nhạc</button>';
-  }
-
-  if(_LIB_BUCKET !== 'song'){
-    const stgBtns = [['all', 'Tất cả (' + bktList.length + ')']];
-    for(let s = 0; s <= 5; s++){
-      const cntS = bktList.filter(it => (it.bestStage != null ? it.bestStage : (it.cls && it.cls.stage)) === s).length;
-      if(cntS > 0 || _LIB_STAGE_FIL === String(s)) stgBtns.push([String(s), 'GĐ' + s + ' (' + cntS + ')']);
-    }
-    h += '<div class="cfil">' + stgBtns.map(([k, lb]) => '<button class="chip' + (_LIB_STAGE_FIL === k ? ' sel' : '') + '" data-a="libfil" data-v="' + k + '">' + lb + '</button>').join('')
-      + (_LIB_BUCKET === 'sched' ? ('<button class="chip' + (_SCHED_SORT_LOW ? ' sel' : '') + '" data-a="schedsort">' + (_SCHED_SORT_LOW ? '📉 Điểm thấp trước' : '📅 Ngày 1→120') + '</button>') : '')
-      + '</div>';
-  }
-
-  if(shown.length){
-    h += shown.map(it => {
-      const v = it.v, c = it.cls || {};
+  h += '<div class="card"><b>🎬 Kho Video YouTube đã phân loại (' + filteredYt.length + '/' + ytVids.length + ')</b>'
+    + '<div class="cfil">' + filBtns.map(([k, lb]) => '<button class="chip' + (_LIB_STAGE_FIL === k ? ' sel' : '') + '" data-a="libfil" data-v="' + k + '">' + lb + '</button>').join('') + '</div>';
+  if(filteredYt.length){
+    h += filteredYt.slice().reverse().map(v => {
       const ln = (S.lines[v.id] || []).length;
-      const cIdx = _CACHE_IDX[v.id];
-      const scColor = it.score >= 80 ? 'var(--ok)' : (it.score >= 65 ? 'var(--pr)' : '#d97706');
-      const scBadge = _LIB_BUCKET !== 'song'
-        ? ('<span class="cur-tag" style="background:rgba(0,0,0,.06);color:' + scColor + '">' + it.score + '/100 điểm</span>')
-        : '<span class="cur-tag" style="background:rgba(239,68,68,.15);color:var(--bad)">🎵 Nhạc</span>';
-      const dayTag = it.bestDay
-        ? ('<span class="cur-tag ' + (_LIB_BUCKET === 'sched' ? 'ok' : '') + '">' + (it.isTr ? ('🧪 UT#' + (it.trNo || '') + ' · N' + it.bestDay) : ('📘 ' + (_LIB_BUCKET === 'sched' ? 'Ngày ' : 'Gần nhất N') + it.bestDay + ' (GĐ' + it.bestStage + ')')) + '</span>')
-        : '';
-      const wpmTag = _LIB_BUCKET !== 'song' ? ('<span class="cur-tag">~' + (it.segWpm || c.wpm || 130) + ' WPM</span>') : '';
-      const subTxt = ln >= 2 ? ('✅ ' + ln + ' câu sạch') : (cIdx ? ('✅ Sẵn sàng (' + cIdx.n + ' đoạn)') : '⏳ Đang chờ tải sub');
-
-      let actions = '<button class="btn pri" data-a="offopen" data-v="' + v.id + '">▶ Học</button>';
-      if(_LIB_BUCKET === 'sched'){
-        if(_BR_INFO && _BR_INFO.ok){
-          actions += '<button class="btn" data-a="huntday" data-d="' + it.bestDay + '" data-tr="' + (it.isTr ? '1' : '0') + '" style="flex:0 0 auto;padding:0 10px;border-color:var(--pr);color:var(--pr);font-weight:700">🌐 Tìm YT thay</button>';
-        }
-        actions += '<button class="btn" data-a="curpick" data-d="' + it.bestDay + '" data-tr="' + (it.isTr ? '1' : '0') + '" style="flex:0 0 auto;padding:0 10px">🔄 Đổi bài</button>';
-      } else if(_LIB_BUCKET === 'good' || _LIB_BUCKET === 'excess'){
-        if(it.bestDay) actions += '<button class="btn" data-a="bindbest" data-v="' + v.id + '" data-d="' + it.bestDay + '" style="flex:0 0 auto;padding:0 10px">🎯 Gắn N' + it.bestDay + '</button>';
-        actions += '<button class="btn" data-a="ytdel" data-v="' + v.id + '" style="flex:0 0 42px;color:var(--bad)">🗑</button>';
-      } else {
-        actions += '<button class="btn" data-a="smartfit1" data-v="' + v.id + '" style="flex:0 0 auto;padding:0 10px">🎯 Giữ lại</button>'
-          + '<button class="btn" data-a="ytdel" data-v="' + v.id + '" style="flex:0 0 42px;color:var(--bad)">🗑</button>';
-      }
-
-      const borderCol = _LIB_BUCKET==='sched' ? (it.score >= 72 ? 'var(--ok)' : '#d97706') : (_LIB_BUCKET==='good'?'var(--pr)':_LIB_BUCKET==='excess'?'#d97706':'var(--bad)');
-      return '<div class="card" style="margin:8px 0 0;background:var(--bg);border-left:3px solid ' + borderCol + '">'
-        + '<div style="margin-bottom:3px">' + dayTag + scBadge + wpmTag + '</div>'
+      const c = v.cls || {};
+      const srcTag = v.subSrc === 'groq-whisper' ? ' · ⚡ Groq AI' : (v.subSrc === 'whisper-offline' ? ' · 🧠 Whisper' : '');
+      const stgBadge = c.isSong
+        ? '<span class="cur-tag tr">🎵 Nhạc/Ít thoại</span>'
+        : '<span class="cur-tag">GĐ' + (c.stage != null ? c.stage : 2) + ' · ~' + (c.wpm || 130) + ' WPM</span>';
+      const dayBadge = vidDayMap[v.id] ? ('<span class="cur-tag ok">📘 Ngày ' + vidDayMap[v.id] + '</span>') : '';
+      return '<div class="card" style="margin:8px 0 0;background:var(--bg)">'
+        + '<div style="margin-bottom:3px">' + stgBadge + dayBadge + '</div>'
         + '<b>' + esc(v.title) + '</b>'
-        + '<div style="font-size:12px;margin-top:3px;color:' + (_LIB_BUCKET==='sched'?(it.score>=72?'var(--ok)':'#b45309'):_LIB_BUCKET==='excess'?'#b45309':_LIB_BUCKET==='song'?'var(--bad)':'var(--tx)') + '">' + esc(it.verdict) + '</div>'
-        + (it.axesLine ? ('<div style="font-size:11px;margin-top:3px;padding:3px 6px;border-radius:6px;background:var(--sf);color:var(--mu)">' + esc(it.axesLine) + '</div>') : '')
-        + '<div class="mu" style="font-size:11.5px;margin-top:2px">' + (it.why ? esc(it.why) + ' · ' : '') + subTxt + '</div>'
-        + '<div class="row" style="margin-top:6px">' + actions + '</div></div>';
+        + '<div class="mu" style="font-size:12px">' + (v.ch ? '📺 ' + esc(v.ch) + ' · ' : '') + (ln >= 2 ? ('✅ ' + ln + ' câu sạch' + srcTag) : '⏳ Chưa có phụ đề') + '</div>'
+        + (c.reasonVi ? '<div class="mu" style="font-size:11.5px;margin-top:2px">🧠 ' + esc(c.reasonVi) + '</div>' : '')
+        + '<div class="row"><button class="btn pri" data-a="offopen" data-v="' + v.id + '">▶ Học</button><button class="btn" data-a="smartfit1" data-v="' + v.id + '" style="flex:0 0 auto;padding:0 10px">🎯 Ghép bài</button><button class="btn" data-a="sub1" data-v="' + v.id + '" style="flex:0 0 42px" title="Tải sub AI">⚡</button><button class="btn" data-a="pastesub" data-v="' + v.id + '" style="flex:0 0 40px" title="Dán phụ đề">📋</button><button class="btn" data-a="ytdel" data-v="' + v.id + '" style="flex:0 0 38px">✕</button></div></div>';
     }).join('');
-    if(filtered.length > _LIB_SHOW_N){
-      h += '<button class="btn more" data-a="libmore">➕ Xem thêm (' + _LIB_SHOW_N + '/' + filtered.length + ')</button>';
-    }
   } else {
-    const emptyMsg = _LIB_BUCKET === 'sched'
-      ? 'Chưa có bài nào trong lịch — bấm <b>📥 Thêm Video / Album</b> để tự động nạp &amp; xếp hạng!'
-      : (_LIB_BUCKET === 'song' ? '🎉 Tuyệt vời! Không còn video nhạc thừa nào trong kho.' : (_LIB_BUCKET === 'excess' ? '🎉 Kho đã siêu gọn — không còn video dư thừa hay lệch tiêu chí!' : 'Chưa có video dự phòng ở mục này.'));
-    h += '<div class="mu" style="font-size:12.5px;margin-top:8px">' + emptyMsg + '</div>';
+    h += '<div class="mu" style="font-size:12.5px;margin-top:6px">' + (ytVids.length ? 'Không có video nào thuộc nhóm lọc này.' : 'Chưa có video YouTube nào. Bấm <b>＋ Dán Link</b> ở thanh trên cùng hoặc <b>📥 Nạp Album/DS</b> để thêm video — app sẽ tự phân loại GĐ0–GĐ5 và ghép vào bài học hợp lý nhất!') + '</div>';
   }
   h += '</div>';
 
@@ -5468,7 +4033,7 @@ libRender = function(){
 /* --- Immutable Curriculum State, IndexedDB Persistence, Chunked Cloud Sync & Universal JSON Importer --- */
 async function saveCurPack(obj, isBuiltin){
   _CUR = obj;
-  try{ localStorage.removeItem(CUR_KEY); }catch(e){}
+  try{ localStorage.setItem(CUR_KEY, JSON.stringify(obj)); }catch(e){}
   const idbOk = await idbPutKV('curriculum', obj).catch(() => false);
   S.curMeta = {
     id: obj.curriculum_id,
@@ -5535,7 +4100,7 @@ async function cloudPullCurriculum(force){
     const obj = JSON.parse(raw);
     if(!obj || !obj.curriculum_id || !Array.isArray(obj.days) || !obj.days.length) return false;
     _CUR = obj;
-    try{ localStorage.removeItem(CUR_KEY); }catch(e){}
+    try{ localStorage.setItem(CUR_KEY, raw); }catch(e){}
     await idbPutKV('curriculum', obj).catch(() => {});
     S.curMeta = {id: obj.curriculum_id, version: obj.version || '2.0.0', title: obj.title, totalDays: obj.days.length, importedAt: m.ts || Date.now(), builtin: false};
     curStateOf(obj);
@@ -5573,7 +4138,7 @@ async function cloudPushExtraLines(){
     }
     const mref = cloud.fs.doc(cloud.db, 'users', sid, 'appData', 'lines_meta');
     await cloud.fs.setDoc(mref, {chunks: chunks.length, ts: Date.now(), by: CID});
-    return chunks.length;
+    return _overflowLineIds.length;
   }catch(e){
     console.error('cloudPushExtraLines err', e);
     return 0;
@@ -5597,7 +4162,7 @@ async function cloudPullExtraLines(){
       for(const id in mp){
         const a = mp[id];
         if(Array.isArray(a) && a.length > (S.lines[id] || []).length){
-          S.lines[id] = a;
+          S.lines[id] = a.map(l => Object.assign({}, l, {ipa: ipaS(l.en)}));
           added++;
         }
       }
@@ -5617,16 +4182,16 @@ async function cloudSyncAfterImport(opts){
   opts = opts || {};
   if(!cloudWanted()) return {synced: false, reason: 'file_protocol'};
   try{
-    for(let i = 0; i < 15 && (!cloud.ref || !cloud.db); i++) await sleep(200);
-    if(!cloud.ref || !cloud.fs) await _withTimeout(cloudStart(), 10000).catch(()=>{});
-    for(let i = 0; i < 15 && (!cloud.ref || !cloud.db); i++) await sleep(200);
+    if(!cloud.ref || !cloud.fs) await cloudStart();
+    for(let i = 0; i < 20 && (!cloud.ref || !cloud.db); i++) await sleep(200);
     if(!cloud.ref || !cloud.db) return {synced: false, reason: 'offline'};
     cloudLoaded = true;
     cloud.allow = true;
     S._ts = Date.now();
     const mainOk = await cloudSaveNow();
     let curOk = true;
-    if(opts.pushCurriculum) curOk = await _withTimeout(cloudPushCurriculum(opts.pushCurriculum), 15000).catch(()=>false);
+    if(opts.pushCurriculum) curOk = await cloudPushCurriculum(opts.pushCurriculum);
+    if(_omit) await cloudPushExtraLines();
     cloud.allow = false;
     return {synced: !!(mainOk && curOk), reason: (mainOk && curOk) ? 'ok' : 'partial'};
   }catch(e){
@@ -5865,52 +4430,6 @@ function parseSecIn(val){
   return isFinite(n) && n >= 0 ? Math.round(n * 10) / 10 : null;
 }
 
-let _CPICK_YT_CACHE = {};
-async function curPickSearchYT(day, forTransfer, customQ){
-  const resEl = $('#cpickytres');
-  const qInp = $('#cpickytq');
-  const q = String(customQ != null ? customQ : (qInp && qInp.value) || '').trim();
-  if(!q){ toast('Hãy nhập từ khóa tìm kiếm YouTube'); return; }
-  if(resEl) resEl.innerHTML = '<div class="mu" style="padding:8px 0">⏳ Đang tìm trực tiếp trên YouTube: <b>' + esc(q) + '</b>…</div>';
-  const br = await checkBridge(false);
-  if(!br || !br.ok){
-    if(resEl) resEl.innerHTML = '<div class="mu" style="padding:6px 0">🔴 Hãy mở <b>mo_app.bat</b> để tìm trực tiếp trên YouTube!</div>';
-    return;
-  }
-  if(!br.yt_search){
-    if(resEl) resEl.innerHTML = '<div class="cur-ph" style="margin-top:6px">⚠️ <b>Cửa sổ đen mo_app.bat đang chạy bản cũ</b> (chưa có chức năng tìm YouTube).<br>Hãy bấm dấu <b>X</b> tắt cửa sổ đen cũ rồi nhấp đúp mở lại <code>mo_app.bat</code>!</div>';
-    return;
-  }
-  try{
-    const r = await bridgeJson('/api/yt_search?limit=16&min_dur=60&max_dur=1500&q=' + encodeURIComponent(q), {timeout: 30000});
-    if(r.status === 404){
-      if(resEl) resEl.innerHTML = '<div class="cur-ph" style="margin-top:6px">⚠️ <b>Cửa sổ đen mo_app.bat đang chạy bản cũ!</b> Hãy tắt cửa sổ đen cũ rồi nhấp đúp mở lại <code>mo_app.bat</code>.</div>';
-      return;
-    }
-    if(!r.ok || !r.j || !r.j.ok || !Array.isArray(r.j.vids) || !r.j.vids.length){
-      if(resEl) resEl.innerHTML = '<div class="mu" style="padding:6px 0">Không tìm thấy video phù hợp — hãy thử sửa lại từ khóa tiếng Anh.</div>';
-      return;
-    }
-    const dObj = getCurDayObj(day);
-    const sortedVids = dObj
-      ? r.j.vids.slice().sort((a, b) => preScoreYtCandidate(b, dObj) - preScoreYtCandidate(a, dObj))
-      : r.j.vids;
-    _CPICK_YT_CACHE = {};
-    sortedVids.forEach(v => { _CPICK_YT_CACHE[v.id] = v; });
-    if(resEl){
-      resEl.innerHTML = '<div style="max-height:260px;overflow-y:auto;margin-top:6px">'
-        + sortedVids.map(v => '<div class="lrow" style="align-items:flex-start;gap:8px;padding:7px 0">'
-          + '<div style="flex:1;min-width:0"><div style="font-weight:600;font-size:13px">' + esc(v.title) + '</div>'
-          + '<div class="mu" style="font-size:11.5px">' + (v.ch ? '📺 ' + esc(v.ch) : '') + (v.dur ? (' · ⏱ ' + fmt(v.dur)) : '') + ' · <a href="https://www.youtube.com/watch?v=' + v.id + '" target="_blank" rel="noopener" style="color:var(--pr)">Xem thử YT ↗</a></div></div>'
-          + '<button class="btn pri" data-a="cpickytbind" data-d="' + day + '" data-tr="' + (forTransfer ? 1 : 0) + '" data-v="' + v.id + '" style="flex:none;min-height:34px;font-size:12.5px;padding:0 10px">🔗 Gắn</button>'
-          + '</div>').join('')
-        + '</div>';
-    }
-  }catch(e){
-    if(resEl) resEl.innerHTML = '<div class="mu" style="padding:6px 0">❌ Không kết nối được tìm kiếm YouTube — hãy thử lại.</div>';
-  }
-}
-
 function curPickVidModal(day, forTransfer){
   const d = getCurDayObj(day);
   if(!d) return;
@@ -5918,16 +4437,9 @@ function curPickVidModal(day, forTransfer){
   const sc = forTransfer ? d.transfer_script : d.lesson_script;
   const ytVids = (S.videos || []).filter(v => isYtId(v.id));
   const custom = offMediaList();
-  const defKw = buildDaySearchKeyword(d);
-  gmOpen((forTransfer ? '🧪 Chọn Video Chuyển Giao · Ngày ' : '🎬 Đổi Video YouTube · Ngày ') + day);
+  gmOpen((forTransfer ? '🧪 Chọn Video Chuyển Giao · Ngày ' : '🎬 Gắn Video YouTube / Chỉnh Đoạn · Ngày ') + day);
   GS = null;
-  let h = '<div class="card" style="padding:10px;border:1.5px solid var(--pr)"><b>🌐 Tìm trực tiếp trên YouTube cho Ngày ' + day + ' (GĐ' + d.stage + ')</b>'
-    + '<div class="mu" style="font-size:11.5px;margin:2px 0 6px">Mục tiêu: ~' + Math.round(((d.input_spec.wpm_min||110)+(d.input_spec.wpm_max||150))/2) + ' WPM · ' + esc((d.input_spec.accents||[]).join(', ')) + '</div>'
-    + '<div class="tb"><input id="cpickytq" value="' + esc(defKw) + '" placeholder="Nhập từ khóa tìm kiếm trên YouTube…"><button class="btn pri" data-a="cpickyts" data-d="' + day + '" data-tr="' + (forTransfer ? 1 : 0) + '" style="flex:0 0 auto;padding:0 12px">🔍 Tìm YT</button></div>'
-    + '<div class="row" style="margin-top:6px"><button class="btn" data-a="huntday" data-d="' + day + '" data-tr="' + (forTransfer ? '1' : '0') + '" style="min-height:34px;font-size:12.5px;color:var(--ok);border-color:var(--ok);font-weight:700">🤖 Tự tìm YT điểm cao hơn</button><a class="btn" href="https://www.youtube.com/results?search_query=' + encodeURIComponent(defKw) + '" target="_blank" rel="noopener" style="min-height:34px;font-size:12.5px;text-decoration:none;flex:0 0 auto;padding:0 10px">Mở YouTube ↗</a></div>'
-    + '<div id="cpickytres"></div></div>';
-
-  h += '<div class="card" style="padding:10px"><b>🔗 Hoặc dán link Video YouTube bạn tự chọn</b>'
+  let h = '<div class="card" style="padding:10px;border:1.5px solid var(--pr)"><b>🔗 Dán link Video YouTube cho Ngày ' + day + ' (tự tải phụ đề AI)</b>'
     + '<div class="tb" style="margin-top:6px"><input id="cpickurl" placeholder="Dán link youtube.com/watch?v=... hoặc youtu.be/..." inputmode="url"><button class="btn pri" data-a="cpickattach" data-d="' + day + '" data-tr="' + (forTransfer ? 1 : 0) + '" style="flex:0 0 auto;padding:0 12px">Gắn &amp; Tải sub</button></div></div>';
 
   if(curBound){
@@ -6225,11 +4737,6 @@ function abGrade(){
     const pack = getCurPack();
     if(day >= st.maxUnlocked && day < pack.days.length){ st.maxUnlocked = day + 1; st.activeDay = day + 1; }
     save();
-    // Auto-slide the Rolling-Window MP3 cache (evict oldest day + load next day onto Cloud for Phone!)
-    setTimeout(() => {
-      if(_BR_INFO && _BR_INFO.ok && _BR_INFO.roll_audio) rollSyncPC({quiet: false});
-      else if(cloud.db && cloud.fs) rollPullPhone({quiet: true});
-    }, 600);
     if(box) box.innerHTML = '<div style="padding:10px;border-radius:12px;background:rgba(46,158,91,.16);color:var(--ok);font-weight:600">🎉 ĐẠT CHUẨN NGÀY ' + day + '! ' + (day < pack.days.length ? ('Đã mở khóa Ngày ' + (day + 1) + '.') : 'Bạn đã hoàn thành toàn bộ giáo trình!') + '</div>';
     toast('🎉 Hoàn thành Ngày ' + day + '!', 3000);
     setTimeout(()=>{ hist(); }, 300);
@@ -6298,7 +4805,7 @@ function curDashboardHtml(){
     if(r && r.vid && isYtId(r.vid)){
       ytDays++;
       stgCov[x.stage] = (stgCov[x.stage] || 0) + 1;
-      if(vidHasSubs(r.vid)) ytSubsOk++;
+      if((S.lines[r.vid] || []).length >= 2) ytSubsOk++;
     }
   });
   const pctAll = Math.round(pDone / pack.days.length * 100);
@@ -6308,11 +4815,12 @@ function curDashboardHtml(){
     + '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><div><span class="cur-tag">🔒 BẤT BIẾN</span><span class="cur-tag ok">' + pDone + '/' + pack.days.length + ' ngày</span><span class="cur-tag bm">🎬 ' + ytDays + '/120 Video</span><div style="font-weight:700;font-size:16px;margin-top:4px">' + esc(pack.title) + '</div><div class="mu" style="font-size:12px">v' + esc(pack.version||'3.1') + ' · Tự phân loại Video theo WPM/Ngữ âm &amp; AI Phụ Đề 3 Tầng</div></div>'
     + '<button class="chip" data-a="curimp" style="flex:none">📂 Đổi file</button></div>'
     + '<div class="bar" style="margin-top:8px"><i style="width:' + pctAll + '%"></i></div>'
-    + '<div class="vcd" style="margin:8px 0"><b>🤖 Tự Động Phủ Video 120 Ngày (' + ytDays + '/120 ngày · ✅ ' + ytSubsOk + ' phụ đề sạch)</b>'
+    + '<div class="vcd" style="margin:8px 0"><b>🎬 Phủ Video Thông Minh Cho 120 Ngày (' + ytDays + '/120 ngày · ✅ ' + ytSubsOk + ' có phụ đề sạch)</b>'
     + '<div class="opt" style="margin:5px 0 4px">' + stgTot.map((tot, sg) => '<button class="chip' + (stgCov[sg] >= tot ? ' sel' : '') + '" data-a="missguide" data-v="' + sg + '" style="min-height:26px;padding:2px 8px;font-size:11.5px">GĐ' + sg + ': ' + stgCov[sg] + '/' + tot + '</button>').join('') + '</div>'
-    + '<div class="row" style="margin-top:6px"><button class="btn pri" data-a="bulk120" style="min-height:36px;font-size:13px">📥 Thêm Album / Video</button>'
-    + (ytDays < pack.days.length ? '<button class="btn" data-a="missguide" style="min-height:36px;font-size:13px">🔍 Bù ' + (pack.days.length - ytDays) + ' ngày thiếu</button>' : '<button class="btn" data-a="smartmatch" style="min-height:36px;font-size:13px">🧠 Xem ghép</button>')
-    + '</div></div>'
+    + '<div class="row" style="margin-top:6px"><button class="btn pri" data-a="smartmatch" style="min-height:36px;font-size:13px">🧠 Tự phân loại &amp; Ghép</button><button class="btn" data-a="bulk120" style="min-height:36px;font-size:13px">📥 Nạp Album/DS</button></div>'
+    + (ytDays < pack.days.length ? '<button class="btn" data-a="missguide" style="width:100%;margin-top:6px;min-height:34px;font-size:12.5px">🔍 Bù ' + (pack.days.length - ytDays) + ' ngày thiếu Video &amp; Gợi ý từ khóa tìm YouTube</button>' : '')
+    + (ytMiss > 0 ? '<button class="btn" data-a="fetchmiss" style="width:100%;margin-top:6px;min-height:34px;font-size:12.5px">⚡ Tự động tải phụ đề AI cho ' + ytMiss + ' ngày đang thiếu phụ đề</button>' : '')
+    + '</div>'
     + '<div class="cur-4ax">'
     + '<div class="cur-ax">📘 Bài đã luyện (Trục 1–3)<b>' + (a1N ? Math.round(a1Sum/a1N) + '%' : '—') + '</b><span class="mu">' + pDone + ' ngày đạt chuẩn</span></div>'
     + '<div class="cur-ax tr">🧪 Chuyển giao mới (Trục 4)<b>' + (trDone ? Math.round(trSum/trDone) + '%' : '—') + '</b><span class="mu">' + trDone + '/' + trTot + ' mốc Unseen</span></div>'
@@ -6389,7 +4897,7 @@ function curDashboardHtml(){
         const locked = x.day > st.maxUnlocked;
         const ic = xr.status === 'passed' ? '✅' : x.day === curDay ? '📍' : locked ? '🔒' : '▶️';
         const hasYtDay = !!(xr.vid && isYtId(xr.vid));
-        const hasYtSub = hasYtDay && vidHasSubs(xr.vid);
+        const hasYtSub = hasYtDay && (S.lines[xr.vid] || []).length >= 2;
         const vTag = hasYtDay ? ('<span class="cur-tag ' + (hasYtSub ? 'ok' : 'tr') + '" style="margin:0">' + (hasYtSub ? '🎬✓' : '🎬⏳') + '</span>') : '';
         h += '<div class="cur-day-row' + (x.day === curDay ? ' cur' : '') + (locked ? ' lk' : '') + '" data-a="curgo" data-d="' + x.day + '"><span>' + ic + '</span><b>N' + String(x.day).padStart(3,'0') + '</b><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(x.title) + '</span>'
           + vTag
@@ -6498,106 +5006,16 @@ document.addEventListener('click', e => {
     setTimeout(()=>{ const anc = $('#todayAnchor'); if(anc) anc.scrollIntoView({behavior:'smooth', block:'start'}); }, 120);
   }
   else if(a === 'brcheck'){ checkBridge(false).then(r => { if(r && r.ok) toast('✅ Đã kết nối Trạm Phụ Đề AI 3 Tầng!', 2600); }); }
-  else if(a === 'bgstop'){ _BG_STOP = true; _BG_USER_STOPPED = true; toast('⏸ Đã tạm dừng tự tải phụ đề (bạn có thể bấm Tiếp tục bất cứ lúc nào)'); }
-  else if(a === 'huntstop'){ _HUNT_STOP = true; toast('⏹ Đang dừng săn YouTube (giữ toàn bộ bài đã nâng cấp)…'); }
-  else if(a === 'huntall'){ huntAndUpgradeLessons({maxGoal: 93}); }
-  else if(a === 'huntstg'){ huntAndUpgradeLessons({stage: +b.dataset.v, maxGoal: 93}); }
-  else if(a === 'huntday'){ if($('#gm') && $('#gm').classList.contains('on')) gmClose(); huntAndUpgradeLessons({day: +b.dataset.d, isTr: b.dataset.tr === '1', maxGoal: 95}); }
-  else if(a === 'cpickyts'){ curPickSearchYT(+b.dataset.d, b.dataset.tr === '1'); }
-  else if(a === 'cpickytbind'){
-    const day = +b.dataset.d, tr = b.dataset.tr === '1', vid = b.dataset.v;
-    const meta = _CPICK_YT_CACHE[vid] || {id: vid, title: 'Video ' + vid, ch: '', dur: 0};
-    if(isYtId(vid)){
-      let v = (S.videos || []).find(x => x.id === vid);
-      if(!v){
-        v = {id: vid, title: meta.title || ('Video ' + vid), ch: meta.ch || '', dur: meta.dur || 0, date: Date.now()};
-        S.videos.push(v);
-        S.delv = (S.delv || []).filter(x => x !== vid);
-      }
-      const dObj = getCurDayObj(day), sg = curAutoPickSeg(vid, dObj);
-      curBind(day, tr, vid, sg.st, sg.en);
-      invalidateRankCache();
-      lib();
-    }
-  }
-  else if(a === 'bgresume'){
-    _BG_USER_STOPPED = false;
-    const miss = getMissingSpokenQueue();
-    if(!miss.length) toast('✅ Tất cả video hội thoại đã có phụ đề sạch!', 3000);
-    else bgStartQueue(miss);
-  }
-  else if(a === 'libbkt'){ _LIB_BUCKET = b.dataset.v || 'sched'; _LIB_STAGE_FIL = 'all'; _LIB_SHOW_N = 40; lib(); }
-  else if(a === 'schedsort'){ _SCHED_SORT_LOW = !_SCHED_SORT_LOW; _LIB_SHOW_N = 40; lib(); }
-  else if(a === 'rollwin'){
-    S.rollWin = Math.max(5, Math.min(40, +b.dataset.v || 20));
-    save(); lib();
-    toast('🎧 Đã đặt cửa sổ cuốn chiếu: ' + S.rollWin + ' ngày!', 2600);
-    if(_BR_INFO && _BR_INFO.ok && _BR_INFO.roll_audio) rollSyncPC({quiet: false});
-  }
-  else if(a === 'rollpref'){
-    S.preferRollMp3 = !S.preferRollMp3;
-    save(); lib(); player();
-    toast(S.preferRollMp3 ? '🎧 Đã bật ưu tiên phát MP3 Cuốn chiếu Offline (0 tốn mạng, tắt màn hình vẫn nghe!)' : '🎬 Đã chuyển về ưu tiên phát Video YouTube', 3000);
-  }
-  else if(a === 'rolluseyt'){
-    _FORCE_YT_ONCE = true; player();
-    toast('🎬 Đã chuyển sang phát Video YouTube');
-  }
-  else if(a === 'rollstop'){ _ROLL_STOP = true; toast('⏹ Đang dừng đồng bộ MP3 cuốn chiếu…'); }
-  else if(a === 'rollsync'){
-    if(_BR_INFO && _BR_INFO.ok) rollSyncPC({quiet: false});
-    else rollPullPhone({quiet: false});
-  }
-  else if(a === 'pruneall'){
-    const rk = rankAllVideosForCurriculum(true);
-    const ids = [].concat(rk.excess.map(x => x.v.id), rk.songs.map(x => x.v.id));
-    if(!ids.length){ toast('🎉 Kho đã siêu gọn rồi!'); return; }
-    if(confirm('🧹 DỌN GỌN KHO VIDEO?\n\n✅ GIỮ NGUYÊN:\n• ' + rk.sched.length + ' video đang trong lịch 120 ngày & Chuyển giao\n• ' + rk.good.length + ' video dự phòng điểm cao (≥ 65/100)\n\n🗑️ XÓA BỎ:\n• ' + rk.songs.length + ' video nhạc / không phải hội thoại\n• ' + rk.excess.length + ' video dư thừa / không khớp tiêu chí bài học\n\n☁️ Sau khi dọn, app tự đồng bộ kho gọn sang điện thoại (file subtitles_cache.json gốc trên máy tính vẫn được giữ an toàn).')){
-      pruneVideosByIds(ids, 'video thừa & nhạc');
-    }
-  }
-  else if(a === 'pruneex'){
-    const rk = rankAllVideosForCurriculum(true);
-    const ids = rk.excess.map(x => x.v.id);
-    if(ids.length && confirm('Xóa toàn bộ ' + ids.length + ' video dư thừa / không khớp tiêu chí bài học?\n(Toàn bộ ' + rk.sched.length + ' bài trong lịch 120 ngày vẫn được giữ nguyên 100%)')){
-      pruneVideosByIds(ids, 'video dư thừa / lệch tiêu chí');
-    }
-  }
-  else if(a === 'prunesong'){
-    const rk = rankAllVideosForCurriculum(true);
-    const ids = rk.songs.map(x => x.v.id);
-    if(ids.length && confirm('Xóa toàn bộ ' + ids.length + ' video nhạc khỏi Kho để giải phóng bộ nhớ?')){
-      pruneVideosByIds(ids, 'video nhạc');
-    }
-  }
-  else if(a === 'bindbest'){
-    const vid = b.dataset.v, day = +b.dataset.d, dObj = getCurDayObj(day);
-    if(vid && dObj){
-      const sg = curAutoPickSeg(vid, dObj);
-      const cls = classifyVideoSmart(vid, false);
-      const sc = cls ? scoreVideoForDay(cls, dObj) : {score: 75, why: ''};
-      const rec = curDayRec(day);
-      rec.vid = vid; rec.st = sg.st; rec.en = sg.en;
-      rec.matchPct = sc.score; rec.matchWhy = sc.why;
-      rec.autoSeg = !(S.lines[vid] && S.lines[vid].length >= 2);
-      invalidateRankCache();
-      save(); lib();
-      if($('#s-hist') && $('#s-hist').classList.contains('on')) hist();
-      toast('🎯 Đã gắn vào Ngày ' + day + ' (Khớp ' + sc.score + '/100 điểm)!', 3200);
-      if(rec.autoSeg) fetchSubsAuto(vid, {quiet: false});
-    }
-  }
+  else if(a === 'bgstop'){ _BG_STOP = true; toast('⏹ Đang dừng hàng đợi tải phụ đề…'); }
   else if(a === 'sub1'){
     const vid = b.dataset.v || S.cur;
     if(isYtId(vid)) fetchSubsAuto(vid, {force: true});
   }
   else if(a === 'fetchmiss'){
-    const miss = (S.videos || []).filter(v => isYtId(v.id) && !vidHasSubs(v.id) && !(v.cls && v.cls.isSong)).map(v => v.id);
-    if(!miss.length) toast('✅ Tất cả video hội thoại đều đã có phụ đề sẵn trong Cache (không cần tải lại)!', 3200);
+    const miss = (S.videos || []).filter(v => isYtId(v.id) && !(S.lines[v.id] && S.lines[v.id].length >= 2)).map(v => v.id);
+    if(!miss.length) toast('✅ Tất cả video YouTube đã có phụ đề sạch!');
     else bgStartQueue(miss);
   }
-  else if(a === 'synccache'){ syncCacheIndexFromBridge(false); }
-  else if(a === 'libmore'){ _LIB_SHOW_N += 40; lib(); }
   else if(a === 'ytdel'){
     const vid = b.dataset.v;
     if(!vid || !confirm('Xóa video YouTube này khỏi Kho?')) return;
@@ -6609,10 +5027,6 @@ document.addEventListener('click', e => {
       const st = curStateOf();
       S.cur = (S.videos[0] && S.videos[0].id) || ('day_' + String((st && st.activeDay) || 1).padStart(3, '0'));
       player(); lines();
-    }
-    invalidateRankCache();
-    if(_BR_INFO && _BR_INFO.ok){
-      bridgeJson('/api/prune_ids', {method: 'POST', body: {ids: [vid], mode: 'add'}, timeout: 5000}).catch(()=>{});
     }
     save(); lib();
     if($('#hbox') && $('#hbox').style.display === 'block') hlist();
@@ -6645,7 +5059,7 @@ document.addEventListener('click', e => {
   }
   else if(a === 'smapply'){ if(_SMART_PREVIEW) applySmartMatchPlan(_SMART_PREVIEW); }
   else if(a === 'smartfit1'){ smartPlaceSingleVideo(b.dataset.v); }
-  else if(a === 'libfil'){ _LIB_STAGE_FIL = b.dataset.v || 'all'; _LIB_SHOW_N = 40; lib(); }
+  else if(a === 'libfil'){ _LIB_STAGE_FIL = b.dataset.v || 'all'; lib(); }
   else if(a === 'reclassify'){
     const n = classifyAllVideos(true);
     save(); lib();

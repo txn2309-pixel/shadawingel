@@ -419,7 +419,7 @@ body.fs-lg #lines .en,body.fs-lg #lines .ln{font-size:19.5px!important;line-heig
   <div class="tl"><button id="pinb" data-a="pin" aria-label="Ghim đoạn">🚩 Ghim</button><div class="tlw"><input type="range" id="prog" min="0" max="1000" step="1" value="0"><div id="pins"></div></div><button id="pinall" data-a="pinall" style="display:none">✕ Xóa hết</button><button data-a="eye" aria-label="Nghe nhắm mắt">🎧</button></div>
 </div>
 <div id="lwrap"><div style="display:flex;align-items:center;gap:6px"><div id="chips" style="flex:1;min-width:0"></div><button class="chip" data-a="lsearchtog" style="flex:none;margin:0;padding:4px 8px;font-size:11.5px" title="Tìm câu trong bài">🔎</button></div><div id="lsearchrow" class="sbar" style="display:none"><input id="lsearch" type="search" placeholder="🔍 Tìm từ / câu trong bài đang học…" style="flex:1;min-height:34px;font-size:13px"><span id="lsearchcnt" class="mu" style="font-size:11.5px;flex:none"></span><button class="chip" data-a="lsearchclr" style="margin:0;flex:none">✕</button></div><div id="lines"></div><button id="fab" class="on" data-a="fab">🔄 Tự cuộn</button></div>
-<div id="kbox" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px"><b>⚙️ Cài đặt &amp; Đồng bộ</b><div id="cloud"><i></i><span>Local</span></div></div><input type="file" id="offdir" webkitdirectory directory multiple style="display:none"><input id="ktxt" type="hidden"><details class="kgrp" open><summary><span>🎨 Giao diện, Cỡ chữ &amp; Đồng bộ nhanh</span></summary><div id="brstat" class="mu" style="font-size:12px;margin:2px 0 4px">⏳ Đang kết nối tự động…</div><div id="offpackst" class="mu" style="font-size:11.5px;margin:2px 0 6px"></div><div class="mu" style="font-size:12px;font-weight:600">Màu nền:</div><div class="opt" style="margin:3px 0 6px"><button class="chip" data-a="thm" data-v="auto">🌓 Tự động</button><button class="chip" data-a="thm" data-v="light">☀️ Sáng</button><button class="chip" data-a="thm" data-v="dark">🌙 Tối</button></div><div class="mu" style="font-size:12px;font-weight:600">Cỡ chữ phụ đề:</div><div class="opt" style="margin:3px 0 6px"><button class="chip" data-a="fsize" data-v="sm">A- Nhỏ</button><button class="chip sel" data-a="fsize" data-v="md">A Chuẩn</button><button class="chip" data-a="fsize" data-v="lg">A+ Lớn</button></div><div class="row"><button class="btn" data-a="cloudpull" style="min-height:36px;font-size:12.5px">📥 Kéo Cloud</button><button class="btn" data-a="cloudpush" style="min-height:36px;font-size:12.5px">⬆️ Đẩy Cloud</button></div></details><details class="kgrp"><summary><span>🔑 API Keys &amp; Firebase (AI &amp; Cloud)</span></summary><div class="mu" style="margin-top:4px">Groq API Key (miễn phí — console.groq.com/keys, để trống vẫn dùng được Whisper PC)</div><input id="qtxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Gemini API Key (Gia sư AI — aistudio.google.com/apikey)</div><input id="gtxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Mã đồng bộ cá nhân (Sync ID)</div><input id="stxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Firebase apiKey</div><input id="fkey" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Firebase appId</div><input id="fapp" autocapitalize="off" autocorrect="off" spellcheck="false"><div id="kmsg" class="mu" style="margin-top:6px"></div></details><details class="kgrp"><summary><span>📘 Giáo án 120 Ngày (.json)</span></summary><div id="cur-kstat" class="mu" style="font-size:12px;margin:2px 0 6px">Đang dùng giáo án chuẩn 120 ngày tích hợp sẵn</div><div class="row"><button class="btn pri" data-a="curimp" style="min-height:36px;font-size:12.5px">📂 Nhập file .json</button><button class="btn" data-a="curexp" style="min-height:36px;font-size:12.5px">💾 Xuất giáo án</button></div><button class="btn" id="cur-rst" data-a="curreset" style="width:100%;margin-top:6px;min-height:36px;font-size:12.5px;display:none">↩️ Khôi phục giáo án 120 ngày gốc</button><input type="file" id="curfile" accept=".json,application/json" style="display:none"></details><details class="kgrp"><summary><span>🛟 Sao lưu Backup &amp; Dọn dữ liệu</span></summary><div class="row"><button class="btn" data-a="bkexp" style="min-height:36px;font-size:12.5px">💾 Xuất Backup (.json)</button><button class="btn" data-a="bkimp" style="min-height:36px;font-size:12.5px">📂 Khôi phục từ file</button></div><input type="file" id="bkfile" accept=".json,application/json" style="display:none"><button class="btn" data-a="clh" style="width:100%;margin-top:8px;min-height:36px;font-size:12.5px;color:var(--bad)">🗑️ Xóa dữ liệu thống kê</button></details><div class="row" style="margin-top:10px"><button class="btn pri" data-a="ksave">Lưu</button><button class="btn" data-a="kclose">Đóng</button></div></div>
+<div id="kbox" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px"><b>⚙️ Cài đặt &amp; Đồng bộ</b><div id="cloud"><i></i><span>Local</span></div></div><input type="file" id="offdir" webkitdirectory directory multiple style="display:none"><input id="ktxt" type="hidden"><details class="kgrp" open><summary><span>🎨 Giao diện, Cỡ chữ &amp; Đồng bộ nhanh</span></summary><div id="brstat" class="mu" style="font-size:12px;margin:2px 0 4px">⏳ Đang kết nối tự động…</div><div id="offpackst" class="mu" style="font-size:11.5px;margin:2px 0 6px"></div><div class="mu" style="font-size:12px;font-weight:600">Màu nền:</div><div class="opt" style="margin:3px 0 6px"><button class="chip" data-a="thm" data-v="auto">🌓 Tự động</button><button class="chip" data-a="thm" data-v="light">☀️ Sáng</button><button class="chip" data-a="thm" data-v="dark">🌙 Tối</button></div><div class="mu" style="font-size:12px;font-weight:600">Cỡ chữ phụ đề:</div><div class="opt" style="margin:3px 0 6px"><button class="chip" data-a="fsize" data-v="sm">A- Nhỏ</button><button class="chip sel" data-a="fsize" data-v="md">A Chuẩn</button><button class="chip" data-a="fsize" data-v="lg">A+ Lớn</button></div><button class="btn pri" data-a="sync2way" style="width:100%;margin-bottom:6px;min-height:38px;font-size:13px">🔄 Đồng bộ 2 chiều ngay (Gộp 2 máy)</button><div class="row"><button class="btn" data-a="cloudpull" style="min-height:34px;font-size:12px">📥 Chỉ kéo Cloud</button><button class="btn" data-a="cloudpush" style="min-height:34px;font-size:12px">⬆️ Ép đẩy (đã gộp)</button></div></details><details class="kgrp"><summary><span>🔑 API Keys &amp; Firebase (AI &amp; Cloud)</span></summary><div class="mu" style="margin-top:4px">Groq API Key (miễn phí — console.groq.com/keys, để trống vẫn dùng được Whisper PC)</div><input id="qtxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Gemini API Key (Gia sư AI — aistudio.google.com/apikey)</div><input id="gtxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Mã đồng bộ cá nhân (Sync ID)</div><input id="stxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Firebase apiKey</div><input id="fkey" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Firebase appId</div><input id="fapp" autocapitalize="off" autocorrect="off" spellcheck="false"><div id="kmsg" class="mu" style="margin-top:6px"></div></details><details class="kgrp"><summary><span>📘 Giáo án 120 Ngày (.json)</span></summary><div id="cur-kstat" class="mu" style="font-size:12px;margin:2px 0 6px">Đang dùng giáo án chuẩn 120 ngày tích hợp sẵn</div><div class="row"><button class="btn pri" data-a="curimp" style="min-height:36px;font-size:12.5px">📂 Nhập file .json</button><button class="btn" data-a="curexp" style="min-height:36px;font-size:12.5px">💾 Xuất giáo án</button></div><button class="btn" id="cur-rst" data-a="curreset" style="width:100%;margin-top:6px;min-height:36px;font-size:12.5px;display:none">↩️ Khôi phục giáo án 120 ngày gốc</button><input type="file" id="curfile" accept=".json,application/json" style="display:none"></details><details class="kgrp"><summary><span>🛟 Sao lưu Backup &amp; Dọn dữ liệu</span></summary><div class="row"><button class="btn" data-a="bkexp" style="min-height:36px;font-size:12.5px">💾 Xuất Backup (.json)</button><button class="btn" data-a="bkimp" style="min-height:36px;font-size:12.5px">📂 Khôi phục từ file</button></div><input type="file" id="bkfile" accept=".json,application/json" style="display:none"><button class="btn" data-a="clh" style="width:100%;margin-top:8px;min-height:36px;font-size:12.5px;color:var(--bad)">🗑️ Xóa dữ liệu thống kê</button></details><div class="row" style="margin-top:10px"><button class="btn pri" data-a="ksave">Lưu</button><button class="btn" data-a="kclose">Đóng</button></div></div>
 </section>
 <section id="s-cards">
   <h2>🃏 Kho Thẻ Nhớ</h2>
@@ -488,7 +488,7 @@ body.fs-lg #lines .en,body.fs-lg #lines .ln{font-size:19.5px!important;line-heig
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const K='shadow_v1';let S=null;
-let cardFil='day',cardQ='',cardPg={},cardOpen={},libOpen={},PL=null,BG=null,cqT=null;const FB={},FC=new WeakMap(),SGC={},DLC={};let LOWQ=[];const APP_VERSION='2026.12.04-shd120-autopilot-v11.0';let bonusMin=10,fitOpen=false,SEG=null,apT=null,HV=null,SH=null,RS=null,_gl={t:0,n:1},_asLast='';
+let cardFil='day',cardQ='',cardPg={},cardOpen={},libOpen={},PL=null,BG=null,cqT=null;const FB={},FC=new WeakMap(),SGC={},DLC={};let LOWQ=[];const APP_VERSION='2026.12.05-shd120-twoway-v12.0';const DEV_ID=(()=>{try{let x=localStorage.getItem('shd_dev_id');if(!x){x='d_'+Math.random().toString(36).slice(2,10);localStorage.setItem('shd_dev_id',x)}return x}catch(e){return 'd_tmp'}})();let bonusMin=10,fitOpen=false,SEG=null,apT=null,HV=null,SH=null,RS=null,_gl={t:0,n:1},_asLast='';
 function init(){return{videos:[],cur:'day_001',lines:{},cards:[],hist:[],kid:false,folders:[],offMedia:[]}}
 try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
 if(!S||!S.videos)S=init();
@@ -574,7 +574,7 @@ el.innerHTML='<div class="mu" style="text-align:center">Thẻ '+(ci+1)+'/'+d.len
 '<div class="emo">'+esc(cardEmo(c))+'</div><div class="mu">Nghe và nhắc lại</div><div style="margin:8px 0 12px"><button class="big sm" data-a="spk" aria-label="Nghe">🔊</button></div>'+vb+'<div class="row"><button class="btn" data-a="cprac">🎙️ Luyện đọc</button><button class="btn pri" data-a="fl">Lật thẻ</button></div>')+'</div>';setTimeout(()=>emoFill(d.slice(ci,ci+12)),0)}
 function lib(){libRender()}
 const dayKey=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-function touchDay(k){const ST=S.stats||(S.stats={days:{},words:{}}),dk=dayKey(Date.now()),d=ST.days[dk]||(ST.days[dk]={});d[k]=(d[k]||0)+1}
+function touchDay(k){const ST=S.stats||(S.stats={days:{},words:{}}),dk=dayKey(Date.now()),d=ST.days[dk]||(ST.days[dk]={});d[k]=(d[k]||0)+1;d._by=d._by||{};const dc=d._by[DEV_ID]||(d._by[DEV_ID]={});dc[k]=(dc[k]||0)+1}
 function progMetrics(){const h=S.hist,ST=S.stats||{days:{},words:{}};
 const days=new Set(h.map(x=>dayKey(x.t)));Object.keys(ST.days||{}).forEach(k=>days.add(k));
 let st=0;const d=new Date();if(!days.has(dayKey(d.getTime())))d.setDate(d.getDate()-1);while(days.has(dayKey(d.getTime()))){st++;d.setDate(d.getDate()-1)}
@@ -801,8 +801,8 @@ $('#msc').textContent=sc+'%';$('#msc').style.color=`var(--${sc>=80?'ok':sc>=50?'
 const bad=ref.filter((w,k)=>!best.ok[k]);lastSaid=best.said;lastBad=bad;
 msg(`Bạn nói: “${esc(best.said)}”<br>`+(bad.length?`<b style="color:var(--bad)">Các từ cần luyện lại:</b><br>`+bad.map(w=>`<span class="w bad" data-a="fix" data-w="${esc(w)}">${esc(w.replace(/[^\w']/g,''))}</span>`).join(' ')+'<br>Chạm vào từ để xem IPA, nghĩa và bấm 🔊 nghe phát âm.':'<b style="color:var(--ok)">Tuyệt vời! Phát âm rất chuẩn 🎉</b>'));
 const dl=logPractice(pr,ref,best.ok,sc);if(dl)$('#mres').insertAdjacentHTML('beforeend','<div style="margin-top:6px">'+dl+'</div>')}
-function logPractice(en,ref,ok,sc){const ST=S.stats||(S.stats={days:{},words:{}}),dk=dayKey(Date.now()),dd=ST.days[dk]||(ST.days[dk]={});dd.p=(dd.p||0)+1;
-ref.forEach((w,k)=>{const n=nw(w);if(!n)return;const o=ST.words[n]||(ST.words[n]={t:0,b:0});o.t++;if(!ok[k]){o.b++;o.g=0;o.cleared=false}else o.g=(o.g||0)+1});if(sc>=80)dd.p80=(dd.p80||0)+1;{const bk=normK(en),B=ST.best||(ST.best={});if(B[bk]!=null||Object.keys(B).length<800)B[bk]=Math.max(B[bk]||0,sc)}
+function logPractice(en,ref,ok,sc){const ST=S.stats||(S.stats={days:{},words:{}}),dk=dayKey(Date.now()),dd=ST.days[dk]||(ST.days[dk]={});dd.p=(dd.p||0)+1;dd._by=dd._by||{};const _dp=dd._by[DEV_ID]||(dd._by[DEV_ID]={});_dp.p=(_dp.p||0)+1;
+ref.forEach((w,k)=>{const n=nw(w);if(!n)return;const o=ST.words[n]||(ST.words[n]={t:0,b:0});o.t++;if(!ok[k]){o.b++;o.g=0;o.cleared=false}else o.g=(o.g||0)+1});if(sc>=80){dd.p80=(dd.p80||0)+1;_dp.p80=(_dp.p80||0)+1}{const bk=normK(en),B=ST.best||(ST.best={});if(B[bk]!=null||Object.keys(B).length<800)B[bk]=Math.max(B[bk]||0,sc)}
 S.hist.push({en,score:sc,t:Date.now()});S.hist=S.hist.slice(-200);
 let txt='';const cd=S.cards.find(c=>c.en===en);if(cd){const d=srs(cd,sc>=85?true:sc<60?false:null);txt=d>0?'⬆️ Thẻ lên Cấp '+cd.lv+' · '+LV[cd.lv]:d<0?'⬇️ Thẻ về Cấp '+cd.lv+' · '+LV[cd.lv]:'Thẻ giữ Cấp '+cd.lv+' · '+LV[cd.lv]}
 vpEvent('practice',{en,sc});save();return txt}
@@ -1013,7 +1013,7 @@ case'qnext':qnext();break;
 case'gmic':gmMic();break;
 case'pmode':POD().mode=b.dataset.v;save();podUI();break;
 case'ptim':POD().min=+b.dataset.v;save();podUI();break;
-case'delc':S.cards.splice(S.cards.indexOf(d[ci]),1);save();flip=false;ci=0;cards();break;
+case'delc':{const _dc=d[ci];if(_dc){const _dk=normK(_dc.en||'');if(_dk){S.delc=(S.delc||[]).filter(x=>x!==_dk);S.delc.push(_dk);if(S.delc.length>300)S.delc=S.delc.slice(-300)}const _di=S.cards.indexOf(_dc);if(_di>=0)S.cards.splice(_di,1)}save();flip=false;ci=0;cards();break;}
 case'openv':S.cur=S.videos[i].id;save();player();lines();genChunks(S.cur);$('#hbox').style.display='none';$$('nav button')[0].click();break;
 case'delv':{const v=S.videos[i];if(S.videos.length===1)return toast('Cần giữ lại ít nhất 1 video');S.videos.splice(i,1);delete S.lines[v.id];(S.delv||(S.delv=[])).push(v.id);FD().forEach(f=>{f.vids=f.vids.filter(x=>x!==v.id)});if(S.videoProgress)delete S.videoProgress[v.id];if(S.cur===v.id){S.cur=S.videos[0].id;player();lines()}save();lib();hlist();break}
 case'clh':{if(!confirm('Xóa toàn bộ thống kê (lịch sử điểm, từ hay sai, giờ tắm ngôn ngữ)?'))break;S.hist=[];S.stats={days:{},words:{}};save();hist();toast('Đã xóa dữ liệu thống kê');break}
@@ -1270,7 +1270,7 @@ const GOAL=()=>S.goal||(S.goal={min:15,sent:5}),POD=()=>S.pod||(S.pod={mode:'en'
 function podUI(){const p=POD();$$('[data-a=pmode]').forEach(x=>x.classList.toggle('sel',x.dataset.v===p.mode));$$('[data-a=ptim]').forEach(x=>x.classList.toggle('sel',+x.dataset.v===p.min))}
 /* ----- immersion minutes + "understood without translating" ----- */
 let immAcc=0;
-setInterval(()=>{if(PS===1||ap){const ST=S.stats||(S.stats={days:{},words:{}}),dk=dayKey(Date.now()),dd=ST.days[dk]||(ST.days[dk]={});dd.sec=(dd.sec||0)+1;if(PS===1){if(S.kid)dd.cvsec=(dd.cvsec||0)+1;if($('#eyes').classList.contains('on'))dd.eysec=(dd.eysec||0)+1;if(pz.on)dd.pzsec=(dd.pzsec||0)+1}immAcc++;if(immAcc%20===0)saveLocal();if(immAcc>=120){immAcc=0;save()}}},1000);
+setInterval(()=>{if(PS===1||ap){const ST=S.stats||(S.stats={days:{},words:{}}),dk=dayKey(Date.now()),dd=ST.days[dk]||(ST.days[dk]={});dd.sec=(dd.sec||0)+1;dd._by=dd._by||{};const _ds=dd._by[DEV_ID]||(dd._by[DEV_ID]={});_ds.sec=(_ds.sec||0)+1;if(PS===1){if(S.kid){dd.cvsec=(dd.cvsec||0)+1;_ds.cvsec=(_ds.cvsec||0)+1}if($('#eyes').classList.contains('on')){dd.eysec=(dd.eysec||0)+1;_ds.eysec=(_ds.eysec||0)+1}if(pz.on){dd.pzsec=(dd.pzsec||0)+1;_ds.pzsec=(_ds.pzsec||0)+1}}immAcc++;if(immAcc%20===0)saveLocal();if(immAcc>=120){immAcc=0;save()}}},1000);
 document.addEventListener('visibilitychange',()=>{if(immAcc>0)saveLocal()});addEventListener('pagehide',()=>{if(immAcc>0)saveLocal()});
 let hc=null;
 function markHelp(i){if(hc&&hc.i===i)hc.helped=true}
@@ -1895,11 +1895,12 @@ if(!confirm('Đẩy toàn bộ dữ liệu trên máy này ('+(S.videos||[]).len
 if(!cloudWanted()){toast('⚠️ Bạn đang mở file trực tiếp (file://) nên trình duyệt chặn Cloud. Hãy mở bằng mo_app.bat (http://127.0.0.1:8765) rồi đẩy lại!',4800);return}
 if(!cloud.ref||!cloud.first)await cloudStart();
 if(!cloud.ref){toast('Chưa kết nối được Cloud — hãy kiểm tra mạng và Sync ID');return}
+await cloudMergeBeforePush();
 cloudLoaded=true;cloud.allow=true;S._ts=Date.now();
-const ok=await cloudSaveNow();
+const ok=await cloudSaveNow(true);
 if(typeof cloudPushExtraLines==='function')await cloudPushExtraLines();
 if(typeof cloudPushCurriculum==='function'&&typeof getCurPack==='function'){const p=getCurPack(),def=typeof getBuiltInCur==='function'?getBuiltInCur():null;if(p&&(!def||p.curriculum_id!==def.curriculum_id||p.version!==def.version||S.curMeta&&!S.curMeta.builtin))await cloudPushCurriculum(p)}
-cloud.allow=false;toast(ok?'⬆️ Đã đẩy toàn bộ dữ liệu + giáo án lên Cloud (điện thoại cùng Sync ID sẽ tự nhận!)':'Không đẩy được lên Cloud',4000)}
+cloud.allow=false;toast(ok?'⬆️ Đã gộp 2 máy & đẩy toàn bộ dữ liệu + giáo án lên Cloud (máy kia sẽ tự nhận!)':'Không đẩy được lên Cloud',4000)}
 function exportBackup(){try{const lines={};for(const id in S.lines)lines[id]=S.lines[id].map(l=>{const o=Object.assign({},l);delete o.ipa;return o});
 const curP=typeof getCurPack==='function'?getCurPack():null,defP=typeof getBuiltInCur==='function'?getBuiltInCur():null;
 const isCust=!!(curP&&defP&&(curP.curriculum_id!==defP.curriculum_id||curP.version!==defP.version));
@@ -2166,8 +2167,101 @@ const byteLen=t=>{try{return new TextEncoder().encode(t).length}catch(e){return 
 function restoreKeys(k){k=k||{};window._ckeys={sd:k.sd||'',gem:k.gem||'',groq:k.groq||''};let ch=false;
 if(!getGroq()&&k.groq){lsSet('groq_key',k.groq);ch=true}if(!getGem()&&k.gem){lsSet('gem_key',k.gem);ch=true}if(!getKey()&&k.sd){setKey(k.sd);ch=true}
 const q=$('#qtxt'),g=$('#gtxt');if(q&&!q.value&&getGroq())q.value=getGroq();if(g&&!g.value&&getGem())g.value=getGem();return ch}
-let _overflowLineIds=[],_lastCloudInfo={kb:0,chunks:0,vids:0},_cloudStartP=null;
+let _overflowLineIds=[],_lastCloudInfo={kb:0,chunks:0,vids:0},_cloudStartP=null,_lastRemoteAppliedTs=0,_lastTwoWayAt=0,_sync2Busy=false;
 function _withTimeout(p,ms){return Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms||18000))])}
+function unmarkDelCard(en){const k=normK(en||'');if(!k||!S.delc)return;S.delc=S.delc.filter(x=>x!==k)}
+function mergeCardsTwoWay(locCards,remCards,delcSet){
+  const map=new Map(),order=[];
+  const put=(c,fromRem)=>{
+    if(!c||!c.en)return;
+    const k=normK(c.en);
+    if(!k||(delcSet&&delcSet.has(k)))return;
+    const cur=map.get(k);
+    if(!cur){
+      const o=Object.assign({},c);
+      if(!o.ipa&&typeof ipaS==='function')o.ipa=ipaS(o.en);
+      map.set(k,o);order.push(k);return;
+    }
+    const ct=Math.max(cur.seen||0,cur.gradAt||0,cur.added||0);
+    const nt=Math.max(c.seen||0,c.gradAt||0,c.added||0);
+    const newer=(nt>ct||(nt===ct&&(c.lv||1)>(cur.lv||1)))?c:cur;
+    const older=(newer===c)?cur:c;
+    const m=Object.assign({},older,newer);
+    m.lv=Math.max(1,newer.lv||older.lv||1);
+    m.reps=Math.max(cur.reps||0,c.reps||0);
+    m.lapses=Math.max(cur.lapses||0,c.lapses||0);
+    m.seen=Math.max(cur.seen||0,c.seen||0);
+    m.added=Math.min(cur.added||Date.now(),c.added||Date.now());
+    m.grad=!!(newer.grad||older.grad&&(newer.lv||1)>=5);
+    if(m.grad)m.gradAt=Math.max(cur.gradAt||0,c.gradAt||0,m.seen||0);
+    m.dn=!!(newer.dn);
+    m.enDef=newer.enDef||older.enDef||'';
+    m.vi=newer.vi||older.vi||'';
+    m.note=((newer.note||'').length>=(older.note||'').length)?(newer.note||''):(older.note||'');
+    m.day=newer.day||older.day||0;
+    m.stage=newer.stage||older.stage||'';
+    m.vid=newer.vid||older.vid||'';
+    m.time=newer.time!=null?newer.time:older.time;
+    m.src=newer.src||older.src||'';
+    m.why=newer.why||older.why||'';
+    m.ipa=cur.ipa||c.ipa||(typeof ipaS==='function'?ipaS(m.en):'');
+    map.set(k,m);
+  };
+  (locCards||[]).forEach(c=>put(c,false));
+  (remCards||[]).forEach(c=>put(c,true));
+  return order.map(k=>map.get(k)).slice(0,600);
+}
+function mergeStatsTwoWay(locSt,remSt){
+  locSt=locSt||{days:{},words:{}};remSt=remSt||{days:{},words:{}};
+  const out={days:{},words:{},hv:[],best:{},blitzBest:Math.max(locSt.blitzBest||0,remSt.blitzBest||0)};
+  const lDays=locSt.days||{},rDays=remSt.days||{};
+  const allDK=new Set([...Object.keys(lDays),...Object.keys(rDays)]);
+  const MKEYS=['sec','p','p80','cardrev','c','cvsec','eysec','pzsec','ck','qr'];
+  allDK.forEach(dk=>{
+    const l=lDays[dk]||{},r=rDays[dk]||{};
+    const m=Object.assign({},r,l);
+    const lBy=l._by||{},rBy=r._by||{};
+    const devs=new Set([...Object.keys(lBy),...Object.keys(rBy)]);
+    const mBy={};
+    devs.forEach(dv=>{
+      const lb=lBy[dv]||{},rb=rBy[dv]||{};
+      const mb={};
+      MKEYS.forEach(k=>{const v=Math.max(lb[k]||0,rb[k]||0);if(v>0)mb[k]=v});
+      if(Object.keys(mb).length)mBy[dv]=mb;
+    });
+    if(Object.keys(mBy).length)m._by=mBy;
+    MKEYS.forEach(k=>{
+      let sumBy=0;
+      Object.values(mBy).forEach(mb=>{sumBy+=(mb[k]||0)});
+      const v=Math.max(l[k]||0,r[k]||0,sumBy);
+      if(v>0)m[k]=v;else delete m[k];
+    });
+    out.days[dk]=m;
+  });
+  const lW=locSt.words||{},rW=remSt.words||{};
+  new Set([...Object.keys(lW),...Object.keys(rW)]).forEach(w=>{
+    const l=lW[w],r=rW[w];
+    if(!l){out.words[w]=Object.assign({},r);return}
+    if(!r){out.words[w]=Object.assign({},l);return}
+    const lt=l.t||0,rt=r.t||0;
+    out.words[w]={t:Math.max(lt,rt),b:Math.max(l.b||0,r.b||0),g:Math.max(l.g||0,r.g||0),cleared:(lt>=rt?!!l.cleared:!!r.cleared)};
+  });
+  const lB=locSt.best||{},rB=remSt.best||{};
+  new Set([...Object.keys(lB),...Object.keys(rB)]).forEach(k=>{out.best[k]=Math.max(lB[k]||0,rB[k]||0)});
+  const hvMap=new Map();
+  [].concat(locSt.hv||[],remSt.hv||[]).forEach(x=>{if(x)hvMap.set(String(x.t||0)+'|'+String(x.k||x.en||''),x)});
+  out.hv=[...hvMap.values()].sort((a,b)=>(a.t||0)-(b.t||0)).slice(-40);
+  return out;
+}
+function mergeHistTwoWay(locHist,remHist){
+  const map=new Map();
+  [].concat(locHist||[],remHist||[]).forEach(x=>{
+    if(!x)return;
+    const k=String(x.t||0)+'|'+normK(x.en||x.id||'');
+    map.set(k,x);
+  });
+  return [...map.values()].sort((a,b)=>(a.t||0)-(b.t||0)).slice(-200);
+}
 function _cloudPriIds(){const set=new Set(),ord=[];const add=id=>{if(id&&!set.has(id)){set.add(id);ord.push(id)}};
 add(S.cur);
 Object.values(S.curState||{}).forEach(st=>{Object.values((st&&st.days)||{}).forEach(r=>{if(r&&r.vid)add(r.vid);if(r&&r.trVid)add(r.trVid)})});
@@ -2176,7 +2270,8 @@ return ord}
 function _compactCloudVid(v){const o={id:v.id,title:String(v.title||'').slice(0,90),date:v.date||0};if(v.ch)o.ch=String(v.ch).slice(0,40);if(v.dur)o.dur=v.dur;if(v.subSrc)o.subSrc=v.subSrc;if(v.cls){const c=v.cls;o.cls={ver:c.ver||3,stage:c.stage,wpm:c.wpm,isSong:!!c.isSong,fromSubs:!!c.fromSubs,accent:c.accent||'US',lexDiff:c.lexDiff||18,avgSentLen:c.avgSentLen||8,dialogueRatio:c.dialogueRatio!=null?c.dialogueRatio:1,eslMeta:c.eslMeta||0,turnScore:c.turnScore||45,words:c.words||120,spanSec:c.spanSec||0,topicTags:(c.topicTags||['daily']).slice(0,3),phonoHits:c.phonoHits||{}}}return o}
 function _compactStats(st){st=st||{};const dKeys=Object.keys(st.days||{}).sort().slice(-120),days={};dKeys.forEach(k=>{days[k]=st.days[k]});
 const wEnt=Object.entries(st.words||{}).sort((a,b)=>((b[1]&&b[1].t)||0)-((a[1]&&a[1].t)||0)).slice(0,120),words={};wEnt.forEach(([k,v])=>{words[k]=v});
-return{days,words,hv:(st.hv||[]).slice(-40)}}
+const bEnt=Object.entries(st.best||{}).slice(-220),best={};bEnt.forEach(([k,v])=>{best[k]=v});
+return{days,words,hv:(st.hv||[]).slice(-40),best,blitzBest:st.blitzBest||0}}
 function _compactHvr(hvr){const ent=Object.entries(hvr||{}).sort((a,b)=>((b[1]&&b[1].t)||0)-((a[1]&&a[1].t)||0)).slice(0,40),out={};
 ent.forEach(([k,v])=>{if(v)out[k]={t:v.t||0,ok:!!v.ok,done:!!v.done,status:v.status||'',cov:v.cov||0}});return out}
 function _compactCards(cs){return(cs||[]).slice(-350).map(c=>{const o=Object.assign({},c);delete o.ipa;return o})}
@@ -2187,7 +2282,7 @@ const pickedV=[];pri.forEach(id=>{const v=byId.get(id);if(v)pickedV.push(_compac
 for(let i=allV.length-1;i>=0&&pickedV.length<260;i--){const v=allV[i];if(v&&!priSet.has(v.id)&&(S.lines[v.id]&&S.lines[v.id].length>=2)&&!(v.cls&&v.cls.isSong))pickedV.push(_compactCloudVid(v))}
 const pickedSet=new Set(pickedV.map(v=>v.id));
 const isFromPC=!!(typeof _BR_INFO==='object'&&_BR_INFO&&_BR_INFO.ok);
-const o={cleanList:true,fromPC:isFromPC,videos:pickedV,cur:S.cur,kid:S.kid,kidMode:S.kidMode||0,rollWin:S.rollWin||20,cards:_compactCards(S.cards),hist:(S.hist||[]).slice(-150),lines:{},keys:{sd:getKey()||(window._ckeys||{}).sd||'',gem:getGem()||(window._ckeys||{}).gem||'',groq:getGroq()||(window._ckeys||{}).groq||''},stats:_compactStats(S.stats),goal:S.goal||null,pod:S.pod||null,hvr:_compactHvr(S.hvr),vp:{},plan:null,folders:(S.folders||[]).slice(0,12).map(f=>({id:f.id,name:f.name,type:f.type,vids:(f.vids||[]).filter(id=>pickedSet.has(id)).slice(0,60)})).filter(f=>f.vids.length),lm:S.libMode||'ch',av:S.appVer||'',ls:S.lastScannedLevel||0,as:null,ph:[],bs:[],dv:(S.delv||[]).filter(id=>!priSet.has(id)).slice(-120),df:(S.delf||[]).slice(-30),curState:S.curState||{},curMeta:S.curMeta||null,offPins:S.offPins||{},om:(S.offMedia||[]).slice(0,30)};
+const o={cleanList:true,fromPC:isFromPC,videos:pickedV,cur:S.cur,kid:S.kid,kidMode:S.kidMode||0,rollWin:S.rollWin||20,cards:_compactCards(S.cards),delc:(S.delc||[]).slice(-300),hist:(S.hist||[]).slice(-150),lines:{},keys:{sd:getKey()||(window._ckeys||{}).sd||'',gem:getGem()||(window._ckeys||{}).gem||'',groq:getGroq()||(window._ckeys||{}).groq||''},stats:_compactStats(S.stats),goal:S.goal||null,pod:S.pod||null,hvr:_compactHvr(S.hvr),vp:{},plan:null,folders:(S.folders||[]).slice(0,12).map(f=>({id:f.id,name:f.name,type:f.type,vids:(f.vids||[]).filter(id=>pickedSet.has(id)).slice(0,60)})).filter(f=>f.vids.length),lm:S.libMode||'ch',av:S.appVer||'',ls:S.lastScannedLevel||0,as:null,ph:[],bs:[],dv:(S.delv||[]).filter(id=>!priSet.has(id)).slice(-120),df:(S.delf||[]).slice(-30),curState:S.curState||{},curMeta:S.curMeta||null,offPins:S.offPins||{},om:(S.offMedia||[]).slice(0,30)};
 if(byteLen(JSON.stringify(o))>480000){o.hvr={};o.hist=o.hist.slice(-60);o.cards=o.cards.slice(-200);o.videos=pickedV.filter(v=>priSet.has(v.id))}
 let room=Math.max(0,620000-byteLen(JSON.stringify(o))),omit=0;_overflowLineIds=[];
 const ord=pri.concat(pickedV.map(v=>v.id).filter(x=>!priSet.has(x)));
@@ -2195,20 +2290,79 @@ for(const id of ord){const a=S.lines[id];if(!a||!a.length)continue;const arr=a.m
 let out=JSON.stringify(o);
 while(byteLen(out)>720000&&Object.keys(o.lines).length){const ks=Object.keys(o.lines),drop=ks[ks.length-1];delete o.lines[drop];if(!_overflowLineIds.includes(drop)){_overflowLineIds.push(drop);omit++}out=JSON.stringify(o)}
 _omit=omit;_lastCloudInfo={kb:Math.round(byteLen(out)/1024),chunks:0,vids:o.videos.length};return out}
-async function cloudSaveNow(){if(!cloud.ref)return false;if(!cloud.first&&!cloud.allow)return false;if(!pushAllowed()){if(cloudLoaded)pushBlocked();return false}clearTimeout(cloud.timer);const j=pack();if(!j)return false;if(byteLen(j)>900000){cs('err','Dữ liệu quá lớn ('+Math.round(byteLen(j)/1024)+'KB)');return false}
-S._ts=S._ts||Date.now();cs('busy','Đang đồng bộ…');try{await _withTimeout(cloud.fs.setDoc(cloud.ref,{json:j,by:CID,ts:S._ts,v:5}),30000);cloud.rv=(S.videos||[]).length;cloud.allow=false;if(_omit&&typeof cloudPushExtraLines==='function'){cs('ok','Cloud · đang đẩy phụ đề…');const nCh=await _withTimeout(cloudPushExtraLines(),45000).catch(()=>0);_lastCloudInfo.chunks=nCh||0}cs('ok','Cloud');return true}catch(e){const em=String((e&&e.message)||e||'').slice(0,55);cs('err','Lỗi Cloud: '+em);console.error('cloudSaveNow err',e);return false}}
+async function cloudMergeBeforePush(){
+  if(!cloud.ref||!cloud.fs)return false;
+  try{
+    const snap=await _withTimeout(cloud.fs.getDoc(cloud.ref),10000);
+    if(!snap||!snap.exists())return false;
+    const d=snap.data()||{};
+    if(!d.json||d.by===CID)return false;
+    const rt=d.ts||0;
+    if(rt<=_lastRemoteAppliedTs)return false;
+    let rj=null;try{rj=JSON.parse(d.json)}catch(e){}
+    if(!rj)return false;
+    applyRemote(rj,Math.max(rt,S._ts||0),true);
+    _lastRemoteAppliedTs=Math.max(_lastRemoteAppliedTs,rt);
+    return true;
+  }catch(e){return false}
+}
+async function cloudSaveNow(skipPreMerge){if(!cloud.ref)return false;if(!cloud.first&&!cloud.allow)return false;if(!pushAllowed()){if(cloudLoaded)pushBlocked();return false}clearTimeout(cloud.timer);
+let mergedBefore=false;if(!skipPreMerge)mergedBefore=await cloudMergeBeforePush();
+const j=pack();if(!j)return false;if(byteLen(j)>900000){cs('err','Dữ liệu quá lớn ('+Math.round(byteLen(j)/1024)+'KB)');return false}
+S._ts=S._ts||Date.now();cs('busy','Đang đồng bộ…');try{await _withTimeout(cloud.fs.setDoc(cloud.ref,{json:j,by:CID,ts:S._ts,v:5}),30000);cloud.rv=(S.videos||[]).length;cloud.allow=false;_lastTwoWayAt=Date.now();if(_omit&&typeof cloudPushExtraLines==='function'){cs('ok','Cloud · đang đẩy phụ đề…');const nCh=await _withTimeout(cloudPushExtraLines(),45000).catch(()=>0);_lastCloudInfo.chunks=nCh||0}if(mergedBefore){try{cards();lib();if($('#s-hist')&&$('#s-hist').classList.contains('on'))hist()}catch(e){}}cs('ok','Cloud');return true}catch(e){const em=String((e&&e.message)||e||'').slice(0,55);cs('err','Lỗi Cloud: '+em);console.error('cloudSaveNow err',e);return false}}
+async function cloudSyncTwoWayNow(quiet){
+  if(_sync2Busy)return false;
+  if(!cloudWanted()){if(!quiet)toast('⚠️ Cần mở bằng http(s):// để đồng bộ Cloud');return false}
+  _sync2Busy=true;
+  try{
+    if(!cloud.ref||!cloud.fs)await cloudStart();
+    if(!cloud.ref||!cloud.fs){if(!quiet)toast('Chưa kết nối được Cloud — kiểm tra mạng & Firebase');return false}
+    _lastTwoWayAt=Date.now();
+    if(!quiet)toast('🔄 Đang đồng bộ 2 chiều (Kéo → Gộp → Đẩy)…',2400);
+    cs('busy','Đang gộp 2 chiều…');
+    const snap=await _withTimeout(cloud.fs.getDoc(cloud.ref),12000);
+    if(snap&&snap.exists()){
+      const d=snap.data()||{};
+      const rt=d.ts||0;
+      let rj=null;try{rj=JSON.parse(d.json)}catch(e){}
+      if(rj&&d.by!==CID){
+        applyRemote(rj,Math.max(rt,S._ts||0));
+        _lastRemoteAppliedTs=Math.max(_lastRemoteAppliedTs,rt);
+      }
+    }
+    cloudLoaded=true;
+    if(typeof cloudPullExtraLines==='function')await cloudPullExtraLines().catch(()=>0);
+    if(typeof cloudPullCurriculum==='function')await cloudPullCurriculum(false).catch(()=>false);
+    const hasAny=(S.videos&&S.videos.length)||(S.cards&&S.cards.length)||(S.curState&&Object.keys(S.curState).length);
+    if(hasAny){
+      cloud.allow=true;
+      S._ts=Math.max(S._ts||0,Date.now());
+      await cloudSaveNow(true);
+    }
+    if(typeof idbSaveStateNow==='function')await idbSaveStateNow();
+    const hm=new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
+    cs('ok','Cloud 2 chiều · '+hm);
+    if(!quiet)toast('✅ Đồng bộ 2 chiều hoàn tất lúc '+hm+' (đã gộp đủ cả 2 máy!)',3600);
+    return true;
+  }catch(e){
+    cs('err','Lỗi đồng bộ');
+    if(!quiet)toast('Chưa đồng bộ được: '+String((e&&e.message)||e).slice(0,70));
+    return false;
+  }finally{_sync2Busy=false}
+}
 function pushAllowed(){if(cloud.allow)return true;if(!cloudLoaded)return false;const hasCur=!!(S.curState&&Object.keys(S.curState).length);const hasData=(S.videos&&S.videos.length)||(S.cards&&S.cards.length)||hasCur;if(!hasData)return false;return true}
 function pushBlocked(){cs('err','Chờ đồng bộ');}
 function cloudPush(now){clearTimeout(cloud.timer);if(!cloud.ref||!cloud.first)return;
-cloud.timer=setTimeout(async()=>{if(!pushAllowed())return;const j=pack();if(!j)return;if(byteLen(j)>900000){cs('err','Dữ liệu quá lớn');return}
+cloud.timer=setTimeout(async()=>{if(!pushAllowed())return;const merged=await cloudMergeBeforePush();const j=pack();if(!j)return;if(byteLen(j)>900000){cs('err','Dữ liệu quá lớn');return}
 S._ts=S._ts||Date.now();cs('busy','Đang đồng bộ…');
-try{await _withTimeout(cloud.fs.setDoc(cloud.ref,{json:j,by:CID,ts:S._ts,v:5}),30000);cloud.rv=(S.videos||[]).length;cloud.allow=false;if(_omit&&typeof cloudPushExtraLines==='function')await _withTimeout(cloudPushExtraLines(),45000).catch(()=>{});cs('ok','Cloud')}catch(e){cs('err','Lỗi Cloud')}},now===true?0:1100)}
-function applyRemote(r,ts){const prev=S.cur;
+try{await _withTimeout(cloud.fs.setDoc(cloud.ref,{json:j,by:CID,ts:S._ts,v:5}),30000);cloud.rv=(S.videos||[]).length;cloud.allow=false;_lastTwoWayAt=Date.now();if(_omit&&typeof cloudPushExtraLines==='function')await _withTimeout(cloudPushExtraLines(),45000).catch(()=>{});if(merged){try{cards();lib();if($('#s-hist')&&$('#s-hist').classList.contains('on'))hist()}catch(e){}}cs('ok','Cloud')}catch(e){cs('err','Lỗi Cloud')}},now===true?0:1100)}
+function applyRemote(r,ts,quietUi){const prev=S.cur;
 const remCS0=r.curState||r.cs;
 const remBound=new Set(),remTitles={};
 Object.values(remCS0||{}).forEach(st=>{Object.values((st&&st.days)||{}).forEach(d=>{if(d&&d.vid){remBound.add(d.vid);if(d.vidTitle)remTitles[d.vid]=d.vidTitle}if(d&&d.trVid){remBound.add(d.trVid);if(d.trVidTitle)remTitles[d.trVid]=d.trVidTitle}})});
 const dv=new Set([].concat(r.dv||[],S.delv||[]));remBound.forEach(id=>dv.delete(id));
 const df=new Set([].concat(r.df||[],S.delf||[]));S.delv=[...dv].slice(-5000);S.delf=[...df].slice(-100);
+const delc=new Set([].concat(r.delc||[],S.delc||[]));S.delc=[...delc].slice(-300);
 const isBridgeHost=typeof _BR_INFO==='object'&&_BR_INFO&&_BR_INFO.ok;
 if(r.videos&&r.videos.length){
   const loc=new Map((S.videos||[]).map(v=>[v.id,v])),rem=new Set(r.videos.map(v=>v.id));
@@ -2219,14 +2373,27 @@ if(r.videos&&r.videos.length){
   S.videos=mg.length?mg:r.videos;
 }
 remBound.forEach(id=>{if(typeof isYtId==='function'&&isYtId(id)&&!(S.videos||[]).some(v=>v.id===id)){S.videos=S.videos||[];S.videos.push({id,title:remTitles[id]||('Video '+id),date:Date.now()})}});
-if(r.cur)S.cur=r.cur;S.kid=!!r.kid;if(r.kidMode!=null)S.kidMode=r.kidMode;if(r.rollWin)S.rollWin=r.rollWin;S.cards=(r.cards&&r.cards.length)?r.cards:(S.cards||[]);S.hist=(r.hist&&r.hist.length)?r.hist:(S.hist||[]);S.stats=r.stats||S.stats||{days:{},words:{}};S.goal=r.goal||S.goal;S.pod=r.pod||S.pod;if(r.hvr){const a=S.hvr||(S.hvr={});for(const x in r.hvr){if(!a[x]||(r.hvr[x].t||0)>(a[x].t||0))a[x]=r.hvr[x]}}if(r.vp&&Object.keys(r.vp).length)S.videoProgress=Object.assign({},S.videoProgress||{},r.vp);if(r.plan)S.plan=r.plan;{const rf=(r.folders||[]).filter(f=>!df.has(f.id)),ids=new Set(rf.map(f=>f.id));S.folders=rf.concat((S.folders||[]).filter(f=>!ids.has(f.id)&&!df.has(f.id)))}S.libMode=r.lm||S.libMode;S.appVer=r.av||S.appVer;S.lastScannedLevel=r.ls||S.lastScannedLevel;S.activeSeg=r.as||S.activeSeg||null;
+if(r.cur&&(!S.cur||/^(day_|ut_)/.test(S.cur)||ts>(S._ts||0)))S.cur=r.cur;
+S.kid=S.kid!=null?S.kid:!!r.kid;if(r.kidMode!=null&&S.kidMode==null)S.kidMode=r.kidMode;if(r.rollWin)S.rollWin=Math.max(S.rollWin||0,r.rollWin);
+S.cards=mergeCardsTwoWay(S.cards,r.cards,delc);
+S.hist=mergeHistTwoWay(S.hist,r.hist);
+S.stats=mergeStatsTwoWay(S.stats,r.stats);
+S.goal=S.goal||r.goal;S.pod=S.pod||r.pod;
+if(r.hvr){const a=S.hvr||(S.hvr={});for(const x in r.hvr){if(!a[x]||(r.hvr[x].t||0)>(a[x].t||0))a[x]=r.hvr[x]}}
+if(r.vp&&Object.keys(r.vp).length)S.videoProgress=Object.assign({},r.vp,S.videoProgress||{});
+if(r.plan)S.plan=S.plan||r.plan;
+{const rf=(r.folders||[]).filter(f=>!df.has(f.id)),ids=new Set(rf.map(f=>f.id));S.folders=rf.concat((S.folders||[]).filter(f=>!ids.has(f.id)&&!df.has(f.id)))}
+S.libMode=S.libMode||r.lm;S.appVer=r.av||S.appVer;S.lastScannedLevel=Math.max(S.lastScannedLevel||0,r.ls||0);S.activeSeg=S.activeSeg||r.as||null;
 const remCS=r.curState||r.cs;if(remCS)S.curState=typeof mergeCurState==='function'?mergeCurState(S.curState,remCS,!isBridgeHost&&!!(r.fromPC||r.cleanList)):remCS;
 if(typeof invalidateRankCache==='function')invalidateRankCache();
 const remCM=r.curMeta||r.cm;if(remCM&&(!S.curMeta||(remCM.importedAt||0)>=(S.curMeta.importedAt||0)))S.curMeta=remCM;
 if(Array.isArray(r.om)&&(!S.offMedia||!S.offMedia.length))S.offMedia=r.om;
 if(r.offPins)S.offPins=Object.assign({},r.offPins,S.offPins||{});
 const oldL=S.lines||{};S.lines={};for(const k in (r.lines||{}))S.lines[k]=r.lines[k];for(const k in oldL)if(!S.lines[k]&&(S.videos.some(v=>v.id===k)||/^off_/.test(k)))S.lines[k]=oldL[k];
-S._ts=ts;if(r.keys){if(r.keys.sd)setKey(r.keys.sd);if(r.keys.gem&&!getGem())lsSet('gem_key',r.keys.gem);if(r.keys.groq&&!getGroq())lsSet('groq_key',r.keys.groq)}saveLocal();if(typeof idbSaveStateNow==='function')idbSaveStateNow();
+S._ts=Math.max(S._ts||0,ts||0);
+if(r.keys){if(r.keys.sd)setKey(r.keys.sd);if(r.keys.gem&&!getGem())lsSet('gem_key',r.keys.gem);if(r.keys.groq&&!getGroq())lsSet('groq_key',r.keys.groq)}
+saveLocal();if(typeof idbSaveStateNow==='function')idbSaveStateNow();
+if(quietUi)return;
 if(S.cur!==prev)player();
 if(!(document.activeElement&&document.activeElement.tagName==='TEXTAREA'))lines();
 try{repairLibrary()}catch(e){}if(typeof curKStat==='function')curKStat();cards();lib();hist()}
@@ -2247,7 +2414,7 @@ let rj=null;try{rj=JSON.parse(d.json)}catch(e){}
 if(!rj){cs('err','Dữ liệu Cloud không đọc được — đã chặn ghi đè');return}
 restoreKeys(rj.keys);const rn=(rj.videos||[]).length;cloud.rv=rn;
 const rt=d.ts||0,lt=S._ts||0,localLess=first&&rn>(S.videos||[]).length;
-const _notPC=!(typeof _BR_INFO==='object'&&_BR_INFO&&_BR_INFO.ok);const _forceFromPC=!!(first&&_notPC&&(rj.fromPC||rj.cleanList));if(rt>lt||localLess||_forceFromPC){try{applyRemote(rj,Math.max(rt,lt))}catch(e){}cloudLoaded=true;cs('ok','Cloud');if(lt>rt&&!_forceFromPC)cloudPush(true);setTimeout(()=>{if(typeof cloudPullExtraLines==='function')cloudPullExtraLines();if(typeof cloudPullCurriculum==='function')cloudPullCurriculum(false)},300)}
+const _notPC=!(typeof _BR_INFO==='object'&&_BR_INFO&&_BR_INFO.ok);const _hasLocalStudy=!!((S.cards&&S.cards.length)||(S.curState&&Object.keys(S.curState).length)||(S.stats&&S.stats.days&&Object.keys(S.stats.days).length));if(rt>_lastRemoteAppliedTs||localLess||(first&&_notPC&&(rj.fromPC||rj.cleanList))){try{applyRemote(rj,Math.max(rt,lt));_lastRemoteAppliedTs=Math.max(_lastRemoteAppliedTs,rt)}catch(e){}}cloudLoaded=true;cs('ok','Cloud');if((lt>rt&&_hasLocalStudy)||(!_notPC&&localLess&&rt>lt)){cloudPush(true)}setTimeout(()=>{if(typeof cloudPullExtraLines==='function')cloudPullExtraLines();if(typeof cloudPullCurriculum==='function')cloudPullCurriculum(false)},300)
 else{cloudLoaded=true;if(lt>rt)cloudPush(true);else cs('ok','Cloud')}
 if(first){setTimeout(()=>{try{checkRescan()}catch(e){}},1500);setTimeout(()=>{if(typeof cloudPullExtraLines==='function')cloudPullExtraLines();if(typeof cloudPullCurriculum==='function')cloudPullCurriculum(false);if(typeof rollStartCloudWatch==='function')rollStartCloudWatch()},400)}},
 err=>{cs('err','Lỗi Cloud');console.error(err)})}
@@ -2457,9 +2624,15 @@ function mergeCurState(locCS, remCS, preferRemBind){
     const l = out[cid];
     if(!l){ out[cid] = JSON.parse(JSON.stringify(r)); return; }
     l.maxUnlocked = Math.max(l.maxUnlocked || 1, r.maxUnlocked || 1);
-    if(r.activeDay){
-      if(preferRemBind || (r.maxUnlocked || 1) >= (l.maxUnlocked || 1)) l.activeDay = r.activeDay;
-      else l.activeDay = Math.max(l.activeDay || 1, r.activeDay || 1);
+    const lDayTs = l.activeDayTs || 0, rDayTs = r.activeDayTs || 0;
+    if(rDayTs > lDayTs && r.activeDay){
+      l.activeDay = Math.min(l.maxUnlocked, r.activeDay);
+      l.activeDayTs = rDayTs;
+    } else if(lDayTs > rDayTs && l.activeDay){
+      l.activeDay = Math.min(l.maxUnlocked, l.activeDay);
+      l.activeDayTs = lDayTs;
+    } else if(r.activeDay){
+      l.activeDay = Math.min(l.maxUnlocked, Math.max(l.activeDay || 1, r.activeDay || 1));
     }
     l.skipG0 = !!(l.skipG0 || r.skipG0);
     l.benchmarks = Object.assign({}, r.benchmarks || {}, l.benchmarks || {});
@@ -2469,7 +2642,6 @@ function mergeCurState(locCS, remCS, preferRemBind){
       const rd = r.days[dk], ld = l.days[dk];
       if(!rd) return;
       if(!ld){ l.days[dk] = JSON.parse(JSON.stringify(rd)); return; }
-      // When Cloud comes from PC (preferRemBind), ALWAYS adopt PC's upgraded video bindings & scores while keeping all passed/rubric progress!
       const merged = preferRemBind ? Object.assign({}, ld, rd) : Object.assign({}, rd, ld);
       if(rd.status === 'passed' || ld.status === 'passed') merged.status = 'passed';
       if(rd.passedAt || ld.passedAt) merged.passedAt = Math.max(rd.passedAt || 0, ld.passedAt || 0);
@@ -2477,7 +2649,18 @@ function mergeCurState(locCS, remCS, preferRemBind){
       if(rd.transferPct != null || ld.transferPct != null) merged.transferPct = Math.max(rd.transferPct || 0, ld.transferPct || 0);
       if(rd.axis2Ok || ld.axis2Ok) merged.axis2Ok = true;
       if(rd.axis2Note || ld.axis2Note) merged.axis2Note = (ld.axis2Note && ld.axis2Note.length >= (rd.axis2Note || '').length) ? ld.axis2Note : rd.axis2Note;
-      if(rd.rubric || ld.rubric) merged.rubric = Object.assign({}, rd.rubric || {}, ld.rubric || {});
+      if(rd.axis2Fb || ld.axis2Fb) merged.axis2Fb = (ld.axis2Ok && !rd.axis2Ok) ? ld.axis2Fb : (ld.axis2Fb || rd.axis2Fb);
+      const lRubT = ld.rubricTs || 0, rRubT = rd.rubricTs || 0;
+      const rr = rd.rubric || {}, lr = ld.rubric || {};
+      const mRub = {};
+      new Set([...Object.keys(rr), ...Object.keys(lr)]).forEach(k => {
+        if(rRubT > lRubT && rr[k] != null) mRub[k] = rr[k];
+        else if(lRubT > rRubT && lr[k] != null) mRub[k] = lr[k];
+        else if(rr[k] != null && lr[k] != null) mRub[k] = Math.max(rr[k], lr[k]);
+        else mRub[k] = lr[k] != null ? lr[k] : rr[k];
+      });
+      if(Object.keys(mRub).length) merged.rubric = mRub;
+      if(rRubT || lRubT) merged.rubricTs = Math.max(rRubT, lRubT);
       if(rd.abDiag || ld.abDiag) merged.abDiag = ((ld.abDiag && ld.abDiag.ts || 0) >= (rd.abDiag && rd.abDiag.ts || 0)) ? ld.abDiag : rd.abDiag;
       if(!preferRemBind){
         const rdReal = !!(rd.vid && !/^(day_|ut_)/.test(rd.vid));
@@ -2495,7 +2678,6 @@ function mergeCurState(locCS, remCS, preferRemBind){
         if(!rdTrReal && ldTrReal){ merged.trVid = ld.trVid; merged.trSt = ld.trSt; merged.trEn = ld.trEn; merged.trVidTitle = ld.trVidTitle; }
       }
       merged.steps = Object.assign({}, rd.steps || {}, ld.steps || {});
-      merged.rubric = Object.assign({}, rd.rubric || {}, ld.rubric || {});
       merged.attempts = Math.max(rd.attempts || 0, ld.attempts || 0);
       l.days[dk] = merged;
     });
@@ -8091,7 +8273,7 @@ function abGrade(){
     const pack = getCurPack();
     const hasNext = day < pack.days.length;
     const nextD = hasNext ? pack.days.find(x => x.day === day + 1) : null;
-    if(day >= st.maxUnlocked && hasNext){ st.maxUnlocked = day + 1; st.activeDay = day + 1; }
+    if(day >= st.maxUnlocked && hasNext){ st.maxUnlocked = day + 1; st.activeDay = day + 1; st.activeDayTs = Date.now(); }
     save();
     // Auto-slide the Rolling-Window MP3 cache (evict oldest day + load next day onto Cloud for Phone!)
     setTimeout(() => {
@@ -8521,6 +8703,7 @@ document.addEventListener('click', e => {
     if(_BR_INFO && _BR_INFO.ok) rollSyncPC({quiet: false});
     else rollPullPhone({quiet: false});
   }
+  else if(a === 'sync2way'){ if(typeof cloudSyncTwoWayNow === 'function') cloudSyncTwoWayNow(false); }
   else if(a === 'cpullnow'){ if(typeof forcePull === 'function') forcePull(); }
   else if(a === 'pcpushnow'){
     (async () => {
@@ -8723,14 +8906,14 @@ document.addEventListener('click', e => {
     if($('#gm') && $('#gm').classList.contains('on')) gmClose();
     if($('#hbox') && $('#hbox').style.display === 'block') $('#hbox').style.display = 'none';
     _HIST_TAB = 'today';
-    st.activeDay = day; save(); goTab(2);
+    st.activeDay = day; st.activeDayTs = Date.now(); save(); goTab(2);
     const anc = $('#todayAnchor'); if(anc) anc.scrollIntoView({behavior:'smooth', block:'start'});
   }
   else if(a === 'curskipg0'){
     const st = curStateOf();
     if(st && confirm('Bạn đã vững âm cuối và nguyên âm nền? Mở khóa thẳng GĐ1 (Ngày 11)?')){
       st.maxUnlocked = Math.max(st.maxUnlocked, 11);
-      st.activeDay = 11; st.skipG0 = true; save(); _HIST_TAB = 'today'; hist();
+      st.activeDay = 11; st.activeDayTs = Date.now(); st.skipG0 = true; save(); _HIST_TAB = 'today'; hist();
       toast('⏩ Đã mở khóa Giai đoạn 1 (Ngày 11)');
     }
   }
@@ -8822,6 +9005,7 @@ document.addEventListener('click', e => {
         vid: bd ? bd.vid : S.cur, time: bd ? bd.st : 0,
         day: abCtx.day, stage: abCtx.d && abCtx.d.stage ? String(abCtx.d.stage) : '', src: 'ab'
       };
+      if(typeof unmarkDelCard === 'function') unmarkDelCard(clean);
       S.cards.unshift(card);
       added.push(clean);
       addedCards.push(card);
@@ -8868,7 +9052,7 @@ document.addEventListener('click', e => {
       rec.rubric = rec.rubric || {};
       let n = 0;
       Object.keys(sugs).forEach(cid => { rec.rubric[cid] = sugs[cid].score; n++; });
-      if(n){ save(); abRender(); toast('✨ Đã điền ' + n + ' gợi ý Rubric từ dữ liệu đo — hãy nghe A/B và chỉnh lại nếu cần!', 3200); }
+      if(n){ rec.rubricTs = Date.now(); save(); abRender(); toast('✨ Đã điền ' + n + ' gợi ý Rubric từ dữ liệu đo — hãy nghe A/B và chỉnh lại nếu cần!', 3200); }
     }
   }
   else if(a === 'abrub'){
@@ -8877,6 +9061,7 @@ document.addEventListener('click', e => {
       const rec = curDayRec(abCtx.day);
       rec.rubric = rec.rubric || {};
       rec.rubric[b.dataset.cid] = +b.dataset.v;
+      rec.rubricTs = Date.now();
       save(); abRender();
     }
   }
@@ -8917,7 +9102,7 @@ document.addEventListener('click', e => {
   else if(a === 'abnextday'){
     const nd = +b.dataset.d, st = curStateOf();
     gmClose();
-    if(st && nd){ st.activeDay = nd; save(); goTab(2); hist(); toast('📘 Đã chuyển sang Ngày ' + nd + '!', 2500); }
+    if(st && nd){ st.activeDay = nd; st.activeDayTs = Date.now(); _HIST_TAB = 'today'; save(); goTab(2); hist(); toast('📘 Đã chuyển sang Ngày ' + nd + '!', 2500); }
   }
   else if(a === 'unpm'){ b.classList.toggle('unp'); }
   /* --- v9.0 SRS Reflex & Phonetic Repair Studio Handlers --- */
@@ -9604,6 +9789,7 @@ function fcHarvestFrom120(quiet){
 
   if(!candidates.length) return 0;
   const pick = candidates.slice(0, 8);
+  if(typeof unmarkDelCard === 'function') pick.forEach(c => unmarkDelCard(c.en));
   S.cards = (S.cards || []).concat(pick);
   save();
   // Quietly enrich missing English-only simple A1 definitions + scenes (Zero Vietnamese!)
@@ -9765,6 +9951,7 @@ function fcSaveNewCard(){
     stage: dObj && dObj.stage ? dObj.stage.code : '', src: 'manual'
   };
   S.cards = (S.cards || []);
+  if(typeof unmarkDelCard === 'function') unmarkDelCard(card.en);
   S.cards.unshift(card);
   save(); gmClose();
   if(!enDef && (getGroq() || getGem())) fcDirectGlossBatch([card], true);
@@ -10282,6 +10469,7 @@ function stSaveCurrentLine(){
     stage: dObj && dObj.stage ? dObj.stage.code : '', src: 'study'
   };
   S.cards = S.cards || [];
+  if(typeof unmarkDelCard === 'function') unmarkDelCard(card.en);
   S.cards.unshift(card);
   save();
   if(getGroq() || getGem()) fcDirectGlossBatch([card], true);
@@ -10484,6 +10672,7 @@ function stAddRadarWord(w){
     vid: S.cur || '', time: 0, day: curDay, stage: 'radar', src: 'radar'
   };
   S.cards = S.cards || [];
+  if(typeof unmarkDelCard === 'function') unmarkDelCard(card.en);
   S.cards.unshift(card);
   save();
   if(!card.enDef && (getGroq() || getGem())) fcDirectGlossBatch([card], true);
@@ -10645,6 +10834,16 @@ function offInitCurrent(){
   checkBridge(true);
   idbHydrateOnBoot();
 }
+
+/* Auto 2-way Cloud sync when resuming tab on Phone/PC or coming back online */
+document.addEventListener('visibilitychange', () => {
+  if(document.visibilityState === 'visible' && cloud.first && (Date.now() - _lastTwoWayAt) > 15000){
+    setTimeout(() => { if(typeof cloudSyncTwoWayNow === 'function') cloudSyncTwoWayNow(true); }, 500);
+  }
+});
+window.addEventListener('online', () => {
+  if(cloud.first) setTimeout(() => { if(typeof cloudSyncTwoWayNow === 'function') cloudSyncTwoWayNow(true); }, 900);
+});
 
 offInitCurrent();player();lines();cards();lib();cloudStart();
 

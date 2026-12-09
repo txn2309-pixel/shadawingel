@@ -500,7 +500,7 @@ body.fs-lg #lines .en,body.fs-lg #lines .ln{font-size:19.5px!important;line-heig
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const K='shadow_v1';let S=null;
-let cardFil='day',cardQ='',cardPg={},cardOpen={},libOpen={},PL=null,BG=null,cqT=null;const FB={},FC=new WeakMap(),SGC={},DLC={};let LOWQ=[];const APP_VERSION='2026.12.09-shd120-cards-v11.21';let bonusMin=10,fitOpen=false,SEG=null,apT=null,HV=null,SH=null,RS=null,_gl={t:0,n:1},_asLast='';
+let cardFil='day',cardQ='',cardPg={},cardOpen={},libOpen={},PL=null,BG=null,cqT=null;const FB={},FC=new WeakMap(),SGC={},DLC={};let LOWQ=[];const APP_VERSION='2026.12.09-shd120-poslock-v11.22';let bonusMin=10,fitOpen=false,SEG=null,apT=null,HV=null,SH=null,RS=null,_gl={t:0,n:1},_asLast='';
 function init(){return{videos:[],cur:'day_001',lines:{},cards:[],hist:[],kid:false,folders:[],offMedia:[]}}
 try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
 if(!S||!S.videos)S=init();
@@ -510,7 +510,7 @@ const LSC={};let _lsw=0,_lsn=0;
 let _lsPurged=false,_lsIdbT=null;
 function lsPurgeLegacy(){if(_lsPurged)return;_lsPurged=true;try{const P=K+'_L_';for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&(k.indexOf(P)===0||k==='shd_cur_v1'))localStorage.removeItem(k)}}catch(e){}}
 function lsWarn(){}
-const saveLocal=()=>{lsPurgeLegacy();clearTimeout(_lsIdbT);_lsIdbT=setTimeout(()=>{if(typeof idbSaveStateNow==='function')idbSaveStateNow()},600);
+const saveLocal=()=>{lsPurgeLegacy();try{if(typeof savePosAnchor==='function')savePosAnchor()}catch(e){}clearTimeout(_lsIdbT);_lsIdbT=setTimeout(()=>{if(typeof idbSaveStateNow==='function')idbSaveStateNow()},600);
 try{const pri=typeof _cloudPriIds==='function'?_cloudPriIds():[],priSet=new Set(pri),byId=new Map((S.videos||[]).map(v=>[v.id,v])),compactV=[];
 const slimV=v=>{const o={id:v.id,title:String(v.title||'').slice(0,90),date:v.date||0};if(v.ch)o.ch=String(v.ch).slice(0,40);if(v.dur)o.dur=v.dur;if(v.subSrc)o.subSrc=v.subSrc;if(v.cls)o.cls={stage:v.cls.stage,wpm:v.cls.wpm,isSong:!!v.cls.isSong};return o};
 pri.forEach(id=>{const v=byId.get(id);if(v)compactV.push(slimV(v))});
@@ -927,7 +927,7 @@ function foldPick(vid){const F=FD();gmOpen('📁 Thêm vào danh sách');GS=null
 const line=e=>{const n=e.closest('[data-i]');return n?+n.dataset.i:-1};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b){const c=e.target.closest&&e.target.closest('#lines .ln');if(c&&!e.target.closest('button,textarea,input,a,.ipa'))seekCard(+c.dataset.i);return}const a=b.dataset.a,i=line(b),d=(typeof fcViewDeck==='function'?fcViewDeck():deck());
 switch(a){
-case'tab':$('#main').classList.toggle('fix',b.dataset.v==='study');$$('section').forEach(s=>s.classList.toggle('on',s.id==='s-'+b.dataset.v));$$('nav button').forEach(n=>n.classList.toggle('on',n===b));if(b.dataset.v==='hist')hist();if(b.dataset.v==='cards'){cards();lib()}$('#main').scrollTop=0;break;
+case'tab':$('#main').classList.toggle('fix',b.dataset.v==='study');$$('section').forEach(s=>s.classList.toggle('on',s.id==='s-'+b.dataset.v));$$('nav button').forEach(n=>n.classList.toggle('on',n===b));if(b.dataset.v==='hist')hist();if(b.dataset.v==='cards'){cards();lib()}$('#main').scrollTop=0;if(typeof savePosAnchor==='function')savePosAnchor();break;
 case'load':{$('#urlrow').style.display='none';const u=$('#url').value.trim(),pl=plId(u),id=vidId(u),bk=bulkIds(u);if(bk.length>1&&!(pl&&!/^(RD|UL|LL|WL|FL)/.test(pl))){$('#url').value='';plBulkBridge(bk);break}if(pl&&!/^(RD|UL|LL|WL|FL)/.test(pl)){$('#url').value='';plOpenBridge(u,id);break}if(!id){$('#urlrow').style.display='flex';return toast('Link YouTube chưa hợp lệ')}loadVid(id);break}
 case'back':yt('seekTo',[Math.max(0,T-3),true]);break;
 case'skip':yt('seekTo',[Math.max(0,T+ +$('#sl').value),true]);break;
@@ -970,7 +970,7 @@ case'editvi':{if(b.querySelector('textarea'))break;const l=L()[i];b.innerHTML='<
 case'slow':say(L()[i].en,0.7);break;
 case'prac':openPr(L()[i].en,L().map(x=>x.en),i);break;
 case'savec':{toast('⏳ AI đang chuẩn hóa câu…');saveCardAI(i).then(r=>{if(r.busy)return;toast(r.n?(r.ai?'✨ AI đã chuẩn hóa & lưu '+r.n+' thẻ nhớ!':'⭐ Đã lưu '+r.n+' thẻ (chưa chuẩn hóa được bằng AI)'):'Câu này đã có trong kho')});break}
-case'sub':$$('.seg button').forEach(x=>x.classList.toggle('on',x===b));$('#sub-c').style.display=b.dataset.v==='c'?'block':'none';$('#sub-l').style.display=b.dataset.v==='l'?'block':'none';if(b.dataset.v==='l')lib();break;
+case'sub':$$('.seg button').forEach(x=>x.classList.toggle('on',x===b));$('#sub-c').style.display=b.dataset.v==='c'?'block':'none';$('#sub-l').style.display=b.dataset.v==='l'?'block':'none';if(b.dataset.v==='l')lib();if(typeof savePosAnchor==='function')savePosAnchor();break;
 case'auto':if(ap)stopAuto();else{if(!S.cards.some(c=>!c.grad))return toast(S.cards.length?'Tất cả thẻ đã tốt nghiệp — vào ☰ Danh sách › 🏆 để 🔄 Ôn lại':'Chưa có thẻ nào để phát');{const P=POD();ap={i:0,n:0,ph:0,end:P.min?Date.now()+P.min*60000:0};if(P.min)ap.endT=setTimeout(()=>{if(ap){stopAuto();toast('⏰ Hết giờ hẹn — chúc bạn ngủ ngon 🌙')}},P.min*60000)}try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>{WL=l}).catch(()=>{})}catch(e){}b.textContent='⏹ Dừng podcast';step()}break;
 case'fl':flip=!flip;if(!flip&&typeof fcResetAnsState==='function')fcResetAnsState();cards();if(!flip&&d[ci])say(d[ci].en);break;
 case'spk':if(d[ci])say(d[ci].en);break;
@@ -2231,8 +2231,10 @@ if(r.videos&&r.videos.length){
   S.videos=mg.length?mg:r.videos;
 }
 remBound.forEach(id=>{if(typeof isYtId==='function'&&isYtId(id)&&!(S.videos||[]).some(v=>v.id===id)){S.videos=S.videos||[];S.videos.push({id,title:remTitles[id]||('Video '+id),date:Date.now()})}});
-if(r.cur)S.cur=r.cur;S.kid=!!r.kid;if(r.kidMode!=null)S.kidMode=r.kidMode;if(r.rollWin)S.rollWin=r.rollWin;S.cards=(r.cards&&r.cards.length)?r.cards:(S.cards||[]);S.hist=(r.hist&&r.hist.length)?r.hist:(S.hist||[]);S.stats=r.stats||S.stats||{days:{},words:{}};S.goal=r.goal||S.goal;S.pod=r.pod||S.pod;if(r.hvr){const a=S.hvr||(S.hvr={});for(const x in r.hvr){if(!a[x]||(r.hvr[x].t||0)>(a[x].t||0))a[x]=r.hvr[x]}}if(r.vp&&Object.keys(r.vp).length)S.videoProgress=Object.assign({},S.videoProgress||{},r.vp);if(r.plan)S.plan=r.plan;{const rf=(r.folders||[]).filter(f=>!df.has(f.id)),ids=new Set(rf.map(f=>f.id));S.folders=rf.concat((S.folders||[]).filter(f=>!ids.has(f.id)&&!df.has(f.id)))}S.libMode=r.lm||S.libMode;S.appVer=r.av||S.appVer;S.lastScannedLevel=r.ls||S.lastScannedLevel;S.activeSeg=r.as||S.activeSeg||null;
+const _maxPosTs=cs=>{let mx=0;Object.values(cs||{}).forEach(st=>{if(st&&(st.activeDayAt||0)>mx)mx=st.activeDayAt||0});return mx};
+if(r.cur&&(!S.cur||_maxPosTs(remCS0)>=_maxPosTs(S.curState)))S.cur=r.cur;S.kid=!!r.kid;if(r.kidMode!=null)S.kidMode=r.kidMode;if(r.rollWin)S.rollWin=r.rollWin;S.cards=(r.cards&&r.cards.length)?r.cards:(S.cards||[]);S.hist=(r.hist&&r.hist.length)?r.hist:(S.hist||[]);S.stats=r.stats||S.stats||{days:{},words:{}};S.goal=r.goal||S.goal;S.pod=r.pod||S.pod;if(r.hvr){const a=S.hvr||(S.hvr={});for(const x in r.hvr){if(!a[x]||(r.hvr[x].t||0)>(a[x].t||0))a[x]=r.hvr[x]}}if(r.vp&&Object.keys(r.vp).length)S.videoProgress=Object.assign({},S.videoProgress||{},r.vp);if(r.plan)S.plan=r.plan;{const rf=(r.folders||[]).filter(f=>!df.has(f.id)),ids=new Set(rf.map(f=>f.id));S.folders=rf.concat((S.folders||[]).filter(f=>!ids.has(f.id)&&!df.has(f.id)))}S.libMode=r.lm||S.libMode;S.appVer=r.av||S.appVer;S.lastScannedLevel=r.ls||S.lastScannedLevel;S.activeSeg=r.as||S.activeSeg||null;
 const remCS=r.curState||r.cs;if(remCS)S.curState=typeof mergeCurState==='function'?mergeCurState(S.curState,remCS,!isBridgeHost&&!!(r.fromPC||r.cleanList)):remCS;
+if(typeof savePosAnchor==='function')savePosAnchor();
 if(typeof invalidateRankCache==='function')invalidateRankCache();
 const remCM=r.curMeta||r.cm;if(remCM&&(!S.curMeta||(remCM.importedAt||0)>=(S.curMeta.importedAt||0)))S.curMeta=remCM;
 if(Array.isArray(r.om)&&(!S.offMedia||!S.offMedia.length))S.offMedia=r.om;
@@ -2241,7 +2243,7 @@ const oldL=S.lines||{};S.lines={};for(const k in (r.lines||{}))S.lines[k]=r.line
 S._ts=ts;if(r.keys){if(r.keys.sd)setKey(r.keys.sd);if(r.keys.gem&&!getGem())lsSet('gem_key',r.keys.gem);if(r.keys.groq&&!getGroq())lsSet('groq_key',r.keys.groq)}saveLocal();if(typeof idbSaveStateNow==='function')idbSaveStateNow();
 if(S.cur!==prev)player();
 if(!(document.activeElement&&document.activeElement.tagName==='TEXTAREA'))lines();
-try{repairLibrary()}catch(e){}if(typeof curKStat==='function')curKStat();cards();lib();hist()}
+try{repairLibrary()}catch(e){}if(typeof curKStat==='function')curKStat();if(typeof studyCurBarUI==='function')studyCurBarUI();cards();lib();hist()}
 async function cloudStart(){
 if(cloud.unsub){try{cloud.unsub()}catch(e){}cloud.unsub=null}cloud.ref=null;cloud.first=false;cloudLoaded=false;
 const cfg=fbCfg();
@@ -2463,59 +2465,234 @@ function idbSaveStateDebounced(){
   clearTimeout(_idbSaveT);
   _idbSaveT = setTimeout(() => { idbSaveStateNow(); }, 350);
 }
+function curLatestActivityTs(st){
+  let mx = (st && st.activeDayAt) || 0;
+  Object.values((st && st.days) || {}).forEach(r => {
+    if(!r) return;
+    if((r.passedAt || 0) > mx) mx = r.passedAt;
+    if(r.abDiag && (r.abDiag.ts || 0) > mx) mx = r.abDiag.ts;
+    Object.values(r.steps || {}).forEach(ts => { if((+ts || 0) > mx) mx = +ts; });
+  });
+  return mx;
+}
+function curComputeMinUnlocked(st){
+  let minU = 1;
+  Object.keys((st && st.days) || {}).forEach(dk => {
+    const dn = +dk, r = st.days[dk];
+    if(!(dn >= 1 && dn <= 120) || !r) return;
+    if(r.status === 'passed' || (r.passedAt || 0) > 0){
+      minU = Math.max(minU, Math.min(120, dn + 1));
+    } else if((r.steps && Object.keys(r.steps).length > 0) || r.axis1Pct != null || r.axis2Ok || r.abDiag || (r.attempts || 0) > 0){
+      minU = Math.max(minU, dn);
+    }
+  });
+  return Math.max(1, minU);
+}
+function _curCopyVidBindings(dst, src){
+  if(!src || !dst) return;
+  ['vid','st','en','matchPct','matchWhy','segWpm','axesLine','vidTitle','trVid','trSt','trEn','trMatchPct','trMatchWhy','trAxesLine','trVidTitle'].forEach(k => {
+    if(src[k] !== undefined) dst[k] = src[k];
+  });
+}
+function _curMergeDayRec(ld, rd, preferRemBind){
+  if(!rd) return ld;
+  if(!ld) return JSON.parse(JSON.stringify(rd));
+  const merged = preferRemBind ? Object.assign({}, ld, rd) : Object.assign({}, rd, ld);
+  if(rd.status === 'passed' || ld.status === 'passed') merged.status = 'passed';
+  if(rd.passedAt || ld.passedAt) merged.passedAt = Math.max(rd.passedAt || 0, ld.passedAt || 0);
+  if(rd.axis1Pct != null || ld.axis1Pct != null) merged.axis1Pct = Math.max(rd.axis1Pct || 0, ld.axis1Pct || 0);
+  if(rd.transferPct != null || ld.transferPct != null) merged.transferPct = Math.max(rd.transferPct || 0, ld.transferPct || 0);
+  if(rd.axis2Ok || ld.axis2Ok) merged.axis2Ok = true;
+  if(rd.axis2Note || ld.axis2Note) merged.axis2Note = ((ld.axis2Note || '').length >= (rd.axis2Note || '').length) ? ld.axis2Note : rd.axis2Note;
+  if(rd.axis2Fb || ld.axis2Fb) merged.axis2Fb = ld.axis2Fb || rd.axis2Fb;
+  if(rd.axis2Vid || ld.axis2Vid) merged.axis2Vid = (preferRemBind && rd.axis2Vid) ? rd.axis2Vid : (ld.axis2Vid || rd.axis2Vid);
+  if(rd.rubric || ld.rubric) merged.rubric = Object.assign({}, rd.rubric || {}, ld.rubric || {});
+  if(rd.abDiag || ld.abDiag) merged.abDiag = ((ld.abDiag && ld.abDiag.ts || 0) >= (rd.abDiag && rd.abDiag.ts || 0)) ? ld.abDiag : rd.abDiag;
+  if(Array.isArray(rd.abHistory) || Array.isArray(ld.abHistory)){
+    const la = Array.isArray(ld.abHistory) ? ld.abHistory : [], ra = Array.isArray(rd.abHistory) ? rd.abHistory : [];
+    merged.abHistory = la.length >= ra.length ? la : ra;
+  }
+  if(!preferRemBind){
+    const rdReal = !!(rd.vid && !/^(day_|ut_)/.test(rd.vid)), ldReal = !!(ld.vid && !/^(day_|ut_)/.test(ld.vid));
+    if(rdReal && !ldReal){ ['vid','st','en','matchPct','matchWhy','segWpm','axesLine','vidTitle'].forEach(k => { if(rd[k] !== undefined) merged[k] = rd[k]; }); }
+    const rdTrReal = !!(rd.trVid && !/^(day_|ut_)/.test(rd.trVid)), ldTrReal = !!(ld.trVid && !/^(day_|ut_)/.test(ld.trVid));
+    if(rdTrReal && !ldTrReal){ ['trVid','trSt','trEn','trMatchPct','trMatchWhy','trAxesLine','trVidTitle'].forEach(k => { if(rd[k] !== undefined) merged[k] = rd[k]; }); }
+  } else {
+    const rdReal = !!(rd.vid && !/^(day_|ut_)/.test(rd.vid)), ldReal = !!(ld.vid && !/^(day_|ut_)/.test(ld.vid));
+    if(!rdReal && ldReal){ ['vid','st','en','matchPct','matchWhy','vidTitle'].forEach(k => { if(ld[k] !== undefined) merged[k] = ld[k]; }); }
+    const rdTrReal = !!(rd.trVid && !/^(day_|ut_)/.test(rd.trVid)), ldTrReal = !!(ld.trVid && !/^(day_|ut_)/.test(ld.trVid));
+    if(!rdTrReal && ldTrReal){ ['trVid','trSt','trEn','trVidTitle'].forEach(k => { if(ld[k] !== undefined) merged[k] = ld[k]; }); }
+  }
+  merged.steps = Object.assign({}, rd.steps || {}, ld.steps || {});
+  merged.rubric = Object.assign({}, rd.rubric || {}, ld.rubric || {});
+  merged.attempts = Math.max(rd.attempts || 0, ld.attempts || 0);
+  return merged;
+}
 function mergeCurState(locCS, remCS, preferRemBind){
   const out = Object.assign({}, locCS || {});
   Object.keys(remCS || {}).forEach(cid => {
     const r = remCS[cid];
     if(!r || typeof r !== 'object') return;
     const l = out[cid];
-    if(!l){ out[cid] = JSON.parse(JSON.stringify(r)); return; }
-    l.maxUnlocked = Math.max(l.maxUnlocked || 1, r.maxUnlocked || 1);
-    if(r.activeDay){
-      if(preferRemBind || (r.maxUnlocked || 1) >= (l.maxUnlocked || 1)) l.activeDay = r.activeDay;
-      else l.activeDay = Math.max(l.activeDay || 1, r.activeDay || 1);
+    if(!l){
+      const cp = JSON.parse(JSON.stringify(r));
+      cp.maxUnlocked = Math.max(cp.maxUnlocked || 1, curComputeMinUnlocked(cp));
+      cp.activeDay = Math.max(1, Math.min(120, cp.activeDay || 1));
+      out[cid] = cp;
+      return;
     }
+    const lReset = l.resetAt || 0, rReset = r.resetAt || 0;
+    if(rReset > lReset && rReset > curLatestActivityTs(l)){
+      const prevDays = l.days || {};
+      const nextDays = {};
+      Object.keys(prevDays).forEach(dk => {
+        const bOnly = { status: 'open', steps: {}, rubric: {}, attempts: 0 };
+        _curCopyVidBindings(bOnly, prevDays[dk]);
+        nextDays[dk] = bOnly;
+      });
+      Object.keys(r.days || {}).forEach(dk => {
+        nextDays[dk] = _curMergeDayRec(nextDays[dk], r.days[dk], true);
+      });
+      l.days = nextDays;
+      l.resetAt = rReset;
+      l.activeDay = Math.max(1, Math.min(120, r.activeDay || 1));
+      l.activeDayAt = r.activeDayAt || rReset;
+      l.maxUnlocked = Math.max(1, r.maxUnlocked || 1, curComputeMinUnlocked(l));
+      l.skipG0 = !!r.skipG0;
+      l.revDone = Object.assign({}, r.revDone || {});
+      return;
+    }
+    if(lReset > rReset && lReset > curLatestActivityTs(r)){
+      if(preferRemBind){
+        l.days = l.days || {};
+        Object.keys(r.days || {}).forEach(dk => {
+          const rd = r.days[dk];
+          if(!rd) return;
+          if(!l.days[dk]){ l.days[dk] = { status: 'open', steps: {}, rubric: {}, attempts: 0 }; }
+          _curCopyVidBindings(l.days[dk], rd);
+        });
+      }
+      return;
+    }
+    l.resetAt = Math.max(lReset, rReset);
     l.skipG0 = !!(l.skipG0 || r.skipG0);
     l.benchmarks = Object.assign({}, r.benchmarks || {}, l.benchmarks || {});
     l.revDone = Object.assign({}, r.revDone || {}, l.revDone || {});
     l.days = l.days || {};
     Object.keys(r.days || {}).forEach(dk => {
-      const rd = r.days[dk], ld = l.days[dk];
-      if(!rd) return;
-      if(!ld){ l.days[dk] = JSON.parse(JSON.stringify(rd)); return; }
-      // When Cloud comes from PC (preferRemBind), ALWAYS adopt PC's upgraded video bindings & scores while keeping all passed/rubric progress!
-      const merged = preferRemBind ? Object.assign({}, ld, rd) : Object.assign({}, rd, ld);
-      if(rd.status === 'passed' || ld.status === 'passed') merged.status = 'passed';
-      if(rd.passedAt || ld.passedAt) merged.passedAt = Math.max(rd.passedAt || 0, ld.passedAt || 0);
-      if(rd.axis1Pct != null || ld.axis1Pct != null) merged.axis1Pct = Math.max(rd.axis1Pct || 0, ld.axis1Pct || 0);
-      if(rd.transferPct != null || ld.transferPct != null) merged.transferPct = Math.max(rd.transferPct || 0, ld.transferPct || 0);
-      if(rd.axis2Ok || ld.axis2Ok) merged.axis2Ok = true;
-      if(rd.axis2Note || ld.axis2Note) merged.axis2Note = (ld.axis2Note && ld.axis2Note.length >= (rd.axis2Note || '').length) ? ld.axis2Note : rd.axis2Note;
-      if(rd.rubric || ld.rubric) merged.rubric = Object.assign({}, rd.rubric || {}, ld.rubric || {});
-      if(rd.abDiag || ld.abDiag) merged.abDiag = ((ld.abDiag && ld.abDiag.ts || 0) >= (rd.abDiag && rd.abDiag.ts || 0)) ? ld.abDiag : rd.abDiag;
-      if(!preferRemBind){
-        const rdReal = !!(rd.vid && !/^(day_|ut_)/.test(rd.vid));
-        const ldReal = !!(ld.vid && !/^(day_|ut_)/.test(ld.vid));
-        if(rdReal && !ldReal){ merged.vid = rd.vid; merged.st = rd.st; merged.en = rd.en; merged.matchPct = rd.matchPct; merged.matchWhy = rd.matchWhy; merged.segWpm = rd.segWpm; merged.axesLine = rd.axesLine; merged.vidTitle = rd.vidTitle; }
-        const rdTrReal = !!(rd.trVid && !/^(day_|ut_)/.test(rd.trVid));
-        const ldTrReal = !!(ld.trVid && !/^(day_|ut_)/.test(ld.trVid));
-        if(rdTrReal && !ldTrReal){ merged.trVid = rd.trVid; merged.trSt = rd.trSt; merged.trEn = rd.trEn; merged.trMatchPct = rd.trMatchPct; merged.trMatchWhy = rd.trMatchWhy; merged.trAxesLine = rd.trAxesLine; merged.trVidTitle = rd.trVidTitle; }
-      } else {
-        const rdReal = !!(rd.vid && !/^(day_|ut_)/.test(rd.vid));
-        const ldReal = !!(ld.vid && !/^(day_|ut_)/.test(ld.vid));
-        if(!rdReal && ldReal){ merged.vid = ld.vid; merged.st = ld.st; merged.en = ld.en; merged.matchPct = ld.matchPct; merged.matchWhy = ld.matchWhy; merged.vidTitle = ld.vidTitle; }
-        const rdTrReal = !!(rd.trVid && !/^(day_|ut_)/.test(rd.trVid));
-        const ldTrReal = !!(ld.trVid && !/^(day_|ut_)/.test(ld.trVid));
-        if(!rdTrReal && ldTrReal){ merged.trVid = ld.trVid; merged.trSt = ld.trSt; merged.trEn = ld.trEn; merged.trVidTitle = ld.trVidTitle; }
-      }
-      merged.steps = Object.assign({}, rd.steps || {}, ld.steps || {});
-      merged.rubric = Object.assign({}, rd.rubric || {}, ld.rubric || {});
-      merged.attempts = Math.max(rd.attempts || 0, ld.attempts || 0);
-      l.days[dk] = merged;
+      l.days[dk] = _curMergeDayRec(l.days[dk], r.days[dk], preferRemBind);
     });
+    l.maxUnlocked = Math.max(l.maxUnlocked || 1, r.maxUnlocked || 1, curComputeMinUnlocked(l));
+    const lAt = l.activeDayAt || 0, rAt = r.activeDayAt || 0;
+    const lDay = l.activeDay || 1, rDay = r.activeDay || 1;
+    if(rAt > lAt){
+      l.activeDay = rDay;
+      l.activeDayAt = rAt;
+    } else if(lAt === rAt){
+      l.activeDay = Math.max(lDay, rDay);
+    }
+    l.activeDay = Math.max(1, Math.min(120, l.activeDay || 1));
+    l.maxUnlocked = Math.max(l.maxUnlocked || 1, l.activeDay);
   });
   return out;
 }
+const SHD_POS_KEY = 'shd_pos_v1';
+function savePosAnchor(){
+  try{
+    const pack = getCurPack();
+    const st = curStateOf(pack);
+    if(!pack || !st) return;
+    let tab = 'study';
+    const sh = $('#s-hist'), sc = $('#s-cards');
+    if(sh && sh.classList.contains('on')) tab = 'hist';
+    else if(sc && sc.classList.contains('on')) tab = 'cards';
+    const subL = $('#sub-l');
+    const cardsSub = (subL && subL.style.display === 'block') ? 'l' : 'c';
+    const pos = {
+      cid: pack.curriculum_id,
+      activeDay: Math.max(1, Math.min(pack.days.length, st.activeDay || 1)),
+      activeDayAt: st.activeDayAt || 0,
+      maxUnlocked: Math.max(1, Math.min(pack.days.length, st.maxUnlocked || 1)),
+      resetAt: st.resetAt || 0,
+      cur: S.cur || '',
+      tab,
+      histTab: (typeof _HIST_TAB === 'string' ? _HIST_TAB : 'today'),
+      cardsSub,
+      ts: Date.now()
+    };
+    localStorage.setItem(SHD_POS_KEY, JSON.stringify(pos));
+  }catch(e){}
+}
+function restorePosAnchor(applyUi){
+  try{
+    const pack = getCurPack(), st = curStateOf(pack);
+    if(!pack || !st) return;
+    const minU = curComputeMinUnlocked(st);
+    st.maxUnlocked = Math.max(st.maxUnlocked || 1, minU);
+    let pos = null;
+    try{ pos = JSON.parse(localStorage.getItem(SHD_POS_KEY) || 'null'); }catch(e){ pos = null; }
+    if(!applyUi){
+      if(pos && pos.cid === pack.curriculum_id && (pos.resetAt || 0) >= (st.resetAt || 0)){
+        st.maxUnlocked = Math.max(st.maxUnlocked || 1, pos.maxUnlocked || 1);
+        const pAt = pos.activeDayAt || 0, sAt = st.activeDayAt || 0;
+        if(pAt > sAt && pos.activeDay >= 1){
+          st.activeDay = pos.activeDay;
+          st.activeDayAt = pAt;
+        } else if(!pAt && !sAt && pos.activeDay >= 1){
+          st.activeDay = Math.max(st.activeDay || 1, pos.activeDay || 1);
+        }
+        if(pos.cur && (!S.cur || pAt >= sAt)){
+          if(isYtId(pos.cur) || offScriptById(pos.cur) || offMediaList().some(x => x.id === pos.cur)){
+            S.cur = pos.cur;
+          }
+        }
+      }
+      if(!(st.activeDayAt > 0) && !(st.resetAt > 0) && (st.activeDay || 1) < (st.maxUnlocked || 1)){
+        const curRec = st.days && st.days[st.activeDay || 1];
+        if(curRec && (curRec.status === 'passed' || (curRec.passedAt || 0) > 0)){
+          st.activeDay = st.maxUnlocked;
+        }
+      }
+      st.activeDay = Math.max(1, Math.min(pack.days.length, st.activeDay || 1));
+      st.maxUnlocked = Math.max(st.maxUnlocked || 1, st.activeDay);
+      savePosAnchor();
+      return;
+    }
+    if(pos && pos.cid === pack.curriculum_id){
+      if(pos.histTab === 'today' || pos.histTab === 'roadmap' || pos.histTab === 'stats'){
+        _HIST_TAB = pos.histTab;
+      }
+      if(pos.cardsSub === 'l'){
+        $$('.seg button').forEach(x => x.classList.toggle('on', x.dataset.v === 'l'));
+        if($('#sub-c')) $('#sub-c').style.display = 'none';
+        if($('#sub-l')) $('#sub-l').style.display = 'block';
+        try{ lib(); }catch(e){}
+      }
+      if(pos.tab === 'hist' || pos.tab === 'cards'){
+        const idx = pos.tab === 'hist' ? 2 : 1;
+        setTimeout(() => {
+          try{
+            const btn = $$('nav button')[idx];
+            if(btn && !btn.classList.contains('on')) btn.click();
+          }catch(e){}
+        }, 0);
+      }
+    }
+  }catch(e){}
+}
+document.addEventListener('visibilitychange', () => {
+  if(document.visibilityState === 'hidden'){
+    savePosAnchor();
+    try{ if(typeof idbSaveStateNow === 'function') idbSaveStateNow(); }catch(e){}
+  }
+});
+addEventListener('pagehide', () => {
+  savePosAnchor();
+  try{ if(typeof idbSaveStateNow === 'function') idbSaveStateNow(); }catch(e){}
+});
+addEventListener('beforeunload', () => {
+  savePosAnchor();
+});
 async function idbHydrateOnBoot(){
   let changed = false;
   try{
@@ -2548,8 +2725,14 @@ async function idbHydrateOnBoot(){
         }
       }
       if(idbS.curState){
-        S.curState = mergeCurState(S.curState, idbS.curState, !cloudLoaded && idbTs > locTs);
+        S.curState = mergeCurState(S.curState, idbS.curState, false);
       }
+      if(idbS.cur && (!S.cur || idbTs > locTs)){
+        if(isYtId(idbS.cur) || offScriptById(idbS.cur) || offMediaList().some(x => x.id === idbS.cur)){
+          S.cur = idbS.cur;
+        }
+      }
+      restorePosAnchor(false);
       if(idbS.curMeta && (!S.curMeta || (idbS.curMeta.importedAt || 0) > (S.curMeta.importedAt || 0))){
         S.curMeta = idbS.curMeta;
       }
@@ -2571,7 +2754,9 @@ async function idbHydrateOnBoot(){
     }
   }catch(e){}
   if(changed){
+    try{ if(typeof fcSanitizeCards === 'function') fcSanitizeCards(); }catch(e){}
     curKStat();
+    try{ if(typeof studyCurBarUI === 'function') studyCurBarUI(); }catch(e){}
     lines(); cards(); lib();
     if($('#s-hist') && $('#s-hist').classList.contains('on')) hist();
   }
@@ -6902,6 +7087,29 @@ function curDayRec(day){
   if(r.attempts == null) r.attempts = 0;
   return r;
 }
+function curSetActiveDay(day, opts){
+  opts = opts || {};
+  const pack = getCurPack(), st = curStateOf(pack);
+  if(!pack || !st) return;
+  day = Math.max(1, Math.min(pack.days.length, day | 0));
+  const now = opts.ts || Date.now();
+  st.activeDay = day;
+  st.activeDayAt = now;
+  if(opts.unlock) st.maxUnlocked = Math.max(st.maxUnlocked || 1, day);
+  if(opts.syncVid !== false){
+    const dObj = getCurDayObj(day), bd = dObj ? curResolveLesson(dObj, false) : null;
+    if(bd && bd.vid && S.cur !== bd.vid){
+      S.cur = bd.vid;
+      try{ player(); lines(); }catch(e){}
+    }
+  }
+  savePosAnchor();
+  save();
+  if(opts.flush !== false){
+    try{ idbSaveStateNow().catch(()=>{}); }catch(e){}
+    if(typeof cloudPush === 'function') cloudPush(true);
+  }
+}
 function curKStat(){
   const el = $('#cur-kstat'), rst = $('#cur-rst');
   if(!el) return;
@@ -7514,8 +7722,9 @@ function curRunStep(day, stepNo){
   const isTr = (stObj.activity === 'transfer_check');
   const rec = curDayRec(day);
   if(!rec.steps || typeof rec.steps !== 'object') rec.steps = {};
+  { const stNow = curStateOf(); if(stNow){ stNow.activeDay = day; stNow.activeDayAt = Date.now(); stNow.maxUnlocked = Math.max(stNow.maxUnlocked || 1, day); } }
   if(stObj.activity === 'reflection'){
-    rec.steps[stepNo] = Date.now(); save(); hist();
+    rec.steps[stepNo] = Date.now(); savePosAnchor(); save(); hist();
     abOpen(day, false);
     return;
   }
@@ -7524,6 +7733,7 @@ function curRunStep(day, stepNo){
   if(isTr){ rec.trVid = bound.vid; rec.trSt = bound.st; rec.trEn = bound.en; }
   else { rec.vid = bound.vid; rec.st = bound.st; rec.en = bound.en; }
   rec.steps[stepNo] = Date.now();
+  savePosAnchor();
   save();
 
   if(stObj.activity === 'ab_recording'){ abOpen(day, false); return; }
@@ -9402,8 +9612,15 @@ function abGrade(){
     const pack = getCurPack();
     const hasNext = day < pack.days.length;
     const nextD = hasNext ? pack.days.find(x => x.day === day + 1) : null;
-    if(day >= st.maxUnlocked && hasNext){ st.maxUnlocked = day + 1; st.activeDay = day + 1; }
+    if(day >= st.maxUnlocked && hasNext){
+      st.maxUnlocked = day + 1;
+      st.activeDay = day + 1;
+      st.activeDayAt = Date.now();
+    }
+    savePosAnchor();
     save();
+    try{ idbSaveStateNow().catch(()=>{}); }catch(e){}
+    if(typeof cloudPush === 'function') cloudPush(true);
     // Auto-slide the Rolling-Window MP3 cache (evict oldest day + load next day onto Cloud for Phone!)
     setTimeout(() => {
       if(_BR_INFO && _BR_INFO.ok && _BR_INFO.roll_audio) rollSyncPC({quiet: false});
@@ -9721,7 +9938,10 @@ async function curRestartDay1Run(mode){
   const pack = getCurPack(), st = curStateOf(pack);
   if(!pack || !st) return;
   if(mode === 'rematch_day1' || mode === 'reset_day1'){
+    const nowTs = Date.now();
+    st.resetAt = nowTs;
     st.activeDay = 1;
+    st.activeDayAt = nowTs;
     st.maxUnlocked = 1;
     st.skipG0 = false;
     st.revDone = {};
@@ -9743,6 +9963,7 @@ async function curRestartDay1Run(mode){
     }
   } else {
     st.activeDay = 1;
+    st.activeDayAt = Date.now();
   }
   const d1 = pack.days[0];
   const bd1 = d1 ? curResolveLesson(d1, false) : null;
@@ -9750,6 +9971,7 @@ async function curRestartDay1Run(mode){
   if($('#gm') && $('#gm').classList.contains('on')) gmClose();
   if($('#hbox') && $('#hbox').style.display === 'block') $('#hbox').style.display = 'none';
   _HIST_TAB = 'today';
+  savePosAnchor();
   save();
   try{ player(); lines(); lib(); }catch(e){}
   goTab(2);
@@ -10117,18 +10339,25 @@ document.addEventListener('click', e => {
   else if(a === 'curgo'){
     const day = +b.dataset.d, st = curStateOf();
     if(!st) return;
+    st.maxUnlocked = Math.max(st.maxUnlocked || 1, curComputeMinUnlocked(st));
     if(day > st.maxUnlocked){ toast('🔒 Hoàn thành Ngày ' + st.maxUnlocked + ' đạt chuẩn Mastery trước để mở khóa Ngày ' + day, 2600); return; }
     if($('#gm') && $('#gm').classList.contains('on')) gmClose();
     if($('#hbox') && $('#hbox').style.display === 'block') $('#hbox').style.display = 'none';
     _HIST_TAB = 'today';
-    st.activeDay = day; save(); goTab(2);
+    curSetActiveDay(day, {unlock: false, flush: true, syncVid: true});
+    goTab(2);
+    hist();
+    savePosAnchor();
     const anc = $('#todayAnchor'); if(anc) anc.scrollIntoView({behavior:'smooth', block:'start'});
   }
   else if(a === 'curskipg0'){
     const st = curStateOf();
     if(st && confirm('Bạn đã vững âm cuối và nguyên âm nền? Mở khóa thẳng GĐ1 (Ngày 11)?')){
-      st.maxUnlocked = Math.max(st.maxUnlocked, 11);
-      st.activeDay = 11; st.skipG0 = true; save(); _HIST_TAB = 'today'; hist();
+      st.skipG0 = true;
+      _HIST_TAB = 'today';
+      curSetActiveDay(11, {unlock: true, flush: true, syncVid: true});
+      hist();
+      savePosAnchor();
       toast('⏩ Đã mở khóa Giai đoạn 1 (Ngày 11)');
     }
   }
@@ -10336,7 +10565,14 @@ document.addEventListener('click', e => {
   else if(a === 'abnextday'){
     const nd = +b.dataset.d, st = curStateOf();
     gmClose();
-    if(st && nd){ st.activeDay = nd; save(); goTab(2); hist(); toast('📘 Đã chuyển sang Ngày ' + nd + '!', 2500); }
+    if(st && nd){
+      _HIST_TAB = 'today';
+      curSetActiveDay(nd, {unlock: true, flush: true, syncVid: true});
+      goTab(2);
+      hist();
+      savePosAnchor();
+      toast('📘 Đã chuyển sang Ngày ' + nd + '!', 2500);
+    }
   }
   else if(a === 'unpm'){ b.classList.toggle('unp'); }
   /* --- v9.0 SRS Reflex & Phonetic Repair Studio Handlers --- */
@@ -10420,6 +10656,7 @@ document.addEventListener('click', e => {
       if(el) el.style.display = (_HIST_TAB === k ? 'block' : 'none');
     });
     document.querySelectorAll('[data-a="histtab"]').forEach(el => el.classList.toggle('on', el.dataset.v === _HIST_TAB));
+    savePosAnchor();
   }
   else if(a === 'hbtab'){
     _HBOX_TAB = b.dataset.v || 'all';
@@ -12561,6 +12798,7 @@ function offInitCurrent(){
   }catch(e){}
   fcSanitizeCards();
   getCurPack();
+  restorePosAnchor(false);
   const st = curStateOf();
   const validYt = isYtId(S.cur) && (S.videos || []).some(v => v.id === S.cur);
   if(!validYt && !offScriptById(S.cur) && !offMediaList().some(x => x.id === S.cur)){
@@ -12573,7 +12811,7 @@ function offInitCurrent(){
   idbHydrateOnBoot();
 }
 
-offInitCurrent();player();lines();cards();lib();cloudStart();
+offInitCurrent();player();lines();cards();lib();restorePosAnchor(true);cloudStart();
 
 try{if(typeof hvSanitize==='function'){hvSanitize();hvBackfill()}}catch(e){}
 setTimeout(()=>{try{if(hvBackfill()&&$('#s-hist')&&$('#s-hist').classList.contains('on'))hist()}catch(e){}},4000);

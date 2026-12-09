@@ -431,7 +431,7 @@ body.fs-lg #lines .en,body.fs-lg #lines .ln{font-size:19.5px!important;line-heig
   <div class="tl"><button id="pinb" data-a="pin" aria-label="Ghim đoạn">🚩 Ghim</button><div class="tlw"><input type="range" id="prog" min="0" max="1000" step="1" value="0"><div id="pins"></div></div><button id="pinall" data-a="pinall" style="display:none">✕ Xóa hết</button><button data-a="eye" aria-label="Nghe nhắm mắt">🎧</button></div>
 </div>
 <div id="lwrap"><div style="display:flex;align-items:center;gap:6px"><div id="chips" style="flex:1;min-width:0"></div><button class="chip" data-a="lsearchtog" style="flex:none;margin:0;padding:4px 8px;font-size:11.5px" title="Tìm câu trong bài">🔎</button></div><div id="lsearchrow" class="sbar" style="display:none"><input id="lsearch" type="search" placeholder="🔍 Tìm từ / câu trong bài đang học…" style="flex:1;min-height:34px;font-size:13px"><span id="lsearchcnt" class="mu" style="font-size:11.5px;flex:none"></span><button class="chip" data-a="lsearchclr" style="margin:0;flex:none">✕</button></div><div id="lines"></div><button id="fab" class="on" data-a="fab">🔄 Tự cuộn</button></div>
-<div id="kbox" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px"><b>⚙️ Cài đặt &amp; Đồng bộ</b><div id="cloud"><i></i><span>Local</span></div></div><input type="file" id="offdir" webkitdirectory directory multiple style="display:none"><input id="ktxt" type="hidden"><details class="kgrp" open><summary><span>🎨 Giao diện, Cỡ chữ &amp; Đồng bộ nhanh</span></summary><div id="brstat" class="mu" style="font-size:12px;margin:2px 0 4px">⏳ Đang kết nối tự động…</div><div id="offpackst" class="mu" style="font-size:11.5px;margin:2px 0 6px"></div><div class="mu" style="font-size:12px;font-weight:600">Màu nền:</div><div class="opt" style="margin:3px 0 6px"><button class="chip" data-a="thm" data-v="auto">🌓 Tự động</button><button class="chip" data-a="thm" data-v="light">☀️ Sáng</button><button class="chip" data-a="thm" data-v="dark">🌙 Tối</button></div><div class="mu" style="font-size:12px;font-weight:600">Cỡ chữ phụ đề:</div><div class="opt" style="margin:3px 0 6px"><button class="chip" data-a="fsize" data-v="sm">A- Nhỏ</button><button class="chip sel" data-a="fsize" data-v="md">A Chuẩn</button><button class="chip" data-a="fsize" data-v="lg">A+ Lớn</button></div><div class="row"><button class="btn" data-a="cloudpull" style="min-height:36px;font-size:12.5px">📥 Kéo Cloud</button><button class="btn" data-a="cloudpush" style="min-height:36px;font-size:12.5px">⬆️ Đẩy Cloud</button></div></details><details class="kgrp"><summary><span>🔑 API Keys &amp; Firebase (AI &amp; Cloud)</span></summary><div class="mu" style="margin-top:4px">Groq API Key (miễn phí — console.groq.com/keys, để trống vẫn dùng được Whisper PC)</div><input id="qtxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Gemini API Key (Gia sư AI — aistudio.google.com/apikey)</div><input id="gtxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Mã đồng bộ cá nhân (Sync ID)</div><input id="stxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Firebase apiKey</div><input id="fkey" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Firebase appId</div><input id="fapp" autocapitalize="off" autocorrect="off" spellcheck="false"><div id="kmsg" class="mu" style="margin-top:6px"></div></details><details class="kgrp"><summary><span>📘 Giáo án 120 Ngày (.json)</span></summary><div id="cur-kstat" class="mu" style="font-size:12px;margin:2px 0 6px">Đang dùng giáo án chuẩn 120 ngày tích hợp sẵn</div><div class="row"><button class="btn pri" data-a="curimp" style="min-height:36px;font-size:12.5px">📂 Nhập file .json</button><button class="btn" data-a="curexp" style="min-height:36px;font-size:12.5px">💾 Xuất giáo án</button></div><button class="btn" data-a="currestart1" style="width:100%;margin-top:6px;min-height:36px;font-size:12.5px">🔄 Về học lại từ Ngày 1 / Ghép lại chuẩn giáo trình</button><button class="btn" id="cur-rst" data-a="curreset" style="width:100%;margin-top:6px;min-height:36px;font-size:12.5px;display:none">↩️ Khôi phục giáo án 120 ngày gốc</button><input type="file" id="curfile" accept=".json,application/json" style="display:none"></details><details class="kgrp"><summary><span>🛟 Sao lưu Backup &amp; Dọn dữ liệu</span></summary><div class="row"><button class="btn" data-a="bkexp" style="min-height:36px;font-size:12.5px">💾 Xuất Backup (.json)</button><button class="btn" data-a="bkimp" style="min-height:36px;font-size:12.5px">📂 Khôi phục từ file</button></div><input type="file" id="bkfile" accept=".json,application/json" style="display:none"><button class="btn" data-a="clh" style="width:100%;margin-top:8px;min-height:36px;font-size:12.5px;color:var(--bad)">🗑️ Xóa dữ liệu thống kê</button></details><div class="row" style="margin-top:10px"><button class="btn pri" data-a="ksave">Lưu</button><button class="btn" data-a="kclose">Đóng</button></div></div>
+<div id="kbox" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px"><b>⚙️ Cài đặt &amp; Đồng bộ</b><div id="cloud"><i></i><span>Local</span></div></div><input type="file" id="offdir" webkitdirectory directory multiple style="display:none"><input id="ktxt" type="hidden"><details class="kgrp" open><summary><span>🎨 Giao diện, Cỡ chữ &amp; Đồng bộ nhanh</span></summary><div id="brstat" class="mu" style="font-size:12px;margin:2px 0 4px">⏳ Đang kết nối tự động…</div><div id="offpackst" class="mu" style="font-size:11.5px;margin:2px 0 6px"></div><div class="mu" style="font-size:12px;font-weight:600">Màu nền:</div><div class="opt" style="margin:3px 0 6px"><button class="chip" data-a="thm" data-v="auto">🌓 Tự động</button><button class="chip" data-a="thm" data-v="light">☀️ Sáng</button><button class="chip" data-a="thm" data-v="dark">🌙 Tối</button></div><div class="mu" style="font-size:12px;font-weight:600">Cỡ chữ phụ đề:</div><div class="opt" style="margin:3px 0 6px"><button class="chip" data-a="fsize" data-v="sm">A- Nhỏ</button><button class="chip sel" data-a="fsize" data-v="md">A Chuẩn</button><button class="chip" data-a="fsize" data-v="lg">A+ Lớn</button></div><div class="mu" style="font-size:12px;font-weight:600">Âm lượng Loa ngoài / Bluetooth:</div><div class="opt" style="margin:3px 0 6px"><button class="chip sel" data-a="aboost" data-v="1">🔊 1.0x Chuẩn</button><button class="chip" data-a="aboost" data-v="1.5">📢 1.5x To rõ</button><button class="chip" data-a="aboost" data-v="2">📣 2.0x Mạnh</button></div><button class="btn" data-a="afixvol" style="width:100%;min-height:36px;font-size:12.5px;margin-bottom:6px">🔧 Khôi phục âm lượng Loa ngoài / Bluetooth</button><div class="row"><button class="btn" data-a="cloudpull" style="min-height:36px;font-size:12.5px">📥 Kéo Cloud</button><button class="btn" data-a="cloudpush" style="min-height:36px;font-size:12.5px">⬆️ Đẩy Cloud</button></div></details><details class="kgrp"><summary><span>🔑 API Keys &amp; Firebase (AI &amp; Cloud)</span></summary><div class="mu" style="margin-top:4px">Groq API Key (miễn phí — console.groq.com/keys, để trống vẫn dùng được Whisper PC)</div><input id="qtxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Gemini API Key (Gia sư AI — aistudio.google.com/apikey)</div><input id="gtxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Mã đồng bộ cá nhân (Sync ID)</div><input id="stxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Firebase apiKey</div><input id="fkey" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Firebase appId</div><input id="fapp" autocapitalize="off" autocorrect="off" spellcheck="false"><div id="kmsg" class="mu" style="margin-top:6px"></div></details><details class="kgrp"><summary><span>📘 Giáo án 120 Ngày (.json)</span></summary><div id="cur-kstat" class="mu" style="font-size:12px;margin:2px 0 6px">Đang dùng giáo án chuẩn 120 ngày tích hợp sẵn</div><div class="row"><button class="btn pri" data-a="curimp" style="min-height:36px;font-size:12.5px">📂 Nhập file .json</button><button class="btn" data-a="curexp" style="min-height:36px;font-size:12.5px">💾 Xuất giáo án</button></div><button class="btn" data-a="currestart1" style="width:100%;margin-top:6px;min-height:36px;font-size:12.5px">🔄 Về học lại từ Ngày 1 / Ghép lại chuẩn giáo trình</button><button class="btn" id="cur-rst" data-a="curreset" style="width:100%;margin-top:6px;min-height:36px;font-size:12.5px;display:none">↩️ Khôi phục giáo án 120 ngày gốc</button><input type="file" id="curfile" accept=".json,application/json" style="display:none"></details><details class="kgrp"><summary><span>🛟 Sao lưu Backup &amp; Dọn dữ liệu</span></summary><div class="row"><button class="btn" data-a="bkexp" style="min-height:36px;font-size:12.5px">💾 Xuất Backup (.json)</button><button class="btn" data-a="bkimp" style="min-height:36px;font-size:12.5px">📂 Khôi phục từ file</button></div><input type="file" id="bkfile" accept=".json,application/json" style="display:none"><button class="btn" data-a="clh" style="width:100%;margin-top:8px;min-height:36px;font-size:12.5px;color:var(--bad)">🗑️ Xóa dữ liệu thống kê</button></details><div class="row" style="margin-top:10px"><button class="btn pri" data-a="ksave">Lưu</button><button class="btn" data-a="kclose">Đóng</button></div></div>
 </section>
 <section id="s-cards">
   <h2>🃏 Kho Thẻ Nhớ</h2>
@@ -500,7 +500,7 @@ body.fs-lg #lines .en,body.fs-lg #lines .ln{font-size:19.5px!important;line-heig
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const K='shadow_v1';let S=null;
-let cardFil='day',cardQ='',cardPg={},cardOpen={},libOpen={},PL=null,BG=null,cqT=null;const FB={},FC=new WeakMap(),SGC={},DLC={};let LOWQ=[];const APP_VERSION='2026.12.09-shd120-poslock-v11.22';let bonusMin=10,fitOpen=false,SEG=null,apT=null,HV=null,SH=null,RS=null,_gl={t:0,n:1},_asLast='';
+let cardFil='day',cardQ='',cardPg={},cardOpen={},libOpen={},PL=null,BG=null,cqT=null;const FB={},FC=new WeakMap(),SGC={},DLC={};let LOWQ=[];const APP_VERSION='2026.12.09-shd120-audiostable-v11.23';let bonusMin=10,fitOpen=false,SEG=null,apT=null,HV=null,SH=null,RS=null,_gl={t:0,n:1},_asLast='';
 function init(){return{videos:[],cur:'day_001',lines:{},cards:[],hist:[],kid:false,folders:[],offMedia:[]}}
 try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
 if(!S||!S.videos)S=init();
@@ -549,7 +549,7 @@ $('#yt').onload=()=>[200,1200,3000].forEach(d=>setTimeout(()=>{const e=$('#yt');
 function ytMountPlayer(id){const ok=/^https?:/.test(location.protocol)&&location.origin!=='null',org=ok?'&origin='+encodeURIComponent(location.origin):'';const box=$('#player');box.className='vid';
 if(window.YT&&YT.Player){box.innerHTML='<div id="yt"></div>';
 try{const pv={enablejsapi:1,playsinline:1,rel:0};if(ok)pv.origin=location.origin;
-const p=new YT.Player('yt',{videoId:id,playerVars:pv,events:{onReady:()=>{p.ready=1;ytp=p},onStateChange:e=>{PS=e.data}}})}catch(e){frame(id,org)}}
+const p=new YT.Player('yt',{videoId:id,playerVars:pv,events:{onReady:()=>{p.ready=1;ytp=p;try{p.unMute();p.setVolume(100)}catch(e){}},onStateChange:e=>{PS=e.data;if(e.data===1){try{p.unMute();p.setVolume(100)}catch(ex){}if(typeof audioRestorePlaybackSession==='function')audioRestorePlaybackSession(false);}}}})}catch(e){frame(id,org)}}
 else frame(id,org)}
 function player(){if(typeof offMountPlayer==='function')offMountPlayer(S.cur);}
 addEventListener('message',e=>{if(typeof e.data!=='string'||!/youtube/.test(e.origin))return;G=true;try{const d=JSON.parse(e.data);if(d.info&&d.info.playerState!=null)PS=d.info.playerState;if(d.info&&d.info.currentTime!=null){T=d.info.currentTime;if(d.info.duration&&d.info.duration!==DUR){DUR=d.info.duration;renderPins()}}}catch(_){}});
@@ -770,9 +770,9 @@ let myUrl=null,rc=null,lastSaid='',lastBad=[];
 const msg=h=>{$('#mres').innerHTML=h};
 const micUI=on=>{const e=$('#mic');if(e)e.textContent=on?'⏹':'🎙️'};
 const cmicUI=on=>{const e=$('#cmicb');if(e)e.textContent=on?'⏹':'🎙️'};
-function unlockTTS(){try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
+function unlockTTS(){if(window._ttsUnlocked)return;window._ttsUnlocked=true;try{if(typeof audioRestorePlaybackSession==='function')audioRestorePlaybackSession();if(!speechSynthesis.speaking&&!speechSynthesis.pending){const u=new SpeechSynthesisUtterance('');u.volume=0;speechSynthesis.speak(u)}}catch(e){}}
 function recEnd(){if(rc){try{if(rc.mr.state!=='inactive')rc.mr.stop()}catch(e){}}}
-function recAbort(){const r=rc;rc=null;if(r){r.aborted=true;clearInterval(r.tick);clearTimeout(r.cap);try{if(r.mr.state!=='inactive')r.mr.stop()}catch(e){}try{r.stream.getTracks().forEach(t=>t.stop())}catch(e){}try{r.ctx&&r.ctx.close()}catch(e){}}micUI(false);cmicUI(false);try{gmMicUI(false);exMicUI(false);bMicUI(false);hMicUI(false);shMicUI(false)}catch(e){}}
+function recAbort(){const r=rc;rc=null;if(r){r.aborted=true;clearInterval(r.tick);clearTimeout(r.cap);try{if(r.mr.state!=='inactive')r.mr.stop()}catch(e){}try{r.stream.getTracks().forEach(t=>{t.enabled=false;t.stop()})}catch(e){}try{r.ctx&&r.ctx.close()}catch(e){}if(typeof audioUntrackMicStream==='function')audioUntrackMicStream(r.stream);if(typeof audioRestorePlaybackSession==='function')audioRestorePlaybackSession();}micUI(false);cmicUI(false);try{gmMicUI(false);exMicUI(false);bMicUI(false);hMicUI(false);shMicUI(false)}catch(e){}}
 const micHardReset=recAbort;
 let recLock=0,recTick=null;
 async function recStart(onDone){
@@ -781,12 +781,12 @@ clearInterval(recTick);recTick=null;
 let audioCtx=null;try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){audioCtx=new AC();await Promise.race([audioCtx.resume(),new Promise(rs=>setTimeout(rs,1000))])}}catch(e){}
 let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){try{audioCtx&&audioCtx.close()}catch(_){}throw e}
 const o=(window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported('audio/mp4'))?{mimeType:'audio/mp4'}:{};
-const mr=new MediaRecorder(stream,o),r={mr,stream,chunks:[],ctx:null,tick:null,cap:null,aborted:false,kind:'',voiceAt:0};rc=r;
+if(typeof audioTrackMicStream==='function')audioTrackMicStream(stream);const mr=new MediaRecorder(stream,o),r={mr,stream,chunks:[],ctx:null,tick:null,cap:null,aborted:false,kind:'',voiceAt:0};rc=r;
 mr.ondataavailable=e=>{if(e.data&&e.data.size)r.chunks.push(e.data)};
-mr.onstop=()=>{clearInterval(r.tick);if(recTick===r.tick)recTick=null;clearTimeout(r.cap);try{r.stream.getTracks().forEach(t=>t.stop())}catch(e){}try{r.ctx&&r.ctx.close()}catch(e){}if(rc===r)rc=null;if(r.aborted)return;onDone(new Blob(r.chunks,{type:mr.mimeType||o.mimeType||'audio/mp4'}))};
+mr.onstop=()=>{clearInterval(r.tick);if(recTick===r.tick)recTick=null;clearTimeout(r.cap);try{r.stream.getTracks().forEach(t=>{t.enabled=false;t.stop()})}catch(e){}try{r.ctx&&r.ctx.close()}catch(e){}if(typeof audioUntrackMicStream==='function')audioUntrackMicStream(r.stream);if(rc===r)rc=null;if(typeof audioRestorePlaybackSession==='function')audioRestorePlaybackSession();if(r.aborted)return;onDone(new Blob(r.chunks,{type:mr.mimeType||o.mimeType||'audio/mp4'}))};
 mr.start(250);r.cap=setTimeout(recEnd,25000);
 try{if(audioCtx){r.ctx=audioCtx;const an=audioCtx.createAnalyser();an.fftSize=2048;r.src=audioCtx.createMediaStreamSource(stream);r.src.connect(an);
-const z=audioCtx.createGain();z.gain.value=0;an.connect(z);z.connect(audioCtx.destination);r.an=an;r.z=z;
+r.an=an;r.z=null;
 const hasF=typeof an.getFloatTimeDomainData==='function',fb=new Float32Array(an.fftSize),bb=new Uint8Array(an.fftSize),st={t0:Date.now(),sp:false,q:null,voiceAt:0};
 clearInterval(recTick);
 recTick=setInterval(()=>{if(rc!==r){clearInterval(recTick);recTick=null;return}
@@ -2369,6 +2369,240 @@ let _fcAnsDraft = '', _fcAnsRes = null, _fcAnsCardKey = '';
 function fcResetAnsState(){ _fcAnsDraft = ''; _fcAnsRes = null; _fcAnsCardKey = ''; }
 let _OFF_URL = null, _OFF_TTS = null, _OFF_DIR_URLS = {};
 
+/* ============================================================================
+   v11.23 AUDIO SESSION STABILITY & EXTERNAL / BLUETOOTH SPEAKER VOLUME ENGINE
+   ============================================================================ */
+const _LIVE_MIC_STREAMS = new Set();
+let _abPendingStream = null, _audioBoostVal = 1.0, _ttsSpeakTimer = null;
+const _BOOST_MAP = typeof WeakMap !== 'undefined' ? new WeakMap() : null;
+
+function audioTrackMicStream(s){
+  if(!s) return;
+  _LIVE_MIC_STREAMS.add(s);
+  try{
+    if(navigator.audioSession && navigator.audioSession.type !== 'play-and-record'){
+      navigator.audioSession.type = 'play-and-record';
+    }
+  }catch(e){}
+}
+
+function audioUntrackMicStream(s){
+  if(!s) return;
+  _LIVE_MIC_STREAMS.delete(s);
+  try{
+    if(typeof s.getTracks === 'function'){
+      s.getTracks().forEach(t => { try{ t.enabled = false; t.stop(); }catch(ex){} });
+    }
+  }catch(e){}
+}
+
+function audioReleaseAllMics(){
+  if(_abPendingStream){ audioUntrackMicStream(_abPendingStream); _abPendingStream = null; }
+  Array.from(_LIVE_MIC_STREAMS).forEach(s => audioUntrackMicStream(s));
+  _LIVE_MIC_STREAMS.clear();
+}
+
+function audioHasActiveMic(){
+  if(typeof rc !== 'undefined' && rc) return true;
+  if(abRec || _fcRec || _abPendingStream) return true;
+  for(const s of _LIVE_MIC_STREAMS){
+    try{
+      if(s && s.getTracks && s.getTracks().some(t => t.readyState === 'live')) return true;
+    }catch(e){}
+  }
+  return false;
+}
+
+function audioRestorePlaybackSession(forceHard){
+  if(forceHard) audioReleaseAllMics();
+  if(!forceHard && audioHasActiveMic()) return;
+  try{
+    if(navigator.audioSession && navigator.audioSession.type !== 'playback'){
+      navigator.audioSession.type = 'playback';
+    }
+  }catch(e){}
+  try{
+    document.querySelectorAll('audio, video').forEach(el => {
+      try{
+        el.muted = false;
+        el.volume = 1.0;
+      }catch(e){}
+    });
+  }catch(e){}
+  try{
+    if(typeof ytp !== 'undefined' && ytp && ytp.ready){
+      if(typeof ytp.unMute === 'function') ytp.unMute();
+      if(typeof ytp.setVolume === 'function') ytp.setVolume(100);
+    } else {
+      const ytEl = $('#yt');
+      if(ytEl && ytEl.contentWindow){
+        ytEl.contentWindow.postMessage(JSON.stringify({event:'command',func:'unMute',args:[]}), '*');
+        ytEl.contentWindow.postMessage(JSON.stringify({event:'command',func:'setVolume',args:[100]}), '*');
+      }
+    }
+  }catch(e){}
+}
+
+function _audioIsSameOriginMedia(el){
+  try{
+    const src = String((el && (el.currentSrc || el.src)) || '');
+    if(!src) return false;
+    if(/^(blob:|data:)/i.test(src)) return true;
+    if(!/^https?:/i.test(src)) return true;
+    return src.indexOf(location.origin) === 0 || /^https?:\/\/127\.0\.0\.1(?::\d+)?\//i.test(src);
+  }catch(e){ return false; }
+}
+
+function audioAttachBoost(el, targetGain){
+  if(!el) return;
+  try{ el.muted = false; el.volume = 1.0; }catch(e){}
+  if(!_BOOST_MAP || !_audioIsSameOriginMedia(el)) return;
+  const g = Math.max(1.0, Math.min(2.4, +targetGain || 1.0));
+  const existing = _BOOST_MAP.get(el);
+  if(existing){
+    try{
+      existing.gain.gain.value = g;
+      if(!el.paused && existing.ctx.state === 'suspended') existing.ctx.resume().catch(()=>{});
+    }catch(e){}
+    return;
+  }
+  if(g <= 1.01) return;
+  try{
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return;
+    const ctx = new AC();
+    const src = ctx.createMediaElementSource(el);
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -12;
+    comp.knee.value = 18;
+    comp.ratio.value = 6;
+    comp.attack.value = 0.003;
+    comp.release.value = 0.15;
+    const gain = ctx.createGain();
+    gain.gain.value = g;
+    src.connect(comp).connect(gain).connect(ctx.destination);
+    _BOOST_MAP.set(el, {ctx, src, comp, gain});
+    el.addEventListener('play', () => {
+      audioRestorePlaybackSession(false);
+      if(ctx.state === 'suspended') ctx.resume().catch(()=>{});
+    });
+    const suspendSoon = () => {
+      setTimeout(() => { if(el.paused && ctx.state === 'running') ctx.suspend().catch(()=>{}); }, 250);
+    };
+    el.addEventListener('pause', suspendSoon);
+    el.addEventListener('ended', suspendSoon);
+    if(!el.paused && ctx.state === 'suspended') ctx.resume().catch(()=>{});
+  }catch(e){}
+}
+
+function setAudioBoost(val, silent){
+  const v = (+val >= 1.9) ? 2 : (+val >= 1.35 ? 1.5 : 1);
+  _audioBoostVal = v;
+  try{ localStorage.setItem('shd_aboost', String(v)); }catch(e){}
+  document.querySelectorAll('[data-a="aboost"]').forEach(el => {
+    el.classList.toggle('sel', +el.dataset.v === v);
+  });
+  const offEl = $('#offmedia');
+  if(offEl) audioAttachBoost(offEl, v);
+  const abAu = $('#abau');
+  if(abAu) audioAttachBoost(abAu, Math.max(1.5, v));
+  const myAu = $('#myau');
+  if(myAu) audioAttachBoost(myAu, Math.max(1.5, v));
+  if(!silent) toast(v === 1 ? '🔊 Âm lượng loa: 1.0x Chuẩn' : ('📢 Đã tăng âm lượng Loa ngoài / Bluetooth lên ' + v + 'x (có chống rè)!'), 2200);
+}
+
+function audioHardFixSpeaker(){
+  try{ recAbort(); }catch(e){}
+  try{ abStopRec(); }catch(e){}
+  try{ fcStopMic(); }catch(e){}
+  try{ abStopStereo(); }catch(e){}
+  audioReleaseAllMics();
+  audioRestorePlaybackSession(true);
+  setAudioBoost(_audioBoostVal || 1, true);
+  toast('🔧 Đã giải phóng Mic & khôi phục âm lượng tối đa cho Loa ngoài / Bluetooth!', 3000);
+  setTimeout(() => { say('Volume restored', 1); }, 120);
+}
+
+try{
+  if(navigator.mediaDevices && typeof navigator.mediaDevices.addEventListener === 'function'){
+    navigator.mediaDevices.addEventListener('devicechange', () => {
+      setTimeout(() => audioRestorePlaybackSession(false), 250);
+    });
+  }
+}catch(e){}
+
+say = function(t, r = 1, cb){
+  try{
+    if(ap && !cb) stopAuto();
+    audioRestorePlaybackSession(false);
+    clearTimeout(_ttsSpeakTimer);
+    if(curTok) curTok.dead = true;
+    const wasBusy = !!(speechSynthesis.speaking || speechSynthesis.pending);
+    if(wasBusy) speechSynthesis.cancel();
+    if(!VOICE) VOICE = pickVoice();
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = 'en-US';
+    u.volume = 1.0;
+    u.rate = r === 1 ? 0.92 : r;
+    u.pitch = 1.0;
+    if(VOICE) u.voice = VOICE;
+    const tok = curTok = {dead: false, fin: false};
+    let w = null;
+    const done = () => {
+      clearTimeout(w);
+      if(tok.dead || tok.fin) return;
+      tok.fin = true;
+      if(cb) cb();
+    };
+    if(cb){
+      u.onend = done;
+      u.onerror = done;
+      w = setTimeout(done, Math.max(7000, t.length * 120 / u.rate + 4000));
+    }
+    const fire = () => {
+      if(tok.dead) return;
+      speechSynthesis.speak(u);
+      if(speechSynthesis.paused) speechSynthesis.resume();
+    };
+    if(wasBusy) _ttsSpeakTimer = setTimeout(fire, 45);
+    else fire();
+  }catch(e){ toast('Thiết bị không hỗ trợ đọc mẫu'); }
+};
+
+sayVi = function(t, cb){
+  try{
+    audioRestorePlaybackSession(false);
+    clearTimeout(_ttsSpeakTimer);
+    if(curTok) curTok.dead = true;
+    const wasBusy = !!(speechSynthesis.speaking || speechSynthesis.pending);
+    if(wasBusy) speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = 'vi-VN';
+    u.volume = 1.0;
+    const v = (speechSynthesis.getVoices() || []).find(x => /^vi/i.test(x.lang));
+    if(v) u.voice = v;
+    u.rate = 0.95;
+    const tok = curTok = {dead: false, fin: false};
+    let w = null;
+    const done = () => {
+      clearTimeout(w);
+      if(tok.dead || tok.fin) return;
+      tok.fin = true;
+      if(cb) cb();
+    };
+    u.onend = done;
+    u.onerror = done;
+    if(cb) w = setTimeout(done, Math.max(5000, t.length * 170 + 3000));
+    const fire = () => {
+      if(tok.dead) return;
+      speechSynthesis.speak(u);
+      if(speechSynthesis.paused) speechSynthesis.resume();
+    };
+    if(wasBusy) _ttsSpeakTimer = setTimeout(fire, 45);
+    else fire();
+  }catch(e){ toast('Không đọc được nghĩa tiếng Việt'); if(cb) cb(); }
+};
+
 function getKidMode(){
   if(S.kidMode === 0 || S.kidMode === 1 || S.kidMode === 2) return S.kidMode;
   return S.kid ? 2 : 0;
@@ -3010,9 +3244,12 @@ function offMountTtsPlayer(id, meta, a){
     }, 90);
 
     try{
-      speechSynthesis.cancel();
+      audioRestorePlaybackSession(false);
+      const wasSp = !!(speechSynthesis.speaking || speechSynthesis.pending);
+      if(wasSp) speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(ln.en);
       u.lang = /^en-GB/i.test(ln.voice||'') ? 'en-GB' : /^en-AU/i.test(ln.voice||'') ? 'en-AU' : 'en-US';
+      u.volume = 1.0;
       const baseSpd = (meta && meta.stage === 0) ? 0.86 : (meta && meta.stage === 1) ? 0.92 : (meta && meta.stage >= 4) ? 1.04 : 0.98;
       u.rate = Math.max(0.6, Math.min(1.5, baseSpd * st.rate));
       const v = pickAccentVoice(ln.voice, ln.spk);
@@ -3031,8 +3268,13 @@ function offMountTtsPlayer(id, meta, a){
       };
       u.onend = onFinish;
       u.onerror = onFinish;
-      speechSynthesis.speak(u);
-      if(speechSynthesis.paused) speechSynthesis.resume();
+      const speakLine = () => {
+        if(st.dead || !st.playing || st.lineT0 !== myToken) return;
+        speechSynthesis.speak(u);
+        if(speechSynthesis.paused) speechSynthesis.resume();
+      };
+      if(wasSp) setTimeout(speakLine, 35);
+      else speakLine();
     }catch(e){}
   };
 
@@ -3091,13 +3333,19 @@ function offMountHtmlMedia(id, meta, srcUrl, isVideo, badgeText, offsetSec){
       + '<audio id="offmedia" controls playsinline preload="metadata" src="' + srcUrl + '" style="width:100%;height:34px"></audio>';
   }
   const el = $('#offmedia');
+  try{ el.muted = false; el.volume = 1.0; }catch(e){}
   const syncBtn = () => {
     const b = $('#offpbtn'), tm = $('#offtime');
     if(b) b.textContent = el.paused ? '▶' : '⏸';
     if(tm) tm.textContent = fmt(el.currentTime || 0) + ' / ' + fmt(isFinite(el.duration) ? el.duration : ((meta && meta.duration) || 30)) + (meta && meta.accents ? (' · ' + esc(meta.accents.join(' + '))) : '');
   };
   el.onloadedmetadata = () => { if(isFinite(el.duration) && el.duration > 0){ DUR = offS + el.duration; renderPins(); syncBtn(); } };
-  el.onplay = () => { PS = 1; syncBtn(); };
+  el.onplay = () => {
+    PS = 1;
+    audioRestorePlaybackSession(false);
+    audioAttachBoost(el, _audioBoostVal);
+    syncBtn();
+  };
   el.onpause = () => { PS = 2; syncBtn(); };
   el.onended = () => { PS = 0; syncBtn(); };
   el.ontimeupdate = () => { T = offS + (el.currentTime || 0); syncBtn(); };
@@ -3112,7 +3360,7 @@ function offMountHtmlMedia(id, meta, srcUrl, isVideo, badgeText, offsetSec){
     getCurrentTime: () => offS + (el.currentTime || 0),
     getDuration: () => offS + ((isFinite(el.duration) && el.duration > 0) ? el.duration : ((meta && meta.duration) || 30)),
     getPlayerState: () => el.ended ? 0 : (el.paused ? 2 : 1),
-    playVideo: () => { el.play().catch(()=>{}); },
+    playVideo: () => { audioRestorePlaybackSession(false); audioAttachBoost(el, _audioBoostVal); el.play().catch(()=>{}); },
     pauseVideo: () => { el.pause(); },
     seekTo: (sec) => { try{ el.currentTime = Math.max(0, (+sec || 0) - offS); T = offS + el.currentTime; }catch(e){} },
     setPlaybackRate: (r) => { try{ el.playbackRate = r || 1; }catch(e){} }
@@ -7799,7 +8047,10 @@ const AB_RUB_LABELS = [
 ];
 const AB_STOP_WORDS = new Set(['a','an','the','and','or','but','in','on','at','to','for','of','with','by','from','as','is','am','are','was','were','be','been','being','have','has','had','do','does','did','it','its','this','that','these','those','i','you','he','she','we','they','me','him','her','us','them','my','your','his','our','their','so','if','not','no','up','out','into','about','just','very','can','will','would','could','should','may','might','must','there','here','then','than','when','what','who','which','how','why','all','one','two','some','any','more','most']);
 
-function abClearCd(){ clearInterval(abCdIv); abCdIv = null; abSyncEnd = 0; }
+function abClearCd(){
+  clearInterval(abCdIv); abCdIv = null; abSyncEnd = 0;
+  if(_abPendingStream){ audioUntrackMicStream(_abPendingStream); _abPendingStream = null; audioRestorePlaybackSession(false); }
+}
 function abStopVu(){
   clearInterval(abVuIv); abVuIv = null;
   if(abVuCtx){ try{ abVuCtx.close(); }catch(e){} abVuCtx = null; }
@@ -7814,9 +8065,11 @@ function abStopRec(){
   abClearCd(); abStopVu(); abStopSeq();
   clearInterval(abTimer); abTimer = null;
   if(abRec){
+    const s = abRec.stream;
     try{ if(abRec.mr && abRec.mr.state !== 'inactive') abRec.mr.stop(); }catch(e){}
-    try{ abRec.stream && abRec.stream.getTracks().forEach(t => t.stop()); }catch(e){}
+    audioUntrackMicStream(s);
     abRec = null;
+    audioRestorePlaybackSession(false);
   }
 }
 function abKeyFor(day, isTr){ return 'day_rec:' + day + (isTr ? ':tr' : ''); }
@@ -7918,12 +8171,13 @@ function abEstimatePitchHz(ch, start, len, sr){
 }
 
 async function abAnalyzeAcoustic(blob, targetDurSec){
-  const AC = window.AudioContext || window.webkitAudioContext;
+  const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  const AC = OAC || window.AudioContext || window.webkitAudioContext;
   if(!AC || !blob) return null;
   let ctx = null;
   try{
     const abuf = await blob.arrayBuffer();
-    ctx = new AC();
+    ctx = OAC ? new OAC(1, 1, 16000) : new AC();
     const audio = await new Promise((res, rej) => {
       try{
         const p = ctx.decodeAudioData(abuf.slice(0), res, rej);
@@ -8093,7 +8347,7 @@ async function abAnalyzeAcoustic(blob, targetDurSec){
   }catch(e){
     return null;
   }finally{
-    if(ctx) try{ ctx.close(); }catch(e){}
+    if(ctx && typeof ctx.close === 'function') try{ ctx.close(); }catch(e){}
   }
 }
 
@@ -9318,7 +9572,12 @@ function abRender(){
     abDrawWaveform(null);
     const au = $('#abau'), wfBox = $('#abwfbox');
     if(au){
+      try{ au.muted = false; au.volume = 1.0; }catch(e){}
       au.playbackRate = abBSpd || 1.0;
+      au.onplay = () => {
+        audioRestorePlaybackSession(false);
+        audioAttachBoost(au, Math.max(1.5, _audioBoostVal));
+      };
       au.ontimeupdate = () => { if(au.duration > 0) abDrawWaveform(au.currentTime / au.duration); };
       au.onended = () => { abDrawWaveform(null); };
     }
@@ -9349,8 +9608,16 @@ async function abStartRecCore(syncWithVideo){
     try{ stream = await navigator.mediaDevices.getUserMedia({audio: true}); }
     catch(e2){ toast(micErr(e2) || 'Không bật được micro', 3000); return; }
   }
+  _abPendingStream = stream;
+  audioTrackMicStream(stream);
 
   const launch = () => {
+    if(_abPendingStream !== stream){
+      audioUntrackMicStream(stream);
+      audioRestorePlaybackSession(false);
+      return;
+    }
+    _abPendingStream = null;
     const mimes = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus'];
     let opt = {};
     if(window.MediaRecorder && MediaRecorder.isTypeSupported){
@@ -9404,9 +9671,10 @@ async function abStartRecCore(syncWithVideo){
     mr.onstop = async () => {
       abStopVu();
       clearInterval(abTimer); abTimer = null; abSyncEnd = 0;
-      try{ stream.getTracks().forEach(t => t.stop()); }catch(e){}
+      audioUntrackMicStream(stream);
       if(syncWithVideo) try{ yt('pauseVideo'); }catch(e){}
       abRec = null;
+      audioRestorePlaybackSession(false);
       if(chunks.length && abCtx){
         const curDay = abCtx.day, curIsTr = !!abCtx.isTr, curD = abCtx.d, curBd = abCtx.bound;
         const key = abKeyFor(curDay, curIsTr);
@@ -10635,6 +10903,8 @@ document.addEventListener('click', e => {
   else if(a === 'fcdrill5'){ fcStartDrill5(); }
   else if(a === 'thm'){ setAppTheme(b.dataset.v || 'auto'); }
   else if(a === 'fsize'){ setSubFontSize(b.dataset.v || 'md'); }
+  else if(a === 'aboost'){ setAudioBoost(+(b.dataset.v || 1)); }
+  else if(a === 'afixvol'){ audioHardFixSpeaker(); }
   else if(a === 'studyfocus'){ toggleStudyFocus(); }
   else if(a === 'lsearchtog'){
     const row = $('#lsearchrow'), inp = $('#lsearch');
@@ -11599,11 +11869,13 @@ async function fcSosViOne(c){
 
 function fcStopMic(){
   if(_fcRec){
+    const s = _fcRec.stream;
     try{ if(_fcRec.mr && _fcRec.mr.state !== 'inactive') _fcRec.mr.stop(); }catch(e){}
-    try{ _fcRec.stream && _fcRec.stream.getTracks().forEach(t => t.stop()); }catch(e){}
+    audioUntrackMicStream(s);
     _fcRec = null;
   }
   _fcRecBusy = false;
+  audioRestorePlaybackSession(false);
 }
 
 async function _fcRecordAndTranscribe(onText){
@@ -11613,6 +11885,7 @@ async function _fcRecordAndTranscribe(onText){
   let stream;
   try{ stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true}}); }
   catch(e){ toast(micErr(e) || 'Không bật được micro', 2800); return; }
+  audioTrackMicStream(stream);
 
   const mimes = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'];
   let opt = {};
@@ -11625,8 +11898,9 @@ async function _fcRecordAndTranscribe(onText){
   _fcRec = {mr, stream};
   mr.ondataavailable = e => { if(e.data && e.data.size) chunks.push(e.data); };
   mr.onstop = async () => {
-    try{ stream.getTracks().forEach(t => t.stop()); }catch(e){}
+    audioUntrackMicStream(stream);
     _fcRec = null;
+    audioRestorePlaybackSession(false);
     if(!chunks.length){ cards(); return; }
     const blob = new Blob(chunks, {type: mr.mimeType || opt.mimeType || 'audio/webm'});
     _fcRecBusy = true; cards();
@@ -12786,9 +13060,27 @@ document.addEventListener('keydown', e => {
 const _origGmClose = gmClose;
 gmClose = function(){ abStopRec(); abStopA(); abStopStereo(); clearTimeout(abSentStopT); clearInterval(_fcBlitzIv); fcStopMic(); try{ const wp = $('#wp'); if(wp) wp.style.display = 'none'; }catch(e){} _origGmClose(); };
 
+const _origSetMy = setMy;
+setMy = function(blob){
+  _origSetMy(blob);
+  const au = $('#myau');
+  if(au){
+    try{ au.muted = false; au.volume = 1.0; }catch(e){}
+    if(!au.dataset.shdBoostHook){
+      au.dataset.shdBoostHook = '1';
+      au.addEventListener('play', () => {
+        audioRestorePlaybackSession(false);
+        audioAttachBoost(au, Math.max(1.5, _audioBoostVal));
+      });
+    }
+  }
+};
+
 function offInitCurrent(){
   try{ setAppTheme(localStorage.getItem('shd_theme') || 'auto', true); }catch(e){}
   try{ setSubFontSize(localStorage.getItem('shd_fsize') || 'md', true); }catch(e){}
+  try{ setAudioBoost(+(localStorage.getItem('shd_aboost') || 1), true); }catch(e){}
+  audioRestorePlaybackSession(false);
   try{
     if(localStorage.getItem('shd_focus') === '1'){
       document.body.classList.add('shd-focus');

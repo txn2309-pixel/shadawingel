@@ -338,6 +338,18 @@ textarea,input[type=text],input:not([type]){-webkit-user-select:text;user-select
 .fc-intent{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(139,92,246,.13);color:#7c3aed;margin-top:6px}
 .fc-vi-sos{margin-top:6px;font-size:11.5px;color:var(--mu)}
 .fc-vi-sos summary{cursor:pointer;user-select:none;opacity:.75}
+.fc-ans-box{margin-top:10px;padding:9px 10px;border-radius:12px;background:var(--sf);border:1px solid var(--ln);text-align:left}
+.fc-ans-row{display:flex;gap:6px;align-items:center}
+.fc-ans-row input{flex:1;min-width:0;margin:0;min-height:40px;font-size:14px}
+.fc-ans-res{margin-top:8px;padding:8px 9px;border-radius:10px;background:var(--bg);border:1px solid var(--ln);font-size:13px;line-height:1.55}
+.fc-emo-hero{font-size:34px;line-height:1.15;margin:4px 0;text-align:center}
+.fc-emo-sm{font-size:24px;line-height:1.15;margin:2px 0;text-align:center}
+.fc-dict-hdr{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fc-dict-pos{font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--sf);color:var(--pr);text-transform:uppercase}
+.fc-dict-def{margin-top:4px;font-size:13.5px;line-height:1.4;color:var(--tx);font-weight:500}
+.fc-dict-ex{margin-top:3px;font-size:12px;color:var(--mu);font-style:italic}
+#wp{z-index:9998!important;max-width:310px;border:1px solid var(--ln);line-height:1.4}
+.fc-tok:hover{background:rgba(74,144,184,.16);text-decoration:underline dotted}
 .study-cur{display:none;align-items:center;justify-content:space-between;gap:6px;margin-top:5px;padding:5px 8px;border-radius:10px;background:var(--sf);font-size:11.5px}
 .study-cur.on{display:flex}
 .study-cur .chip{margin:0;padding:3px 8px;font-size:11px;flex:none}
@@ -488,7 +500,7 @@ body.fs-lg #lines .en,body.fs-lg #lines .ln{font-size:19.5px!important;line-heig
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const K='shadow_v1';let S=null;
-let cardFil='day',cardQ='',cardPg={},cardOpen={},libOpen={},PL=null,BG=null,cqT=null;const FB={},FC=new WeakMap(),SGC={},DLC={};let LOWQ=[];const APP_VERSION='2026.12.07-shd120-snipersearch-v11.19';let bonusMin=10,fitOpen=false,SEG=null,apT=null,HV=null,SH=null,RS=null,_gl={t:0,n:1},_asLast='';
+let cardFil='day',cardQ='',cardPg={},cardOpen={},libOpen={},PL=null,BG=null,cqT=null;const FB={},FC=new WeakMap(),SGC={},DLC={};let LOWQ=[];const APP_VERSION='2026.12.09-shd120-cards-v11.21';let bonusMin=10,fitOpen=false,SEG=null,apT=null,HV=null,SH=null,RS=null,_gl={t:0,n:1},_asLast='';
 function init(){return{videos:[],cur:'day_001',lines:{},cards:[],hist:[],kid:false,folders:[],offMedia:[]}}
 try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
 if(!S||!S.videos)S=init();
@@ -829,11 +841,11 @@ catch(e){cmicUI(false);$('#cst').textContent=micErr(e)}}
 function stopAuto(){try{WL&&WL.release();WL=null}catch(e){}if(ap){clearTimeout(ap.t);clearTimeout(ap.endT);ap=null}try{speechSynthesis.cancel()}catch(e){};$('#apb').textContent='▶ Bắt đầu nghe';$('#apst').textContent=''}
 function step(){if(!ap)return;if(ap.end&&Date.now()>=ap.end){stopAuto();toast('⏰ Hết giờ hẹn — chúc bạn ngủ ngon 🌙');return}
 const l=S.cards.filter(c=>!c.grad);if(!l.length)return stopAuto();if(ap.i>=l.length)ap.i=0;const c=l[ap.i],P=POD();{const dk=deck(),kk=dk.indexOf(c);if(kk>=0){ci=kk;flip=true;listView=false}if($('#s-cards').classList.contains('on')&&$('#sub-c').style.display!=='none')cards()}
-if(P.mode==='trio'){const ph=ap.ph||0;$('#apst').textContent='Câu '+(ap.i+1)+'/'+l.length+' · '+['Anh chậm','Anh chuẩn','Nghĩa Việt'][ph]+' — '+(ph===2?(c.vi||'—'):c.en);
+if(P.mode==='trio'){const ph=ap.ph||0;$('#apst').textContent=(typeof cardEmo==='function'?cardEmo(c)+' ':'')+'Câu '+(ap.i+1)+'/'+l.length+' · '+['Anh chậm','Anh chuẩn','Nghĩa Việt'][ph]+' — '+(ph===2?(c.vi||'—'):c.en);
 const nxp=ms=>{if(!ap)return;ap.t=setTimeout(()=>{if(!ap)return;ap.ph=ph+1;if(ap.ph>2){ap.ph=0;ap.i++}step()},ms)};
 if(ph===0)say(c.en,0.7,()=>nxp(1200));else if(ph===1)say(c.en,1,()=>nxp(1200));else if(c.vi)sayVi(c.vi,()=>nxp(2800));else nxp(300)}
-else if(P.mode==='shadow'){const ph=ap.ph||0;$('#apst').textContent='🎧 Câu '+(ap.i+1)+'/'+l.length+' · '+(ph===0?'Nghe mẫu…':'Lặp lại lần 2 — ')+c.en;say(c.en,ph===0?0.9:1.0,()=>{if(!ap)return;if(ph===0)$('#apst').textContent='🗣️ Đến lượt bạn nhại lại trong 3 giây…';ap.t=setTimeout(()=>{if(!ap)return;if(ph===0){ap.ph=1}else{ap.ph=0;ap.i++}step()},ph===0?3400:1800)})}
-else{$('#apst').textContent='Câu '+(ap.i+1)+'/'+l.length+' · lần '+(ap.n+1)+'/2 — '+c.en;say(c.en,1,()=>{if(!ap)return;ap.t=setTimeout(()=>{if(!ap)return;ap.n++;if(ap.n>=2){ap.n=0;ap.i++}step()},3000)})}}
+else if(P.mode==='shadow'){const ph=ap.ph||0;$('#apst').textContent=(typeof cardEmo==='function'?cardEmo(c)+' ':'')+'🎧 Câu '+(ap.i+1)+'/'+l.length+' · '+(ph===0?'Nghe mẫu…':'Lặp lại lần 2 — ')+c.en;say(c.en,ph===0?0.9:1.0,()=>{if(!ap)return;if(ph===0)$('#apst').textContent=(typeof cardEmo==='function'?cardEmo(c)+' ':'')+'🗣️ Đến lượt bạn nhại lại trong 3 giây…';ap.t=setTimeout(()=>{if(!ap)return;if(ph===0){ap.ph=1}else{ap.ph=0;ap.i++}step()},ph===0?3400:1800)})}
+else{$('#apst').textContent=(typeof cardEmo==='function'?cardEmo(c)+' ':'')+'Câu '+(ap.i+1)+'/'+l.length+' · lần '+(ap.n+1)+'/2 — '+c.en;say(c.en,1,()=>{if(!ap)return;ap.t=setTimeout(()=>{if(!ap)return;ap.n++;if(ap.n>=2){ap.n=0;ap.i++}step()},3000)})}}
 
 /* ===== v2: tốt nghiệp thẻ · kho thẻ · độ vừa sức · album · thư mục ===== */
 const FD=()=>S.folders||(S.folders=[]);
@@ -939,7 +951,7 @@ $('#esaved').textContent='⏳ AI đang chuẩn hóa câu…';const nm=a[k].en;sa
 case'seek':{const l=L()[i];if(l&&l.time!=null){const ts=Math.max(0,l.time-0.02);yt('seekTo',[ts,true]);yt('playVideo');T=ts;if(loop)lpSet(i)}break}
 case'wd':markHelp(i);wordPop(b,b.dataset.w,(L()[i]||{}).en||'');break;
 case'wsay':say(b.dataset.w,0.9);break;
-case'fix':wordPop(b,b.dataset.w,pr);break;
+case'fix':if(typeof fcShowWordConcept==='function'){unlockTTS();say(b.dataset.w,0.80);fcShowWordConcept(b.dataset.w,b,pr);}else wordPop(b,b.dataset.w,pr);break;
 case'lk':markHelp(i);lkToggle(i);break;
 case'chip':{const v=V(),x=v&&v.chunks&&v.chunks[+b.dataset.ci];if(x)chipTap(x);break}
 case'fab':if(auto){auto=false}else{auto=true;const n=document.querySelector('#lines .ln.act');if(n)goCard(n)}fabUI();break;
@@ -960,17 +972,17 @@ case'prac':openPr(L()[i].en,L().map(x=>x.en),i);break;
 case'savec':{toast('⏳ AI đang chuẩn hóa câu…');saveCardAI(i).then(r=>{if(r.busy)return;toast(r.n?(r.ai?'✨ AI đã chuẩn hóa & lưu '+r.n+' thẻ nhớ!':'⭐ Đã lưu '+r.n+' thẻ (chưa chuẩn hóa được bằng AI)'):'Câu này đã có trong kho')});break}
 case'sub':$$('.seg button').forEach(x=>x.classList.toggle('on',x===b));$('#sub-c').style.display=b.dataset.v==='c'?'block':'none';$('#sub-l').style.display=b.dataset.v==='l'?'block':'none';if(b.dataset.v==='l')lib();break;
 case'auto':if(ap)stopAuto();else{if(!S.cards.some(c=>!c.grad))return toast(S.cards.length?'Tất cả thẻ đã tốt nghiệp — vào ☰ Danh sách › 🏆 để 🔄 Ôn lại':'Chưa có thẻ nào để phát');{const P=POD();ap={i:0,n:0,ph:0,end:P.min?Date.now()+P.min*60000:0};if(P.min)ap.endT=setTimeout(()=>{if(ap){stopAuto();toast('⏰ Hết giờ hẹn — chúc bạn ngủ ngon 🌙')}},P.min*60000)}try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>{WL=l}).catch(()=>{})}catch(e){}b.textContent='⏹ Dừng podcast';step()}break;
-case'fl':flip=!flip;cards();if(!flip&&d[ci])say(d[ci].en);break;
+case'fl':flip=!flip;if(!flip&&typeof fcResetAnsState==='function')fcResetAnsState();cards();if(!flip&&d[ci])say(d[ci].en);break;
 case'spk':if(d[ci])say(d[ci].en);break;
 case'cprac':if(d[ci])openPr(d[ci].en,d.map(x=>x.en),ci);break;
 case'rv':d[ci].rv=!d[ci].rv;save();toast(d[ci].rv?'Sẽ ưu tiên ôn lại':'Đã bỏ đánh dấu');flip=false;ci=0;cards();break;
 case'dn':d[ci].dn=true;save();flip=false;cards();break;
-case'nx':flip=false;ci=(ci+1)%d.length;cards();if(deck()[ci])say(deck()[ci].en);break;
+case'nx':flip=false;if(typeof fcResetAnsState==='function')fcResetAnsState();ci=(ci+1)%d.length;cards();if(d[ci])say(d[ci].en);break;
 case'jg1':{unlockTTS();const c=d[ci];if(!c){toast('Chưa có thẻ nào để ghép');break}GS={mode:'jig',cards:d.slice(),idx:ci,log:[],jig:jigNew(c)};gmOpen('🧩 Ghép câu');gmRender();say(c.en);break}
 case'cfil':cardFil=b.dataset.v;cardPg={};$$('[data-a=cfil]').forEach(x=>x.classList.toggle('sel',x===b));khoRender();break;
 case'cfold':{const k=b.dataset.k,cur=cardOpen[k]!==undefined?cardOpen[k]:!!cardQ.trim();cardOpen[k]=!cur;khoRender();break}
 case'cmore':cardPg[b.dataset.k]=(cardPg[b.dataset.k]||15)+15;khoRender();break;
-case'cgo2':{const c=S.cards[+b.dataset.ix];if(!c)break;const k=deck().indexOf(c);if(k<0){say(c.en);break}ci=k;listView=false;flip=false;cards();say(c.en);break}
+case'cgo2':{const c=S.cards[+b.dataset.ix];if(!c)break;if(typeof fcResetAnsState==='function')fcResetAnsState();let vd=typeof fcViewDeck==='function'?fcViewDeck():deck();let k=vd.indexOf(c);if(k<0){_fcFolderFilter=null;_fcFilter='all';vd=typeof fcViewDeck==='function'?fcViewDeck():deck();k=vd.indexOf(c);}if(k<0){say(c.en);break}ci=k;listView=false;flip=false;cards();say(c.en);break}
 case'lsay2':{const c=S.cards[+b.dataset.ix];if(c)say(c.en);break}
 case'regrad':{const c=S.cards[+b.dataset.ix];if(c){c.grad=false;delete c.gradAt;c.lv=4;c.due=Date.now();c.seen=Date.now();save();toast('🔄 Thẻ quay lại vòng ôn hằng ngày (Cấp 4)');cards()}break}
 case'gradview':listView=true;cardFil='grad';cardPg={};cards();break;
@@ -1282,7 +1294,7 @@ function gmOpen(t){$('#gmt').textContent=t;$('#gmtm').textContent='';const sh=$(
 function gmClose(){clearInterval(gmTimer);gmTimer=null;recAbort();stopExC();storyStop();spkStop();GS=null;$('#gm').classList.remove('on');cards();if($('#s-hist').classList.contains('on'))hist()}
 (function(){const g=$('#gm'),sh=g.querySelector('.gms');let t0=null;
 g.addEventListener('click',e=>{if(e.target===g)gmClose()});
-g.addEventListener('touchstart',e=>{const t=e.touches[0],r=sh.getBoundingClientRect();t0={y:t.clientY,x:t.clientX,zone:t.clientY>=r.top&&t.clientY-r.top<70,dy:0,mode:''}},{passive:true});
+g.addEventListener('touchstart',e=>{if(e.target&&e.target.closest&&e.target.closest('textarea,input,select'))return;const t=e.touches[0],r=sh.getBoundingClientRect();t0={y:t.clientY,x:t.clientX,zone:t.clientY>=r.top&&t.clientY-r.top<70,dy:0,mode:''}},{passive:true});
 g.addEventListener('touchmove',e=>{if(!t0)return;const t=e.touches[0],dy=t.clientY-t0.y,dx=t.clientX-t0.x;t0.dy=dy;if(!t0.mode){if(Math.hypot(dx,dy)<8)return;if(t0.zone&&dy>0&&dy>Math.abs(dx))t0.mode='down';else{t0=null;return}}e.preventDefault();sh.style.transition='none';sh.style.transform='translateY('+Math.max(0,dy)+'px)'},{passive:false});
 g.addEventListener('touchend',()=>{if(!t0)return;const m=t0.mode,dy=t0.dy;t0=null;sh.style.transition='transform .2s ease';if(m==='down'&&dy>90){sh.style.transform='translateY(110%)';setTimeout(()=>{gmClose();sh.style.transition='';sh.style.transform=''},180)}else sh.style.transform=''},{passive:true});
 g.addEventListener('touchcancel',()=>{if(t0&&t0.mode==='down'){sh.style.transition='transform .2s ease';sh.style.transform=''}t0=null},{passive:true})})();
@@ -1326,12 +1338,12 @@ else b.innerHTML=head+'<div class="mu" style="text-align:center">Bước 3/3 · 
 const gmMicUI=on=>{const e=$('#gmmic');if(e)e.textContent=on?'⏹':'🎙️'};
 async function gmMic(){unlockTTS();if(rc){if(rc.kind==='game')recEnd();return}
 if(!GS||GS.step!=='read')return;const c=GS.cards[GS.idx],st0=$('#gmst');
-if(!getGroq()){st0.textContent='Cần Groq API Key (miễn phí) trong ⚙️ Key để chấm điểm giọng nói.';$('#qnb').style.display='';return}
+if(typeof hasSttReady==='function'?!hasSttReady():!getGroq()){st0.textContent='Cần Trạm PC Whisper Offline (0 Key) hoặc Groq API Key trong ⚙️ Cài đặt để chấm điểm giọng nói.';$('#qnb').style.display='';return}
 spkStop();$('#gmres').innerHTML='';
 try{await recStart(async blob=>{gmMicUI(false);const st=$('#gmst');if(!st)return;st.textContent='⏳ Đang nhận dạng giọng nói…';
 try{const t=await stt(blob);if(!t||t.length<2){st.textContent='Không nghe rõ — chạm 🎙️ và đọc lại.';return}if(!GS||GS.cards[GS.idx]!==c)return;
 const r=scoreWords(c.en,t),txt=logPractice(c.en,r.ref,r.ok,r.sc);GS.log.push({en:c.en,k:'Đọc lại',ok:r.sc>=85,sc:r.sc});
-st.textContent='';$('#gmwords').innerHTML=r.ref.map((w,k)=>'<span class="w '+(r.ok[k]?'ok':'bad')+'">'+esc(w)+'</span>').join(' ');
+st.textContent='';$('#gmwords').innerHTML=r.ref.map((w,k)=>'<span class="w '+(r.ok[k]?'ok':'bad')+'" data-a="fcword" data-w="'+esc(w.replace(/[^a-zA-Z'-]/g,''))+'" data-s="'+esc(c.en)+'">'+esc(w)+'</span>').join(' ');
 $('#gmres').innerHTML='<div class="score" style="color:var(--'+(r.sc>=80?'ok':r.sc>=50?'pr':'bad')+')">'+r.sc+'%</div><div class="mu">Bạn nói: “'+esc(t)+'”</div><div>'+txt+'</div>';$('#qnb').style.display='';autoNext(2200)}
 catch(e){st.textContent=sttErr(e)}});rc.kind='game';gmMicUI(true);st0.textContent='🎙️ Đang nghe… (tự dừng sau 1.5 giây im lặng)'}
 catch(e){gmMicUI(false);st0.textContent=micErr(e)}}
@@ -1709,7 +1721,7 @@ finally{h.busy=false;if(btn&&btn.isConnected){btn.disabled=false;btn.textContent
 if(r&&r.missed.length)setTimeout(()=>{if(h.aiRunId!==runId)return;hvAnalyze(h,r,false,runId).catch(e=>{if(h.aiRunId!==runId)return;console.error('hvAnalyze background:',e);r.aiBusy=false;r.aiFail=1;r.aiErr=hvAIShortCode(e||'NET');r.missed.forEach(m=>m.pending=false);hvRefresh(h,r)})},40);
 }
 function hvKey(h){return h.vid+'|'+h.st}
-function hvLock(nd){const ta=$('#hvt');if(ta)ta.readOnly=true;const g=document.querySelector('#gmb [data-a="hvgo"]'),m=$('#hvmic');if(g)g.style.display='none';if(m)m.style.display='none';const s4=$('#hvs');if(s4)s4.innerHTML='🔒 Đã chốt kết quả — chỉ nghe ôn lại'+(nd?' <span style="display:block">Bài làm đã được điền lại; chưa có bản phân tích chi tiết, hãy mở khóa để chấm lại.</span>':'')+' <button class="chip" data-a="hvunlock" style="min-height:28px;padding:2px 10px;margin-left:6px">✏️ Mở khóa làm lại</button>'}
+function hvLock(nd){const ta=$('#hvt');if(ta){ta.readOnly=true;ta.onclick=()=>{if(ta.readOnly)hvUnlock()}}const g=document.querySelector('#gmb [data-a="hvgo"]'),m=$('#hvmic');if(g)g.style.display='none';if(m)m.style.display='none';const s4=$('#hvs');if(s4)s4.innerHTML='🔒 Đã chốt kết quả — chạm vào ô chữ hoặc bấm nút để sửa'+(nd?' <span style="display:block">Bài làm đã được điền lại; chưa có bản phân tích chi tiết, hãy mở khóa để chấm lại.</span>':'')+' <div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap"><button class="chip" data-a="hvunlock" style="min-height:28px;padding:2px 10px">✏️ Mở khóa làm lại</button><button class="chip" data-a="hvclear" style="min-height:28px;padding:2px 10px">🗑️ Xóa làm lại</button></div>'}
 function hvUnlock(){const ta=$('#hvt');if(ta){ta.readOnly=false;ta.removeAttribute('readonly')}const g=document.querySelector('#gmb [data-a="hvgo"]'),m=$('#hvmic');if(g)g.style.display='';if(m)m.style.display='';const s4=$('#hvs');if(s4)s4.textContent='✏️ Đã mở khóa — chỉnh sửa hoặc dán nội dung rồi bấm chấm lại';if(HV){HV.done=0}if(ta)setTimeout(()=>{try{ta.focus()}catch(e){}},50)}
 function hvSyncTasks(h,r){const P=S.plan;Object.values((P&&P.ai)||{}).forEach(x=>((x&&x.days)||[]).forEach(d=>(d.tasks||[]).forEach(t=>{if(t.k==='seg'&&t.vid===h.vid&&Math.floor(t.st)===Math.floor(h.st)&&t.status==='completed'){t.coverageScore=r.cov;t.missedCount=r.missed.length}})))}
 function hvShow(r,restored){const box=$('#hvr');if(!box)return;HV.r=r;HV.x=r.expand||[];
@@ -2141,7 +2153,7 @@ $('#prog').addEventListener('input',()=>{pdrag=true});
 $('#prog').addEventListener('change',()=>{if(DUR>0)yt('seekTo',[$('#prog').value/1000*DUR,true]);setTimeout(()=>{pdrag=false},300)});
 let pt=null;const pn=$('#pins');pn.addEventListener('touchstart',e=>{const d=e.target.closest('.pd');if(!d)return;pt=setTimeout(()=>{pt=null;pinBlock=Date.now()+700;delPin(+d.dataset.t);toast('Đã xóa ghim')},650)},{passive:true});
 ['touchend','touchmove','touchcancel'].forEach(ev=>pn.addEventListener(ev,()=>{clearTimeout(pt)},{passive:true}));
-document.addEventListener('click',e=>{if(!e.target.closest('#wp,.wd,.w'))$('#wp').style.display='none'},true)})();
+document.addEventListener('click',e=>{if(!e.target.closest('#wp,.wd,.w,.fc-tok,.fc-kw,[data-a="fcword"]'))$('#wp').style.display='none'},true)})();
 
 function startEdit(card,i){const en=card.querySelector('.en'),l=L()[i];if(!l||en.querySelector('textarea'))return;unl[i]=true;en.classList.remove('bl');
 en.innerHTML='<textarea style="font:inherit;font-weight:600;min-height:72px"></textarea><div class="mu" style="font-size:12px;font-weight:400">Enter = tách thành 2 câu tại vị trí con trỏ · chạm ra ngoài = lưu</div>';
@@ -2351,6 +2363,8 @@ let abRec = null, abBlob = null, abUrl = null, abTimer = null, abSec = 0, abCtx 
 let abClipKey = '', abAcoustic = null, abSpeech = null, abCoach = '', abVuIv = null, abVuCtx = null, abSeqIv = null, abPlayingA = false, abBSpd = 1.0, abShowTele = false, abAnalyzing = false, abPrevDiag = null, abLastResHtml = '';
 let abTakes = [], abActiveTake = -1, abSentWeakOnly = false, abStereoCtx = null, abStereoOn = false, abStereoOff = -0.35, abSentStopT = null, abShowSents = true;
 let _fcMode = 'flash', _fcFilter = 'all', _fcClz = null, _fcClzPick = null, _fcClzAns = '', _fcRec = null, _fcRecRes = null, _fcRecShow = false, _fcRecBusy = false, _fcRecHint = false, _fcBlitz = null, _fcBlitzIv = null, _fcViBusy = false, _fcWordPop = null;
+let _fcAnsDraft = '', _fcAnsRes = null, _fcAnsCardKey = '';
+function fcResetAnsState(){ _fcAnsDraft = ''; _fcAnsRes = null; _fcAnsCardKey = ''; }
 let _OFF_URL = null, _OFF_TTS = null, _OFF_DIR_URLS = {};
 
 function getKidMode(){
@@ -3232,6 +3246,7 @@ async function autoPilotRun(force){
     if(plan && (plan.assignments.length || (plan.trAssignments && plan.trAssignments.length))){
       plan.assignments.forEach(a => {
         const rec = curDayRec(a.day);
+        if(typeof resetDayStudyForVidChange === 'function') resetDayStudyForVidChange(rec, a.vid);
         rec.vid = a.vid; rec.st = a.st; rec.en = a.en;
         rec.autoSeg = !(S.lines[a.vid] && S.lines[a.vid].length >= 2);
         rec.matchPct = a.score; rec.matchWhy = a.why;
@@ -5313,6 +5328,7 @@ async function huntAndUpgradeLessons(opts){
         rec.trVid = candId; rec.trSt = bestSeg.st; rec.trEn = bestSeg.en;
         rec.trAutoSeg = false; rec.trMatchPct = bestSc.score; rec.trMatchWhy = bestSc.why;
       } else {
+        if(typeof resetDayStudyForVidChange === 'function') resetDayStudyForVidChange(rec, candId);
         rec.vid = candId; rec.st = bestSeg.st; rec.en = bestSeg.en;
         rec.autoSeg = false; rec.matchPct = bestSc.score; rec.matchWhy = bestSc.why;
         rec.segWpm = bestSeg.segWpm || cls.wpm;
@@ -5801,6 +5817,7 @@ function curAssignVideosToEmptyDays(vidIds, startDay, overwrite){
     if(hasYt && !overwrite) continue;
     const vid = vidIds[ptr++];
     const sg = curAutoPickSeg(vid, d);
+    if(typeof resetDayStudyForVidChange === 'function') resetDayStudyForVidChange(rec, vid);
     rec.vid = vid; rec.st = sg.st; rec.en = sg.en;
     rec.autoSeg = !(S.lines[vid] && S.lines[vid].length >= 2);
     boundCnt++;
@@ -5824,7 +5841,7 @@ function curAttachLinkToDay(day, forTransfer, rawUrl){
   const sg = curAutoPickSeg(id, d);
   const needSub = !(S.lines[id] && S.lines[id].length >= 2);
   if(forTransfer){ rec.trVid = id; rec.trSt = sg.st; rec.trEn = sg.en; rec.trAutoSeg = needSub; }
-  else { rec.vid = id; rec.st = sg.st; rec.en = sg.en; rec.autoSeg = needSub; }
+  else { resetDayStudyForVidChange(rec, id); rec.vid = id; rec.st = sg.st; rec.en = sg.en; rec.autoSeg = needSub; }
   save();
   if($('#gm') && $('#gm').classList.contains('on')) gmClose();
   hist();
@@ -6877,8 +6894,13 @@ function curStateOf(pack){
 }
 function curDayRec(day){
   const st = curStateOf();
-  if(!st) return {};
-  return st.days[day] || (st.days[day] = { status: 'open', steps: {}, attempts: 0 });
+  if(!st) return { status: 'open', steps: {}, rubric: {}, attempts: 0 };
+  const r = st.days[day] || (st.days[day] = { status: 'open', steps: {}, rubric: {}, attempts: 0 });
+  if(!r.steps || typeof r.steps !== 'object') r.steps = {};
+  if(!r.rubric || typeof r.rubric !== 'object') r.rubric = {};
+  if(!r.status) r.status = 'open';
+  if(r.attempts == null) r.attempts = 0;
+  return r;
 }
 function curKStat(){
   const el = $('#cur-kstat'), rst = $('#cur-rst');
@@ -7445,11 +7467,29 @@ function curPickVidModal(day, forTransfer){
   if(_gmsEl) _gmsEl.scrollTop = _prevGmTop;
 }
 
+function resetDayStudyForVidChange(rec, newVid){
+  if(!rec || !newVid) return false;
+  const oldVid = rec.vid || '';
+  if((oldVid && oldVid !== newVid) || (rec.axis2Vid && rec.axis2Vid !== newVid)){
+    rec.axis2Note = '';
+    rec.axis2Ok = false;
+    rec.axis2Fb = null;
+    rec.axis1Pct = null;
+    rec.abDiag = null;
+    rec.abHistory = [];
+    rec.rubric = {};
+    rec.axis2Vid = newVid;
+    return true;
+  }
+  rec.axis2Vid = newVid;
+  return false;
+}
+
 function curBind(day, forTransfer, vid, st, en){
   const rec = curDayRec(day);
   const needSub = isYtId(vid) && !(S.lines[vid] && S.lines[vid].length >= 2);
   if(forTransfer){ rec.trVid = vid; rec.trSt = st; rec.trEn = en; rec.trAutoSeg = needSub; }
-  else { rec.vid = vid; rec.st = st; rec.en = en; rec.autoSeg = needSub; }
+  else { resetDayStudyForVidChange(rec, vid); rec.vid = vid; rec.st = st; rec.en = en; rec.autoSeg = needSub; }
   save(); gmClose(); hist();
   if(needSub){
     toast('🎬 Đã gắn video cho Ngày ' + day + ' — đang tự động tải phụ đề AI 3 tầng…', 3400);
@@ -7473,6 +7513,7 @@ function curRunStep(day, stepNo){
   if(!stObj) return;
   const isTr = (stObj.activity === 'transfer_check');
   const rec = curDayRec(day);
+  if(!rec.steps || typeof rec.steps !== 'object') rec.steps = {};
   if(stObj.activity === 'reflection'){
     rec.steps[stepNo] = Date.now(); save(); hist();
     abOpen(day, false);
@@ -7580,7 +7621,12 @@ function abSyncInputs(){
     if(rec.axis1Pct !== v){ rec.axis1Pct = v; ch = true; }
   }
   if(a2El && !!a2El.checked !== !!rec.axis2Ok){ rec.axis2Ok = !!a2El.checked; ch = true; }
-  if(a2Note && a2Note.value !== (rec.axis2Note || '')){ rec.axis2Note = a2Note.value.slice(0, 400); ch = true; }
+  if(a2Note && a2Note.value !== (rec.axis2Note || '')){
+    rec.axis2Note = a2Note.value.slice(0, 400);
+    if(abCtx.bound && abCtx.bound.vid) rec.axis2Vid = abCtx.bound.vid;
+    if(!a2Note.value.trim()) rec.axis2Fb = null;
+    ch = true;
+  }
   if(trEl && trEl.value !== ''){
     const v = Math.max(0, Math.min(100, Math.round(+trEl.value)));
     if(rec.transferPct !== v){ rec.transferPct = v; ch = true; }
@@ -8669,6 +8715,36 @@ function abOpen(day, isTr){
   abStopRec(); abStopA(); abStopStereo(); recAbort(); spkStop();
   const ey = $('#eyes'); if(ey) ey.classList.remove('on');
   const bound = curResolveLesson(d, !!isTr);
+  const recOpen = curDayRec(day);
+  let healedStaleA2 = false;
+  if(!isTr && bound && bound.vid){
+    if(recOpen.axis2Vid && recOpen.axis2Vid !== bound.vid){
+      healedStaleA2 = resetDayStudyForVidChange(recOpen, bound.vid);
+    } else if(!recOpen.axis2Vid && (recOpen.axis2Note || recOpen.axis2Fb || recOpen.abDiag)){
+      const refLow = abSegmentText(bound).toLowerCase();
+      const missedList = (recOpen.abDiag && Array.isArray(recOpen.abDiag.missed)) ? recOpen.abDiag.missed : [];
+      if(refLow.length >= 30 && missedList.length >= 3){
+        const hitCnt = missedList.filter(w => refLow.includes(String(w || '').toLowerCase())).length;
+        if(hitCnt / missedList.length < 0.25){
+          recOpen.axis2Note = '';
+          recOpen.axis2Ok = false;
+          recOpen.axis2Fb = null;
+          recOpen.abDiag = null;
+          recOpen.abHistory = [];
+          recOpen.axis2Vid = bound.vid;
+          healedStaleA2 = true;
+        }
+      }
+      if(!healedStaleA2) recOpen.axis2Vid = bound.vid;
+    } else if(!recOpen.axis2Vid){
+      recOpen.axis2Vid = bound.vid;
+    }
+    if(healedStaleA2){
+      save();
+      try{ cloudPush(true); }catch(e){}
+      setTimeout(() => toast('🔄 Đã tự làm sạch bài Trục 2 cũ (từ video trước) để bạn làm mới theo bài chính thức!', 3600), 250);
+    }
+  }
   const key = abKeyFor(day, !!isTr);
   abCtx = {day, d, bound, isTr: !!isTr};
   abLastResHtml = '';
@@ -8696,6 +8772,8 @@ function abOpen(day, isTr){
       tk.scoreIdx = abTakeQuality(tk);
       abTakes = [tk]; abActiveTake = 0;
       abBlob = clip.blob; abUrl = url; abSec = finalSec; abAcoustic = ac;
+      const ae = document.activeElement;
+      if(ae && (ae.id === 'aba2note' || ae.id === 'aba1' || ae.id === 'abtr')) return;
       abRender();
     }
   }).catch(() => {});
@@ -8953,8 +9031,8 @@ function abRender(){
     + '<input id="aba1" type="number" min="0" max="100" value="' + a1Val + '" placeholder="' + as.axis1_min_pct + '" style="max-width:96px">'
     + '<button class="btn" data-a="abgohv" data-tr="0" style="flex:0 0 auto;min-height:36px;font-size:12px">📝 Thu hoạch</button></div>'
     + '<div style="margin-top:8px;padding:8px;border-radius:10px;background:var(--sf);font-size:13px"><b>Trục 2 (Kiểm tra hiểu trước khi mở chữ):</b><div style="margin-top:2px">' + esc(as.axis2_meaning_prompt) + '</div>'
-    + '<textarea id="aba2note" rows="2" placeholder="Ghi nhanh 1–2 ý chính bạn nghe được (tùy chọn — giúp kiểm chứng hiểu thật)…" style="width:100%;margin-top:6px;font-size:12.5px;min-height:46px">' + esc(rec.axis2Note || '') + '</textarea>'
-    + '<button class="chip" data-a="aba2check" style="margin-top:6px;padding:6px 12px;font-weight:700">' + ((getGroq() || getGem()) ? '🤖 AI kiểm tra ý hiểu của tôi' : '🔎 Kiểm tra ý hiểu ngay (Offline)') + '</button>'
+    + '<textarea id="aba2note" rows="2" placeholder="Ghi nhanh 1–2 ý chính bạn nghe được (bấm để gõ hoặc xóa viết lại)…" style="width:100%;margin-top:6px;font-size:15px;min-height:54px;-webkit-user-select:text;user-select:text;touch-action:manipulation">' + esc(rec.axis2Note || '') + '</textarea>'
+    + '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><button class="chip" data-a="aba2check" style="margin:0;padding:6px 12px;font-weight:700">' + ((getGroq() || getGem()) ? '🤖 AI kiểm tra ý hiểu của tôi' : '🔎 Kiểm tra ý hiểu ngay (Offline)') + '</button><button class="chip" data-a="aba2clear" style="margin:0;padding:6px 10px">🗑️ Xóa viết lại</button></div>'
     + (rec.axis2Fb && rec.axis2Fb.text ? ('<div id="aba2fb" class="' + (rec.axis2Fb.state === 'ok' ? 'fc-gloss' : rec.axis2Fb.state === 'warn' ? 'ab-cal-warn' : 'mu') + '" style="margin-top:6px;padding:8px 10px;border-radius:10px;font-size:12.5px;font-weight:600">' + esc(rec.axis2Fb.text) + '</div>') : '<div id="aba2fb"></div>')
     + '<label style="display:flex;align-items:center;gap:8px;margin-top:6px;cursor:pointer"><input type="checkbox" id="aba2" ' + (rec.axis2Ok ? 'checked' : '') + ' style="width:20px;min-height:20px"> <span>Tôi đã trả lời đúng ý chính &amp; chi tiết trước khi mở phụ đề</span></label></div>';
 
@@ -9647,12 +9725,17 @@ async function curRestartDay1Run(mode){
     st.maxUnlocked = 1;
     st.skipG0 = false;
     st.revDone = {};
+    S.hvr = {};
     pack.days.forEach(d => {
       const r = st.days[d.day];
       if(!r) return;
-      delete r.status; delete r.passedAt; delete r.steps; delete r.attempts;
+      r.status = 'open';
+      r.steps = {};
+      r.rubric = {};
+      r.attempts = 0;
+      delete r.passedAt;
       delete r.axis1Pct; delete r.axis2Ok; delete r.axis2Note; delete r.axis2Fb;
-      delete r.rubric; delete r.abDiag; delete r.transferPct;
+      delete r.abDiag; delete r.abHistory; delete r.transferPct;
     });
     if(mode === 'rematch_day1'){
       const plan = buildSmartMatchPlan({mode: 'all', skipSongs: true, includeTransfer: true, strictFit: true});
@@ -10108,6 +10191,27 @@ document.addEventListener('click', e => {
   else if(a === 'abanalyze'){ abSyncInputs(); abRunSpeechAI(false); }
   else if(a === 'abaicoach'){ abSyncInputs(); abRunCoachAI(); }
   else if(a === 'aba2check'){ abCheckAxis2AI(); }
+  else if(a === 'aba2clear'){
+    if(!abCtx) return;
+    const rec = curDayRec(abCtx.day);
+    rec.axis2Note = ''; rec.axis2Ok = false; rec.axis2Fb = null;
+    if(abCtx.bound && abCtx.bound.vid) rec.axis2Vid = abCtx.bound.vid;
+    save();
+    try{ cloudPush(true); }catch(e){}
+    abRender();
+    setTimeout(() => { try{ const ta = $('#aba2note'); if(ta){ ta.focus(); ta.click(); } }catch(e){} }, 50);
+  }
+  else if(a === 'hvclear'){
+    if(!HV) return;
+    hvUnlock();
+    const ta = $('#hvt'), box = $('#hvr'), k = hvKey(HV);
+    if(ta){ ta.value = ''; ta.readOnly = false; }
+    delete HVA[k];
+    if(S.hvr && S.hvr[k]){ S.hvr[k].done = 0; S.hvr[k].r = null; S.hvr[k].ans = ''; save(); }
+    HV.done = 0; HV.r = null;
+    if(box) box.innerHTML = '';
+    setTimeout(() => { try{ if(ta){ ta.focus(); ta.click(); } }catch(e){} }, 50);
+  }
   else if(a === 'abword'){
     const w = (b.dataset.w || '').trim();
     if(w){ unlockTTS(); say(w, 0.82); toast('🔊 ' + w + ' (0.82x)', 1600); }
@@ -10131,7 +10235,7 @@ document.addEventListener('click', e => {
       }
       const vis = typeof fcLookupWord === 'function' ? fcLookupWord(clean) : null;
       const card = {
-        en: clean, vi: '', enDef: vis ? (vis.e + ' ' + vis.c) : '',
+        en: clean, vi: '', enDef: vis ? vis.m : '',
         note: 'Từ sót Thu A/B Ngày ' + abCtx.day,
         ipa: ipaS(clean), rv: false, dn: false, added: Date.now(), lv: 1, due: Date.now(),
         vid: bd ? bd.vid : S.cur, time: bd ? bd.st : 0,
@@ -10242,9 +10346,10 @@ document.addEventListener('click', e => {
     if(n > 0) toast('🧲 Đã rút ' + n + ' thẻ tinh hoa & lỗi thực tế từ Ngày ' + ((curStateOf() && curStateOf().activeDay) || 1) + '!', 3200);
     else toast('✅ Toàn bộ câu/lỗi trọng tâm của bài đang học đã có trong Kho Thẻ nhớ!', 2800);
   }
-  else if(a === 'fcfil'){ _fcFolderFilter = null; _fcFilter = b.dataset.v || 'all'; ci = 0; flip = false; listView = false; _fcClz = null; _fcRecRes = null; cards(); }
+  else if(a === 'fcfil'){ fcResetAnsState(); _fcFolderFilter = null; _fcFilter = b.dataset.v || 'all'; ci = 0; flip = false; listView = false; _fcClz = null; _fcRecRes = null; cards(); }
   else if(a === 'fcmode'){
     fcStopMic();
+    fcResetAnsState();
     _fcMode = b.dataset.v || 'flash'; flip = false; _fcClz = null; _fcRecRes = null; _fcRecHint = false;
     cards();
     const curC = fcViewDeck()[ci];
@@ -10256,9 +10361,19 @@ document.addEventListener('click', e => {
     const w = (b.dataset.w || '').trim();
     if(w){
       unlockTTS(); say(w, 0.80);
-      fcShowWordConcept(w);
+      const dC = fcViewDeck()[ci];
+      fcShowWordConcept(w, b, b.dataset.s || (dC && dC.en) || '');
     }
   }
+  else if(a === 'fcwslow'){ const w = (b.dataset.w || '').trim(); if(w){ unlockTTS(); say(w, 0.68); } }
+  else if(a === 'fcwclose'){ const wp = $('#wp'); if(wp) wp.style.display = 'none'; }
+  else if(a === 'fcwsos'){
+    const w = (b.dataset.w || '').trim();
+    if(w) fcLookupWordSos(w, b.dataset.s || '');
+  }
+  else if(a === 'fcanschk'){ const inp = $('#fcansinp'); fcCheckFrontAnswer(inp ? inp.value : _fcAnsDraft, 'type'); }
+  else if(a === 'fcansmic'){ fcToggleFrontMic(); }
+  else if(a === 'fcansclr'){ fcResetAnsState(); cards(); }
   else if(a === 'fcsosvi'){
     const c = fcViewDeck()[ci];
     if(c) fcSosViOne(c);
@@ -10278,7 +10393,7 @@ document.addEventListener('click', e => {
   else if(a === 'fcrecspk'){ fcToggleSpeakMic(); }
   else if(a === 'fcrectog'){ _fcRecShow = !_fcRecShow; cards(); }
   else if(a === 'fcrecalhint'){ _fcRecHint = !_fcRecHint; cards(); }
-  else if(a === 'fclv'){ _fcFolderFilter = null; listView = true; cardFil = +b.dataset.lv >= 5 ? 'grad' : (+b.dataset.lv <= 2 ? 'hot' : 'day'); cardPg = {}; cards(); }
+  else if(a === 'fclv'){ fcResetAnsState(); _fcFolderFilter = null; listView = true; cardFil = +b.dataset.lv >= 5 ? 'grad' : (+b.dataset.lv <= 2 ? 'hot' : 'day'); cardPg = {}; cards(); }
   else if(a === 'fcblitz'){ fcStartBlitz(); }
   else if(a === 'fcblpick'){ fcAnswerBlitz(b.dataset.w || '', b); }
   else if(a === 'fcdrill5'){ fcStartDrill5(); }
@@ -10319,6 +10434,7 @@ document.addEventListener('click', e => {
     khoRender();
   }
   else if(a === 'cfoldplay'){
+    fcResetAnsState();
     _fcFolderFilter = {mode: b.dataset.mode || 'day', key: b.dataset.k || '_', label: b.dataset.lb || b.dataset.k || 'Thư mục'};
     listView = false; ci = 0; flip = false; _fcClz = null; _fcRecRes = null;
     cards();
@@ -10334,6 +10450,14 @@ document.addEventListener('click', e => {
   else if(a === 'mpsayboth'){ mpPlayBoth(); }
   else if(a === 'mppick'){ mpAnswer(+(b.dataset.s || 0)); }
   else if(a === 'mpnext'){ mpPickRound(); mpRender(); mpPlayTarget(); }
+  else if(a === 'mpdict'){
+    const w = (b.dataset.w || '').trim();
+    if(w){ unlockTTS(); say(w, 0.80); fcShowWordConcept(w, b, ''); }
+  }
+  else if(a === 'stslow'){
+    if(b.classList.contains('stop')){ storyStop(); }
+    else if(GS && GS.text){ storyPlayRate(GS.text.replace(/<\/?b>/gi, ''), b, 0.78); }
+  }
 });
 
 /* Auto-attach URL + Live Search Inputs + Keep <details> state in Library */
@@ -10362,6 +10486,8 @@ document.addEventListener('input', e => {
     _CUR_Q = e.target.value; curRenderRoadmapListOnly();
   } else if(id === 'lsearch'){
     filterStudyLines(e.target.value);
+  } else if(id === 'fcansinp'){
+    _fcAnsDraft = e.target.value;
   }
 });
 document.addEventListener('toggle', e => {
@@ -10548,15 +10674,212 @@ const FC_WORD_VISUALS = {
   honestly:'💬 telling the real truth from the heart'
 };
 
+function _fcSplitVis(rawVal){
+  const s = String(rawVal || '').trim();
+  const m = s.match(/^(\S+)\s+([\s\S]+)$/);
+  return m ? {e: m[1], c: m[2], m: s} : {e: '💡', c: s, m: s};
+}
+
 function fcLookupWord(raw){
   let w = String(raw || '').toLowerCase().replace(/[^a-z'-]/g, '');
   if(!w) return null;
-  if(FC_WORD_VISUALS[w]) return {w, m: FC_WORD_VISUALS[w]};
+  if(FC_WORD_VISUALS[w]) return Object.assign({w}, _fcSplitVis(FC_WORD_VISUALS[w]));
   const forms = [w.replace(/s$/, ''), w.replace(/es$/, ''), w.replace(/ies$/, 'y'), w.replace(/ed$/, ''), w.replace(/ied$/, 'y'), w.replace(/d$/, ''), w.replace(/ing$/, ''), w.replace(/ing$/, 'e'), w.replace(/ly$/, '')];
   for(let i = 0; i < forms.length; i++){
-    if(forms[i] && FC_WORD_VISUALS[forms[i]]) return {w, m: FC_WORD_VISUALS[forms[i]]};
+    if(forms[i] && FC_WORD_VISUALS[forms[i]]) return Object.assign({w}, _fcSplitVis(FC_WORD_VISUALS[forms[i]]));
   }
   return null;
+}
+
+const FC_EMO_RULES = [
+  [/\b(wake up|woke up|alarm|morning routine|early morning)\b/i, '🌅⏰'],
+  [/\b(shower|bath|brush|toothpaste|wash face|soap|towel)\b/i, '🚿🪥'],
+  [/\b(sleep|sleepy|tired|exhausted|bed|nap|pillow|dream|insomnia)\b/i, '😴🛏️'],
+  [/\b(coffee|espresso|latte|tea|cafe|mug)\b/i, '☕🥐'],
+  [/\b(breakfast|lunch|dinner|meal|eat|hungry|starving|delicious|tasty)\b/i, '🍳🍽️'],
+  [/\b(cook|cooking|kitchen|recipe|bake|stove|pan|ingredients)\b/i, '👨‍🍳🍲'],
+  [/\b(restaurant|menu|waiter|order food|bill|tip|table for)\b/i, '🧾🍴'],
+  [/\b(drink|water|juice|milk|beer|wine|thirsty|bottle)\b/i, '🥤💧'],
+  [/\b(grocery|supermarket|market|fruits|vegetables|apple|bread|buy)\b/i, '🛒🥦'],
+  [/\b(clothes|dress|shirt|shoes|jacket|jeans|wear|wearing|outfit|fashion)\b/i, '👗🛍️'],
+  [/\b(house|home|apartment|room|furniture|sofa|floor|roof|neighbor)\b/i, '🏠🏡'],
+  [/\b(clean|cleaning|sweep|vacuum|laundry|dishes|tidy|messy)\b/i, '🧹🫧'],
+  [/\b(garden|plant|flower|tree|grass|park|forest|nature)\b/i, '🌳🌸'],
+  [/\b(rain|raining|umbrella|storm|cloud|weather|wet|thunder)\b/i, '🌦️☂️'],
+  [/\b(sun|sunny|summer|beach|ocean|sea|swim|island|sand)\b/i, '☀️🌊'],
+  [/\b(mountain|hike|hiking|hill|climb|camping|trail)\b/i, '🏔️🥾'],
+  [/\b(snow|snowing|winter|freezing|cold|ice|coat)\b/i, '❄️🧥'],
+  [/\b(office|work|working|job|desk|career|colleague|coworker|boss|manager)\b/i, '💼🏢'],
+  [/\b(meeting|presentation|slide|report|agenda|conference|zoom)\b/i, '📊🗣️'],
+  [/\b(interview|resume|cv|hire|hired|candidate|apply for)\b/i, '🎤💼'],
+  [/\b(project|deadline|schedule|task|overtime|busy|productive|efficient)\b/i, '🗓️⏰'],
+  [/\b(money|budget|cash|salary|pay|paid|cost|price|afford|expensive|cheap|bargain|receipt)\b/i, '💰🧾'],
+  [/\b(bank|save money|savings|invest|stock|economy|tax|loan|credit|finance)\b/i, '📈🏦'],
+  [/\b(computer|laptop|keyboard|screen|software|app|website|browser|tab)\b/i, '💻⚡'],
+  [/\b(phone|smartphone|call|calling|text|message|notification|ring|voicemail)\b/i, '📱💬'],
+  [/\b(email|inbox|reply|send|attachment|newsletter|write back)\b/i, '📧✍️'],
+  [/\b(ai|artificial intelligence|robot|data|algorithm|tech|technology|digital|internet|wifi)\b/i, '🤖🌐'],
+  [/\b(podcast|radio|microphone|record|episode|host|guest|interviewing)\b/i, '🎙️🎧'],
+  [/\b(english|pronounce|pronunciation|accent|fluency|shadowing|vocabulary|grammar|sentence|speak)\b/i, '🗣️📘'],
+  [/\b(study|learn|school|class|teacher|student|homework|exam|test|library|book|read)\b/i, '📚✏️'],
+  [/\b(commute|bus|train|subway|station|traffic|jam|rush hour|ticket)\b/i, '🚌🚦'],
+  [/\b(car|drive|driving|road|highway|park|parking|bike|bicycle|ride)\b/i, '🚗🛣️'],
+  [/\b(airport|flight|fly|plane|luggage|suitcase|passport|board|boarding|hotel|trip|travel|vacation)\b/i, '✈️🧳'],
+  [/\b(gym|workout|exercise|fitness|muscle|weights|pushup|jog|run|running|stretch)\b/i, '🏋️💪'],
+  [/\b(yoga|meditate|meditation|calm|peaceful|relax|breathe|mindful)\b/i, '🧘🌿'],
+  [/\b(doctor|hospital|clinic|medicine|pill|sick|ill|fever|cough|headache|pain|hurt|health)\b/i, '🩺💊'],
+  [/\b(dog|puppy|cat|kitten|pet|animal|bird|fish)\b/i, '🐶🐱'],
+  [/\b(family|mom|mother|dad|father|parents|kid|child|baby|son|daughter|brother|sister)\b/i, '👨‍👩‍👧❤️'],
+  [/\b(friend|friends|buddy|hang out|party|celebrate|birthday|invite|together)\b/i, '🤝🎉'],
+  [/\b(love|romance|relationship|date|marry|wedding|hug|kiss)\b/i, '❤️🥰'],
+  [/\b(thank|thanks|grateful|appreciate)\b/i, '🙏🥹'],
+  [/\b(sorry|apologize|apology|excuse me|forgive|my bad)\b/i, '🙇🕊️'],
+  [/\b(hello|hi|hey|welcome|good morning|nice to meet)\b/i, '👋😊'],
+  [/\b(goodbye|bye|see you|farewell|take care)\b/i, '👋✨'],
+  [/\b(happy|glad|excited|joy|awesome|amazing|wonderful|brilliant|relieved|proud)\b/i, '😄✨'],
+  [/\b(laugh|funny|joke|humor|smile|comedy)\b/i, '😂🎭'],
+  [/\b(sad|cry|crying|lonely|disappoint|upset|miss)\b/i, '😢💙'],
+  [/\b(angry|mad|frustrated|annoyed|stubborn|rude|argument|fight)\b/i, '😤💢'],
+  [/\b(anxious|worried|worry|nervous|scared|afraid|fear|stressed|overwhelmed|panic)\b/i, '😰💭'],
+  [/\b(surprised|shocked|unexpected|suddenly|wow|unbelievable|amazingly)\b/i, '😲⚡'],
+  [/\b(awkward|embarrass|shy|hesitate)\b/i, '😅🫣'],
+  [/\b(think|thought|wonder|assume|realize|notice|idea|imagine|remember|forget|forgotten)\b/i, '💡🧠'],
+  [/\b(problem|trouble|issue|struggle|challenge|tough|difficult|stuck|fail)\b/i, '🧗⚠️'],
+  [/\b(fix|repair|solve|figure out|solution|improve|progress|succeed|goal|achieve|focus)\b/i, '🎯🔧'],
+  [/\b(choose|choice|decide|decision|compare|prefer|instead|option|rather)\b/i, '⚖️🧭'],
+  [/\b(habit|routine|every day|daily|repeat|practice|consistent)\b/i, '🔄📅'],
+  [/\b(listen|hear|sound|music|song|sing|concert|noise|quiet)\b/i, '👂🎵'],
+  [/\b(look|see|watch|movie|video|photo|picture|camera|eyes)\b/i, '👀🎬'],
+  [/\b(wait|hurry|quick|immediately|eventually|late|early|time|clock|yesterday|tomorrow|today)\b/i, '⏰🏃'],
+  [/\b(right|correct|true|honest|honestly|definitely|certainly|promise|agree|accept)\b/i, '✅🤝'],
+  [/\b(wrong|mistake|error|broken|lie|refuse|ignore|never)\b/i, '❌🚫'],
+  [/\b(big|huge|giant|grow|increase|tall|high|fast|speed)\b/i, '📈🚀'],
+  [/\b(small|tiny|little|reduce|slow|short|low|barely|nearly)\b/i, '🤏📉'],
+  [/\b(help|support|protect|care|take care|borrow|lend|generous|share)\b/i, '🤲🛡️']
+];
+
+emoLocal = function(en){
+  const t = String(en || '').trim().toLowerCase();
+  if(!t) return '🧠💬';
+  for(let i = 0; i < FC_EMO_RULES.length; i++){
+    if(FC_EMO_RULES[i][0].test(t)) return FC_EMO_RULES[i][1];
+  }
+  if(/\?\s*$/.test(t)) return '❓🤔';
+  if(/!\s*$/.test(t)) return '😮✨';
+  if(/\b(say|said|tell|told|ask|asked|talk|speak|mention|explain|suggest)\b/.test(t)) return '🗣️💬';
+  if(/\b(go|went|come|came|make|made|get|got|take|took|give|gave|put|keep|kept|bring|brought)\b/.test(t)) return '⚡🎬';
+  return '🧠💬';
+};
+
+cardEmo = function(c){
+  if(c && c.emo && c.emo !== '💬') return c.emo;
+  return emoLocal(c && c.en);
+};
+
+function fcSanitizeCards(){
+  let dirty = false;
+  (S.cards || []).forEach(c => {
+    if(!c) return;
+    if(typeof c.enDef === 'string' && /\bundefined\b/i.test(c.enDef)){ c.enDef = ''; dirty = true; }
+    if(c.emo === '💬'){ c.emo = ''; dirty = true; }
+  });
+  if(dirty) save();
+}
+
+const FC_EN_DICT_KEY = 'shd_en_dict_v1';
+function fcDictCacheGet(key){
+  try{ const m = JSON.parse(localStorage.getItem(FC_EN_DICT_KEY) || '{}'); return m[key] || null; }catch(e){ return null; }
+}
+function fcDictCacheSet(key, val){
+  try{
+    const m = JSON.parse(localStorage.getItem(FC_EN_DICT_KEY) || '{}');
+    const ks = Object.keys(m);
+    if(ks.length > 380){ delete m[ks[0]]; }
+    m[key] = val;
+    localStorage.setItem(FC_EN_DICT_KEY, JSON.stringify(m));
+  }catch(e){}
+}
+
+const _fcDictInFlight = {};
+async function fcLookupDictEn(cw, sent){
+  const key = String(cw || '').toLowerCase().replace(/[^a-z'-]/g, '');
+  if(!key) return null;
+  const cached = fcDictCacheGet(key);
+  if(cached && cached.def) return cached;
+  if(_fcDictInFlight[key]) return _fcDictInFlight[key];
+  _fcDictInFlight[key] = (async () => {
+    let ipa = '', pos = '', def = '', ex = '', opp = '', emo = '';
+    const stems = [key, key.replace(/ies$/, 'y'), key.replace(/es$/, ''), key.replace(/s$/, ''), key.replace(/ied$/, 'y'), key.replace(/ed$/, ''), key.replace(/d$/, ''), key.replace(/ing$/, ''), key.replace(/ing$/, 'e'), key.replace(/ly$/, '')]
+      .filter((x, i, a) => x && x.length >= 2 && a.indexOf(x) === i);
+    for(let si = 0; si < Math.min(3, stems.length); si++){
+      try{
+        const r = await ftW('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(stems[si]), 3500);
+        if(!r.ok) continue;
+        const j = await r.json();
+        const e = Array.isArray(j) ? (j[0] || {}) : {};
+        const ph = (e.phonetics || []).map(x => x && x.text).filter(Boolean);
+        ipa = String(ph[0] || e.phonetic || '').replace(/[\/\[\]]/g, '').trim();
+        const m0 = (e.meanings || [])[0] || {};
+        pos = String(m0.partOfSpeech || '').trim();
+        const defs = m0.definitions || [];
+        if(defs[0] && defs[0].definition) def = String(defs[0].definition).trim().slice(0, 145);
+        const exD = defs.find(x => x && x.example);
+        if(exD && exD.example) ex = String(exD.example).trim().slice(0, 110);
+        if(def) break;
+      }catch(err){}
+    }
+    if(!def && (getGroq() || getGem())){
+      try{
+        const sys = 'You are a learner English-English A1 dictionary. Return ONLY valid JSON with ZERO Vietnamese: {"ipa":"IPA","pos":"noun/verb/adj/adv/phrase","def":"simple A1 English meaning <=12 words","ex":"1 short daily English example","opp":"opposite word or empty","emo":"1 emoji"}';
+        const prompt = 'Word: "' + key + '"' + (sent ? (' in sentence: "' + String(sent).slice(0, 140) + '"') : '');
+        const raw = await aiFast([{role: 'user', parts: [{text: prompt}]}], sys);
+        const m = String(raw || '').match(/\{[\s\S]*\}/);
+        if(m){
+          const o = JSON.parse(m[0]);
+          ipa = ipa || String(o.ipa || '').replace(/[\/\[\]]/g, '').trim();
+          pos = pos || String(o.pos || '').trim();
+          def = String(o.def || '').trim().slice(0, 145);
+          ex = ex || String(o.ex || '').trim().slice(0, 110);
+          opp = String(o.opp || '').trim();
+          const em = String(o.emo || '').match(EMO_RE);
+          if(em && em.length) emo = em[0];
+        }
+      }catch(err){}
+    }
+    const res = (def || ipa) ? {ipa, pos, def, ex, opp, emo} : null;
+    if(res) fcDictCacheSet(key, res);
+    return res;
+  })().finally(() => { delete _fcDictInFlight[key]; });
+  return _fcDictInFlight[key];
+}
+
+async function fcLookupWordSos(cw, sent){
+  const out = $('#fcwsosout');
+  if(!out) return;
+  const key = String(cw || '').toLowerCase().replace(/[^a-z'-]/g, '');
+  if(!key) return;
+  if(OFFD[key] && OFFD[key].meaning){ out.innerHTML = '<div style="margin-top:3px">' + esc(OFFD[key].meaning) + '</div>'; return; }
+  out.textContent = '⏳ Đang tra khẩn...';
+  try{
+    let vi = '';
+    if(getGroq() || getGem()){
+      const x = await t2ai(cw, sent || cw);
+      if(x && x.m) vi = x.m;
+    }
+    if(!vi && typeof t3mean === 'function') vi = await t3mean(cw);
+    out.innerHTML = '<div style="margin-top:3px">' + esc(vi || 'Không có mạng — hãy dùng nghĩa Anh–Anh ở trên') + '</div>';
+  }catch(e){ out.textContent = 'Không dịch được lúc này'; }
+}
+
+function fcWordsTappableHtml(text, sent){
+  const s = String(text || '');
+  const ref = String(sent || s).slice(0, 140);
+  return s.split(/(\s+)/).map(tok => {
+    if(!tok || /^\s+$/.test(tok)) return tok;
+    const cw = tok.replace(/[^a-zA-Z'-]/g, '');
+    if(!cw || !/[a-zA-Z]/.test(cw)) return esc(tok);
+    return '<span class="fc-tok" data-a="fcword" data-w="' + esc(cw) + '" data-s="' + esc(ref) + '" title="Chạm nghe &amp; tra từ điển Anh–Anh">' + esc(tok) + '</span>';
+  }).join('');
 }
 
 function fcAutoWordChips(c){
@@ -10573,16 +10896,76 @@ function fcAutoWordChips(c){
   return out;
 }
 
-function fcShowWordConcept(w){
-  const box = $('#fcwpop');
+function _fcPaintWordDict(cw, sent, anchorEl, dictRes, failed){
+  const key = cw.toLowerCase();
   const d = fcViewDeck(), c = d[ci];
-  const aiHit = c && Array.isArray(c.kw) && c.kw.find(x => nw(x.w) === nw(w));
-  const loc = fcLookupWord(w);
-  const m = (aiHit && aiHit.m) || (loc && loc.m) || '';
-  _fcWordPop = {w, m: m || 'Tap "💡 Giải nghĩa A1" if you want AI to explain this word in simple English'};
-  if(box){
-    box.style.display = 'block';
-    box.innerHTML = '🔊 <b>' + esc(w) + '</b> → ' + esc(_fcWordPop.m);
+  const aiHit = c && Array.isArray(c.kw) && c.kw.find(x => nw(x.w) === nw(cw));
+  const loc = fcLookupWord(cw);
+  const cached = dictRes || fcDictCacheGet(key);
+  const emo = (cached && cached.emo) || (loc && loc.e) || emoLocal(cw);
+  const ipa = (cached && cached.ipa) || ipaW(cw) || '';
+  const pos = (cached && cached.pos) || '';
+  const def = (aiHit && aiHit.m) || (loc && loc.c) || (cached && cached.def) || '';
+  const ex = (cached && cached.ex) || '';
+  const opp = (cached && cached.opp) || '';
+  const shortM = def ? ((emo ? emo + ' ' : '') + def) : (failed ? 'Tap 🔊 to hear & imagine from sentence context' : '⏳ Loading English A1 definition...');
+  _fcWordPop = {w: cw, m: shortM};
+
+  const inlineBox = $('#fcwpop');
+  if(inlineBox){
+    inlineBox.style.display = 'block';
+    inlineBox.innerHTML = '🔊 <b>' + esc(cw) + '</b>' + (ipa ? ' <span class="mu">/' + esc(ipa) + '/</span>' : '') + ' → ' + esc(shortM);
+  }
+
+  const wp = $('#wp');
+  if(!wp) return;
+  wp.dataset.w = cw;
+  wp.innerHTML = '<div class="fc-dict-hdr">'
+    + '<span style="font-size:18px">' + esc(emo) + '</span>'
+    + '<b style="font-size:16px">' + esc(cw) + '</b>'
+    + (pos ? '<span class="fc-dict-pos">' + esc(pos) + '</span>' : '')
+    + (ipa ? '<span class="mu" style="font-size:12.5px">/' + esc(ipa) + '/</span>' : '')
+    + '<button class="sp" data-a="wsay" data-w="' + esc(cw) + '" aria-label="Nghe chuẩn">🔊</button>'
+    + '<button class="chip" data-a="fcwslow" data-w="' + esc(cw) + '" style="margin:0;padding:2px 7px;font-size:11px">🐢</button>'
+    + '<button class="chip" data-a="fcwclose" style="margin:0;padding:2px 7px;font-size:11px;margin-left:auto">✕</button>'
+    + '</div>'
+    + '<div class="fc-dict-def">' + esc(def || (failed ? 'No offline entry — listen & picture it in the sentence!' : '⏳ Looking up English A1 meaning...')) + '</div>'
+    + (ex ? '<div class="fc-dict-ex">💬 “' + esc(ex) + '”</div>' : '')
+    + (opp ? '<div class="fc-dict-ex">≠ ' + esc(opp) + '</div>' : '')
+    + '<details class="fc-vi-sos" style="margin-top:6px"><summary style="font-size:11px">🛟 SOS (1 từ)</summary>'
+    + '<div id="fcwsosout"><button class="chip" data-a="fcwsos" data-w="' + esc(cw) + '" data-s="' + esc(String(sent || '').slice(0, 120)) + '" style="margin-top:3px;font-size:11px">🌐 Dịch khẩn 1 từ này</button></div></details>';
+
+  wp.style.display = 'block';
+  const ww = wp.offsetWidth || 260, wh = wp.offsetHeight || 120;
+  if(anchorEl && anchorEl.getBoundingClientRect){
+    const r = anchorEl.getBoundingClientRect();
+    wp.style.left = Math.max(8, Math.min(innerWidth - ww - 8, r.left)) + 'px';
+    const topPos = (r.top - wh - 8 > 8) ? (r.top - wh - 8) : Math.min(innerHeight - wh - 8, r.bottom + 8);
+    wp.style.top = Math.max(8, topPos) + 'px';
+  } else {
+    wp.style.left = Math.max(8, Math.round((innerWidth - ww) / 2)) + 'px';
+    wp.style.top = '72px';
+  }
+}
+
+async function fcShowWordConcept(w, anchorEl, sent){
+  const cw = String(w || '').replace(/[^a-zA-Z'-]/g, '').trim();
+  if(!cw) return;
+  const key = cw.toLowerCase();
+  const cached = fcDictCacheGet(key);
+  _fcPaintWordDict(cw, sent, anchorEl, cached, false);
+  const loc = fcLookupWord(cw);
+  if(cached && cached.def && (cached.ipa || ipaW(cw))) return;
+  if(loc && loc.c && ipaW(cw)) return;
+  const fresh = await fcLookupDictEn(cw, sent);
+  const wp = $('#wp');
+  if(wp && wp.style.display === 'block' && wp.dataset.w === cw){
+    _fcPaintWordDict(cw, sent, anchorEl, fresh, !fresh);
+  } else if($('#fcwpop') && _fcWordPop && _fcWordPop.w === cw){
+    const dDef = (fresh && fresh.def) || (loc && loc.c) || 'Listen & recall from context';
+    const dIpa = (fresh && fresh.ipa) || ipaW(cw) || '';
+    _fcWordPop.m = ((fresh && fresh.emo) || (loc && loc.e) || '') + ' ' + dDef;
+    $('#fcwpop').innerHTML = '🔊 <b>' + esc(cw) + '</b>' + (dIpa ? ' <span class="mu">/' + esc(dIpa) + '/</span>' : '') + ' → ' + esc(_fcWordPop.m);
   }
 }
 
@@ -10640,9 +11023,9 @@ function fcRenderDirectContextBox(c){
     : '';
   const linesHtml = cw
     ? ('<div style="flex:1;min-width:0">'
-      + (cw.prev ? '<div class="fc-ctx-prev">↑ “' + esc(cw.prev) + '”</div>' : '')
-      + '<div class="fc-ctx-cur">▶ “' + esc(cw.cur) + '”</div>'
-      + (cw.next ? '<div class="fc-ctx-next">↓ “' + esc(cw.next) + '”</div>' : '')
+      + (cw.prev ? '<div class="fc-ctx-prev">↑ “' + fcWordsTappableHtml(cw.prev, cw.prev) + '”</div>' : '')
+      + '<div class="fc-ctx-cur">▶ “' + fcWordsTappableHtml(cw.cur, cw.cur) + '”</div>'
+      + (cw.next ? '<div class="fc-ctx-next">↓ “' + fcWordsTappableHtml(cw.next, cw.next) + '”</div>' : '')
       + '</div>')
     : '<div style="flex:1;min-width:0" class="mu">🎬 Chạm ảnh bên trái để nghe đúng cảnh gốc trong video</div>';
   return '<div class="fc-ctx">' + thumb + linesHtml + '</div>';
@@ -10676,7 +11059,7 @@ function fcRichEnHtml(en){
     const isWk = AB_STOP_WORDS.has(n);
     const linkNext = (i + 1 < ws.length && abIsCvLink(w, ws[i + 1]));
     const cleanW = w.replace(/[^a-zA-Z'-]/g, '');
-    return '<span class="fc-tok' + (isEnd ? ' end' : (isWk ? ' wk' : '')) + '" data-a="fcword" data-w="' + esc(cleanW) + '" title="Chạm để nghe chậm">' + esc(w) + '</span>'
+    return '<span class="fc-tok' + (isEnd ? ' end' : (isWk ? ' wk' : '')) + '" data-a="fcword" data-w="' + esc(cleanW) + '" data-s="' + esc(String(en || '').slice(0, 140)) + '" title="Chạm nghe &amp; tra từ điển Anh–Anh">' + esc(w) + '</span>'
       + (linkNext ? '<span class="ab-link" title="Nối âm C–V">‿</span>' : ' ');
   }).join('');
 }
@@ -10701,7 +11084,11 @@ function fcMaskCloze(en){
   }
   const rawT = ws[bestI], clean = rawT.replace(/[^a-zA-Z'-]/g, '') || rawT;
   const low = clean.toLowerCase();
-  const masked = ws.map((w, i) => i === bestI ? '<span class="fc-gap">_____</span>' : esc(w)).join(' ');
+  const masked = ws.map((w, i) => {
+    if(i === bestI) return '<span class="fc-gap">_____</span>';
+    const cw = w.replace(/[^a-zA-Z'-]/g, '');
+    return cw ? ('<span class="fc-tok" data-a="fcword" data-w="' + esc(cw) + '" data-s="' + esc(String(en || '').slice(0, 140)) + '" title="Chạm nghe &amp; tra từ điển Anh–Anh">' + esc(w) + '</span>') : esc(w);
+  }).join(' ');
 
   // Build smart distractors (morphological endings + deck words)
   const pool = new Set();
@@ -10830,7 +11217,7 @@ function fcRateCurrent(grade){
   try{ touchDay('cardrev'); touchDay('p'); }catch(e){}
   save();
   toast(msgTxt, 2000);
-  flip = false; _fcClz = null; _fcRecRes = null; _fcRecHint = false;
+  flip = false; _fcClz = null; _fcRecRes = null; _fcRecHint = false; fcResetAnsState();
   const nextD = fcViewDeck();
   if(nextD.length){
     ci = ci % nextD.length;
@@ -10982,7 +11369,7 @@ function fcStopMic(){
   _fcRecBusy = false;
 }
 
-async function fcToggleSpeakMic(){
+async function _fcRecordAndTranscribe(onText){
   if(_fcRec){ fcStopMic(); cards(); return; }
   const d = fcViewDeck(), c = d[ci];
   if(!c) return;
@@ -10998,7 +11385,7 @@ async function fcToggleSpeakMic(){
   }
   const mr = new MediaRecorder(stream, opt);
   const chunks = [];
-  _fcRec = {mr, stream}; _fcRecRes = null;
+  _fcRec = {mr, stream};
   mr.ondataavailable = e => { if(e.data && e.data.size) chunks.push(e.data); };
   mr.onstop = async () => {
     try{ stream.getTracks().forEach(t => t.stop()); }catch(e){}
@@ -11022,23 +11409,10 @@ async function fcToggleSpeakMic(){
       }
       if(!said && gKey) said = await stt(blob);
       if(!said){
-        toast('Cần Trạm PC v7.1 (Whisper Offline) hoặc Groq Key để chấm nói trực tiếp trên thẻ!', 3200);
+        toast('Cần Trạm PC Whisper Offline (0 Key) hoặc Groq Key để chấm nói trực tiếp trên thẻ!', 3200);
         return;
       }
-      const res = scoreWords(c.en, said);
-      res.said = said;
-      _fcRecRes = res;
-      // Track word errors straight into S.stats.words
-      const ST = S.stats || (S.stats = {days: {}, words: {}});
-      ST.words = ST.words || {};
-      res.ref.forEach((w, idx) => {
-        const wn = nw(w);
-        if(!wn) return;
-        const o = ST.words[wn] || (ST.words[wn] = {t: 0, b: 0});
-        o.t++; if(!res.ok[idx]) o.b++;
-      });
-      if(res.sc >= 85){ c.reps = (c.reps || 0) + 1; toast('🎉 Xuất sắc ' + res.sc + '% — bấm 🙂 Nhớ rõ để lên cấp!', 2600); }
-      save();
+      onText(c, said);
     }catch(e){
       toast('⚠️ Không chấm được giọng nói: ' + String((e && e.message) || e).slice(0, 60), 2800);
     }finally{
@@ -11048,6 +11422,82 @@ async function fcToggleSpeakMic(){
   mr.start(300);
   cards();
   setTimeout(() => { if(_fcRec && _fcRec.mr === mr) fcStopMic(); }, 9500);
+}
+
+function _fcTrackWordErrors(res){
+  const ST = S.stats || (S.stats = {days: {}, words: {}});
+  ST.words = ST.words || {};
+  res.ref.forEach((w, idx) => {
+    const wn = nw(w);
+    if(!wn) return;
+    const o = ST.words[wn] || (ST.words[wn] = {t: 0, b: 0});
+    o.t++; if(!res.ok[idx]) o.b++;
+  });
+}
+
+async function fcToggleSpeakMic(){
+  if(!_fcRec) _fcRecRes = null;
+  return _fcRecordAndTranscribe((c, said) => {
+    const res = scoreWords(c.en, said);
+    res.said = said;
+    _fcRecRes = res;
+    _fcTrackWordErrors(res);
+    if(res.sc >= 85){ c.reps = (c.reps || 0) + 1; toast('🎉 Xuất sắc ' + res.sc + '% — bấm 🙂 Chuẩn để lên cấp!', 2600); }
+    save();
+  });
+}
+
+function fcCheckFrontAnswer(rawText, via){
+  const d = fcViewDeck(), c = d[ci];
+  if(!c) return;
+  const txt = String(rawText || '').trim();
+  if(!txt){ toast('Hãy gõ câu bạn nghe/nhớ ra hoặc bấm 🎙️ để nói đối chiếu!'); return; }
+  const res = scoreWords(c.en, txt);
+  res.said = txt;
+  res.via = via || 'type';
+  res._en = c.en;
+  _fcAnsDraft = txt;
+  _fcAnsRes = res;
+  _fcAnsCardKey = c.en;
+  if(via === 'mic'){ _fcTrackWordErrors(res); save(); }
+  cards();
+  toast(res.sc >= 85
+    ? ('🎉 Khớp ' + res.sc + '%! Bấm 👁️ Soi bối cảnh để chấm SRS')
+    : ('🎯 Khớp ' + res.sc + '% — chạm từ đỏ để nghe & tra từ điển Anh–Anh'), 2600);
+}
+
+async function fcToggleFrontMic(){
+  return _fcRecordAndTranscribe((c, said) => {
+    fcCheckFrontAnswer(said, 'mic');
+  });
+}
+
+function fcRenderFrontAnswerBox(c, placeholderTxt){
+  if(_fcAnsCardKey !== c.en){ _fcAnsDraft = ''; _fcAnsRes = null; _fcAnsCardKey = c.en; }
+  let resHtml = '';
+  if(_fcAnsRes && _fcAnsRes._en === c.en){
+    const scCol = _fcAnsRes.sc >= 80 ? 'var(--ok)' : (_fcAnsRes.sc >= 55 ? '#d97706' : 'var(--bad)');
+    const safeSaid = esc(_fcAnsRes.said);
+    resHtml = '<div class="fc-ans-res">'
+      + '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px">'
+      + '<span><b style="color:' + scCol + '">' + _fcAnsRes.sc + '% khớp</b> <span class="mu" style="font-size:11.5px">(' + (_fcAnsRes.via === 'mic' ? '🎙️ Giọng nói' : '✍️ Gõ đáp án') + ')</span></span>'
+      + '<button class="chip" data-a="fcansclr" style="margin:0;padding:2px 7px;font-size:11px">✕ Xóa</button></div>'
+      + '<div style="line-height:1.7;margin-top:4px">' + _fcAnsRes.ref.map((w, k) => {
+          const cw = w.replace(/[^a-zA-Z'-]/g, '');
+          return '<span class="ab-w ' + (_fcAnsRes.ok[k] ? 'ok' : 'bad') + '" data-a="fcword" data-w="' + esc(cw) + '" data-s="' + esc(c.en) + '" title="Chạm nghe &amp; tra từ điển Anh–Anh">' + esc(w) + '</span>';
+        }).join('') + '</div>'
+      + '<div class="mu" style="font-size:11px;margin-top:4px">Bạn trả lời: “' + safeSaid + '” · Chạm từ bất kỳ để tra từ điển Anh–Anh</div>'
+      + '</div>';
+  }
+  return '<div class="fc-ans-box">'
+    + '<div class="mu" style="font-size:11.5px;margin-bottom:5px">✍️ Gõ hoặc 🎙️ nói đáp án để đối chiếu trước khi lật:</div>'
+    + '<div class="fc-ans-row">'
+    + '<input id="fcansinp" value="' + esc(_fcAnsDraft) + '" placeholder="' + esc(placeholderTxt || 'Gõ câu tiếng Anh bạn nghe/nhớ ra…') + '" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">'
+    + '<button class="btn pri" data-a="fcanschk" style="flex:none;min-height:40px;padding:0 11px;font-size:13px">✓ Soi</button>'
+    + '<button class="btn ' + (_fcRec ? 'bad' : '') + '" data-a="fcansmic" style="flex:none;min-height:40px;padding:0 11px;font-size:13px" title="Nói bằng Mic để đối chiếu">' + (_fcRecBusy ? '⏳' : (_fcRec ? '⏹' : '🎙️')) + '</button>'
+    + '</div>'
+    + resHtml
+    + '</div>';
 }
 
 function fcOpenAddModal(){
@@ -11174,11 +11624,14 @@ function fcRenderBlitz(){
   const b = _fcBlitz, c = b.card, z = b.clz;
   const best = (S.stats && S.stats.blitzBest) || 0;
   const directCue = c.enDef || fcOfflineConcept(c.en);
+  const sceneMeta = fcInferSceneAndIntent(c.en);
   $('#gmb').innerHTML = '<div class="card"><div style="display:flex;justify-content:space-between;font-size:13px"><b>🏆 Điểm: ' + b.score + ' <span class="mu">(Kỷ lục ' + Math.max(best, b.score) + ')</span></b><span style="color:var(--ok);font-weight:700">' + b.right + '/' + b.tot + ' đúng · 🔥 x' + b.combo + '</span></div>'
-    + '<div style="text-align:center;margin:10px 0"><button class="big sm" id="fcblspk" aria-label="Nghe">🔊</button>'
-    + '<div class="mu" style="font-size:11.5px;margin-top:4px">' + esc(cardEmo(c)) + ' Nghe câu và chạm đúng từ bị che (' + esc(z.why) + ')</div></div>'
+    + '<div style="text-align:center;margin:8px 0"><div class="fc-emo-sm">' + esc(cardEmo(c)) + '</div>'
+    + '<div style="margin:4px 0"><span class="fc-intent" style="margin:0">' + esc(c.intent || sceneMeta.intent) + '</span></div>'
+    + '<button class="big sm" id="fcblspk" aria-label="Nghe">🔊</button>'
+    + '<div class="mu" style="font-size:11.5px;margin-top:4px">Nghe câu và chạm đúng từ bị che (<b>' + esc(z.why) + '</b>) · chạm từ để tra từ điển</div></div>'
     + '<div class="fc-clz">' + z.masked + '</div>'
-    + (directCue ? ('<div class="mu" style="text-align:center;font-size:12px">💡 ' + esc(directCue) + '</div>') : '')
+    + (directCue ? ('<div class="mu" style="text-align:center;font-size:12px">💡 ' + fcWordsTappableHtml(directCue, c.en) + '</div>') : '')
     + '<div class="fc-opts">' + z.opts.map(w => {
         let cls = 'fc-opt';
         if(b.picked != null){
@@ -11367,10 +11820,13 @@ cards = function(){
 
   if(_fcMode === 'cloze'){
     if(!_fcClz || _fcClz._en !== c.en){ _fcClz = fcMaskCloze(c.en); _fcClz._en = c.en; _fcClzPick = null; _fcClzAns = ''; }
-    h += '<div class="fc-stage"><button class="big sm" data-a="spk" aria-label="Nghe">🔊</button> <button class="btn" data-a="fcslow" style="vertical-align:middle;min-height:40px;font-size:13px">🐢 0.72x</button></div>'
-      + '<div class="mu" style="text-align:center;font-size:12px">' + esc(cardEmo(c)) + ' Nghe và bắt đúng từ bị che (<b>' + esc(_fcClz.why) + '</b>):</div>'
+    h += '<div class="fc-stage">'
+      + '<div class="fc-emo-sm">' + esc(cardEmo(c)) + '</div>'
+      + '<div style="margin:4px 0"><span class="fc-intent" style="margin:0">' + esc(intentTxt) + '</span></div>'
+      + '<div style="margin-top:6px"><button class="big sm" data-a="spk" aria-label="Nghe">🔊</button> <button class="btn" data-a="fcslow" style="vertical-align:middle;min-height:40px;font-size:13px">🐢 0.72x</button></div></div>'
+      + '<div class="mu" style="text-align:center;font-size:12px">Nghe và bắt đúng từ bị che (<b>' + esc(_fcClz.why) + '</b>) · chạm từ để tra từ điển:</div>'
       + '<div class="fc-clz">' + _fcClz.masked + '</div>'
-      + (enConcept ? '<div class="mu" style="text-align:center;font-size:12px">💡 ' + esc(enConcept) + '</div>' : '')
+      + (enConcept ? '<div class="mu" style="text-align:center;font-size:12px">💡 ' + fcWordsTappableHtml(enConcept, c.en) + '</div>' : '')
       + '<div class="fc-opts">' + _fcClz.opts.map(w => {
           let cls = 'fc-opt';
           if(_fcClzPick != null){
@@ -11383,11 +11839,14 @@ cards = function(){
       + '<div class="fc-foot"><button class="btn" data-a="nx">➡️ Bỏ qua thẻ</button></div>';
   }
   else if(_fcMode === 'speak'){
-    h += '<div class="fc-stage"><div class="mu" style="font-size:12px">' + esc(cardEmo(c)) + ' Nghe mẫu rồi nói bật lại trong 3 giây (tưởng tượng đúng cảnh!)</div>'
+    h += '<div class="fc-stage">'
+      + '<div class="fc-emo-sm">' + esc(cardEmo(c)) + '</div>'
+      + '<div style="margin:4px 0"><span class="fc-intent" style="margin:0">' + esc(intentTxt) + '</span></div>'
+      + '<div class="mu" style="font-size:12px">Nghe mẫu rồi nói bật lại trong 3 giây (tưởng tượng đúng cảnh!)</div>'
       + '<div style="margin:8px 0"><button class="big sm" data-a="spk">🔊</button> <button class="btn" data-a="fcslow" style="min-height:40px;font-size:13px">🐢 0.72x</button> <button class="btn" data-a="fcrectog" style="min-height:40px;font-size:13px">' + (_fcRecShow ? '🙈 Che chữ' : '👁️ Hiện chữ') + '</button></div></div>';
     if(_fcRecShow){
       h += '<div class="fc-phbox">' + fcRichEnHtml(c.en) + '</div>'
-        + '<div class="ipa">' + esc(c.ipa || ipaS(c.en)) + (enConcept ? ('<br>💡 ' + esc(enConcept)) : '') + '</div>';
+        + '<div class="ipa">' + esc(c.ipa || ipaS(c.en)) + (enConcept ? ('<br>💡 ' + fcWordsTappableHtml(enConcept, c.en)) : '') + '</div>';
     }
     h += '<button class="btn ' + (_fcRec ? 'bad' : 'pri') + '" data-a="fcrecspk" style="width:100%;margin-top:4px">'
       + (_fcRecBusy ? '⏳ Whisper đang chấm từng từ…' : (_fcRec ? '⏹ Đang nghe… Chạm để dừng' : '🎙️ Nói phản xạ ngay (Chấm AI)')) + '</button>';
@@ -11395,10 +11854,11 @@ cards = function(){
       const scCol = _fcRecRes.sc >= 80 ? 'var(--ok)' : (_fcRecRes.sc >= 55 ? '#d97706' : 'var(--bad)');
       h += '<div style="margin-top:8px;padding:8px;border-radius:10px;background:var(--sf);text-align:center">'
         + '<b style="font-size:17px;color:' + scCol + '">' + _fcRecRes.sc + '% rõ từ</b>'
-        + '<div style="line-height:1.6;margin-top:4px">' + _fcRecRes.ref.map((w, k) => '<span class="ab-w ' + (_fcRecRes.ok[k] ? 'ok' : 'bad') + '" data-a="fcword" data-w="' + esc(w.replace(/[^a-zA-Z'-]/g, '')) + '">' + esc(w) + '</span>').join('') + '</div>'
-        + '<div class="mu" style="font-size:11.5px;margin-top:4px">Bạn nói: “' + esc(_fcRecRes.said) + '”</div>'
+        + '<div style="line-height:1.6;margin-top:4px">' + _fcRecRes.ref.map((w, k) => '<span class="ab-w ' + (_fcRecRes.ok[k] ? 'ok' : 'bad') + '" data-a="fcword" data-w="' + esc(w.replace(/[^a-zA-Z'-]/g, '')) + '" data-s="' + esc(c.en) + '">' + esc(w) + '</span>').join('') + '</div>'
+        + '<div class="mu" style="font-size:11.5px;margin-top:4px">Bạn nói: “' + esc(_fcRecRes.said) + '” · chạm từ bất kỳ để tra từ điển Anh–Anh</div>'
         + '</div>';
     }
+    h += '<div id="fcwpop" class="fc-wpop" style="' + (_fcWordPop && _fcWordPop.w && nw(c.en).includes(nw(_fcWordPop.w)) ? '' : 'display:none') + '">' + (_fcWordPop ? ('🔊 <b>' + esc(_fcWordPop.w) + '</b> → ' + esc(_fcWordPop.m)) : '') + '</div>';
     h += '<div class="fc-rates">'
       + '<button class="fc-rbtn g0" data-a="fcrate" data-g="0"><span>😵 Khựng</span><small>' + fcIntervalLabel(lv, 0) + '</small></button>'
       + '<button class="fc-rbtn g1" data-a="fcrate" data-g="1"><span>😬 Hơi vấp</span><small>' + fcIntervalLabel(lv, 1) + '</small></button>'
@@ -11410,23 +11870,29 @@ cards = function(){
     const hintStr = c.en.split(/\s+/).map(w => w.length <= 1 ? w : w[0] + w.slice(1).replace(/[a-zA-Z]/g, '_')).join(' ');
     const cw = fcContextWindow(c);
     h += '<div class="fc-stage">'
-      + '<div class="mu" style="font-size:12px">🧠 Nhìn cảnh &amp; tình huống Anh–Anh → bật ra câu nói (0 dịch Việt!)</div>'
-      + '<div style="font-size:34px;line-height:1.15;margin:8px 0">' + esc(cardEmo(c)) + '</div>'
+      + '<div class="fc-emo-hero">' + esc(cardEmo(c)) + '</div>'
+      + '<div style="margin:2px 0 6px"><span class="fc-intent" style="margin:0">' + esc(intentTxt) + '</span></div>'
+      + '<div class="mu" style="font-size:12px;margin-bottom:6px">🧠 Nhìn cảnh &amp; tình huống Anh–Anh → gõ hoặc nói ra câu tiếng Anh (0 dịch Việt!)</div>'
       + (cw && (cw.prev || cw.next) ? ('<div style="padding:7px 9px;border-radius:10px;background:var(--sf);font-size:12.5px;text-align:left;margin-bottom:8px">'
-          + (cw.prev ? '<div class="fc-ctx-prev">↑ “' + esc(cw.prev) + '”</div>' : '')
+          + (cw.prev ? '<div class="fc-ctx-prev">↑ “' + fcWordsTappableHtml(cw.prev, cw.prev) + '”</div>' : '')
           + '<div class="fc-ctx-cur">▶ [ ………… ' + phInfo.words + ' từ ………… ]</div>'
-          + (cw.next ? '<div class="fc-ctx-next">↓ “' + esc(cw.next) + '”</div>' : '')
+          + (cw.next ? '<div class="fc-ctx-next">↓ “' + fcWordsTappableHtml(cw.next, cw.next) + '”</div>' : '')
           + '</div>') : '')
-      + (enConcept ? '<div style="font-size:16px;font-weight:700;margin:6px 0;line-height:1.4">💡 ' + esc(enConcept) + '</div>' : '<div class="mu" style="margin:8px 0">Bấm Giải nghĩa Anh–Anh để tạo gợi ý tình huống A1</div>')
-      + (c.opp ? '<div class="mu" style="font-size:12px">≠ ' + esc(c.opp) + '</div>' : '')
+      + (enConcept ? '<div style="font-size:15.5px;font-weight:700;margin:6px 0;line-height:1.45">💡 ' + fcWordsTappableHtml(enConcept, enConcept) + '</div>' : '<div class="mu" style="margin:8px 0">Bấm Giải nghĩa Anh–Anh để tạo gợi ý tình huống A1</div>')
+      + (c.opp ? '<div class="mu" style="font-size:12px">≠ ' + fcWordsTappableHtml(c.opp, c.opp) + '</div>' : '')
       + (_fcRecHint ? '<div style="margin-top:8px;padding:6px 8px;border-radius:8px;background:var(--sf);font-family:monospace;font-size:13px">' + esc(hintStr) + '</div>' : '')
-      + '<div class="row" style="margin-top:12px">'
+      + fcRenderFrontAnswerBox(c, 'Nhớ ra câu tiếng Anh & gõ vào đây…')
+      + '<div class="row" style="margin-top:10px">'
       + (!c.enDef ? '<button class="btn" data-a="fctr1">💡 Nghĩa Anh–Anh</button>' : '<button class="btn" data-a="fcrecalhint">' + (_fcRecHint ? '🙈 Ẩn gợi ý' : '💡 Gợi ý chữ đầu') + '</button>')
       + '<button class="btn pri" data-a="fl">👁️ Nghe &amp; Soi câu</button></div></div>';
   }
   else if(flip){
-    h += '<div class="fc-phbox">' + fcRichEnHtml(c.en) + '</div>'
-      + '<div class="mu" style="font-size:11px">Chạm bất kỳ từ nào để nghe 0.80x + xem nghĩa trực quan · <code>‿</code> Nối âm · <span style="color:#b45309">Vàng = Âm cuối</span></div>'
+    const recapHtml = (_fcAnsRes && _fcAnsRes._en === c.en)
+      ? '<div class="fc-ans-res" style="margin:0 0 8px"><b style="color:' + (_fcAnsRes.sc >= 80 ? 'var(--ok)' : (_fcAnsRes.sc >= 55 ? '#d97706' : 'var(--bad)')) + '">🎯 Lần trả lời vừa rồi: ' + _fcAnsRes.sc + '%</b> · <span class="mu">“' + esc(_fcAnsRes.said) + '”</span></div>'
+      : '';
+    h += recapHtml
+      + '<div class="fc-phbox">' + fcRichEnHtml(c.en) + '</div>'
+      + '<div class="mu" style="font-size:11px">Chạm bất kỳ từ nào để nghe 0.80x + tra từ điển Anh–Anh · <code>‿</code> Nối âm · <span style="color:#b45309">Vàng = Âm cuối</span></div>'
       + '<div id="fcwpop" class="fc-wpop" style="' + (_fcWordPop && _fcWordPop.w && nw(c.en).includes(nw(_fcWordPop.w)) ? '' : 'display:none') + '">' + (_fcWordPop ? ('🔊 <b>' + esc(_fcWordPop.w) + '</b> → ' + esc(_fcWordPop.m)) : '') + '</div>'
       + gramTag(c.en)
       + '<div class="ipa" style="margin-top:6px">' + esc(c.ipa || ipaS(c.en)) + '</div>'
@@ -11447,16 +11913,18 @@ cards = function(){
       + '</div>';
   }
   else {
-    // Crisp Think-in-English Front Stage (Visual Scene + Direct Audio + Instant Video Context)
+    // Crisp Think-in-English Front Stage (Visual Scene + Direct Audio + Active Answer Input/Mic)
     const cwFront = fcContextWindow(c);
     h += '<div class="fc-stage">'
-      + '<div style="font-size:30px;line-height:1.1;margin:2px 0">' + esc(cardEmo(c)) + '</div>'
+      + '<div class="fc-emo-hero">' + esc(cardEmo(c)) + '</div>'
+      + '<div style="margin:2px 0 4px"><span class="fc-intent" style="margin:0">' + esc(intentTxt) + '</span></div>'
       + '<div style="margin:8px 0;display:flex;justify-content:center;align-items:center;gap:12px">'
       + '<button class="big sm" data-a="spk" aria-label="Nghe chuẩn">🔊</button>'
       + '<button class="btn" data-a="fcslow" style="flex:0 0 auto;min-height:44px;padding:0 14px;font-size:13.5px">🐢 0.72x</button>'
       + '</div>'
-      + '<div class="mu" style="font-size:12.5px">Nghe âm thanh → <b>tưởng tượng thẳng cảnh &amp; ý</b> (không dịch Việt)' + (cwFront && cwFront.prev ? ' · <i>Trước đó: “' + esc(cwFront.prev.slice(0, 58)) + '”</i>' : '') + '</div>'
-      + '<div class="row" style="margin-top:12px">'
+      + '<div class="mu" style="font-size:12.5px">Nghe âm thanh → <b>tưởng tượng thẳng cảnh &amp; ý</b> (không dịch Việt)' + (cwFront && cwFront.prev ? ' · <i>Trước đó: “' + fcWordsTappableHtml(cwFront.prev.slice(0, 72), cwFront.prev) + '”</i>' : '') + '</div>'
+      + fcRenderFrontAnswerBox(c, 'Gõ câu bạn nghe/nhớ được để đối chiếu…')
+      + '<div class="row" style="margin-top:10px">'
       + (hasOriginAudio ? '<button class="btn" data-a="mini">🎬 Đoạn gốc</button>' : '<button class="btn" data-a="cprac">🎙️ Luyện đọc</button>')
       + '<button class="btn pri" data-a="fl">👁️ Soi bối cảnh &amp; Chấm</button></div>'
       + '</div>';
@@ -11478,6 +11946,7 @@ cards = function(){
 /* Keyboard shortcuts on PC inside Kho The Nho for ultra-fast review */
 document.addEventListener('keydown', e => {
   if(e.target && e.target.id === 'fcclzinp' && e.key === 'Enter'){ e.preventDefault(); fcCheckCloze(e.target.value, null); return; }
+  if(e.target && e.target.id === 'fcansinp' && e.key === 'Enter'){ e.preventDefault(); fcCheckFrontAnswer(e.target.value, 'type'); return; }
   const sc = $('#s-cards'), subc = $('#sub-c');
   if(!sc || !sc.classList.contains('on') || !subc || subc.style.display === 'none' || listView) return;
   if(e.target && /^(INPUT|TEXTAREA|SELECT)$/i.test(e.target.tagName)) return;
@@ -11619,12 +12088,15 @@ khoHtml = function(){
 khoRow = function(c){
   const ix = S.cards.indexOf(c), lv = c.lv || 1;
   const vis = fcLookupWord(c.en);
-  const subHint = c.enDef || (vis ? (vis.e + ' ' + vis.c) : (c.vi || ''));
-  return '<div class="lrow"><div data-a="cgo2" data-ix="' + ix + '" style="flex:1;min-width:0">'
-    + '<div style="font-weight:600">' + esc(c.en) + '</div>'
-    + (subHint ? '<div class="mu" style="font-size:12px">' + esc(subHint) + '</div>' : '')
-    + '<div style="font-size:11.5px;color:var(--pr)">Cấp ' + lv + ' · ' + LV[lv] + ' ' + dots(lv) + (c.day ? (' <span class="kbadge">N' + c.day + '</span>') : '') + '</div>'
-    + '</div>'
+  const subHint = (c.enDef && !/\bundefined\b/i.test(c.enDef) ? c.enDef : '') || fcOfflineConcept(c.en) || (vis ? vis.m : '');
+  return '<div class="lrow">'
+    + '<span style="font-size:21px;flex:none;cursor:pointer" data-a="cgo2" data-ix="' + ix + '" title="Mở thẻ này">' + esc(cardEmo(c)) + '</span>'
+    + '<div style="flex:1;min-width:0">'
+    + '<div style="font-weight:600;line-height:1.45">' + fcWordsTappableHtml(c.en, c.en) + '</div>'
+    + '<div data-a="cgo2" data-ix="' + ix + '" style="cursor:pointer">'
+    + (subHint ? '<div class="mu" style="font-size:12px">💡 ' + esc(subHint) + '</div>' : '')
+    + '<div style="font-size:11.5px;color:var(--pr)">Cấp ' + lv + ' · ' + LV[lv] + ' ' + dots(lv) + (c.day ? (' <span class="kbadge">N' + c.day + '</span>') : '') + ' · <i>chạm dòng này để ôn</i></div>'
+    + '</div></div>'
     + (c.grad ? '<button class="btn" data-a="regrad" data-ix="' + ix + '" style="min-height:34px;font-size:12.5px;padding:0 9px;flex:none">🔄 Ôn lại</button>' : '')
     + '<button class="sp" data-a="lsay2" data-ix="' + ix + '" aria-label="Nghe">🔊</button></div>';
 };
@@ -11770,7 +12242,7 @@ function stWordRadarHtml(){
   } else {
     rows = '<div style="margin-top:6px">' + badList.map(x => {
       const vc = fcLookupWord(x.w);
-      const hint = vc ? (' ' + vc.e + ' <span class="mu" style="font-size:11.5px">' + esc(vc.c) + '</span>') : '';
+      const hint = vc ? (' ' + esc(vc.e) + ' <span class="mu" style="font-size:11.5px">' + esc(vc.c) + '</span>') : '';
       return `<div class="radar-row">`
         + `<div style="min-width:0;flex:1"><b>${esc(x.w)}</b>${hint}<div class="mu" style="font-size:11px">Vấp ${x.b}/${x.t} lần (${x.acc}% chuẩn)</div></div>`
         + `<div style="display:flex;gap:4px;flex:none">`
@@ -11794,7 +12266,7 @@ function stAddRadarWord(w){
   const st = curStateOf();
   const curDay = (st && st.activeDay) || 1;
   const card = {
-    en: w, vi: '', enDef: vc ? (vc.e + ' ' + vc.c) : '', note: 'Radar luyện phát âm',
+    en: w, vi: '', enDef: vc ? vc.m : '', note: 'Radar luyện phát âm',
     ipa: ipaS(w), rv: false, dn: false, added: Date.now(), lv: 1, due: Date.now(),
     vid: S.cur || '', time: 0, day: curDay, stage: 'radar', src: 'radar'
   };
@@ -11914,9 +12386,148 @@ function mpRender(){
     + '<button class="mp-card ' + c0Cls + '" data-a="mppick" data-s="0"><div style="font-size:26px">' + r[2] + '</div><b>' + esc(r[0]) + '</b><small>' + esc(r[1]) + '</small></button>'
     + '<button class="mp-card ' + c1Cls + '" data-a="mppick" data-s="1"><div style="font-size:26px">' + r[5] + '</div><b>' + esc(r[3]) + '</b><small>' + esc(r[4]) + '</small></button>'
     + '</div>'
+    + '<div class="row" style="margin-top:6px">'
+    + '<button class="chip" data-a="mpdict" data-w="' + esc(r[0]) + '" style="flex:1;margin:0">📖 Từ điển: ' + esc(r[0]) + '</button>'
+    + '<button class="chip" data-a="mpdict" data-w="' + esc(r[3]) + '" style="flex:1;margin:0">📖 Từ điển: ' + esc(r[3]) + '</button>'
+    + '</div>'
     + fb
     + (_mpPick !== null ? '<button class="btn pri" data-a="mpnext" style="width:100%;margin-top:10px">Câu tiếp theo ➡️</button>' : '');
 }
+
+/* --- v11.21 Arena & Practice Upgrades: Scene Icons + Universal Think-in-English Dictionary --- */
+storyHtml = function(t){
+  const parts = String(t || '').split(/(<b>[\s\S]*?<\/b>)/gi);
+  return parts.map(part => {
+    const m = part.match(/^<b>([\s\S]*)<\/b>$/i);
+    if(m) return '<b style="color:var(--pr)">' + fcWordsTappableHtml(m[1], m[1]) + '</b>';
+    return fcWordsTappableHtml(part, t);
+  }).join('');
+};
+
+const _origStoryStop = storyStop;
+storyStop = function(){
+  const prevBtn = stBtn, orig = prevBtn && prevBtn.dataset && prevBtn.dataset.orig;
+  _origStoryStop();
+  if(prevBtn && orig) prevBtn.textContent = orig;
+};
+function storyPlayRate(txt, btn, spd){
+  storyStop();
+  const tk = ++stTok;
+  stBtn = btn;
+  if(btn){ btn.dataset.orig = btn.dataset.orig || btn.textContent; btn.textContent = '⏹️ Dừng kể'; btn.classList.add('stop'); }
+  const parts = (String(txt || '').match(/[^.!?]+[.!?]*/g) || [txt]).map(x => x.trim()).filter(Boolean);
+  let k = 0;
+  const nx = () => {
+    if(tk !== stTok) return;
+    if(k >= parts.length){
+      storyStop();
+      return;
+    }
+    say(parts[k++], spd || 1, nx);
+  };
+  nx();
+}
+storyPlay = function(txt, btn){ storyPlayRate(txt, btn, 1); };
+
+storyRender = function(){
+  const icons = (GS && GS.cards || []).map(c => '<span title="' + esc(c.en) + '">' + esc(cardEmo(c)) + '</span>').join(' · ');
+  $('#gmb').innerHTML = ''
+    + (icons ? '<div style="text-align:center;font-size:24px;margin-bottom:8px;letter-spacing:2px">' + icons + '</div>' : '')
+    + '<div class="card" style="font-size:17px;line-height:1.65">' + storyHtml(GS.text) + '</div>'
+    + '<div class="mu" style="font-size:12px;margin-bottom:8px">💡 Chữ xanh = câu từ thẻ của bạn · Chạm <b>bất kỳ từ nào</b> để nghe chậm &amp; tra từ điển Anh–Anh.</div>'
+    + '<div class="row"><button class="btn pri" data-a="stplay">🔊 Kể chuyện</button><button class="btn" data-a="stslow">🐢 0.78x</button><button class="btn" data-a="stagain">🔁 Viết lại</button></div>'
+    + '<details class="fc-vi-sos" style="margin-top:8px"><summary>🛟 Bí quá không hiểu mạch truyện? Mở bản dịch dự phòng</summary>'
+    + '<button class="chip" data-a="stvi" style="margin-top:6px">🌐 Dịch dự phòng</button>'
+    + '<div id="stvt" class="card" style="display:none;margin-top:6px"></div></details>';
+};
+
+jigAnswer = function(j){
+  if(!j.graded) jigGrade(j, false);
+  j.shown = true; j.ok = true; j.checked = true; j.pool = [];
+  j.built = j.words.map((w, k) => ({k, w}));
+  const enConcept = j.c.enDef || fcOfflineConcept(j.c.en);
+  j.res = '<div class="card" style="text-align:left">'
+    + '<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-size:22px">' + esc(cardEmo(j.c)) + '</span>'
+    + '<span class="fc-intent" style="margin:0">' + esc(j.c.intent || fcInferSceneAndIntent(j.c.en).intent) + '</span></div>'
+    + '<div style="font-weight:700;font-size:16px;line-height:1.5">' + fcRichEnHtml(j.c.en) + '</div>'
+    + '<div class="mu" style="font-size:12px;margin-top:2px">' + esc(j.c.ipa || ipaS(j.c.en)) + '</div>'
+    + (enConcept ? ('<div style="margin-top:5px;font-size:13px">💡 ' + fcWordsTappableHtml(enConcept, j.c.en) + '</div>') : '')
+    + (j.c.vi ? ('<details class="fc-vi-sos" style="margin-top:5px"><summary>🛟 SOS dự phòng</summary><div style="margin-top:3px">' + esc(j.c.vi) + '</div></details>') : '')
+    + '</div>' + j.note;
+  gmRender();
+  say(j.c.en);
+  if(GS && GS.mode === 'quick') autoNext(3500);
+};
+
+gmRender = function(){
+  if(!GS) return;
+  const b = $('#gmb');
+  if(GS.mode === 'jig'){
+    const j = GS.jig;
+    b.innerHTML = '<div class="mu" style="text-align:center">Câu ' + (GS.idx + 1) + '/' + GS.cards.length + ' · Cấp ' + (j.c.lv || 1) + ' · ' + LV[j.c.lv || 1] + '</div>'
+      + jigHtml(j, false)
+      + ((j.ok || j.shown) ? '<div class="row"><button class="btn pri big2" data-a="jnext">Câu tiếp theo ➡️</button></div>' : '');
+    return;
+  }
+  if(GS.mode === 'story' || GS.mode === 'map' || GS.mode === 'blitz') return;
+  if(GS.mode === 'exam'){ examRender(); return; }
+  if(GS.mode === 'blind'){ blindRender(); return; }
+  if(GS.step === 'done'){
+    const ok = GS.log.filter(x => x.ok).length;
+    b.innerHTML = '<div style="text-align:center;margin:10px 0"><div style="font-size:40px">🎉</div><b>Hoàn thành!</b><div class="mu">' + ok + '/' + GS.log.length + ' bước đạt</div></div>'
+      + '<div class="card">' + (GS.log.map(x => '<div class="hi"><span>' + esc(x.en) + '<div class="mu" style="font-size:12px">' + x.k + (x.sc != null ? ' · ' + x.sc + '%' : '') + '</div></span><b>' + (x.ok ? '✅' : '❌') + '</b></div>').join('') || '<div class="mu">Chưa có bước nào được ghi nhận.</div>') + '</div>'
+      + '<div class="row"><button class="btn pri big2" data-a="gmx">✅ Xong</button></div>';
+    return;
+  }
+  const c = GS.cards[GS.idx];
+  const head = '<div class="mu" style="text-align:center">Câu ' + (GS.idx + 1) + '/' + GS.cards.length + ' · Cấp ' + (c.lv || 1) + ' · ' + LV[c.lv || 1] + '</div>';
+  const emoStr = cardEmo(c);
+  const intentStr = c.intent || fcInferSceneAndIntent(c.en).intent;
+  if(GS.step === 'listen'){
+    b.innerHTML = head
+      + '<div style="text-align:center;margin:14px 0">'
+      + '<div class="fc-emo-hero">' + esc(emoStr) + '</div>'
+      + '<div style="margin:4px 0 10px"><span class="fc-intent" style="margin:0">' + esc(intentStr) + '</span></div>'
+      + '<button class="big" data-a="jsay">🔊</button>'
+      + '<div class="mu" style="margin-top:10px">Bước 1/3 · Nhìn cảnh &amp; nghe thật kỹ (chữ đang ẩn)</div>'
+      + '<button class="btn" data-a="jsay" style="margin-top:10px">🔊 Nghe lại</button></div>'
+      + '<div class="row"><button class="btn pri big2" data-a="qnext">Tiếp tục: Ghép câu ➡️</button></div>';
+  } else if(GS.step === 'jig'){
+    b.innerHTML = head
+      + '<div class="mu" style="text-align:center">Bước 2/3 · Ghép câu · <span class="fc-intent" style="margin:0">' + esc(intentStr) + '</span></div>'
+      + jigHtml(GS.jig, true)
+      + ((GS.jig.ok || GS.jig.shown) ? '<div class="row"><button class="btn pri big2" data-a="qnext">Tiếp tục: Đọc lại ➡️</button></div>' : '');
+  } else {
+    b.innerHTML = head
+      + '<div class="fc-emo-sm">' + esc(emoStr) + '</div>'
+      + '<div class="mu" style="text-align:center">Bước 3/3 · Đọc to câu sau (chạm từ bất kỳ để tra từ điển Anh–Anh)</div>'
+      + '<div class="fc-phbox" style="text-align:center;margin:10px 0">' + fcRichEnHtml(c.en) + '</div>'
+      + '<div id="gmwords" style="text-align:center"></div>'
+      + '<div id="gmst" class="mu" style="text-align:center;min-height:22px"></div>'
+      + '<div style="text-align:center;margin:10px 0"><button class="big mic" id="gmmic" data-a="gmic">🎙️</button></div>'
+      + '<div id="gmres" style="text-align:center"></div>'
+      + '<div class="row"><button class="btn" data-a="jsay">🔊 Nghe mẫu</button><button class="btn pri" id="qnb" data-a="qnext" style="display:none">Tiếp ➡️</button></div>';
+  }
+};
+
+const _origOpenPr = openPr;
+openPr = function(en, list, idx){
+  _origOpenPr(en, list, idx);
+  const mref = $('#mref');
+  if(mref){
+    let emoEl = $('#mpr-emo');
+    if(!emoEl){
+      emoEl = document.createElement('div');
+      emoEl.id = 'mpr-emo';
+      emoEl.style.textAlign = 'center';
+      mref.parentNode.insertBefore(emoEl, mref);
+    }
+    const intentObj = fcInferSceneAndIntent(en);
+    emoEl.innerHTML = '<div class="fc-emo-sm">' + esc(cardEmo({en})) + '</div>'
+      + '<div style="margin:2px 0 6px"><span class="fc-intent" style="margin:0">' + esc(intentObj.intent) + '</span></div>'
+      + '<div class="mu" style="font-size:11px;margin-bottom:4px">Chạm bất kỳ từ nào để nghe chậm &amp; tra từ điển Anh–Anh</div>';
+  }
+};
 
 /* Keyboard shortcuts on PC inside #s-study for effortless Shadowing */
 document.addEventListener('keydown', e => {
@@ -11936,7 +12547,7 @@ document.addEventListener('keydown', e => {
 });
 
 const _origGmClose = gmClose;
-gmClose = function(){ abStopRec(); abStopA(); abStopStereo(); clearTimeout(abSentStopT); clearInterval(_fcBlitzIv); fcStopMic(); _origGmClose(); };
+gmClose = function(){ abStopRec(); abStopA(); abStopStereo(); clearTimeout(abSentStopT); clearInterval(_fcBlitzIv); fcStopMic(); try{ const wp = $('#wp'); if(wp) wp.style.display = 'none'; }catch(e){} _origGmClose(); };
 
 function offInitCurrent(){
   try{ setAppTheme(localStorage.getItem('shd_theme') || 'auto', true); }catch(e){}
@@ -11948,6 +12559,7 @@ function offInitCurrent(){
       if(btn) btn.classList.add('on');
     }
   }catch(e){}
+  fcSanitizeCards();
   getCurPack();
   const st = curStateOf();
   const validYt = isYtId(S.cur) && (S.videos || []).some(v => v.id === S.cur);

@@ -667,7 +667,7 @@ nav button.on{background:var(--pr-soft);color:var(--pr);font-weight:700}
   <div class="tl"><button id="pinb" data-a="pin" aria-label="Ghim đoạn">🚩 Ghim</button><div class="tlw"><input type="range" id="prog" min="0" max="1000" step="1" value="0"><div id="pins"></div></div><button id="pinall" data-a="pinall" style="display:none">✕ Xóa hết</button><button data-a="eye" aria-label="Nghe nhắm mắt">🎧</button></div>
 </div>
 <div id="lwrap"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><div id="chips" style="flex:1;min-width:0"></div><button id="fab" class="on" data-a="fab">🔄 Tự cuộn</button><button class="chip" data-a="lsearchtog" style="flex:none;margin:0;padding:4px 8px;font-size:11.5px" title="Tìm câu trong bài">🔎</button></div><div id="lsearchrow" class="sbar" style="display:none"><input id="lsearch" type="search" placeholder="🔍 Tìm từ / câu trong bài đang học…" style="flex:1;min-height:34px;font-size:13px"><span id="lsearchcnt" class="mu" style="font-size:11.5px;flex:none"></span><button class="chip" data-a="lsearchclr" style="margin:0;flex:none">✕</button></div><div id="lines"></div></div>
-<div id="kbox" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px"><div style="display:flex;align-items:center;gap:6px"><b>⚙️ Cài đặt &amp; Đồng bộ</b><span class="kbadge" id="appverbadge">v14.3</span></div><div id="cloud"><i></i><span>Local</span></div></div><input type="file" id="offdir" webkitdirectory directory multiple style="display:none"><input id="ktxt" type="hidden"><details class="kgrp" open><summary><span>🎨 Giao diện, Cỡ chữ &amp; Đồng bộ nhanh</span></summary><div id="brstat" class="mu" style="font-size:12px;margin:2px 0 4px">⏳ Đang kết nối tự động…</div><div id="offpackst" class="mu" style="font-size:11.5px;margin:2px 0 6px"></div><div class="mu" style="font-size:12px;font-weight:600">Màu nền:</div><div class="opt" style="margin:3px 0 6px"><button class="chip" data-a="thm" data-v="auto">🌓 Tự động</button><button class="chip" data-a="thm" data-v="light">☀️ Sáng</button><button class="chip" data-a="thm" data-v="dark">🌙 Tối</button></div><div class="mu" style="font-size:12px;font-weight:600">Cỡ chữ phụ đề:</div><div class="opt" style="margin:3px 0 6px"><button class="chip" data-a="fsize" data-v="sm">A- Nhỏ</button><button class="chip sel" data-a="fsize" data-v="md">A Chuẩn</button><button class="chip" data-a="fsize" data-v="lg">A+ Lớn</button></div><div class="mu" style="font-size:12px;font-weight:600">Âm lượng Loa ngoài / Bluetooth:</div><div class="opt" style="margin:3px 0 6px"><button class="chip sel" data-a="aboost" data-v="1">🔊 1.0x Chuẩn</button><button class="chip" data-a="aboost" data-v="1.5">📢 1.5x To rõ</button><button class="chip" data-a="aboost" data-v="2">📣 2.0x Mạnh</button></div><button class="btn" data-a="afixvol" style="width:100%;min-height:36px;font-size:12.5px;margin-bottom:6px">🔧 Khôi phục âm lượng Loa ngoài / Bluetooth</button><div class="row"><button class="btn" data-a="cloudpull" style="min-height:36px;font-size:12.5px">📥 Kéo Cloud</button><button class="btn" data-a="cloudpush" style="min-height:36px;font-size:12.5px">⬆️ Đẩy Cloud</button></div></details><details class="kgrp"><summary><span>🔑 API Keys &amp; Firebase (AI &amp; Cloud)</span></summary><div class="mu" style="margin-top:4px">Groq API Key (miễn phí — console.groq.com/keys, để trống vẫn dùng được Whisper PC)</div><input id="qtxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Gemini API Key (Gia sư AI — aistudio.google.com/apikey)</div><input id="gtxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Mã đồng bộ cá nhân (Sync ID)</div><input id="stxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Firebase apiKey</div><input id="fkey" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Firebase appId</div><input id="fapp" autocapitalize="off" autocorrect="off" spellcheck="false"><div id="kmsg" class="mu" style="margin-top:6px"></div></details><details class="kgrp"><summary><span>📘 Giáo án 120 Ngày (.json)</span></summary><div id="cur-kstat" class="mu" style="font-size:12px;margin:2px 0 6px">Đang dùng giáo án chuẩn 120 ngày tích hợp sẵn</div><div class="row"><button class="btn pri" data-a="curimp" style="min-height:36px;font-size:12.5px">📂 Nhập file .json</button><button class="btn" data-a="curexp" style="min-height:36px;font-size:12.5px">💾 Xuất giáo án</button></div><button class="btn" data-a="currestart1" style="width:100%;margin-top:6px;min-height:36px;font-size:12.5px">🔄 Về học lại từ Ngày 1 / Ghép lại chuẩn giáo trình</button><button class="btn" id="cur-rst" data-a="curreset" style="width:100%;margin-top:6px;min-height:36px;font-size:12.5px;display:none">↩️ Khôi phục giáo án 120 ngày gốc</button><input type="file" id="curfile" accept=".json,application/json" style="display:none"></details><details class="kgrp"><summary><span>🛟 Sao lưu Backup &amp; Dọn dữ liệu</span></summary><div class="row"><button class="btn" data-a="bkexp" style="min-height:36px;font-size:12.5px">💾 Xuất Backup (.json)</button><button class="btn" data-a="bkimp" style="min-height:36px;font-size:12.5px">📂 Khôi phục từ file</button></div><input type="file" id="bkfile" accept=".json,application/json" style="display:none"><button class="btn" data-a="clh" style="width:100%;margin-top:8px;min-height:36px;font-size:12.5px;color:var(--bad)">🗑️ Xóa dữ liệu thống kê</button></details><div class="row" style="margin-top:10px"><button class="btn pri" data-a="ksave">Lưu</button><button class="btn" data-a="kclose">Đóng</button></div></div>
+<div id="kbox" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px"><div style="display:flex;align-items:center;gap:6px"><b>⚙️ Cài đặt &amp; Đồng bộ</b><span class="kbadge" id="appverbadge">v14.5</span></div><div id="cloud"><i></i><span>Local</span></div></div><input type="file" id="offdir" webkitdirectory directory multiple style="display:none"><input id="ktxt" type="hidden"><details class="kgrp" open><summary><span>🎨 Giao diện, Cỡ chữ &amp; Đồng bộ nhanh</span></summary><div id="brstat" class="mu" style="font-size:12px;margin:2px 0 4px">⏳ Đang kết nối tự động…</div><div id="offpackst" class="mu" style="font-size:11.5px;margin:2px 0 6px"></div><div class="mu" style="font-size:12px;font-weight:600">Màu nền:</div><div class="opt" style="margin:3px 0 6px"><button class="chip" data-a="thm" data-v="auto">🌓 Tự động</button><button class="chip" data-a="thm" data-v="light">☀️ Sáng</button><button class="chip" data-a="thm" data-v="dark">🌙 Tối</button></div><div class="mu" style="font-size:12px;font-weight:600">Cỡ chữ phụ đề:</div><div class="opt" style="margin:3px 0 6px"><button class="chip" data-a="fsize" data-v="sm">A- Nhỏ</button><button class="chip sel" data-a="fsize" data-v="md">A Chuẩn</button><button class="chip" data-a="fsize" data-v="lg">A+ Lớn</button></div><div class="mu" style="font-size:12px;font-weight:600">Âm lượng Loa ngoài / Bluetooth:</div><div class="opt" style="margin:3px 0 6px"><button class="chip sel" data-a="aboost" data-v="1">🔊 1.0x Chuẩn</button><button class="chip" data-a="aboost" data-v="1.5">📢 1.5x To rõ</button><button class="chip" data-a="aboost" data-v="2">📣 2.0x Mạnh</button></div><button class="btn" data-a="afixvol" style="width:100%;min-height:36px;font-size:12.5px;margin-bottom:6px">🔧 Khôi phục âm lượng Loa ngoài / Bluetooth</button><div class="row"><button class="btn" data-a="cloudpull" style="min-height:36px;font-size:12.5px">📥 Kéo Cloud</button><button class="btn" data-a="cloudpush" style="min-height:36px;font-size:12.5px">⬆️ Đẩy Cloud</button></div></details><details class="kgrp"><summary><span>🔑 API Keys &amp; Firebase (AI &amp; Cloud)</span></summary><div class="mu" style="margin-top:4px">Groq API Key (miễn phí — console.groq.com/keys, để trống vẫn dùng được Whisper PC)</div><input id="qtxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Gemini API Key (Gia sư AI — aistudio.google.com/apikey)</div><input id="gtxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Mã đồng bộ cá nhân (Sync ID)</div><input id="stxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Firebase apiKey</div><input id="fkey" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Firebase appId</div><input id="fapp" autocapitalize="off" autocorrect="off" spellcheck="false"><div id="kmsg" class="mu" style="margin-top:6px"></div></details><details class="kgrp"><summary><span>📘 Giáo án 120 Ngày (.json)</span></summary><div id="cur-kstat" class="mu" style="font-size:12px;margin:2px 0 6px">Đang dùng giáo án chuẩn 120 ngày tích hợp sẵn</div><div class="row"><button class="btn pri" data-a="curimp" style="min-height:36px;font-size:12.5px">📂 Nhập file .json</button><button class="btn" data-a="curexp" style="min-height:36px;font-size:12.5px">💾 Xuất giáo án</button></div><button class="btn" data-a="currestart1" style="width:100%;margin-top:6px;min-height:36px;font-size:12.5px">🔄 Về học lại từ Ngày 1 / Ghép lại chuẩn giáo trình</button><button class="btn" id="cur-rst" data-a="curreset" style="width:100%;margin-top:6px;min-height:36px;font-size:12.5px;display:none">↩️ Khôi phục giáo án 120 ngày gốc</button><input type="file" id="curfile" accept=".json,application/json" style="display:none"></details><details class="kgrp"><summary><span>🛟 Sao lưu Backup &amp; Dọn dữ liệu</span></summary><div class="row"><button class="btn" data-a="bkexp" style="min-height:36px;font-size:12.5px">💾 Xuất Backup (.json)</button><button class="btn" data-a="bkimp" style="min-height:36px;font-size:12.5px">📂 Khôi phục từ file</button></div><input type="file" id="bkfile" accept=".json,application/json" style="display:none"><button class="btn" data-a="clh" style="width:100%;margin-top:8px;min-height:36px;font-size:12.5px;color:var(--bad)">🗑️ Xóa dữ liệu thống kê</button></details><div class="row" style="margin-top:10px"><button class="btn pri" data-a="ksave">Lưu</button><button class="btn" data-a="kclose">Đóng</button></div></div>
 </section>
 <section id="s-cards">
   <h2>🃏 Kho Thẻ Nhớ</h2>
@@ -736,7 +736,7 @@ nav button.on{background:var(--pr-soft);color:var(--pr);font-weight:700}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const K='shadow_v1';let S=null;
-let cardFil='day',cardQ='',cardPg={},cardOpen={},libOpen={},PL=null,BG=null,cqT=null;const FB={},FC=new WeakMap(),SGC={},DLC={};let LOWQ=[];const APP_VERSION='2026.12.13-shd120-studio-ui-v14.3';let bonusMin=10,fitOpen=false,SEG=null,apT=null,HV=null,SH=null,RS=null,_gl={t:0,n:1},_asLast='';
+let cardFil='day',cardQ='',cardPg={},cardOpen={},libOpen={},PL=null,BG=null,cqT=null;const FB={},FC=new WeakMap(),SGC={},DLC={};let LOWQ=[];const APP_VERSION='2026.12.13-shd120-studio-ui-v14.5';let bonusMin=10,fitOpen=false,SEG=null,apT=null,HV=null,SH=null,RS=null,_gl={t:0,n:1},_asLast='';
 function init(){return{videos:[],cur:'day_001',lines:{},cards:[],hist:[],kid:false,folders:[],offMedia:[]}}
 try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
 if(!S||!S.videos)S=init();
@@ -1830,7 +1830,7 @@ const sw=S.cur!==t.vid;if(sw){S.cur=t.vid;save();player();lines()}
 goTab(0);setTimeout(()=>{if(SEG&&SEG.vid===t.vid)segMode(m)},150);
 waitYt(()=>{if(!SEG||SEG.vid!==t.vid)return;SEG.go=1;SEG.ls=Date.now();yt('seekTo',[t.st,true]);yt('playVideo');T=t.st;toast((MI[m]||'📖')+' '+(ML[m]||'Ngắt câu')+' · '+fmt(t.st)+'–'+fmt(t.en))})}
 function segTask(x){if(x.noPlan||!x.w)return null;const P=S.plan;return P&&P.ai&&P.ai[x.w]&&P.ai[x.w].days&&P.ai[x.w].days[x.di]&&P.ai[x.w].days[x.di].tasks[x.ti]}
-function segTick(){if(!SEG)return;if(S.cur!==SEG.vid){SEG=null;segBarUI();return}
+function segTick(){if(!SEG||SEG.abOwn)return;if(S.cur!==SEG.vid){SEG=null;segBarUI();return}
 if(SEG.fin){if(PS===1&&T>=SEG.st-1&&T<SEG.en-0.5){SEG.fin=0;SEG.ok=1;if(SEG.maxLoops)SEG.loops=0;SEG.cool=Date.now()+1200;segBarUI()}return}
 if(!SEG.ok){if(T>=SEG.st-1&&T<SEG.en&&PS===1)SEG.ok=1;else if(SEG.go&&ytp&&ytp.ready&&Date.now()-SEG.ls>3500&&SEG.n<4){SEG.n++;SEG.ls=Date.now();yt('seekTo',[SEG.st,true]);yt('playVideo')}return}
 if(Date.now()<(SEG.cool||0))return;
@@ -1848,7 +1848,7 @@ const as={vid:SEG.vid,start:SEG.st,end:SEG.en,isLooping:!!SEG.loop,w:SEG.w,di:SE
 e.style.display='block';e.innerHTML='<div class="sgt">🎯 <b>'+esc(t?t.sn:(SEG.nm||'Đoạn trọng tâm'))+'</b> · '+fmt(SEG.st)+' – '+fmt(SEG.en)+(SEG.fin?' · ✅':'')+(SEG.maxLoops?' · 🔁 Vòng lặp '+Math.min(SEG.maxLoops,(SEG.loops||0)+(SEG.fin?0:1))+'/'+SEG.maxLoops:(SEG.loops?' · lặp '+SEG.loops:''))+'</div><div class="sgr"><button data-a="seglp" data-v="'+(SEG.loop?'0':'1')+'" aria-label="Chuyển chế độ lặp / dừng">'+(SEG.loop?'🔁 Lặp đoạn':'⏸️ Dừng hết đoạn')+'</button>'+(SEG.rev?revBarBtns():SEG.card?'<button class="sgm" data-a="cardback">🔙 Về thẻ nhớ</button>':SEG.back?'<button class="sgm" data-a="histback">🔙 Về Tiến trình</button>':'<button class="sgm" data-a="harvnow">📝 Thu hoạch</button>')+'<button data-a="segun">🔓 Mở khóa</button></div>'+(SEG.curDay?'<div class="sgr"><button class="sgm" data-a="abopen" data-d="'+SEG.curDay+'" data-tr="'+(SEG.curTr?1:0)+'">🎙️ Thu A/B &amp; Rubric</button><button data-a="curback" data-d="'+SEG.curDay+'">📘 Về Ngày '+SEG.curDay+'</button></div>':'')+(SEG.hvInfo?'<div class="sgr"><button class="sgm" data-a="hvback" style="width:100%">🔙 Quay lại bảng lỗi sai AI</button></div>':'');const ec=$('#eycur');if(ec)ec.classList.toggle('on',!!(SEG&&SEG.curDay));if(typeof studyCurBarUI==='function')studyCurBarUI()}
 
 /* ===== v4: Thu hoạch & Mở rộng ===== */
-function segText(vid,st,en){return(S.lines[vid]||[]).filter(l=>l.time!=null&&l.time>=st-0.5&&l.time<en).map(l=>l.en).join(' ')}
+function segText(vid,st,en){const a=typeof offLinesOf==='function'?offLinesOf(vid):(S.lines[vid]||[]);return a.filter((l,i)=>l&&l.time!=null&&(typeof abLineInWindow==='function'?abLineInWindow(l,a[i+1],st,en):(l.time>=st-0.5&&l.time<en))).map(l=>l.en).join(' ')}
 const hMicUI=on=>{const e=$('#hvmic');if(e)e.textContent=on?'⏹':'🎙️'};
 function hvAsk(n){return n<=3?['🔑','Liệt kê 2–3 từ khóa bạn nghe được']:n<=6?['💬','Nhắc lại 1–2 cụm từ hoặc ý chính bạn nghe được']:n<=9?['📝','Đọc hoặc viết trọn vẹn một câu đinh, hay tóm tắt đoạn bằng tiếng Anh']:['🔗','Viết lại trọn vẹn 1–2 câu đinh bạn nghe được và chỉ ra chỗ nối âm khiến bạn khó bắt']}
 function hvOpen(info){const n=curLv().n,tr=segmentTranscript(info.vid,info.st,info.en);if(!tr.length){toast('Đoạn này chưa có lời thoại để đối chiếu');return}
@@ -1862,9 +1862,10 @@ try{await recStart(async blob=>{hMicUI(false);const st=$('#hvs');if(st)st.textCo
 catch(e){hMicUI(false);const s4=$('#hvs');if(s4)s4.textContent=micErr(e)}}
 const HVA={},STOPW=new Set('that this with have from they will would there their what about which when your were been into than then them these those just like also very some more other only over such even most much many make made does did done being each how why who whom while where because could should might must can not but for you are was has had its our out all any one two get got let say said see now way too off yet new old own and the'.split(' '));
 /* Khóa chặt phụ đề gốc: chỉ lấy các dòng có lời của đúng videoId trong [startTime, endTime) */
-function segmentTranscript(vid,st,en){const P=dlgPrep(vid);if(P){const o=[];for(let k=0;k<P.n;k++){const t=P.tl[k].time,e=P.endT[k];if(P.ok[k]&&t>=st-0.15&&t<en+0.25&&e>st+0.1)o.push({t,en:P.tl[k].en,end:e})}return o}
-const a=typeof offLinesOf==='function'?offLinesOf(vid):(S.lines[vid]||[]);
-return a.filter(l=>l.time!=null&&l.time>=st-0.15&&l.time<en+0.25&&!isNoiseLine(l.en)).map(l=>({t:l.time,en:l.en,end:l.end||l.time+3}))}
+function segmentTranscript(vid,st,en){const a=typeof offLinesOf==='function'?offLinesOf(vid):(S.lines[vid]||[]);
+if(typeof abLineInWindow==='function'){const o=[];for(let i=0;i<a.length;i++){const l=a[i];if(l&&!isNoiseLine(l.en)&&abLineInWindow(l,a[i+1],st,en))o.push({t:l.time,en:l.en,end:abLineEndSec(l,a[i+1])})}if(o.length)return o}
+const P=dlgPrep(vid);if(P){const o=[];for(let k=0;k<P.n;k++){const t=P.tl[k].time,e=P.endT[k];if(P.ok[k]&&t>=st-0.4&&t<en-0.25&&e>st+0.25)o.push({t,en:P.tl[k].en,end:e})}if(o.length)return o}
+return a.filter(l=>l.time!=null&&l.time>=st-1.5&&l.time<en&&!isNoiseLine(l.en)).map(l=>({t:l.time,en:l.en,end:l.end||l.time+3}))}
 const hvThr=n=>n<=3?30:n<=6?50:n<=9?70:85;
 function hvRules(n){return n<=3?'Level 1–3 (thoáng, khích lệ): chỉ cần bắt được khoảng 30–40% từ khóa/ý chính là ĐẠT. Bỏ qua lỗi chính tả. Chỉ gợi ý nhẹ 1–2 ý chính còn thiếu.':n<=6?'Level 4–6 (trung bình): cần nắm khoảng 50–65% mạch nội dung mới ĐẠT. Bắt đầu chỉ rõ các từ bị nghe nhầm âm và các ý chính bị bỏ sót.':n<=9?'Level 7–9 (khắt khe): cần bắt được khoảng 70–80% chi tiết và nhận diện được nối âm/biến âm mới ĐẠT. Nếu nghe qua loa, quá ít ý so với Level này thì coverage phải thấp (CHƯA ĐẠT TIẾN ĐỘ).':'Level 10–12 (rất sát sao): cần từ 85% chi tiết trở lên, kể cả tiếng lóng và sắc thái. Soi kỹ từng từ bị nuốt âm hoặc hiểu lệch nghĩa.'}
 const cwSet=t=>new Set((String(t).toLowerCase().match(/[a-z']{4,}/g)||[]).map(w=>w.replace(/'/g,'')).filter(w=>w.length>=4&&!STOPW.has(w)));
@@ -3033,7 +3034,8 @@ function _curMergeDayRec(ld, rd, preferRemBind){
     const lC = (ld.ccq && Array.isArray(ld.ccq.items) && ld.ccq.items.length && (!merged.vid || ld.ccq.vid === merged.vid)) ? ld.ccq : null;
     const rC = (rd.ccq && Array.isArray(rd.ccq.items) && rd.ccq.items.length && (!merged.vid || rd.ccq.vid === merged.vid)) ? rd.ccq : null;
     if(lC && rC){
-      const lN = Object.keys(lC.ans || {}).length, rN = Object.keys(rC.ans || {}).length;
+      const lN = ((lC.v === 2) ? 100 : 0) + Object.keys(lC.ans || {}).length;
+      const rN = ((rC.v === 2) ? 100 : 0) + Object.keys(rC.ans || {}).length;
       merged.ccq = (rN > lN) ? rC : lC;
     } else if(lC || rC){
       merged.ccq = lC || rC;
@@ -3705,7 +3707,10 @@ function isYtId(id){
   return /^[\w-]{11}$/.test(s) && !/^(day_|ut_|off_)/.test(s);
 }
 function bridgeBase(){
-  if(/^https?:/.test(location.protocol) && String(location.port) === '8765') return '';
+  if(/^https?:/.test(location.protocol)){
+    const port = String(location.port || ''), h = location.hostname || '';
+    if(port === '8765' || (port && /^(127\.0\.0\.1|localhost|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+|172\.(?:1[6-9]|2\d|3[01])\.\d+\.\d+)$/.test(h))) return '';
+  }
   return 'http://127.0.0.1:8765';
 }
 let _BR_INFO = null, _BG_STOP = false, _BG_RUN = null, _CACHE_IDX = {}, _LIB_SHOW_N = 40, _LIB_Q = '';
@@ -8327,10 +8332,11 @@ function resetDayStudyForVidChange(rec, newVid){
     rec.axis2Ok = false;
     rec.axis2Verified = '';
     rec.axis2Fb = null;
-    rec.ccq = null;
-    rec.axis1Pct = null;
-    rec.abDiag = null;
-    rec.abHistory = [];
+    delete rec.ccq;
+    delete rec.axis1Pct;
+    delete rec.abDiag;
+    delete rec.abHistory;
+    delete rec.earPassAt;
     rec.rubric = {};
     rec.axis2Vid = newVid;
     return true;
@@ -8453,10 +8459,13 @@ function abStopVu(){
   clearInterval(abVuIv); abVuIv = null;
   if(abVuCtx){ try{ abVuCtx.close(); }catch(e){} abVuCtx = null; }
 }
+let _abPrevSeg = null;
 function abStopSeq(){ clearInterval(abSeqIv); abSeqIv = null; }
 function abStopA(){
   abStopSeq();
   abPlayingA = false;
+  if(_abPrevSeg){ SEG = _abPrevSeg; _abPrevSeg = null; try{ segBarUI(); }catch(e){} }
+  else if(typeof SEG !== 'undefined' && SEG && SEG.card && SEG.nm === '▶ Câu mẫu A'){ SEG = null; try{ segBarUI(); }catch(e){} }
   try{ yt('pauseVideo'); }catch(e){}
 }
 function abStopRec(){
@@ -8484,13 +8493,12 @@ function abClearMemState(){
 function abSyncInputs(){
   if(!abCtx) return;
   const rec = curDayRec(abCtx.day);
-  const a1El = $('#aba1'), a2El = $('#aba2'), a2Note = $('#aba2note'), trEl = $('#abtr');
+  const a1El = $('#aba1'), a2Note = $('#aba2note'), trEl = $('#abtr');
   let ch = false;
   if(a1El && a1El.value !== ''){
     const v = Math.max(0, Math.min(100, Math.round(+a1El.value)));
     if(rec.axis1Pct !== v){ rec.axis1Pct = v; ch = true; }
   }
-  if(a2El && !!a2El.checked !== !!rec.axis2Ok){ rec.axis2Ok = !!a2El.checked; ch = true; }
   if(a2Note && a2Note.value !== (rec.axis2Note || '')){
     rec.axis2Note = a2Note.value.slice(0, 400);
     if(abCtx.bound && abCtx.bound.vid) rec.axis2Vid = abCtx.bound.vid;
@@ -8504,18 +8512,24 @@ function abSyncInputs(){
   if(ch) save();
 }
 
+function abLineEndSec(l, nextL){
+  const t = (l && l.time != null) ? +l.time : 0;
+  if(l && l.end != null && +l.end > t + 0.25) return +l.end;
+  if(nextL && nextL.time != null && +nextL.time > t + 0.25) return +nextL.time;
+  return t + 3.2;
+}
+
+function abLineInWindow(l, nextL, st, en){
+  if(!l || !l.en || l.time == null || st == null || en == null) return false;
+  const t = +l.time;
+  const e = abLineEndSec(l, nextL);
+  const dur = Math.max(0.5, e - t);
+  const ov = Math.min(e, en) - Math.max(t, st);
+  return t < en - 0.35 && e > st + 0.35 && ov >= Math.min(1.2, dur * 0.45);
+}
+
 function abSegmentLines(bound){
-  if(!bound) return [];
-  const arr = offLinesOf(bound.vid) || [];
-  if(!arr.length) return [];
-  const hasT = arr.some(l => l && l.time != null);
-  if(!hasT) return arr;
-  const inWin = arr.filter(l => {
-    const t = l.time != null ? +l.time : 0;
-    const e = l.end != null ? +l.end : (t + 2.5);
-    return e >= (bound.st - 0.8) && t <= (bound.en + 0.8);
-  });
-  return inWin.length ? inWin : arr.slice(0, 12);
+  return abSegmentIndexedLines(bound).map(x => x.l);
 }
 
 function abSegmentText(bound){
@@ -9527,20 +9541,41 @@ function abPlaySentA(aSt, aEn, thenBSt, thenBEn){
   abStopStereo(); abStopSeq(); clearTimeout(abSentStopT);
   if(S.cur !== bd.vid){ S.cur = bd.vid; save(); player(); lines(); }
   abPlayingA = true;
-  SEG = {w:0,di:0,ti:0,vid:bd.vid,st:aSt,en:aEn,m:'',ok:0,go:0,n:0,ls:0,noPlan:1,loop:0,nm:'▶ Câu mẫu A',curDay:abCtx.day,curTr:!!abCtx.isTr};
+  if(!_abPrevSeg && typeof SEG !== 'undefined' && SEG && !SEG.card && SEG.vid === bd.vid){
+    _abPrevSeg = SEG;
+  }
+  const playSt = Math.max(0, +aSt);
+  const playEn = Math.max(playSt + 1.2, +aEn);
+  SEG = {w:0,di:0,ti:0,vid:bd.vid,st:playSt,en:playEn,m:'',ok:0,go:0,n:0,ls:0,noPlan:1,loop:0,card:1,abOwn:1,nm:'▶ Câu mẫu A',curDay:abCtx.day,curTr:!!abCtx.isTr};
   segBarUI();
   waitYt(() => {
+    if(!abPlayingA) return;
     setPlaySpeed(1.0); SEG.go = 1; SEG.ls = Date.now();
-    yt('seekTo', [aSt, true]); yt('playVideo'); T = aSt;
-    const t0 = Date.now(), maxMs = Math.max(1800, (aEn - aSt + 0.6) * 1000);
+    yt('seekTo', [playSt, true]); yt('playVideo'); T = playSt;
+    const t0 = Date.now();
+    const durMs = Math.max(1200, (playEn - playSt + 0.9) * 1000);
+    const hardMaxMs = Math.max(6000, (playEn - playSt + 6.0) * 1000);
+    let reachedRange = false, playStartMs = 0, seekRetried = false;
     abSeqIv = setInterval(() => {
-      if((T >= aEn - 0.1 && (Date.now() - t0) > 800) || (Date.now() - t0) >= maxMs){
+      if(!abPlayingA){ abStopSeq(); return; }
+      const el = Date.now() - t0;
+      if(!reachedRange){
+        if(PS === 1 && T >= playSt - 0.8 && T < playEn + 0.15){
+          reachedRange = true;
+          playStartMs = Date.now();
+        } else if(!seekRetried && el >= 500){
+          seekRetried = true;
+          try{ yt('seekTo', [playSt, true]); yt('playVideo'); }catch(e){}
+        }
+      }
+      const donePlay = reachedRange && ((T >= playEn - 0.05 && (Date.now() - playStartMs) > 650) || (Date.now() - playStartMs) >= durMs);
+      if(donePlay || el >= hardMaxMs){
         abStopA();
         if(thenBSt != null && thenBEn != null){
           setTimeout(() => abPlaySentB(thenBSt, thenBEn), 320);
         }
       }
-    }, 150);
+    }, 120);
   });
 }
 
@@ -9632,6 +9667,11 @@ function abOpen(day, isTr){
   gmOpen('🎙️ Phòng Lab A/B & Rubric Ngày ' + day + (isTr ? ' (Chuyển giao)' : ''));
   GS = null;
   abRender();
+  if(bound && isYtId(bound.vid) && !(S.lines[bound.vid] && S.lines[bound.vid].length >= 2) && typeof fetchSubsAuto === 'function'){
+    Promise.resolve(fetchSubsAuto(bound.vid, {quiet: true})).then(() => {
+      if(abCtx && abCtx.day === day && abCtx.bound && abCtx.bound.vid === bound.vid) abRender();
+    }).catch(() => {});
+  }
   if(bound && (getGroq() || getGem())) setTimeout(() => abUpgradeCcqAI(day, bound, d, false), 120);
   // Auto-restore persisted clip for THIS day from IndexedDB (never leaks across days!)
   idbGetClip(key).then(async clip => {
@@ -9666,11 +9706,52 @@ function abSegmentIndexedLines(bound){
   for(let i = 0; i < arr.length; i++){
     const l = arr[i];
     if(!l || !l.en) continue;
-    if(!hasT || (l.time != null && l.time >= bound.st - 0.5 && l.time <= bound.en + 0.5)){
+    if(!hasT){
+      out.push({idx: i, l});
+    } else if(bound.st != null && bound.en != null && abLineInWindow(l, arr[i + 1], bound.st, bound.en)){
       out.push({idx: i, l});
     }
   }
-  return out.length ? out : arr.slice(0, 12).map((l, idx) => ({idx, l})).filter(x => x.l && x.l.en);
+  if(out.length || !hasT || bound.st == null || bound.en == null) return out;
+  for(let i = 0; i < arr.length; i++){
+    const l = arr[i];
+    if(l && l.en && l.time != null && +l.time >= bound.st - 1.5 && +l.time < bound.en) out.push({idx: i, l});
+  }
+  return out;
+}
+
+function abFindProofLine(bound, it){
+  if(!bound || !it) return null;
+  const seg = abSegmentIndexedLines(bound);
+  if(!seg.length) return null;
+  const arr = offLinesOf(bound.vid) || [];
+  const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9']+/g, ' ').trim();
+  const qNorm = norm(it.proofEn);
+  let hit = null;
+  if(qNorm){
+    hit = seg.find(x => norm(x.l.en) === qNorm)
+      || seg.find(x => { const xn = norm(x.l.en); return xn && (xn.includes(qNorm) || qNorm.includes(xn)); });
+    if(!hit){
+      const qw = qNorm.split(' ').filter(w => w.length >= 3);
+      let bestScore = 0;
+      seg.forEach(x => {
+        const xn = norm(x.l.en);
+        const hits = qw.filter(w => xn.includes(w)).length;
+        const sc = qw.length ? (hits / qw.length) : 0;
+        if(sc >= 0.5 && sc > bestScore){ bestScore = sc; hit = x; }
+      });
+    }
+  }
+  if(!hit && it.proofIdx != null){
+    const byIdx = seg.find(x => x.idx === +it.proofIdx);
+    if(byIdx && !qNorm) hit = byIdx;
+  }
+  if(!hit) return null;
+  const tm = hit.l.time != null ? +hit.l.time : (it.proofTime != null ? +it.proofTime : null);
+  const rawEnd = (tm != null) ? abLineEndSec(hit.l, arr[hit.idx + 1]) : null;
+  const pSt = (tm != null) ? Math.max(0, +(tm - 0.15).toFixed(2)) : null;
+  const pEn = (pSt != null && rawEnd != null) ? Math.max(pSt + 1.2, Math.min(pSt + 14, +(rawEnd + 0.25).toFixed(2))) : null;
+  return {idx: hit.idx, l: hit.l, pSt, pEn};
 }
 
 function abSegmentFuzzyLines(bound){
@@ -9700,10 +9781,13 @@ function abSegmentCompStats(bound){
 
 function abGenerateOfflineCcq(bound, d, seedShift){
   const seg = abSegmentIndexedLines(bound);
+  const isYt = !!(bound && isYtId(bound.vid));
+  if(isYt && !seg.length) return [];
   const srcLines = seg.length
     ? seg
     : ((d && d.lesson_script && Array.isArray(d.lesson_script.lines)) ? d.lesson_script.lines.map((l, idx) => ({idx, l})) : []);
   if(!srcLines.length) return [];
+  const fullArr = bound ? (offLinesOf(bound.vid) || []) : [];
 
   const shift = seedShift || 0;
   const scored = srcLines.map((x, k) => {
@@ -9744,12 +9828,14 @@ function abGenerateOfflineCcq(bound, d, seedShift){
       ];
       const rot = (shift + qIdx) % 3;
       const optsObj = [rawTri[rot], rawTri[(rot + 1) % 3], rawTri[(rot + 2) % 3]];
+      const pEnd0 = abLineEndSec(e0.l, fullArr[e0.idx + 1]);
       questions.push({
         q: 'According to the clip timeline, which moment happens FIRST?',
         opts: optsObj.map(o => o.txt),
         ansIdx: optsObj.findIndex(o => o.id === 0),
         proofIdx: e0.idx,
         proofTime: e0.l.time,
+        proofEnd: pEnd0,
         proofEn: e0.l.en,
         exp: 'First in the clip (line #' + (e0.idx + 1) + '): ' + e0.l.en
       });
@@ -9773,12 +9859,14 @@ function abGenerateOfflineCcq(bound, d, seedShift){
       const rawOpts = [rightC, d1 !== rightC ? d1 : 'sleep all day without moving', d2 !== rightC && d2 !== d1 ? d2 : 'zero money left inside'];
       const order = (qIdx + shift) % 3;
       const opts = [rawOpts[order], rawOpts[(order + 1) % 3], rawOpts[(order + 2) % 3]];
+      const pEnd2 = abLineEndSec(item.x.l, fullArr[pIdx + 1]);
       questions.push({
         q: 'In line #' + (pIdx + 1) + ' ("' + en.slice(0, 68) + (en.length > 68 ? '…' : '') + '"), what does "' + visHit.raw + '" mean here?',
         opts,
         ansIdx: opts.indexOf(rightC),
         proofIdx: pIdx,
         proofTime: pTime,
+        proofEnd: pEnd2,
         proofEn: en,
         exp: visHit.raw + ' → ' + rightC
       });
@@ -9823,23 +9911,27 @@ function abGenerateOfflineCcq(bound, d, seedShift){
       const rawW = [visHit.raw, alt1 !== visHit.low ? alt1 : 'forever', alt2 !== visHit.low && alt2 !== alt1 ? alt2 : 'suddenly'];
       const rot2 = (qIdx + shift) % 3;
       const optsW = [rawW[rot2], rawW[(rot2 + 1) % 3], rawW[(rot2 + 2) % 3]];
+      const pEnd3 = abLineEndSec(item.x.l, fullArr[pIdx + 1]);
       questions.push({
         q: 'Which word fits this real moment from line #' + (pIdx + 1) + '?\n“' + maskedQ + '”',
         opts: optsW,
         ansIdx: optsW.indexOf(visHit.raw),
         proofIdx: pIdx,
         proofTime: pTime,
+        proofEnd: pEnd3,
         proofEn: en,
         exp: 'Real line #' + (pIdx + 1) + ': ' + en
       });
       return;
     }
+    const pEnd4 = abLineEndSec(item.x.l, fullArr[pIdx + 1]);
     questions.push({
       q: 'True or False according to this clip?\n“' + claim + '”',
       opts: ['✅ True — matches the clip', '❌ False — detail/meaning changed'],
       ansIdx: isTrue ? 0 : 1,
       proofIdx: pIdx,
       proofTime: pTime,
+      proofEnd: pEnd4,
       proofEn: en,
       exp: (isTrue ? 'True: ' : 'False! Real line says: ') + en
     });
@@ -9850,16 +9942,22 @@ function abGenerateOfflineCcq(bound, d, seedShift){
 
 function abEnsureCcq(day, bound, d, forceRegen){
   if(!bound) return null;
+  const seg = abSegmentIndexedLines(bound);
+  if(isYtId(bound.vid) && seg.length < 2) return null;
   const rec = curDayRec(day);
   const valid = rec.ccq
+    && rec.ccq.v === 2
     && rec.ccq.vid === bound.vid
-    && Math.abs((rec.ccq.st || 0) - (bound.st || 0)) <= 2
+    && Math.abs((rec.ccq.st || 0) - (bound.st || 0)) <= 1.5
+    && Math.abs((rec.ccq.en || 0) - (bound.en || 0)) <= 1.5
     && Array.isArray(rec.ccq.items)
-    && rec.ccq.items.length >= 2;
+    && rec.ccq.items.length >= 2
+    && rec.ccq.items.every(it => !!abFindProofLine(bound, it));
   if(!valid || forceRegen){
     const nextSeed = forceRegen ? (((rec.ccq && rec.ccq.seed) || 0) + 1) : 0;
     const items = abGenerateOfflineCcq(bound, d, nextSeed);
-    rec.ccq = {vid: bound.vid, st: bound.st, en: bound.en, src: 'offline', items, ans: {}, seed: nextSeed};
+    if(!items.length) return null;
+    rec.ccq = {v: 2, vid: bound.vid, st: bound.st, en: bound.en, src: 'offline', items, ans: {}, seed: nextSeed};
     if(forceRegen && rec.axis2Verified === 'ccq'){ rec.axis2Ok = false; rec.axis2Verified = ''; }
     save();
   }
@@ -9871,31 +9969,52 @@ async function abUpgradeCcqAI(day, bound, d, force){
   const rec = curDayRec(day);
   const ccq = abEnsureCcq(day, bound, d, false);
   if(!ccq) return;
-  if(!force && (ccq.src === 'ai' || Object.keys(ccq.ans || {}).length > 0)) return;
+  if(!force && (ccq.src === 'ai' && ccq.v === 2 || Object.keys(ccq.ans || {}).length > 0)) return;
   const seg = abSegmentIndexedLines(bound);
   if(seg.length < 2) return;
   _abCcqBusy = true;
   if(force && abCtx && abCtx.day === day) abRender();
-  const linesTxt = seg.slice(0, 18).map(x => '[' + x.idx + '] ' + x.l.en).join('\n');
-  const sys = 'You create 4 ZERO-VIETNAMESE Concept Check Questions (CCQs) in simple A1 English to verify a learner genuinely understood an English clip (preventing blind passing). '
-    + 'Test real facts, negations, cause-effect, or speaker intent. Return ONE JSON object ONLY: '
-    + '{"items":[{"q":"short A1 question","opts":["option A","option B","option C"],"ansIdx":0,"proofIdx":0,"exp":"1 short A1 explanation"}]}. No Vietnamese.';
+  const capped = seg.slice(0, 18);
+  const linesTxt = capped.map((x, k) => '[' + (k + 1) + '] ' + x.l.en).join('\n');
+  const sys = 'You create 4 ZERO-VIETNAMESE Concept Check Questions (CCQs) in simple A1 English to verify a learner genuinely understood ONLY the numbered segment lines below. '
+    + 'ONLY ask about facts explicitly stated inside those numbered lines. NEVER invent or ask anything outside them. Return ONE JSON object ONLY: '
+    + '{"items":[{"q":"short A1 question","opts":["option A","option B","option C"],"ansIdx":0,"lineNo":1,"proofQuote":"exact short quote from that line","exp":"1 short A1 explanation"}]}. No Vietnamese.';
   try{
-    const raw = await aiFast([{role: 'user', parts: [{text: 'Clip lines:\n' + linesTxt}]}], sys);
+    const raw = await aiFast([{role: 'user', parts: [{text: 'Segment lines:\n' + linesTxt}]}], sys);
     const m = String(raw || '').match(/\{[\s\S]*\}/);
     const j = JSON.parse(m ? m[0] : raw);
-    const segByIdx = new Map(seg.map(x => [x.idx, x]));
+    const fullArr = offLinesOf(bound.vid) || [];
+    const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9']+/g, ' ').trim();
     const items = (Array.isArray(j.items) ? j.items : []).slice(0, 4).map(it => {
       const opts = Array.isArray(it.opts) ? it.opts.map(x => String(x || '').trim()).filter(Boolean).slice(0, 3) : [];
       const ansIdx = Math.max(0, Math.min(opts.length - 1, +(it.ansIdx || 0)));
-      const pItem = segByIdx.get(+(it.proofIdx || 0)) || seg[0];
       if(!it.q || opts.length < 2) return null;
+      let pItem = null;
+      const qN = norm(it.proofQuote);
+      if(qN.length >= 6){
+        pItem = capped.find(x => norm(x.l.en).includes(qN));
+      }
+      if(!pItem){
+        const refWords = norm((it.exp || '') + ' ' + it.q + ' ' + (opts[ansIdx] || '')).split(' ').filter(w => w.length >= 4);
+        let bestSc = 0;
+        capped.forEach(x => {
+          const xn = norm(x.l.en);
+          const sc = refWords.length ? refWords.filter(w => xn.includes(w)).length / refWords.length : 0;
+          if(sc >= 0.35 && sc > bestSc){ bestSc = sc; pItem = x; }
+        });
+      }
+      if(!pItem){
+        const lno = +(it.lineNo || it.proofIdx || 0);
+        if(lno >= 1 && lno <= capped.length) pItem = capped[lno - 1];
+      }
+      if(!pItem) return null;
       return {
         q: String(it.q).trim(),
         opts,
         ansIdx,
         proofIdx: pItem.idx,
         proofTime: pItem.l.time,
+        proofEnd: abLineEndSec(pItem.l, fullArr[pItem.idx + 1]),
         proofEn: pItem.l.en,
         exp: String(it.exp || pItem.l.en).trim()
       };
@@ -9903,6 +10022,9 @@ async function abUpgradeCcqAI(day, bound, d, force){
     if(items.length >= 2 && rec.ccq && rec.ccq.vid === bound.vid){
       const curAns = rec.ccq.ans || {};
       if(force || Object.keys(curAns).length === 0){
+        rec.ccq.v = 2;
+        rec.ccq.st = bound.st;
+        rec.ccq.en = bound.en;
         rec.ccq.items = items;
         rec.ccq.src = 'ai';
         rec.ccq.ans = {};
@@ -10223,6 +10345,8 @@ function abRender(){
       const pick = ccqAns[qi];
       const hasPick = pick != null;
       const isOk = hasPick && +pick === +it.ansIdx;
+      const pf = bound ? abFindProofLine(bound, it) : null;
+      const pfLbl = (pf && pf.pSt != null && pf.pEn != null) ? (' (' + fmt(pf.pSt) + '–' + fmt(pf.pEn) + ')') : '';
       h += '<div class="ab-ccq-q"><div style="font-weight:600;white-space:pre-line">' + (qi + 1) + '. ' + esc(it.q) + '</div>'
         + '<div class="ab-ccq-opts">'
         + it.opts.map((op, oi) => {
@@ -10231,7 +10355,7 @@ function abRender(){
           }).join('')
         + '</div>'
         + (hasPick ? ('<div class="ab-ccq-exp">' + (isOk ? '✅ ' : '❌ ') + esc(it.exp || it.proofEn)
-          + ' <button class="chip" data-a="abccqplay" data-qi="' + qi + '" style="margin:3px 0 0;padding:2px 8px;font-size:11px">▶ Nghe câu chứng minh</button></div>') : '')
+          + ' <button class="chip" data-a="abccqplay" data-qi="' + qi + '" style="margin:3px 0 0;padding:2px 8px;font-size:11px">▶ Nghe câu chứng minh' + pfLbl + '</button></div>') : '')
         + '</div>';
     });
     if(gates.ccqStat.answered === gates.ccqStat.total && gates.ccqStat.total > 0 && !gates.ccqStat.passed){
@@ -10525,16 +10649,34 @@ function abPlaySampleA(autoThenB){
   abStopSeq();
   if(S.cur !== bd.vid){ S.cur = bd.vid; save(); player(); lines(); }
   abPlayingA = true;
-  SEG = {w:0,di:0,ti:0,vid:bd.vid,st:bd.st,en:bd.en,m:'',ok:0,go:0,n:0,ls:0,noPlan:1,loop:0,nm:'▶ Mẫu gốc (A) Ngày '+abCtx.day,curDay:abCtx.day,curTr:!!abCtx.isTr};
+  if(!_abPrevSeg && typeof SEG !== 'undefined' && SEG && !SEG.card && SEG.vid === bd.vid){
+    _abPrevSeg = SEG;
+  }
+  const sSt = Math.max(0, +bd.st || 0);
+  const sEn = Math.max(sSt + 2.0, +bd.en || (sSt + 20));
+  SEG = {w:0,di:0,ti:0,vid:bd.vid,st:sSt,en:sEn,m:'',ok:0,go:0,n:0,ls:0,noPlan:1,loop:0,card:1,abOwn:1,nm:'▶ Mẫu gốc (A) Ngày '+abCtx.day,curDay:abCtx.day,curTr:!!abCtx.isTr};
   segBarUI();
   abRender();
   waitYt(()=>{
+    if(!abPlayingA) return;
     setPlaySpeed(1.0); SEG.go = 1; SEG.ls = Date.now();
-    yt('seekTo', [bd.st, true]); yt('playVideo'); T = bd.st;
+    yt('seekTo', [sSt, true]); yt('playVideo'); T = sSt;
     toast(autoThenB ? '🔀 Đang phát Mẫu gốc (A) — xong sẽ tự chuyển sang Giọng bạn (B)…' : '▶ Đang phát Mẫu gốc (A)', 2600);
-    const t0 = Date.now(), maxMs = Math.max(4000, (bd.en - bd.st + 1.2) * 1000);
+    const t0 = Date.now(), durMs = Math.max(2500, (sEn - sSt + 1.2) * 1000), hardMaxMs = Math.max(8000, (sEn - sSt + 8.0) * 1000);
+    let reachedRange = false, playStartMs = 0, seekRetried = false;
     abSeqIv = setInterval(() => {
-      const done = (T >= bd.en - 0.15 && (Date.now() - t0) > 1500) || (Date.now() - t0) >= maxMs;
+      if(!abPlayingA){ abStopSeq(); return; }
+      const el = Date.now() - t0;
+      if(!reachedRange){
+        if(PS === 1 && T >= sSt - 1.0 && T < sEn + 0.15){
+          reachedRange = true;
+          playStartMs = Date.now();
+        } else if(!seekRetried && el >= 600){
+          seekRetried = true;
+          try{ yt('seekTo', [sSt, true]); yt('playVideo'); }catch(e){}
+        }
+      }
+      const done = (reachedRange && ((T >= sEn - 0.1 && (Date.now() - playStartMs) > 1000) || (Date.now() - playStartMs) >= durMs)) || el >= hardMaxMs;
       if(done){
         abStopA();
         abRender();
@@ -10546,7 +10688,7 @@ function abPlaySampleA(autoThenB){
           }, 450);
         }
       }
-    }, 250);
+    }, 150);
   });
 }
 
@@ -11003,9 +11145,11 @@ async function curRestartDay1Run(mode){
       r.attempts = 0;
       delete r.passedAt;
       delete r.axis1Pct; delete r.axis2Ok; delete r.axis2Verified; delete r.axis2Note; delete r.axis2Fb; delete r.axis2Vid;
-      delete r.ccq; delete r.abDiag; delete r.abHistory; delete r.transferPct;
+      delete r.ccq; delete r.abDiag; delete r.abHistory; delete r.transferPct; delete r.earPassAt;
     });
     await idbClearClips();
+    SEG = null; S.activeSeg = null; _abPrevSeg = null; open = {}; unl = {}; _stFuzzyOnly = false;
+    try{ segBarUI(); }catch(e){}
     if(mode === 'rematch_day1'){
       const plan = buildSmartMatchPlan({mode: 'all', skipSongs: true, includeTransfer: true, strictFit: true});
       if(plan) applySmartMatchPlan(plan);
@@ -11649,6 +11793,8 @@ document.addEventListener('click', e => {
     const nd = +b.dataset.d, st = curStateOf();
     gmClose();
     if(st && nd){
+      SEG = null; S.activeSeg = null; _abPrevSeg = null; open = {}; unl = {}; _stFuzzyOnly = false;
+      try{ segBarUI(); }catch(e){}
       _HIST_TAB = 'today';
       curSetActiveDay(nd, {unlock: true, flush: true, syncVid: true});
       goTab(2);
@@ -11896,15 +12042,13 @@ document.addEventListener('click', e => {
     const it = ccq && ccq.items && ccq.items[+(b.dataset.qi)];
     if(!it) return;
     const bd = abCtx.bound;
-    const arr = bd ? (offLinesOf(bd.vid) || []) : [];
-    const ln = arr[it.proofIdx];
-    const tm = ln && ln.time != null ? ln.time : it.proofTime;
-    if(bd && tm != null){
-      const pSt = Math.max(bd.st || 0, +(tm - 0.3).toFixed(1));
-      const pEn = Math.min(bd.en || (tm + 6), +(tm + 5.5).toFixed(1));
-      abPlaySentA(pSt, pEn, null, null);
+    const pf = bd ? abFindProofLine(bd, it) : null;
+    if(bd && pf && pf.pSt != null && pf.pEn != null){
+      abPlaySentA(pf.pSt, pf.pEn, null, null);
+      toast('▶ Đang phát câu chứng minh (' + fmt(pf.pSt) + '–' + fmt(pf.pEn) + ')', 2000);
     } else {
       unlockTTS(); say(it.proofEn || '', 0.85);
+      toast('🤖 Đọc câu chứng minh (video chưa tải mốc giây đoạn này)', 2000);
     }
   }
   else if(a === 'abfixfuzzy'){
@@ -12118,9 +12262,6 @@ document.addEventListener('toggle', e => {
   const t = e.target;
   if(t && t.dataset && t.dataset.libd) _LIB_OPEN[t.dataset.libd] = !!t.open;
 }, true);
-document.addEventListener('change', e => {
-  if(e.target && e.target.id === 'aba2'){ abSyncInputs(); abRender(); }
-});
 
 /* ============================================================================
    v9.2 DIRECT-MEANING SRS STUDIO (ZERO VIETNAMESE TRANSLATION — THINK IN ENGLISH)
@@ -16304,7 +16445,7 @@ function studyCurBarUI(){
   const trFlag = (SEG && SEG.curTr) ? 1 : 0;
   const rec = typeof curDayRec === 'function' ? curDayRec(d.day) : null;
   const earOk = !!(S.earPass && S.earPass[S.cur]);
-  const abOk = !!(rec && rec.passed);
+  const abOk = !!(rec && (rec.status === 'passed' || rec.passedAt));
   const cs = stCompStats(S.cur);
   const arr = L(), idxs = stActiveSegIndices(S.cur);
   const hasAi = !!(getGroq() || getGem());
@@ -16975,7 +17116,12 @@ function stActiveSegIndices(vid){
     const idxs = [];
     for(let i = 0; i < arr.length; i++){
       const l = arr[i];
-      if(l && l.time != null && l.time >= wSt - 0.5 && l.time <= wEn + 0.5) idxs.push(i);
+      if(typeof abLineInWindow === 'function' ? abLineInWindow(l, arr[i + 1], wSt, wEn) : (l && l.time != null && l.time >= wSt - 0.5 && l.time <= wEn + 0.5)) idxs.push(i);
+    }
+    if(idxs.length) return idxs;
+    for(let i = 0; i < arr.length; i++){
+      const l = arr[i];
+      if(l && l.time != null && l.time >= wSt - 1.5 && l.time < wEn) idxs.push(i);
     }
     if(idxs.length) return idxs;
   }
@@ -17099,12 +17245,13 @@ function stPlayEarLine(lineIdx, rateSpd, forceTts){
     try{
       const st = Math.max(0, l.time - 0.08);
       waitYt(() => {
+        if(!GS || GS.mode !== 'earcheck') return;
         if(typeof setPlaySpeed === 'function') setPlaySpeed(spd);
         yt('seekTo', [st, true]);
         yt('playVideo');
         T = st;
+        _ecClipTimer = setTimeout(() => { try{ yt('pauseVideo'); }catch(e){} }, durMs + 450);
       });
-      _ecClipTimer = setTimeout(() => { try{ yt('pauseVideo'); }catch(e){} }, durMs);
       return;
     }catch(e){}
   }
@@ -18275,9 +18422,11 @@ function stWatchScene3s(idx){
       yt('seekTo', [ts, true]);
       yt('playVideo');
       T = ts;
+      _stScene3Timer = setTimeout(() => { try{ yt('pauseVideo'); }catch(e){} }, durMs + 450);
     });
+  } else {
+    _stScene3Timer = setTimeout(() => { try{ yt('pauseVideo'); }catch(e){} }, durMs);
   }
-  _stScene3Timer = setTimeout(() => { try{ yt('pauseVideo'); }catch(e){} }, durMs);
   toast('🎬 Xem cảnh thật 3s (0.85x) — quan sát biểu cảm & động tác nhân vật!', 2600);
 }
 

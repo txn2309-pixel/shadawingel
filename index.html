@@ -667,7 +667,7 @@ nav button.on{background:var(--pr-soft);color:var(--pr);font-weight:700}
   <div class="tl"><button id="pinb" data-a="pin" aria-label="Ghim đoạn">🚩 Ghim</button><div class="tlw"><input type="range" id="prog" min="0" max="1000" step="1" value="0"><div id="pins"></div></div><button id="pinall" data-a="pinall" style="display:none">✕ Xóa hết</button><button data-a="eye" aria-label="Nghe nhắm mắt">🎧</button></div>
 </div>
 <div id="lwrap"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><div id="chips" style="flex:1;min-width:0"></div><button id="fab" class="on" data-a="fab">🔄 Tự cuộn</button><button class="chip" data-a="lsearchtog" style="flex:none;margin:0;padding:4px 8px;font-size:11.5px" title="Tìm câu trong bài">🔎</button></div><div id="lsearchrow" class="sbar" style="display:none"><input id="lsearch" type="search" placeholder="🔍 Tìm từ / câu trong bài đang học…" style="flex:1;min-height:34px;font-size:13px"><span id="lsearchcnt" class="mu" style="font-size:11.5px;flex:none"></span><button class="chip" data-a="lsearchclr" style="margin:0;flex:none">✕</button></div><div id="lines"></div></div>
-<div id="kbox" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px"><div style="display:flex;align-items:center;gap:6px"><b>⚙️ Cài đặt &amp; Đồng bộ</b><span class="kbadge" id="appverbadge">v14.2</span></div><div id="cloud"><i></i><span>Local</span></div></div><input type="file" id="offdir" webkitdirectory directory multiple style="display:none"><input id="ktxt" type="hidden"><details class="kgrp" open><summary><span>🎨 Giao diện, Cỡ chữ &amp; Đồng bộ nhanh</span></summary><div id="brstat" class="mu" style="font-size:12px;margin:2px 0 4px">⏳ Đang kết nối tự động…</div><div id="offpackst" class="mu" style="font-size:11.5px;margin:2px 0 6px"></div><div class="mu" style="font-size:12px;font-weight:600">Màu nền:</div><div class="opt" style="margin:3px 0 6px"><button class="chip" data-a="thm" data-v="auto">🌓 Tự động</button><button class="chip" data-a="thm" data-v="light">☀️ Sáng</button><button class="chip" data-a="thm" data-v="dark">🌙 Tối</button></div><div class="mu" style="font-size:12px;font-weight:600">Cỡ chữ phụ đề:</div><div class="opt" style="margin:3px 0 6px"><button class="chip" data-a="fsize" data-v="sm">A- Nhỏ</button><button class="chip sel" data-a="fsize" data-v="md">A Chuẩn</button><button class="chip" data-a="fsize" data-v="lg">A+ Lớn</button></div><div class="mu" style="font-size:12px;font-weight:600">Âm lượng Loa ngoài / Bluetooth:</div><div class="opt" style="margin:3px 0 6px"><button class="chip sel" data-a="aboost" data-v="1">🔊 1.0x Chuẩn</button><button class="chip" data-a="aboost" data-v="1.5">📢 1.5x To rõ</button><button class="chip" data-a="aboost" data-v="2">📣 2.0x Mạnh</button></div><button class="btn" data-a="afixvol" style="width:100%;min-height:36px;font-size:12.5px;margin-bottom:6px">🔧 Khôi phục âm lượng Loa ngoài / Bluetooth</button><div class="row"><button class="btn" data-a="cloudpull" style="min-height:36px;font-size:12.5px">📥 Kéo Cloud</button><button class="btn" data-a="cloudpush" style="min-height:36px;font-size:12.5px">⬆️ Đẩy Cloud</button></div></details><details class="kgrp"><summary><span>🔑 API Keys &amp; Firebase (AI &amp; Cloud)</span></summary><div class="mu" style="margin-top:4px">Groq API Key (miễn phí — console.groq.com/keys, để trống vẫn dùng được Whisper PC)</div><input id="qtxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Gemini API Key (Gia sư AI — aistudio.google.com/apikey)</div><input id="gtxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Mã đồng bộ cá nhân (Sync ID)</div><input id="stxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Firebase apiKey</div><input id="fkey" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Firebase appId</div><input id="fapp" autocapitalize="off" autocorrect="off" spellcheck="false"><div id="kmsg" class="mu" style="margin-top:6px"></div></details><details class="kgrp"><summary><span>📘 Giáo án 120 Ngày (.json)</span></summary><div id="cur-kstat" class="mu" style="font-size:12px;margin:2px 0 6px">Đang dùng giáo án chuẩn 120 ngày tích hợp sẵn</div><div class="row"><button class="btn pri" data-a="curimp" style="min-height:36px;font-size:12.5px">📂 Nhập file .json</button><button class="btn" data-a="curexp" style="min-height:36px;font-size:12.5px">💾 Xuất giáo án</button></div><button class="btn" data-a="currestart1" style="width:100%;margin-top:6px;min-height:36px;font-size:12.5px">🔄 Về học lại từ Ngày 1 / Ghép lại chuẩn giáo trình</button><button class="btn" id="cur-rst" data-a="curreset" style="width:100%;margin-top:6px;min-height:36px;font-size:12.5px;display:none">↩️ Khôi phục giáo án 120 ngày gốc</button><input type="file" id="curfile" accept=".json,application/json" style="display:none"></details><details class="kgrp"><summary><span>🛟 Sao lưu Backup &amp; Dọn dữ liệu</span></summary><div class="row"><button class="btn" data-a="bkexp" style="min-height:36px;font-size:12.5px">💾 Xuất Backup (.json)</button><button class="btn" data-a="bkimp" style="min-height:36px;font-size:12.5px">📂 Khôi phục từ file</button></div><input type="file" id="bkfile" accept=".json,application/json" style="display:none"><button class="btn" data-a="clh" style="width:100%;margin-top:8px;min-height:36px;font-size:12.5px;color:var(--bad)">🗑️ Xóa dữ liệu thống kê</button></details><div class="row" style="margin-top:10px"><button class="btn pri" data-a="ksave">Lưu</button><button class="btn" data-a="kclose">Đóng</button></div></div>
+<div id="kbox" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px"><div style="display:flex;align-items:center;gap:6px"><b>⚙️ Cài đặt &amp; Đồng bộ</b><span class="kbadge" id="appverbadge">v14.3</span></div><div id="cloud"><i></i><span>Local</span></div></div><input type="file" id="offdir" webkitdirectory directory multiple style="display:none"><input id="ktxt" type="hidden"><details class="kgrp" open><summary><span>🎨 Giao diện, Cỡ chữ &amp; Đồng bộ nhanh</span></summary><div id="brstat" class="mu" style="font-size:12px;margin:2px 0 4px">⏳ Đang kết nối tự động…</div><div id="offpackst" class="mu" style="font-size:11.5px;margin:2px 0 6px"></div><div class="mu" style="font-size:12px;font-weight:600">Màu nền:</div><div class="opt" style="margin:3px 0 6px"><button class="chip" data-a="thm" data-v="auto">🌓 Tự động</button><button class="chip" data-a="thm" data-v="light">☀️ Sáng</button><button class="chip" data-a="thm" data-v="dark">🌙 Tối</button></div><div class="mu" style="font-size:12px;font-weight:600">Cỡ chữ phụ đề:</div><div class="opt" style="margin:3px 0 6px"><button class="chip" data-a="fsize" data-v="sm">A- Nhỏ</button><button class="chip sel" data-a="fsize" data-v="md">A Chuẩn</button><button class="chip" data-a="fsize" data-v="lg">A+ Lớn</button></div><div class="mu" style="font-size:12px;font-weight:600">Âm lượng Loa ngoài / Bluetooth:</div><div class="opt" style="margin:3px 0 6px"><button class="chip sel" data-a="aboost" data-v="1">🔊 1.0x Chuẩn</button><button class="chip" data-a="aboost" data-v="1.5">📢 1.5x To rõ</button><button class="chip" data-a="aboost" data-v="2">📣 2.0x Mạnh</button></div><button class="btn" data-a="afixvol" style="width:100%;min-height:36px;font-size:12.5px;margin-bottom:6px">🔧 Khôi phục âm lượng Loa ngoài / Bluetooth</button><div class="row"><button class="btn" data-a="cloudpull" style="min-height:36px;font-size:12.5px">📥 Kéo Cloud</button><button class="btn" data-a="cloudpush" style="min-height:36px;font-size:12.5px">⬆️ Đẩy Cloud</button></div></details><details class="kgrp"><summary><span>🔑 API Keys &amp; Firebase (AI &amp; Cloud)</span></summary><div class="mu" style="margin-top:4px">Groq API Key (miễn phí — console.groq.com/keys, để trống vẫn dùng được Whisper PC)</div><input id="qtxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Gemini API Key (Gia sư AI — aistudio.google.com/apikey)</div><input id="gtxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Mã đồng bộ cá nhân (Sync ID)</div><input id="stxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Firebase apiKey</div><input id="fkey" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Firebase appId</div><input id="fapp" autocapitalize="off" autocorrect="off" spellcheck="false"><div id="kmsg" class="mu" style="margin-top:6px"></div></details><details class="kgrp"><summary><span>📘 Giáo án 120 Ngày (.json)</span></summary><div id="cur-kstat" class="mu" style="font-size:12px;margin:2px 0 6px">Đang dùng giáo án chuẩn 120 ngày tích hợp sẵn</div><div class="row"><button class="btn pri" data-a="curimp" style="min-height:36px;font-size:12.5px">📂 Nhập file .json</button><button class="btn" data-a="curexp" style="min-height:36px;font-size:12.5px">💾 Xuất giáo án</button></div><button class="btn" data-a="currestart1" style="width:100%;margin-top:6px;min-height:36px;font-size:12.5px">🔄 Về học lại từ Ngày 1 / Ghép lại chuẩn giáo trình</button><button class="btn" id="cur-rst" data-a="curreset" style="width:100%;margin-top:6px;min-height:36px;font-size:12.5px;display:none">↩️ Khôi phục giáo án 120 ngày gốc</button><input type="file" id="curfile" accept=".json,application/json" style="display:none"></details><details class="kgrp"><summary><span>🛟 Sao lưu Backup &amp; Dọn dữ liệu</span></summary><div class="row"><button class="btn" data-a="bkexp" style="min-height:36px;font-size:12.5px">💾 Xuất Backup (.json)</button><button class="btn" data-a="bkimp" style="min-height:36px;font-size:12.5px">📂 Khôi phục từ file</button></div><input type="file" id="bkfile" accept=".json,application/json" style="display:none"><button class="btn" data-a="clh" style="width:100%;margin-top:8px;min-height:36px;font-size:12.5px;color:var(--bad)">🗑️ Xóa dữ liệu thống kê</button></details><div class="row" style="margin-top:10px"><button class="btn pri" data-a="ksave">Lưu</button><button class="btn" data-a="kclose">Đóng</button></div></div>
 </section>
 <section id="s-cards">
   <h2>🃏 Kho Thẻ Nhớ</h2>
@@ -736,7 +736,7 @@ nav button.on{background:var(--pr-soft);color:var(--pr);font-weight:700}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const K='shadow_v1';let S=null;
-let cardFil='day',cardQ='',cardPg={},cardOpen={},libOpen={},PL=null,BG=null,cqT=null;const FB={},FC=new WeakMap(),SGC={},DLC={};let LOWQ=[];const APP_VERSION='2026.12.12-shd120-studio-ui-v14.2';let bonusMin=10,fitOpen=false,SEG=null,apT=null,HV=null,SH=null,RS=null,_gl={t:0,n:1},_asLast='';
+let cardFil='day',cardQ='',cardPg={},cardOpen={},libOpen={},PL=null,BG=null,cqT=null;const FB={},FC=new WeakMap(),SGC={},DLC={};let LOWQ=[];const APP_VERSION='2026.12.13-shd120-studio-ui-v14.3';let bonusMin=10,fitOpen=false,SEG=null,apT=null,HV=null,SH=null,RS=null,_gl={t:0,n:1},_asLast='';
 function init(){return{videos:[],cur:'day_001',lines:{},cards:[],hist:[],kid:false,folders:[],offMedia:[]}}
 try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
 if(!S||!S.videos)S=init();
@@ -977,7 +977,7 @@ waitYt(()=>{if(!SEG||SEG.vid!==r.vid)return;rate=rt;yt('setPlaybackRate',[rt]);$
 setTimeout(()=>{if(SEG&&SEG.vid===r.vid)segMode(r.again?'':(r.D>=7?'eyes':'cover'))},200)}
 function revHtml(d,w,di){if(!d.rev||!d.rev.length)return '';const sv={};let rows='';d.rev.forEach((r,i)=>{if(sv[r.vid])return;sv[r.vid]=1;const Ds=r.Ds||[r.D];rows+='<div class="vst" style="min-width:0;overflow-wrap:anywhere;border-top:1px solid rgba(128,128,128,.18);margin-top:8px;padding-top:8px">'+(r.done?'✅':'⬜')+' <b>'+esc(r.vt)+'</b> <span class="mu">('+Ds.map(x=>'D+'+x).join(' · ')+')</span><div class="mu">⏱ '+fmtc(r.st)+'–'+fmtc(r.en)+' · '+(r.again?'Nghe chậm 0.75x, có chữ':RVL[r.D][0])+(r.again?' · lặp lại vì lần trước nghe chưa rõ':'')+'</div>'+('<div class="row" style="margin-top:6px;flex-wrap:wrap;gap:6px"><button class="chip" data-a="revgo" data-w="'+w+'" data-di="'+di+'" data-i="'+i+'" style="flex:1 1 auto">'+(r.done?'▶ Nghe lại':'▶ Lặp 3 vòng')+'</button><button class="chip" data-a="revok" data-w="'+w+'" data-di="'+di+'" data-i="'+i+'" style="flex:0 1 auto">✅ Rõ</button><button class="chip" data-a="revno" data-w="'+w+'" data-di="'+di+'" data-i="'+i+'" style="flex:0 1 auto">❓ Chưa rõ</button></div>')+'</div>'});
 return '<div class="vcd"><b>🔄 Chạm lại ký ức</b> <span class="mu">· ~'+Math.round(d.rev.reduce((n,r)=>n+(r.en-r.st)*3/60,0)*10)/10+' phút</span>'+rows+'</div>'}
-function relaxHtml(){return '<div class="vcd"><b>🛁 Ngày Tắm Thư Giãn</b><div class="mu" style="font-size:13px;margin-top:4px">Nghe tự do 1 video bạn thích. Hôm nay không có thu hoạch hay sát hạch.</div><button class="btn pri" data-a="gmx2" style="width:100%;margin-top:6px" onclick="goTab(0)">🎧 Mở video để nghe</button></div>'}
+function relaxHtml(){return '<div class="vcd"><b>🛁 Ngày Tắm Thư Giãn</b><div class="mu" style="font-size:13px;margin-top:4px">Nghe tự do 1 video bạn thích. Hôm nay không có thu hoạch hay sát hạch.</div><button class="btn pri" data-a="tab" data-v="study" style="width:100%;margin-top:6px">🎧 Mở video để nghe</button></div>'}
 function dayMix(d){try{const sg=(d.tasks||[]).filter(t=>t.k==='seg'),nw=sg.reduce((n,t)=>n+(t.en-t.st)/60*(t.rep||1),0),rv=(d.rev||[]).reduce((n,r)=>n+(r.en-r.st)*3/60,0);if(!sg.length&&!rv)return '';return '<div class="mu" style="font-size:12px">📊 Hôm nay: bài mới ~'+Math.round(nw)+' phút · ôn cũ ~'+Math.round(rv)+' phút (ôn nhiều thì bài mới tự giảm)</div>'}catch(e){return ''}}
 function dayInner(d,w,di,rec,fut){if(fut&&di===6)return '<div class="goalx">🎯 Đích đến hôm nay: Thả lỏng tai, để âm thanh thấm tự nhiên</div>'+relaxHtml();let h='<div class="goalx">🎯 Đích đến hôm nay: '+esc(dayGoal(d,di))+'</div><div class="mu" style="font-size:12px">'+esc(RH[RHD[di]])+(d.min?' · ⏱ ~'+Math.round(d.min)+' phút':'')+'</div>'+'<div class="mu" style="font-size:12px">💡 '+esc(RHW[RHD[di]]||'')+'</div>'+dayMix(d)+(d.eval?'<div class="evc">📊 <b>AI Đánh giá &amp; Điều chỉnh từ ngày mai:</b> '+esc(d.eval)+'</div>':'')+blHtml(d,w,di)+revHtml(d,w,di);
 segGroups(d).forEach(gp=>{h+=vidCard(gp,w,di,d,fut)});
@@ -1563,9 +1563,9 @@ function gmOpen(t){$('#gmt').textContent=t;$('#gmtm').textContent='';const sh=$(
 function gmClose(){clearInterval(gmTimer);gmTimer=null;recAbort();stopExC();storyStop();spkStop();GS=null;$('#gm').classList.remove('on');cards();if($('#s-hist').classList.contains('on'))hist()}
 (function(){const g=$('#gm'),sh=g.querySelector('.gms');let t0=null;
 g.addEventListener('click',e=>{if(e.target===g)gmClose()});
-g.addEventListener('touchstart',e=>{if(e.target&&e.target.closest&&e.target.closest('textarea,input,select'))return;const t=e.touches[0],r=sh.getBoundingClientRect();t0={y:t.clientY,x:t.clientX,zone:t.clientY>=r.top&&t.clientY-r.top<70,dy:0,mode:''}},{passive:true});
+g.addEventListener('touchstart',e=>{if(e.target&&e.target.closest&&e.target.closest('button,a,label,summary,textarea,input,select,.ab-ccq-opt,.cur-rbtn,.ec-opt'))return;const t=e.touches[0],r=sh.getBoundingClientRect();t0={y:t.clientY,x:t.clientX,zone:t.clientY>=r.top&&t.clientY-r.top<70,dy:0,mode:''}},{passive:true});
 g.addEventListener('touchmove',e=>{if(!t0)return;const t=e.touches[0],dy=t.clientY-t0.y,dx=t.clientX-t0.x;t0.dy=dy;if(!t0.mode){if(Math.hypot(dx,dy)<8)return;if(t0.zone&&dy>0&&dy>Math.abs(dx))t0.mode='down';else{t0=null;return}}e.preventDefault();sh.style.transition='none';sh.style.transform='translateY('+Math.max(0,dy)+'px)'},{passive:false});
-g.addEventListener('touchend',()=>{if(!t0)return;const m=t0.mode,dy=t0.dy;t0=null;sh.style.transition='transform .2s ease';if(m==='down'&&dy>90){sh.style.transform='translateY(110%)';setTimeout(()=>{gmClose();sh.style.transition='';sh.style.transform=''},180)}else sh.style.transform=''},{passive:true});
+g.addEventListener('touchend',()=>{if(!t0)return;const m=t0.mode,dy=t0.dy;t0=null;if(m!=='down')return;sh.style.transition='transform .2s ease';if(dy>90){sh.style.transform='translateY(110%)';setTimeout(()=>{gmClose();sh.style.transition='';sh.style.transform=''},180)}else sh.style.transform=''},{passive:true});
 g.addEventListener('touchcancel',()=>{if(t0&&t0.mode==='down'){sh.style.transition='transform .2s ease';sh.style.transform=''}t0=null},{passive:true})})();
 function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function jigNew(c){const w=c.en.split(/\s+/).filter(Boolean);let pool=w.map((x,k)=>({k,w:x}));if(w.length>1){let n=0;do{pool=shuf(pool);n++}while(n<8&&pool.every((t,i)=>t.k===i))}return{c,words:w,pool,built:[],graded:false,res:'',ok:false,note:'',checked:false,hinted:false,shown:false}}
@@ -2502,7 +2502,24 @@ if(r.videos&&r.videos.length){
 remBound.forEach(id=>{if(typeof isYtId==='function'&&isYtId(id)&&!(S.videos||[]).some(v=>v.id===id)){S.videos=S.videos||[];S.videos.push({id,title:remTitles[id]||('Video '+id),date:Date.now()})}});
 const _maxPosTs=cs=>{let mx=0;Object.values(cs||{}).forEach(st=>{if(st&&(st.activeDayAt||0)>mx)mx=st.activeDayAt||0});return mx};
 if(r.cur&&(!S.cur||_maxPosTs(remCS0)>=_maxPosTs(S.curState)))S.cur=r.cur;S.kid=!!r.kid;if(r.kidMode!=null)S.kidMode=r.kidMode;if(r.rollWin)S.rollWin=r.rollWin;S.cards=(r.cards&&r.cards.length)?r.cards:(S.cards||[]);S.hist=(r.hist&&r.hist.length)?r.hist:(S.hist||[]);S.stats=r.stats||S.stats||{days:{},words:{}};S.goal=r.goal||S.goal;S.pod=r.pod||S.pod;if(r.hvr){const a=S.hvr||(S.hvr={});for(const x in r.hvr){if(!a[x]||(r.hvr[x].t||0)>(a[x].t||0))a[x]=r.hvr[x]}}if(r.vp&&Object.keys(r.vp).length)S.videoProgress=Object.assign({},S.videoProgress||{},r.vp);if(r.plan)S.plan=r.plan;{const rf=(r.folders||[]).filter(f=>!df.has(f.id)),ids=new Set(rf.map(f=>f.id));S.folders=rf.concat((S.folders||[]).filter(f=>!ids.has(f.id)&&!df.has(f.id)))}S.libMode=r.lm||S.libMode;S.appVer=r.av||S.appVer;S.lastScannedLevel=r.ls||S.lastScannedLevel;S.activeSeg=r.as||S.activeSeg||null;
+const _curResetMax=cs=>{let mx=0;Object.values(cs||{}).forEach(st=>{if(st&&(st.resetAt||0)>mx)mx=st.resetAt||0});return mx};
+const _curActMax=cs=>{let mx=0;Object.values(cs||{}).forEach(st=>{const a=(typeof curLatestActivityTs==='function')?curLatestActivityTs(st):((st&&st.activeDayAt)||0);if(a>mx)mx=a});return mx};
+const _prevResetMax=_curResetMax(S.curState),_locActMax=_curActMax(S.curState);
 const remCS=r.curState||r.cs;if(remCS)S.curState=typeof mergeCurState==='function'?mergeCurState(S.curState,remCS,!isBridgeHost&&!!(r.fromPC||r.cleanList)):remCS;
+const _remResetMax=_curResetMax(remCS);
+const _didRemReset=(_remResetMax>_prevResetMax&&_remResetMax>_locActMax);
+if(_didRemReset){
+  S.lineComp=Object.assign({},r.lineComp||{});S.everFuzzy=Object.assign({},r.everFuzzy||{});S.sosLog=Object.assign({},r.sosLog||{});S.earPass=Object.assign({},r.earPass||{});
+  if(typeof _stTprsAns!=='undefined')_stTprsAns={};
+  if(typeof abClearMemState==='function')abClearMemState();
+  if(typeof idbClearClips==='function')idbClearClips().catch(()=>{});
+}else{
+  const _mMap=(dst,src)=>{if(!src||typeof src!=='object')return dst||{};const o=Object.assign({},dst||{});Object.keys(src).forEach(k=>{if(src[k]&&typeof src[k]==='object'&&!Array.isArray(src[k]))o[k]=Object.assign({},o[k]||{},src[k]);else o[k]=src[k]});return o};
+  if(r.lineComp)S.lineComp=_mMap(S.lineComp,r.lineComp);
+  if(r.everFuzzy)S.everFuzzy=_mMap(S.everFuzzy,r.everFuzzy);
+  if(r.sosLog)S.sosLog=_mMap(S.sosLog,r.sosLog);
+  if(r.earPass)S.earPass=_mMap(S.earPass,r.earPass);
+}
 if(typeof savePosAnchor==='function')savePosAnchor();
 if(typeof invalidateRankCache==='function')invalidateRankCache();
 const remCM=r.curMeta||r.cm;if(remCM&&(!S.curMeta||(remCM.importedAt||0)>=(S.curMeta.importedAt||0)))S.curMeta=remCM;
@@ -3008,9 +3025,22 @@ function _curMergeDayRec(ld, rd, preferRemBind){
   if(rd.axis1Pct != null || ld.axis1Pct != null) merged.axis1Pct = Math.max(rd.axis1Pct || 0, ld.axis1Pct || 0);
   if(rd.transferPct != null || ld.transferPct != null) merged.transferPct = Math.max(rd.transferPct || 0, ld.transferPct || 0);
   if(rd.axis2Ok || ld.axis2Ok) merged.axis2Ok = true;
+  if(rd.axis2Verified || ld.axis2Verified) merged.axis2Verified = ld.axis2Verified || rd.axis2Verified;
   if(rd.axis2Note || ld.axis2Note) merged.axis2Note = ((ld.axis2Note || '').length >= (rd.axis2Note || '').length) ? ld.axis2Note : rd.axis2Note;
   if(rd.axis2Fb || ld.axis2Fb) merged.axis2Fb = ld.axis2Fb || rd.axis2Fb;
   if(rd.axis2Vid || ld.axis2Vid) merged.axis2Vid = (preferRemBind && rd.axis2Vid) ? rd.axis2Vid : (ld.axis2Vid || rd.axis2Vid);
+  {
+    const lC = (ld.ccq && Array.isArray(ld.ccq.items) && ld.ccq.items.length && (!merged.vid || ld.ccq.vid === merged.vid)) ? ld.ccq : null;
+    const rC = (rd.ccq && Array.isArray(rd.ccq.items) && rd.ccq.items.length && (!merged.vid || rd.ccq.vid === merged.vid)) ? rd.ccq : null;
+    if(lC && rC){
+      const lN = Object.keys(lC.ans || {}).length, rN = Object.keys(rC.ans || {}).length;
+      merged.ccq = (rN > lN) ? rC : lC;
+    } else if(lC || rC){
+      merged.ccq = lC || rC;
+    } else {
+      merged.ccq = null;
+    }
+  }
   if(rd.rubric || ld.rubric) merged.rubric = Object.assign({}, rd.rubric || {}, ld.rubric || {});
   if(rd.abDiag || ld.abDiag) merged.abDiag = ((ld.abDiag && ld.abDiag.ts || 0) >= (rd.abDiag && rd.abDiag.ts || 0)) ? ld.abDiag : rd.abDiag;
   if(Array.isArray(rd.abHistory) || Array.isArray(ld.abHistory)){
@@ -3064,6 +3094,7 @@ function mergeCurState(locCS, remCS, preferRemBind){
       l.activeDayAt = r.activeDayAt || rReset;
       l.maxUnlocked = Math.max(1, r.maxUnlocked || 1, curComputeMinUnlocked(l));
       l.skipG0 = !!r.skipG0;
+      l.benchmarks = Object.assign({}, r.benchmarks || {});
       l.revDone = Object.assign({}, r.revDone || {});
       return;
     }
@@ -3232,6 +3263,15 @@ async function idbHydrateOnBoot(){
       if(idbS.curState){
         S.curState = mergeCurState(S.curState, idbS.curState, false);
       }
+      const _idbResetMax = Object.values(idbS.curState || {}).reduce((mx, x) => Math.max(mx, (x && x.resetAt) || 0), 0);
+      const _locResetMax = Object.values(S.curState || {}).reduce((mx, x) => Math.max(mx, (x && x.resetAt) || 0), 0);
+      if(_locResetMax <= _idbResetMax){
+        const _mIdb = (dst, src) => { if(!src || typeof src !== 'object') return dst || {}; const o = Object.assign({}, dst || {}); Object.keys(src).forEach(k => { if(src[k] && typeof src[k] === 'object' && !Array.isArray(src[k])) o[k] = Object.assign({}, src[k], o[k] || {}); else if(o[k] === undefined) o[k] = src[k]; }); return o; };
+        if(idbS.lineComp) S.lineComp = _mIdb(S.lineComp, idbS.lineComp);
+        if(idbS.everFuzzy) S.everFuzzy = _mIdb(S.everFuzzy, idbS.everFuzzy);
+        if(idbS.sosLog) S.sosLog = _mIdb(S.sosLog, idbS.sosLog);
+        if(idbS.earPass) S.earPass = _mIdb(S.earPass, idbS.earPass);
+      }
       if(idbS.cur && (!S.cur || idbTs > locTs)){
         if(isYtId(idbS.cur) || offScriptById(idbS.cur) || offMediaList().some(x => x.id === idbS.cur)){
           S.cur = idbS.cur;
@@ -3283,6 +3323,28 @@ async function idbGetClip(slotKey){
     r.onsuccess = () => res(r.result || null);
     r.onerror = () => rej(r.error);
   });
+}
+async function idbDelClip(slotKey){
+  try{
+    const db = await abIDB();
+    return await new Promise((res)=>{
+      const tx = db.transaction('clips', 'readwrite');
+      tx.objectStore('clips').delete(slotKey);
+      tx.oncomplete = () => res(true);
+      tx.onerror = () => res(false);
+    });
+  }catch(e){ return false; }
+}
+async function idbClearClips(){
+  try{
+    const db = await abIDB();
+    return await new Promise((res)=>{
+      const tx = db.transaction('clips', 'readwrite');
+      tx.objectStore('clips').clear();
+      tx.oncomplete = () => res(true);
+      tx.onerror = () => res(false);
+    });
+  }catch(e){ return false; }
 }
 async function idbPutMedia(id, blob, mime, name){
   const db = await abIDB();
@@ -8409,6 +8471,15 @@ function abStopRec(){
   }
 }
 function abKeyFor(day, isTr){ return 'day_rec:' + day + (isTr ? ':tr' : ''); }
+function abClearMemState(){
+  abStopRec(); abStopA(); abStopStereo();
+  clearTimeout(abSentStopT);
+  abTakes.forEach(t => { try{ if(t && t.url) URL.revokeObjectURL(t.url); }catch(e){} });
+  if(abUrl){ try{ URL.revokeObjectURL(abUrl); }catch(e){} }
+  abTakes = []; abActiveTake = -1; abClipKey = '';
+  abBlob = null; abUrl = null; abSec = 0;
+  abAcoustic = null; abSpeech = null; abCoach = ''; abPrevDiag = null; abLastResHtml = '';
+}
 
 function abSyncInputs(){
   if(!abCtx) return;
@@ -9902,7 +9973,7 @@ function abSavedCardsHtml(){
 }
 
 function abRender(){
-  if(!abCtx) return;
+  if(!abCtx || GS || !$('#gm') || !$('#gm').classList.contains('on')) return;
   const _gmsEl = $('#gm .gms'), _prevGmTop = _gmsEl ? _gmsEl.scrollTop : 0;
   const {day, d, bound, isTr} = abCtx;
   const rec = curDayRec(day), as = d.assessment, st = curStateOf();
@@ -9984,6 +10055,7 @@ function abRender(){
       + '<button class="btn" data-a="abspdb" style="flex:0 0 auto;min-height:36px;font-size:12px">' + (abBSpd < 1 ? '🐢 0.75x' : '⚡ 1.0x') + '</button>'
       + (bound ? '<button class="btn pri" data-a="ababseq" style="min-height:36px;font-size:12px">🔀 A → B</button>' : '')
       + (bound ? '<button class="btn ' + (abStereoOn ? 'bad' : '') + '" data-a="abstereo" style="min-height:36px;font-size:12px">' + (abStereoOn ? '⏹ Dừng Stereo' : '🎧 Tai L/R') + '</button>' : '')
+      + '<button class="btn" data-a="abdelclip" style="flex:0 0 auto;min-height:36px;font-size:12px;color:var(--bad)" title="Xóa bản ghi âm ngày này">🗑️ Xóa thu</button>'
       + '</div>';
 
     if(bound && abStereoOn){
@@ -10155,7 +10227,7 @@ function abRender(){
         + '<div class="ab-ccq-opts">'
         + it.opts.map((op, oi) => {
             const cls = !hasPick ? '' : ((oi === +it.ansIdx ? ' ok' : (oi === +pick ? ' bad' : '')) + ' locked');
-            return '<button class="ab-ccq-opt' + cls + '" data-a="abccqans" data-qi="' + qi + '" data-oi="' + oi + '"' + (hasPick ? ' disabled' : '') + '>' + esc(op) + '</button>';
+            return '<button type="button" class="ab-ccq-opt' + cls + '" data-a="abccqans" data-qi="' + qi + '" data-oi="' + oi + '" aria-disabled="' + (hasPick ? 'true' : 'false') + '">' + esc(op) + '</button>';
           }).join('')
         + '</div>'
         + (hasPick ? ('<div class="ab-ccq-exp">' + (isOk ? '✅ ' : '❌ ') + esc(it.exp || it.proofEn)
@@ -10907,13 +10979,21 @@ async function curRestartDay1Run(mode){
   if(!pack || !st) return;
   if(mode === 'rematch_day1' || mode === 'reset_day1'){
     const nowTs = Date.now();
+    abClearMemState();
+    abCtx = null;
     st.resetAt = nowTs;
     st.activeDay = 1;
     st.activeDayAt = nowTs;
     st.maxUnlocked = 1;
     st.skipG0 = false;
+    st.benchmarks = {};
     st.revDone = {};
     S.hvr = {};
+    S.lineComp = {};
+    S.everFuzzy = {};
+    S.sosLog = {};
+    S.earPass = {};
+    if(typeof _stTprsAns !== 'undefined') _stTprsAns = {};
     pack.days.forEach(d => {
       const r = st.days[d.day];
       if(!r) return;
@@ -10922,9 +11002,10 @@ async function curRestartDay1Run(mode){
       r.rubric = {};
       r.attempts = 0;
       delete r.passedAt;
-      delete r.axis1Pct; delete r.axis2Ok; delete r.axis2Note; delete r.axis2Fb;
-      delete r.abDiag; delete r.abHistory; delete r.transferPct;
+      delete r.axis1Pct; delete r.axis2Ok; delete r.axis2Verified; delete r.axis2Note; delete r.axis2Fb; delete r.axis2Vid;
+      delete r.ccq; delete r.abDiag; delete r.abHistory; delete r.transferPct;
     });
+    await idbClearClips();
     if(mode === 'rematch_day1'){
       const plan = buildSmartMatchPlan({mode: 'all', skipSongs: true, includeTransfer: true, strictFit: true});
       if(plan) applySmartMatchPlan(plan);
@@ -10947,8 +11028,8 @@ async function curRestartDay1Run(mode){
   await idbSaveStateNow();
   cloudSyncAfterImport({forceMain: true}).catch(()=>{});
   toast(mode === 'rematch_day1'
-    ? '🧠✅ Đã ghép lại chuẩn giáo trình mới & đưa bạn về học lại từ Ngày 1!'
-    : (mode === 'reset_day1' ? '🔄 Đã đặt lại tiến độ về Ngày 1!' : '📘 Đã chuyển về Ngày 1!'), 4200);
+    ? '🧠✅ Đã ghép lại chuẩn giáo trình, xóa bản ghi âm cũ & đưa bạn về Ngày 1!'
+    : (mode === 'reset_day1' ? '🔄 Đã đặt lại tiến độ & xóa toàn bộ bản ghi âm cũ về Ngày 1!' : '📘 Đã chuyển về Ngày 1!'), 4200);
 }
 
 /* --- Manual Paste / SRT Modal for User Offline Files --- */
@@ -11753,9 +11834,18 @@ document.addEventListener('click', e => {
   }
   else if(a === 'abccqans'){
     if(!abCtx) return;
-    const rec = curDayRec(abCtx.day), ccq = rec.ccq;
+    abSyncInputs();
+    const rec = curDayRec(abCtx.day);
+    let ccq = rec.ccq;
     const qi = +(b.dataset.qi), oi = +(b.dataset.oi);
-    if(!ccq || !ccq.items || !ccq.items[qi]) return;
+    if((!ccq || !Array.isArray(ccq.items) || !ccq.items[qi]) && abCtx.bound){
+      ccq = abEnsureCcq(abCtx.day, abCtx.bound, abCtx.d, false);
+    }
+    if(!ccq || !ccq.items || !ccq.items[qi]){
+      abRender();
+      toast('⚠️ Đang làm mới câu hỏi CCQ — hãy chạm chọn lại!', 2400);
+      return;
+    }
     ccq.ans = ccq.ans || {};
     if(ccq.ans[qi] != null){
       toast('🔒 Câu này đã chốt ở lượt thi này — bấm 🔄 Thi lại / Đổi bộ nếu chưa đạt!', 2400);
@@ -11775,6 +11865,23 @@ document.addEventListener('click', e => {
     if(stat.passed && compOk) toast('🎉 Đạt ' + stat.correct + '/' + stat.total + ' CCQ — Đã mở khóa Trục 2!', 2600);
     else if(stat.passed && !compOk) toast('🔒 Đã đạt CCQ, nhưng cần rà nốt màn Học Video (đủ ≥80% ✅ & 0 mờ) để mở khóa!', 3000);
     else toast(ok ? '✅ Chính xác!' : '❌ Đã chốt sai câu này — xem câu chứng minh hoặc nghe lại!', 2200);
+  }
+  else if(a === 'abdelclip'){
+    if(!abCtx) return;
+    const day = abCtx.day, isTr = !!abCtx.isTr, key = abKeyFor(day, isTr);
+    const rec = curDayRec(day), bm = abCtx.d && abCtx.d.assessment && abCtx.d.assessment.benchmark_slot;
+    abClearMemState();
+    abClipKey = key;
+    delete rec.abDiag; delete rec.abHistory;
+    idbDelClip(key).catch(()=>{});
+    if(bm && !isTr){
+      const pack = getCurPack(), st = curStateOf(pack);
+      if(st && st.benchmarks && st.benchmarks[bm]) delete st.benchmarks[bm];
+      idbDelClip((pack ? pack.curriculum_id : 'cur') + ':' + bm).catch(()=>{});
+    }
+    save();
+    abRender();
+    toast('🗑️ Đã xóa bản ghi âm Ngày ' + day + '!', 2400);
   }
   else if(a === 'abccqregen'){
     if(!abCtx || !abCtx.bound) return;
@@ -17107,7 +17214,11 @@ function stStartEarCheck(){
 }
 
 function stAnswerEarCheck(oi){
-  if(!GS || GS.mode !== 'earcheck' || GS.done || GS.picked != null) return;
+  if(!GS || GS.mode !== 'earcheck' || GS.done) return;
+  if(GS.picked != null){
+    toast('Đã chốt đáp án câu này — bấm ➡️ Câu tiếp theo bên dưới!', 1800);
+    return;
+  }
   stStopEarAudio();
   const r = GS.rounds[GS.idx];
   if(!r) return;
@@ -17191,7 +17302,7 @@ function stRenderEarCheck(){
     + '<div class="mu" style="font-size:12.5px">Nghe kỹ (chữ đang ẩn hoàn toàn) → Chọn ý đúng nhất:</div>'
     + r.opts.map((op, oi) => {
         const cls = !hasPick ? '' : (oi === r.ansIdx ? ' ok' : (oi === GS.picked ? ' bad' : ''));
-        return '<button class="ec-opt' + cls + '" data-a="ecpick" data-oi="' + oi + '"' + (hasPick ? ' disabled' : '') + '>' + esc(op) + '</button>';
+        return '<button type="button" class="ec-opt' + cls + '" data-a="ecpick" data-oi="' + oi + '" aria-disabled="' + (hasPick ? 'true' : 'false') + '">' + esc(op) + '</button>';
       }).join('')
     + (hasPick ? ('<div style="margin-top:10px;padding:9px;border-radius:10px;background:var(--sf);text-align:left;font-size:12.5px">'
         + '<div><b>' + (isOk ? '✅ Chính xác! (Đã tick ✅)' : '❌ Chưa khớp (Đã đánh dấu ❓ Mờ để luyện kỹ)') + '</b></div>'
@@ -19003,7 +19114,7 @@ document.addEventListener('keydown', e => {
 const _origGmOpen = gmOpen;
 gmOpen = function(t){ document.body.classList.add('shd-gm'); _origGmOpen(t); };
 const _origGmClose = gmClose;
-gmClose = function(){ document.body.classList.remove('shd-gm'); abStopRec(); abStopA(); abStopStereo(); if(typeof stStopEarAudio === 'function') stStopEarAudio(); clearTimeout(abSentStopT); clearInterval(_fcBlitzIv); fcStopMic(); try{ const wp = $('#wp'); if(wp){ wp.style.display = 'none'; wp.classList.remove('on'); } }catch(e){} _origGmClose(); };
+gmClose = function(){ document.body.classList.remove('shd-gm'); abStopRec(); abStopA(); abStopStereo(); abCtx = null; if(typeof stStopEarAudio === 'function') stStopEarAudio(); clearTimeout(abSentStopT); clearInterval(_fcBlitzIv); fcStopMic(); try{ const wp = $('#wp'); if(wp){ wp.style.display = 'none'; wp.classList.remove('on'); } }catch(e){} _origGmClose(); };
 
 const _origSetMy = setMy;
 setMy = function(blob){

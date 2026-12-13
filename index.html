@@ -667,7 +667,7 @@ nav button.on{background:var(--pr-soft);color:var(--pr);font-weight:700}
   <div class="tl"><button id="pinb" data-a="pin" aria-label="Ghim đoạn">🚩 Ghim</button><div class="tlw"><input type="range" id="prog" min="0" max="1000" step="1" value="0"><div id="pins"></div></div><button id="pinall" data-a="pinall" style="display:none">✕ Xóa hết</button><button data-a="eye" aria-label="Nghe nhắm mắt">🎧</button></div>
 </div>
 <div id="lwrap"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><div id="chips" style="flex:1;min-width:0"></div><button id="fab" class="on" data-a="fab">🔄 Tự cuộn</button><button class="chip" data-a="lsearchtog" style="flex:none;margin:0;padding:4px 8px;font-size:11.5px" title="Tìm câu trong bài">🔎</button></div><div id="lsearchrow" class="sbar" style="display:none"><input id="lsearch" type="search" placeholder="🔍 Tìm từ / câu trong bài đang học…" style="flex:1;min-height:34px;font-size:13px"><span id="lsearchcnt" class="mu" style="font-size:11.5px;flex:none"></span><button class="chip" data-a="lsearchclr" style="margin:0;flex:none">✕</button></div><div id="lines"></div></div>
-<div id="kbox" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px"><div style="display:flex;align-items:center;gap:6px"><b>⚙️ Cài đặt &amp; Đồng bộ</b><span class="kbadge" id="appverbadge">v14.5</span></div><div id="cloud"><i></i><span>Local</span></div></div><input type="file" id="offdir" webkitdirectory directory multiple style="display:none"><input id="ktxt" type="hidden"><details class="kgrp" open><summary><span>🎨 Giao diện, Cỡ chữ &amp; Đồng bộ nhanh</span></summary><div id="brstat" class="mu" style="font-size:12px;margin:2px 0 4px">⏳ Đang kết nối tự động…</div><div id="offpackst" class="mu" style="font-size:11.5px;margin:2px 0 6px"></div><div class="mu" style="font-size:12px;font-weight:600">Màu nền:</div><div class="opt" style="margin:3px 0 6px"><button class="chip" data-a="thm" data-v="auto">🌓 Tự động</button><button class="chip" data-a="thm" data-v="light">☀️ Sáng</button><button class="chip" data-a="thm" data-v="dark">🌙 Tối</button></div><div class="mu" style="font-size:12px;font-weight:600">Cỡ chữ phụ đề:</div><div class="opt" style="margin:3px 0 6px"><button class="chip" data-a="fsize" data-v="sm">A- Nhỏ</button><button class="chip sel" data-a="fsize" data-v="md">A Chuẩn</button><button class="chip" data-a="fsize" data-v="lg">A+ Lớn</button></div><div class="mu" style="font-size:12px;font-weight:600">Âm lượng Loa ngoài / Bluetooth:</div><div class="opt" style="margin:3px 0 6px"><button class="chip sel" data-a="aboost" data-v="1">🔊 1.0x Chuẩn</button><button class="chip" data-a="aboost" data-v="1.5">📢 1.5x To rõ</button><button class="chip" data-a="aboost" data-v="2">📣 2.0x Mạnh</button></div><button class="btn" data-a="afixvol" style="width:100%;min-height:36px;font-size:12.5px;margin-bottom:6px">🔧 Khôi phục âm lượng Loa ngoài / Bluetooth</button><div class="row"><button class="btn" data-a="cloudpull" style="min-height:36px;font-size:12.5px">📥 Kéo Cloud</button><button class="btn" data-a="cloudpush" style="min-height:36px;font-size:12.5px">⬆️ Đẩy Cloud</button></div></details><details class="kgrp"><summary><span>🔑 API Keys &amp; Firebase (AI &amp; Cloud)</span></summary><div class="mu" style="margin-top:4px">Groq API Key (miễn phí — console.groq.com/keys, để trống vẫn dùng được Whisper PC)</div><input id="qtxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Gemini API Key (Gia sư AI — aistudio.google.com/apikey)</div><input id="gtxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Mã đồng bộ cá nhân (Sync ID)</div><input id="stxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Firebase apiKey</div><input id="fkey" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Firebase appId</div><input id="fapp" autocapitalize="off" autocorrect="off" spellcheck="false"><div id="kmsg" class="mu" style="margin-top:6px"></div></details><details class="kgrp"><summary><span>📘 Giáo án 120 Ngày (.json)</span></summary><div id="cur-kstat" class="mu" style="font-size:12px;margin:2px 0 6px">Đang dùng giáo án chuẩn 120 ngày tích hợp sẵn</div><div class="row"><button class="btn pri" data-a="curimp" style="min-height:36px;font-size:12.5px">📂 Nhập file .json</button><button class="btn" data-a="curexp" style="min-height:36px;font-size:12.5px">💾 Xuất giáo án</button></div><button class="btn" data-a="currestart1" style="width:100%;margin-top:6px;min-height:36px;font-size:12.5px">🔄 Về học lại từ Ngày 1 / Ghép lại chuẩn giáo trình</button><button class="btn" id="cur-rst" data-a="curreset" style="width:100%;margin-top:6px;min-height:36px;font-size:12.5px;display:none">↩️ Khôi phục giáo án 120 ngày gốc</button><input type="file" id="curfile" accept=".json,application/json" style="display:none"></details><details class="kgrp"><summary><span>🛟 Sao lưu Backup &amp; Dọn dữ liệu</span></summary><div class="row"><button class="btn" data-a="bkexp" style="min-height:36px;font-size:12.5px">💾 Xuất Backup (.json)</button><button class="btn" data-a="bkimp" style="min-height:36px;font-size:12.5px">📂 Khôi phục từ file</button></div><input type="file" id="bkfile" accept=".json,application/json" style="display:none"><button class="btn" data-a="clh" style="width:100%;margin-top:8px;min-height:36px;font-size:12.5px;color:var(--bad)">🗑️ Xóa dữ liệu thống kê</button></details><div class="row" style="margin-top:10px"><button class="btn pri" data-a="ksave">Lưu</button><button class="btn" data-a="kclose">Đóng</button></div></div>
+<div id="kbox" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px"><div style="display:flex;align-items:center;gap:6px"><b>⚙️ Cài đặt &amp; Đồng bộ</b><span class="kbadge" id="appverbadge">v14.8</span></div><div id="cloud"><i></i><span>Local</span></div></div><input type="file" id="offdir" webkitdirectory directory multiple style="display:none"><input id="ktxt" type="hidden"><details class="kgrp" open><summary><span>🎨 Giao diện, Cỡ chữ &amp; Đồng bộ nhanh</span></summary><div id="brstat" class="mu" style="font-size:12px;margin:2px 0 4px">⏳ Đang kết nối tự động…</div><div id="offpackst" class="mu" style="font-size:11.5px;margin:2px 0 6px"></div><div class="mu" style="font-size:12px;font-weight:600">Màu nền:</div><div class="opt" style="margin:3px 0 6px"><button class="chip" data-a="thm" data-v="auto">🌓 Tự động</button><button class="chip" data-a="thm" data-v="light">☀️ Sáng</button><button class="chip" data-a="thm" data-v="dark">🌙 Tối</button></div><div class="mu" style="font-size:12px;font-weight:600">Cỡ chữ phụ đề:</div><div class="opt" style="margin:3px 0 6px"><button class="chip" data-a="fsize" data-v="sm">A- Nhỏ</button><button class="chip sel" data-a="fsize" data-v="md">A Chuẩn</button><button class="chip" data-a="fsize" data-v="lg">A+ Lớn</button></div><div class="mu" style="font-size:12px;font-weight:600">Âm lượng Loa ngoài / Bluetooth:</div><div class="opt" style="margin:3px 0 6px"><button class="chip sel" data-a="aboost" data-v="1">🔊 1.0x Chuẩn</button><button class="chip" data-a="aboost" data-v="1.5">📢 1.5x To rõ</button><button class="chip" data-a="aboost" data-v="2">📣 2.0x Mạnh</button></div><button class="btn" data-a="afixvol" style="width:100%;min-height:36px;font-size:12.5px;margin-bottom:6px">🔧 Khôi phục âm lượng Loa ngoài / Bluetooth</button><div class="row"><button class="btn" data-a="cloudpull" style="min-height:36px;font-size:12.5px">📥 Kéo Cloud</button><button class="btn" data-a="cloudpush" style="min-height:36px;font-size:12.5px">⬆️ Đẩy Cloud</button></div></details><details class="kgrp"><summary><span>🔑 API Keys &amp; Firebase (AI &amp; Cloud)</span></summary><div class="mu" style="margin-top:4px">Groq API Key (miễn phí — console.groq.com/keys, để trống vẫn dùng được Whisper PC)</div><input id="qtxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Gemini API Key (Gia sư AI — aistudio.google.com/apikey)</div><input id="gtxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Mã đồng bộ cá nhân (Sync ID)</div><input id="stxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Firebase apiKey</div><input id="fkey" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Firebase appId</div><input id="fapp" autocapitalize="off" autocorrect="off" spellcheck="false"><div id="kmsg" class="mu" style="margin-top:6px"></div></details><details class="kgrp"><summary><span>📘 Giáo án 120 Ngày (.json)</span></summary><div id="cur-kstat" class="mu" style="font-size:12px;margin:2px 0 6px">Đang dùng giáo án chuẩn 120 ngày tích hợp sẵn</div><div class="row"><button class="btn pri" data-a="curimp" style="min-height:36px;font-size:12.5px">📂 Nhập file .json</button><button class="btn" data-a="curexp" style="min-height:36px;font-size:12.5px">💾 Xuất giáo án</button></div><button class="btn" data-a="currestart1" style="width:100%;margin-top:6px;min-height:36px;font-size:12.5px">🔄 Về học lại từ Ngày 1 / Ghép lại chuẩn giáo trình</button><button class="btn" id="cur-rst" data-a="curreset" style="width:100%;margin-top:6px;min-height:36px;font-size:12.5px;display:none">↩️ Khôi phục giáo án 120 ngày gốc</button><input type="file" id="curfile" accept=".json,application/json" style="display:none"></details><details class="kgrp"><summary><span>🛟 Sao lưu Backup &amp; Dọn dữ liệu</span></summary><div class="row"><button class="btn" data-a="bkexp" style="min-height:36px;font-size:12.5px">💾 Xuất Backup (.json)</button><button class="btn" data-a="bkimp" style="min-height:36px;font-size:12.5px">📂 Khôi phục từ file</button></div><input type="file" id="bkfile" accept=".json,application/json" style="display:none"><button class="btn" data-a="clh" style="width:100%;margin-top:8px;min-height:36px;font-size:12.5px;color:var(--bad)">🗑️ Xóa dữ liệu thống kê</button></details><div class="row" style="margin-top:10px"><button class="btn pri" data-a="ksave">Lưu</button><button class="btn" data-a="kclose">Đóng</button></div></div>
 </section>
 <section id="s-cards">
   <h2>🃏 Kho Thẻ Nhớ</h2>
@@ -736,7 +736,7 @@ nav button.on{background:var(--pr-soft);color:var(--pr);font-weight:700}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const K='shadow_v1';let S=null;
-let cardFil='day',cardQ='',cardPg={},cardOpen={},libOpen={},PL=null,BG=null,cqT=null;const FB={},FC=new WeakMap(),SGC={},DLC={};let LOWQ=[];const APP_VERSION='2026.12.13-shd120-studio-ui-v14.5';let bonusMin=10,fitOpen=false,SEG=null,apT=null,HV=null,SH=null,RS=null,_gl={t:0,n:1},_asLast='';
+let cardFil='day',cardQ='',cardPg={},cardOpen={},libOpen={},PL=null,BG=null,cqT=null;const FB={},FC=new WeakMap(),SGC={},DLC={};let LOWQ=[];const APP_VERSION='2026.12.13-shd120-studio-ui-v14.8';let bonusMin=10,fitOpen=false,SEG=null,apT=null,HV=null,SH=null,RS=null,_gl={t:0,n:1},_asLast='';
 function init(){return{videos:[],cur:'day_001',lines:{},cards:[],hist:[],kid:false,folders:[],offMedia:[]}}
 try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
 if(!S||!S.videos)S=init();
@@ -758,6 +758,7 @@ let tm;const toast=(m,d)=>{const t=$('#toast');t.textContent=m;t.style.display='
 /* IPA */
 const D={};"hi haɪ|how haʊ|are ɑːr|you juː|doing ˈduːɪŋ|today təˈdeɪ|im aɪm|great ɡreɪt|thanks θæŋks|for fɔːr|asking ˈæskɪŋ|could kʊd|tell tel|me miː|where wer|the ðə|station ˈsteɪʃn|is ɪz|nice naɪs|to tuː|meet miːt|my maɪ|name neɪm|anna ˈænə|what wʌt|do duː|a ə|living ˈlɪvɪŋ|would wʊd|like laɪk|cup kʌp|of əv|coffee ˈkɔːfi|please pliːz|can kæn|speak spiːk|little ˈlɪtl|slower ˈsloʊər|see siː|tomorrow təˈmɑːroʊ|have hæv|good ɡʊd|night naɪt|and ænd|it ɪt|in ɪn|i aɪ|we wiː|they ðeɪ|this ðɪs|that ðæt|yes jes|no noʊ|your jʊr|with wɪð|help help|want wɑːnt|need niːd|know noʊ|think θɪŋk|so soʊ|very ˈveri|well wel|he hiː|she ʃiː|not nɑːt|just dʒʌst|but bʌt|on ɑːn|at æt|be biː|go ɡoʊ|time taɪm|hello həˈloʊ|sorry ˈsɑːri|welcome ˈwelkəm|thank θæŋk|morning ˈmɔːrnɪŋ|from frʌm|work wɜːrk|love lʌv|here hɪr|there ðer|now naʊ|take teɪk|make meɪk|get ɡet|come kʌm|will wɪl|really ˈriːəli|ok oʊˈkeɪ|okay oʊˈkeɪ|friend frend|today's təˈdeɪz".split('|').forEach(p=>{const a=p.split(' ');D[a[0]]=a[1]});
 "was wʌz|were wɜːr|been bɪn|has hæz|had hæd|did dɪd|does dʌz|am æm|an æn|if ɪf|or ɔːr|as æz|by baɪ|up ʌp|out aʊt|all ɔːl|about əˈbaʊt|when wen|who huː|why waɪ|which wɪtʃ|their ðer|them ðem|then ðen|than ðæn|more mɔːr|some sʌm|any ˈeni|only ˈoʊnli|also ˈɔːlsoʊ|people ˈpiːpl|day deɪ|way weɪ|year jɪr|thing θɪŋ|man mæn|woman ˈwʊmən|life laɪf|world wɜːrld|school skuːl|home hoʊm|house haʊs|water ˈwɔːtər|food fuːd|eat iːt|drink drɪŋk|buy baɪ|give ɡɪv|say seɪ|said sed|ask æsk|call kɔːl|try traɪ|use juːz|find faɪnd|look lʊk|feel fiːl|talk tɔːk|learn lɜːrn|english ˈɪŋɡlɪʃ|every ˈevri|many ˈmeni|much mʌtʃ|new nuː|old oʊld|big bɪɡ|small smɔːl|long lɔːŋ|first fɜːrst|last læst|next nekst|back bæk|down daʊn|over ˈoʊvər|after ˈæftər|before bɪˈfɔːr|again əˈɡen|always ˈɔːlweɪz|never ˈnevər|maybe ˈmeɪbi|right raɪt|sure ʃʊr|should ʃʊd|must mʌst|let let|us ʌs|our ˈaʊər|his hɪz|her hɜːr|him hɪm|its ɪts|these ðiːz|those ðoʊz|one wʌn|two tuː|three θriː|dont doʊnt|cant kænt|thats ðæts|lets lets|youre jʊr|ive aɪv|ill aɪl|theres ðerz|whats wʌts".split('|').forEach(p=>{const a=p.split(' ');D[a[0]]=D[a[0]]||a[1]});
+function _parseAiJson(raw,arr){const m=String(raw||'').match(arr?/\[[\s\S]*\]/:/\{[\s\S]*\}/);if(!m)throw new Error('AI JSON');return JSON.parse(m[0])}
 const nw=w=>w.toLowerCase().replace(/[^a-z']/g,'').replace(/'/g,'');
 "even ˈiːvən|though ðoʊ|although ɔːlˈðoʊ|used juːzd|use juːz|put pʊt|off ɔːf|machine məˈʃiːn|save seɪv|believe bɪˈliːv|morning ˈmɔːrnɪŋ|coffee ˈkɔːfi|need niːd|just dʒʌst|work wɜːrk|working ˈwɜːrkɪŋ|works wɜːrks|worked wɜːrkt|why waɪ|isnt ˈɪznt|dont doʊnt|didnt ˈdɪdnt|doesnt ˈdʌznt|cant kænt|wont woʊnt|arent ˈɑːrnt|wasnt ˈwɒznt|werent ˈwɜːrnt|havent ˈhævnt|hasnt ˈhæznt|hadnt ˈhædnt|wouldnt ˈwʊdnt|couldnt ˈkʊdnt|shouldnt ˈʃʊdnt|ive aɪv|youve juːv|weve wiːv|theyve ðeɪv|youre jʊr|theyre ðer|shes ʃiːz|hes hiːz|its ɪts|thats ðæts|theres ðerz|heres hɪrz|wheres werz|whos huːz|ill ɪl|hell hel|shell ʃel|well wel|theyll ðeɪl|going ˈɡoʊɪŋ|gonna ˈɡʌnə|wanna ˈwɑːnə|gotta ˈɡɑːtə|because bɪˈkɔːz|really ˈriːəli|actually ˈæktʃuəli|probably ˈprɑːbəbli|something ˈsʌmθɪŋ|everything ˈevriθɪŋ|nothing ˈnʌθɪŋ|anything ˈeniθɪŋ|everyone ˈevriwʌn|someone ˈsʌmwʌn|anyone ˈeniwʌn|always ˈɔːlweɪz|never ˈnevər|maybe ˈmeɪbi|already ɔːlˈredi|still stɪl|only ˈoʊnli|also ˈɔːlsoʊ|very ˈveri|much mʌtʃ|many ˈmeni|more mɔːr|most moʊst|some sʌm|other ˈʌðər|another əˈnʌðər|same seɪm|different ˈdɪfrənt|important ɪmˈpɔːrtnt|remember rɪˈmembər|understand ˌʌndərˈstænd|problem ˈprɑːbləm|minute ˈmɪnɪt|second ˈsekənd|hour ˈaʊər|day deɪ|week wiːk|month mʌnθ|year jɪr|time taɪm|life laɪf|world wɜːrld|way weɪ|thing θɪŋ|things θɪŋz|person ˈpɜːrsn|people ˈpiːpl|friend frend|family ˈfæməli|home hoʊm|house haʊs|room ruːm|water ˈwɔːtər|food fuːd|sleep sliːp|happy ˈhæpi|tired ˈtaɪərd|sorry ˈsɑːri|please pliːz|start stɑːrt|stop stɑːp|keep kiːp|hold hoʊld|bring brɪŋ|buy baɪ|pay peɪ|send send|spend spend|feel fiːl|seem siːm|try traɪ|leave liːv|call kɔːl|ask æsk|answer ˈænsər|tell tel|talk tɔːk|speak spiːk|hear hɪr|listen ˈlɪsn|watch wɑːtʃ|look lʊk|see siː|show ʃoʊ|find faɪnd|lose luːz|wait weɪt|walk wɔːk|run rʌn|sit sɪt|stand stænd|live lɪv|love lʌv|hate heɪt|like laɪk|want wɑːnt|wish wɪʃ|hope hoʊp|mean miːn|know noʊ|think θɪŋk|guess ɡes|learn lɜːrn|read riːd|write raɪt|open ˈoʊpən|close kloʊz|turn tɜːrn|move muːv|play pleɪ|change tʃeɪndʒ|help help|check tʃek|clean kliːn|break breɪk|fix fɪks|build bɪld|grow ɡroʊ|cut kʌt|eat iːt|drink drɪŋk|cook kʊk|wake weɪk|sleep sliːp|drive draɪv|ride raɪd|fly flaɪ|stay steɪ|arrive əˈraɪv|return rɪˈtɜːrn|happen ˈhæpən|become bɪˈkʌm|begin bɪˈɡɪn|finish ˈfɪnɪʃ|ready ˈredi|early ˈɜːrli|late leɪt|right raɪt|wrong rɔːŋ|true truː|false fɔːls|real riːəl|sure ʃʊr|clear klɪr|hard hɑːrd|easy ˈiːzi|fast fæst|slow sloʊ|high haɪ|low loʊ|long lɔːŋ|short ʃɔːrt|big bɪɡ|small smɔːl|old oʊld|new nuː|young jʌŋ|good ɡʊd|bad bæd|best best|better ˈbetər|worse wɜːrs|worst wɜːrst|first fɜːrst|last læst|next nekst|back bæk|down daʊn|away əˈweɪ|around əˈraʊnd|through θruː|across əˈkrɔːs|between bɪˈtwiːn|behind bɪˈhaɪnd|under ˈʌndər|over ˈoʊvər|above əˈbʌv|inside ɪnˈsaɪd|outside aʊtˈsaɪd|together təˈɡeðər|alone əˈloʊn|enough ɪˈnʌf|almost ˈɔːlmoʊst|quite kwaɪt|pretty ˈprɪti|often ˈɔːfn|usually ˈjuːʒuəli|sometimes ˈsʌmtaɪmz|today təˈdeɪ|tomorrow təˈmɔːroʊ|yesterday ˈjestərdeɪ|tonight təˈnaɪt|morning ˈmɔːrnɪŋ|afternoon ˌæftərˈnuːn|evening ˈiːvnɪŋ|night naɪt|head hed|face feɪs|eye aɪ|eyes aɪz|hand hænd|hands hændz|mind maɪnd|heart hɑːrt|voice vɔɪs|sound saʊnd|word wɜːrd|words wɜːrdz|story ˈstɔːri|question ˈkwestʃən|idea aɪˈdiːə|reason ˈriːzn|place pleɪs|job dʒɑːb|money ˈmʌni|phone foʊn|car kɑːr|train treɪn|bus bʌs|door dɔːr|window ˈwɪndoʊ|table ˈteɪbl|chair tʃer|bed bed|book bʊk|paper ˈpeɪpər|picture ˈpɪktʃər|screen skriːn|music ˈmjuːzɪk|video ˈvɪdioʊ|power ˈpaʊər|light laɪt|dark dɑːrk|hot hɑːt|cold koʊld|warm wɔːrm|cool kuːl|rain reɪn|sun sʌn|air er|fire faɪər|earth ɜːrθ|tree triː|city ˈsɪti|street striːt|school skuːl|store stɔːr|office ˈɔːfɪs|kitchen ˈkɪtʃən|doctor ˈdɑːktər|teacher ˈtiːtʃər|student ˈstuːdnt|child tʃaɪld|children ˈtʃɪldrən|man mæn|woman ˈwʊmən|boy bɔɪ|girl ɡɜːrl|baby ˈbeɪbi|dog dɔːɡ|cat kæt|food fuːd|tea tiː|milk mɪlk|bread bred|fruit fruːt|sugar ˈʃʊɡər|salt sɔːlt|oil ɔɪl|red red|blue bluː|green ɡriːn|black blæk|white waɪt|yellow ˈjeloʊ|brown braʊn|one wʌn|two tuː|three θriː|four fɔːr|five faɪv|six sɪks|seven ˈsevən|eight eɪt|nine naɪn|ten ten|hundred ˈhʌndrəd|thousand ˈθaʊzənd|million ˈmɪljən|zero ˈzɪroʊ|matter ˈmætər|trouble ˈtrʌbl|mistake mɪˈsteɪk|chance tʃæns|choice tʃɔɪs|plan plæn|goal ɡoʊl|part pɑːrt|kind kaɪnd|sort sɔːrt|type taɪp|case keɪs|point pɔɪnt|fact fækt|truth truːθ|news nuːz|name neɪm|number ˈnʌmbər|group ɡruːp|side saɪd|end end|top tɑːp|bottom ˈbɑːtəm|front frʌnt|center ˈsentər|bit bɪt|piece piːs|pair per|couple ˈkʌpl|few fjuː|whole hoʊl|half hæf|both boʊθ|each iːtʃ|every ˈevri|such sʌtʃ|own oʊn|able ˈeɪbl|free friː|full fʊl|empty ˈempti|open ˈoʊpən|alive əˈlaɪv|dead ded|safe seɪf|afraid əˈfreɪd|angry ˈæŋɡri|sad sæd|glad ɡlæd|excited ɪkˈsaɪtɪd|worried ˈwɜːrid|surprised sərˈpraɪzd|funny ˈfʌni|crazy ˈkreɪzi|smart smɑːrt|kind kaɪnd|nice naɪs|fine faɪn|great ɡreɪt|wonderful ˈwʌndərfəl|terrible ˈterəbl|weird wɪrd|strange streɪndʒ|special ˈspeʃl|normal ˈnɔːrml|common ˈkɑːmən|busy ˈbɪzi|quiet ˈkwaɪət|loud laʊd|strong strɔːŋ|weak wiːk|heavy ˈhevi|fast fæst|quick kwɪk|careful ˈkerfl|honest ˈɑːnɪst|actually ˈæktʃuəli|completely kəmˈpliːtli|finally ˈfaɪnəli|suddenly ˈsʌdənli|quickly ˈkwɪkli|slowly ˈsloʊli|clearly ˈklɪrli|easily ˈiːzəli|simply ˈsɪmpli|exactly ɪɡˈzæktli|especially ɪˈspeʃəli|instead ɪnˈsted|however haʊˈevər|therefore ˈðerfɔːr|meanwhile ˈmiːnwaɪl|otherwise ˈʌðərwaɪz|anyway ˈeniweɪ|besides bɪˈsaɪdz|against əˈɡenst|toward təˈwɔːrd|during ˈdʊrɪŋ|until ənˈtɪl|while waɪl|since sɪns|once wʌns|twice twaɪs|ever ˈevər|almost ˈɔːlmoʊst|nearly ˈnɪrli|hardly ˈhɑːrdli|barely ˈberli|neither ˈniːðər|either ˈiːðər|whether ˈweðər|whose huːz|whom huːm|whatever wɑːtˈevər|whenever wenˈevər|wherever werˈevər|whoever huːˈevər|whose huːz|yeah jeə|oh oʊ|lot lɑːt|might maɪt|too tuː|simple ˈsɪmpl|winter ˈwɪntər|conversation ˌkɑːnvərˈseɪʃn|conversations ˌkɑːnvərˈseɪʃnz|example ɪɡˈzæmpl|podcast ˈpɑːdkæst|podcasts ˈpɑːdkæsts|uh ʌ|um ʌm|fear fɪr|perfect ˈpɜːrfɪkt|yourself jʊrˈself|practice ˈpræktɪs|social ˈsoʊʃl|women ˈwɪmɪn|share ʃer|made meɪd|british ˈbrɪtɪʃ|public ˈpʌblɪk|consensus kənˈsensəs|stress stres|dinner ˈdɪnər|enjoy ɪnˈdʒɔɪ|add æd|focus ˈfoʊkəs|getting ˈɡetɪŋ|single ˈsɪŋɡl|got ɡɑːt|episode ˈepɪsoʊd|difference ˈdɪfrəns|found faʊnd|fun fʌn|interesting ˈɪntrəstɪŋ|agree əˈɡriː|language ˈlæŋɡwɪdʒ|course kɔːrs|energy ˈenərdʒi|london ˈlʌndən|bbc ˌbiːbiːˈsiː|self self|study ˈstʌdi|improve ɪmˈpruːv|history ˈhɪstəri|natural ˈnætʃrəl|united juˈnaɪtɪd|decision dɪˈsɪʒn|weight weɪt|far fɑːr|market ˈmɑːrkɪt|american əˈmerɪkən|felt felt|follow ˈfɑːloʊ|yet jet|travel ˈtrævl|sarcasm ˈsɑːrkæzəm|programme ˈproʊɡræm|having ˈhævɪŋ|moment ˈmoʊmənt|beautiful ˈbjuːtɪfl|exercise ˈeksərsaɪz|worry ˈwɜːri|vocabulary voʊˈkæbjəleri|easier ˈiːziər|pressure ˈpreʃər|set set|dry draɪ|mother ˈmʌðər|difficult ˈdɪfɪkəlt|calm kɑːm|culture ˈkʌltʃər|airport ˈerpɔːrt|less les|motivation ˌmoʊtɪˈveɪʃn|countryside ˈkʌntrisaɪd|coral ˈkɔːrəl|overwhelming ˌoʊvərˈwelmɪŋ|lunch lʌntʃ|absolutely ˌæbsəˈluːtli|recipe ˈresəpi|studio ˈstuːdioʊ|left left|test test|native ˈneɪtɪv|using ˈjuːzɪŋ|tried traɪd|didja ˈdɪdʒə|quid kwɪd|tube tuːb|australian ɔːˈstreɪliən|canadian kəˈneɪdiən|zealand ˈziːlənd|hockey ˈhɑːki|governor ˈɡʌvərnər|mindset ˈmaɪndset|response rɪˈspɑːns|wonderful ˈwʌndərfl|collocation ˌkɑːləˈkeɪʃn|translation trænzˈleɪʃn|directly dəˈrektli|medical ˈmedɪkl|discussion dɪˈskʌʃn|security sɪˈkjʊrəti|kingdom ˈkɪŋdəm|happiness ˈhæpinəs|disciplined ˈdɪsəplɪnd|authentic ɔːˈθentɪk|multiple ˈmʌltɪpl|blanket ˈblæŋkɪt|comfort ˈkʌmfərt|backpack ˈbækpæk|harmful ˈhɑːrmfl|productive prəˈdʌktɪv|stressful ˈstresfl|aloud əˈlaʊd|tolerant ˈtɑːlərənt|whisper ˈwɪspər|exchange ɪksˈtʃeɪndʒ|crucial ˈkruːʃl|membership ˈmembərʃɪp|individual ˌɪndɪˈvɪdʒuəl|population ˌpɑːpjuˈleɪʃn|wine waɪn|define dɪˈfaɪn|survey ˈsɜːrveɪ|passive ˈpæsɪv|quotation kwoʊˈteɪʃn|quotations kwoʊˈteɪʃnz|panelist ˈpænəlɪst|panelists ˈpænəlɪsts|observer əbˈzɜːrvər|influencer ˈɪnfluənsər|influencers ˈɪnfluənsərz|animation ˌænɪˈmeɪʃn|animations ˌænɪˈmeɪʃnz|driverless ˈdraɪvərləs|weakness ˈwiːknəs|weaknesses ˈwiːknəsɪz|foremost ˈfɔːrmoʊst|oddly ˈɑːdli|tech tek|drugs drʌɡz|homework ˈhoʊmwɜːrk|twenty ˈtwenti|thirty ˈθɜːrti|tiny ˈtaɪni|near nɪr|without wɪˈðaʊt|fresh freʃ|main meɪn|weekend ˈwiːkend|saturday ˈsætərdeɪ|past pæst|final ˈfaɪnl|listening ˈlɪsnɪŋ|local ˈloʊkl|trip trɪp|exact ɪɡˈzækt|desk desk|along əˈlɔːŋ|tuesday ˈtuːzdeɪ|pick pɪk|umbrella ʌmˈbrelə|spot spɑːt|bag bæɡ|steady ˈstedi|schedule ˈskedʒuːl|sunday ˈsʌndeɪ|neighborhood ˈneɪbərhʊd|twelve twelv|floor flɔːr|friday ˈfraɪdeɪ|clock klɑːk|daily ˈdeɪli|sentence ˈsentəns|genuinely ˈdʒenjuɪnli|percent pərˈsent|recording rɪˈkɔːrdɪŋ|wooden ˈwʊdn|park pɑːrk|visit ˈvɪzɪt|river ˈrɪvər|rice raɪs|bright braɪt|fifteen ˌfɪfˈtiːn|huge hjuːdʒ|speech spiːtʃ|rhythm ˈrɪðəm|ear ɪr|step step|entire ɪnˈtaɪər|brain breɪn|wednesday ˈwenzdeɪ|immediately ɪˈmiːdiətli|haha ˈhɑːhɑː|totally ˈtoʊtəli|deep diːp|pass pæs|ireland ˈaɪərlənd|coast koʊst|rigid ˈrɪdʒɪd|timetable ˈtaɪmteɪbl|road roʊd|west west|east iːst|north nɔːrθ|south saʊθ|island ˈaɪlənd|scottish ˈskɑːtɪʃ|irish ˈaɪrɪʃ|ocean ˈoʊʃn|mountain ˈmaʊntn|village ˈvɪlɪdʒ|accent ˈæksent|shadow ˈʃædoʊ|phrase freɪz|breath breθ|pause pɔːz|clarity ˈklærəti|fluent ˈfluːənt|context ˈkɑːntekst|memory ˈmeməri|routine ruːˈtiːn|certainly ˈsɜːrtnli|definitely ˈdefɪnətli|label ˈleɪbl|delete dɪˈliːt|ninety ˈnaɪnti|sixty ˈsɪksti|clip klɪp|folding ˈfoʊldɪŋ|laundry ˈlɔːndri|calmer ˈkɑːmər|clearer ˈklɪrər|faster ˈfæstər|heating ˈhiːtɪŋ|anymore ˌeniˈmɔːr|literally ˈlɪtərəli|proof pruːf|honestly ˈɑːnɪstli|confidence ˈkɑːnfɪdəns|boost buːst|habit ˈhæbɪt|boredom ˈbɔːrdəm|overnight ˌoʊvərˈnaɪt|vehicle ˈviːəkl|destination ˌdestɪˈneɪʃn|textbook ˈtekstbʊk|drill drɪl|monotonous məˈnɑːtənəs|dull dʌl|flat flæt|endlessly ˈendləsli|repetitive rɪˈpetətɪv|highway ˈhaɪweɪ|exit ˈeɡzɪt|ramp ræmp|quitting ˈkwɪtɪŋ|swap swɑːp|stretch stretʃ|bathroom ˈbæθruːm|sunny ˈsʌni".split('|').forEach(p=>{const a=p.split(' ');D[a[0]]=D[a[0]]||a[1]});
 function ipaFallback(k){
@@ -843,7 +844,7 @@ function cardEmo(c){return (c&&c.emo)||emoLocal(c&&c.en)}
 let _emoBusy=false;
 async function emoFill(list){if(_emoBusy)return;const need=(list||[]).filter(c=>c&&c.en&&!c.emo&&(!c.emoT||Date.now()-c.emoT>864e5)).slice(0,12);if(!need.length||(!getGroq()&&!getGem()))return;_emoBusy=true;need.forEach(c=>{c.emoT=Date.now()});
 try{const msg='Với mỗi câu tiếng Anh dưới đây, chọn 2–3 emoji MÔ TẢ CHI TIẾT hành động hoặc cảm xúc chính của câu (không dùng chữ, không lặp emoji, ưu tiên gợi hình đúng ngữ cảnh). Trả về DUY NHẤT JSON: {\"items\":[{\"i\":số,\"emo\":\"😢🍼\"}]}\nCâu: '+JSON.stringify(need.map((c,i)=>({i,en:String(c.en).slice(0,160)}))),
-t=await aiFast([{role:'user',parts:[{text:msg}]}],'Bạn là trợ lý minh họa thẻ học tiếng Anh cho người Việt. Chỉ trả về một JSON object.'),j=JSON.parse(t.match(/\{[\s\S]*\}/)[0]);let n=0;(j.items||[]).forEach(x=>{const c=need[+x.i],m=String(x.emo||'').match(EMO_RE);if(c&&m&&m.length){c.emo=m.slice(0,3).join('');n++}});save();if(n&&typeof flip!=='undefined'&&!flip&&$('#s-cards')&&$('#s-cards').classList.contains('on'))try{cards()}catch(e){}}catch(e){}_emoBusy=false}
+t=await aiFast([{role:'user',parts:[{text:msg}]}],'Bạn là trợ lý minh họa thẻ học tiếng Anh cho người Việt. Chỉ trả về một JSON object.'),j=_parseAiJson(t);let n=0;(j.items||[]).forEach(x=>{const c=need[+x.i],m=String(x.emo||'').match(EMO_RE);if(c&&m&&m.length){c.emo=m.slice(0,3).join('');n++}});save();if(n&&typeof flip!=='undefined'&&!flip&&$('#s-cards')&&$('#s-cards').classList.contains('on'))try{cards()}catch(e){}}catch(e){}_emoBusy=false}
 function cards(){gradSweep();const d=deck(),el=$('#deck');lvSummary();podUI();
 if(!S.cards.length){el.innerHTML='<div class="card mu">Chưa có thẻ nào. Ở màn hình Học Video, bấm ⭐ Lưu để thêm câu.</div>';return}
 if(listView){el.innerHTML=khoHtml();khoRender();return}
@@ -1151,7 +1152,7 @@ async function assess(id,force,quiet){const v=S.videos.find(x=>x.id===id),a=S.li
 FB[id]=1;if(id===S.cur)fitUI();const st=textStats(id),L0=curLv();let fit=null;
 try{const msg=pedaRules(L0.n)+'Người học đang ở Level '+L0.n+'/12 ("'+L0.name+'", mục tiêu: '+L0.focus+'). Video: "'+v.title+'".\nThông số đo được: tốc độ nói '+(st.wpm==null?'không rõ':st.wpm+' từ/phút')+'; từ khó (≥8 chữ cái, ngoài vốn từ cơ bản) chiếm '+st.hard+'% tổng từ; tổng '+st.words+' từ; tỉ lệ từ khác nhau '+st.uniq+'%.\nĐoạn trích: """'+st.sample+'"""\nHãy ước lượng % lời thoại mà người học ở Level này nghe hiểu được (0–100) và giải thích đúng 1 câu tiếng Việt (nêu tốc độ/từ vựng). Trả về đúng JSON: {"pct":số,"why":"..."}';
 const t=await aiFast([{role:'user',parts:[{text:msg}]}],'Bạn là chuyên gia đánh giá độ khó tài liệu nghe tiếng Anh cho người Việt. Chỉ trả về JSON.');
-const j=JSON.parse(t.match(/\{[\s\S]*\}/)[0]),p=Math.round(+j.pct);if(!isFinite(p)||p<0||p>100||!j.why)throw 0;fit={pct:p,why:String(j.why).slice(0,200),src:'ai'}}
+const j=_parseAiJson(t),p=Math.round(+j.pct);if(!isFinite(p)||p<0||p>100||!j.why)throw 0;fit={pct:p,why:String(j.why).slice(0,200),src:'ai'}}
 catch(e){fit=localFit(st,L0)}
 const first=!v.fit;fit.n=a.length;fit.wpm=st.wpm;fit.lv=L0.n;fit.ts=Date.now();try{const P1=dlgPrep(id);if(P1&&P1.n>=8){const has=segsOf(id,L0.n).length>0;if(!has&&!v.lowDialogue){v.lowDialogue=true;if(!quiet)toast('🔇 Video “'+v.title.slice(0,30)+'” thiếu hội thoại — đã loại khỏi giáo án nghe hiểu')}else if(has)v.lowDialogue=false}}catch(e){}
 v.fit=fit;delete FB[id];save();fitUI();if(!quiet){libRefresh();if($('#hbox').style.display==='block')hlist()}if(first&&!quiet)autoPlanSoon()}
@@ -1162,7 +1163,7 @@ const KWFB=[['easy English conversation for beginners slow','Hội thoại chậ
 const KWMID=[['English conversation at restaurant real life','Hội thoại thực tế, tốc độ vừa'],['daily routine vlog English subtitles','Vlog đời thường có phụ đề'],['English podcast intermediate listening','Podcast trung cấp'],['everyday English phrases native speakers','Mẫu câu bản xứ hằng ngày']];
 const KWHI=[['casual podcast native speakers conversation','Hội thoại bản xứ tự nhiên'],['interview with actor English','Phỏng vấn tốc độ nhanh'],['unscripted English conversation','Nói tự nhiên, nối âm nhiều'],['stand up comedy clean English','Tiếng lóng và nhịp nói nhanh']];
 async function suggOpen(){const L0=curLv();gmOpen('🎯 Gợi ý đầu vào · Level '+L0.n);GS=null;const box=$('#gmb');box.innerHTML='<div class="mu">⏳ AI đang chọn từ khóa chuẩn Level '+L0.n+'…</div>';let list=null;
-try{const t=await ai([{role:'user',parts:[{text:pedaRules(L0.n)+'Người Việt học nghe nói tiếng Anh qua YouTube, đang ở Level '+L0.n+'/12 ("'+L0.name+'", mục tiêu: '+L0.focus+'). Gợi ý 4 từ khóa tìm kiếm YouTube (tiếng Anh, 3–7 từ, khác nhau về chủ đề) cho video có tốc độ nói và từ vựng ở mức người học nghe hiểu khoảng 75–85%. Mỗi từ khóa kèm 1 câu giải thích tiếng Việt ngắn. Trả về đúng JSON: [{"kw":"...","why":"..."}]'}]}],'Bạn là cố vấn học tiếng Anh. Chỉ trả về JSON.');list=JSON.parse(t.match(/\[[\s\S]*\]/)[0]).filter(x=>x&&x.kw).slice(0,4)}catch(e){}
+try{const t=await ai([{role:'user',parts:[{text:pedaRules(L0.n)+'Người Việt học nghe nói tiếng Anh qua YouTube, đang ở Level '+L0.n+'/12 ("'+L0.name+'", mục tiêu: '+L0.focus+'). Gợi ý 4 từ khóa tìm kiếm YouTube (tiếng Anh, 3–7 từ, khác nhau về chủ đề) cho video có tốc độ nói và từ vựng ở mức người học nghe hiểu khoảng 75–85%. Mỗi từ khóa kèm 1 câu giải thích tiếng Việt ngắn. Trả về đúng JSON: [{"kw":"...","why":"..."}]'}]}],'Bạn là cố vấn học tiếng Anh. Chỉ trả về JSON.');list=_parseAiJson(t,1).filter(x=>x&&x.kw).slice(0,4)}catch(e){}
 let note='';if(!list||list.length<3){list=(L0.n<=4?KWFB:L0.n<=8?KWMID:KWHI).map(x=>({kw:x[0],why:x[1]}));note=' (gợi ý có sẵn — AI đang bận)'}
 if(!$('#gm').classList.contains('on'))return;
 box.innerHTML='<div class="mu" style="font-size:13px;margin-bottom:4px">Từ khóa hợp Level '+L0.n+' — '+esc(L0.name)+note+'. Chọn 🔎 để mở YouTube, rồi dán link video vào ô phía trên.</div>'+list.map(x=>'<div class="lrow"><div><b>'+esc(x.kw)+'</b><div class="mu" style="font-size:12px">'+esc(x.why||'')+'</div></div><a class="btn pri" href="https://www.youtube.com/results?search_query='+encodeURIComponent(x.kw)+'" target="_blank" rel="noopener" style="flex:none;min-height:40px;padding:0 14px">🔎</a></div>').join('')+'<div class="row"><button class="btn" data-a="sugg">🔄 Gợi ý khác</button></div>'}
@@ -1260,12 +1261,12 @@ case'refit':assess(S.cur,true);break;
 case'fitv':{const v=S.videos[i];if(!v)break;if((S.lines[v.id]||[]).length<3){toast('Video chưa có lời thoại — hãy mở học để nạp phụ đề');break}assess(v.id,true);toast('🎯 Đang đo độ vừa sức…');break}
 case'acc':libOpen[b.dataset.k]=!libOpen[b.dataset.k];lib();break;
 case'lmode':S.libMode=b.dataset.v;save();lib();break;
-case'newfold':{const n=($('#nfn').value||'').trim();if(!n)return toast('Hãy nhập tên danh sách');{const ex=findFolder(n);if(ex){libOpen['f:'+ex.id]=true;lib();toast('Danh sách “'+ex.name+'” đã có — đã mở lại');break}}const f={id:'f'+Date.now().toString(36),name:n.slice(0,60),type:'manual',vids:[]};FD().push(f);libOpen['f:'+f.id]=true;save();lib();toast('📁 Đã tạo danh sách “'+f.name+'”');break}
+case'newfold':{const _nf=$('#nfn'),n=((_nf&&_nf.value)||'').trim();if(!n)return toast('Hãy nhập tên danh sách');{const ex=findFolder(n);if(ex){libOpen['f:'+ex.id]=true;lib();toast('Danh sách “'+ex.name+'” đã có — đã mở lại');break}}const f={id:'f'+Date.now().toString(36),name:n.slice(0,60),type:'manual',vids:[]};FD().push(f);libOpen['f:'+f.id]=true;save();lib();toast('📁 Đã tạo danh sách “'+f.name+'”');break}
 case'renf':{const f=FD().find(x=>x.id===b.dataset.f);if(!f)break;const n=prompt('Tên mới cho thư mục:',f.name);if(n&&n.trim()){f.name=n.trim().slice(0,60);save();lib()}break}
 case'delf':{if(!confirm('Xóa thư mục này? (Các video vẫn được giữ trong thư viện)'))break;(S.delf||(S.delf=[])).push(b.dataset.f);S.folders=FD().filter(x=>x.id!==b.dataset.f);save();lib();break}
 case'vfold':{const v=S.videos[i];if(v)foldPick(v.id);break}
 case'vadd':{const f=FD().find(x=>x.id===b.dataset.f);if(!f)break;const vid=b.dataset.v;FD().forEach(x=>{x.vids=x.vids.filter(y=>y!==vid)});f.vids.push(vid);libOpen['f:'+f.id]=true;save();gmClose();lib();toast('Đã thêm vào “'+f.name+'”');break}
-case'vaddnew':{const n=($('#pnf').value||'').trim();if(!n)return toast('Hãy nhập tên danh sách');const vid=b.dataset.v,f=findFolder(n)||{id:'f'+Date.now().toString(36),name:n.slice(0,60),type:'manual',vids:[]};FD().forEach(x=>{x.vids=x.vids.filter(y=>y!==vid)});f.vids.push(vid);if(!FD().includes(f))FD().push(f);libOpen['f:'+f.id]=true;save();gmClose();lib();toast('Đã tạo “'+f.name+'” và thêm video');break}
+case'vaddnew':{const _pf=$('#pnf'),n=((_pf&&_pf.value)||'').trim();if(!n)return toast('Hãy nhập tên danh sách');const vid=b.dataset.v,f=findFolder(n)||{id:'f'+Date.now().toString(36),name:n.slice(0,60),type:'manual',vids:[]};FD().forEach(x=>{x.vids=x.vids.filter(y=>y!==vid)});f.vids.push(vid);if(!FD().includes(f))FD().push(f);libOpen['f:'+f.id]=true;save();gmClose();lib();toast('Đã tạo “'+f.name+'” và thêm video');break}
 case'vunf':{const f=FD().find(x=>x.id===b.dataset.f),v=S.videos[i];if(f&&v){f.vids=f.vids.filter(x=>x!==v.id);save();lib()}break}
 case'plsel':{if(!PL)break;const id=b.dataset.pid;if(PL.sel.has(id))PL.sel.delete(id);else PL.sel.add(id);const k=b.querySelector('.plk');if(k)k.textContent=PL.sel.has(id)?'☑️':'⬜';const c=$('#plcnt');if(c)c.textContent=PL.sel.size;break}
 case'plai':plAI();break;
@@ -1364,8 +1365,8 @@ case'addlink':{const r=$('#urlrow'),o=r.style.display==='none';r.style.display=o
 case'fitt':fitOpen=!fitOpen;fitUI();break;
 case'harvnow':{const x=SEG;if(!x)break;if(x.hvInfo){hvOpen(x.hvInfo);break}const P=S.plan,t=P&&P.ai&&P.ai[x.w]&&P.ai[x.w].days[x.di]&&P.ai[x.w].days[x.di].tasks[x.ti];hvOpen({vid:x.vid,vt:t?t.vt:((offMetaOf(x.vid)||{}).title||''),sn:t?t.sn:(x.nm||'Đoạn học'),st:x.st,en:x.en,w:x.w,di:x.di,ti:x.ti,m:x.m,curDay:x.curDay||0,curTr:!!x.curTr});break}
 case'goal':{const e=$('#goaled');if(e)e.style.display=e.style.display==='none'?'block':'none';break}
-case'gsave':{const G=GOAL();G.min=Math.max(1,Math.round(+$('#gmin').value)||15);G.sent=Math.max(1,Math.round(+$('#gsen').value)||5);save();hist();toast('Đã lưu mục tiêu');break}
-case'pw':{const w=b.dataset.w,x=$('#pwd'),ip=ipaW(w);x.style.display='block';x.innerHTML='<b>'+esc(w)+'</b> &nbsp; '+(ip?'/'+esc(ip)+'/':'<span class="mu">(chưa có IPA trong từ điển nhỏ)</span>');say(w,0.65);break}
+case'gsave':{const G=GOAL(),_gm=$('#gmin'),_gs=$('#gsen');if(_gm)G.min=Math.max(1,Math.round(+_gm.value)||15);if(_gs)G.sent=Math.max(1,Math.round(+_gs.value)||5);save();hist();toast('Đã lưu mục tiêu');break}
+case'pw':{const w=b.dataset.w,x=$('#pwd'),ip=ipaW(w);if(!x)break;x.style.display='block';x.innerHTML='<b>'+esc(w)+'</b> &nbsp; '+(ip?'/'+esc(ip)+'/':'<span class="mu">(chưa có IPA trong từ điển nhỏ)</span>');say(w,0.65);break}
 case'analyze':analyze();break;
 case'mic':mic();break;
 case'slowm':say(pr,0.7);break;
@@ -1607,13 +1608,14 @@ else b.innerHTML=head+'<div class="mu" style="text-align:center">Bước 3/3 · 
 const gmMicUI=on=>{const e=$('#gmmic');if(e)e.textContent=on?'⏹':'🎙️'};
 async function gmMic(){unlockTTS();if(rc){if(rc.kind==='game')recEnd();return}
 if(!GS||GS.step!=='read')return;const c=GS.cards[GS.idx],st0=$('#gmst');
-if(typeof hasSttReady==='function'?!hasSttReady():!getGroq()){st0.textContent='Cần Trạm PC Whisper Offline (0 Key) hoặc Groq API Key trong ⚙️ Cài đặt để chấm điểm giọng nói.';$('#qnb').style.display='';return}
-spkStop();$('#gmres').innerHTML='';
+if(typeof hasSttReady==='function'?!hasSttReady():!getGroq()){if(st0)st0.textContent='Cần Trạm PC Whisper Offline (0 Key) hoặc Groq API Key trong ⚙️ Cài đặt để chấm điểm giọng nói.';const q0=$('#qnb');if(q0)q0.style.display='';return}
+spkStop();const _gr0=$('#gmres');if(_gr0)_gr0.innerHTML='';
 try{await recStart(async blob=>{gmMicUI(false);const st=$('#gmst');if(!st)return;st.textContent='⏳ Đang nhận dạng giọng nói…';
 try{const t=await stt(blob);if(!t||t.length<2){st.textContent='Không nghe rõ — chạm 🎙️ và đọc lại.';return}if(!GS||GS.cards[GS.idx]!==c)return;
 const r=scoreWords(c.en,t),txt=logPractice(c.en,r.ref,r.ok,r.sc);GS.log.push({en:c.en,k:'Đọc lại',ok:r.sc>=85,sc:r.sc});
-st.textContent='';$('#gmwords').innerHTML=r.ref.map((w,k)=>'<span class="w '+(r.ok[k]?'ok':'bad')+'" data-a="fcword" data-w="'+esc(w.replace(/[^a-zA-Z'-]/g,''))+'" data-s="'+esc(c.en)+'">'+esc(w)+'</span>').join(' ');
-$('#gmres').innerHTML='<div class="score" style="color:var(--'+(r.sc>=80?'ok':r.sc>=50?'pr':'bad')+')">'+r.sc+'%</div><div class="mu">Bạn nói: “'+esc(t)+'”</div><div>'+txt+'</div>';$('#qnb').style.display='';autoNext(2200)}
+st.textContent='';const _gw=$('#gmwords'),_gr=$('#gmres'),_qn=$('#qnb');
+if(_gw)_gw.innerHTML=r.ref.map((w,k)=>'<span class="w '+(r.ok[k]?'ok':'bad')+'" data-a="fcword" data-w="'+esc(w.replace(/[^a-zA-Z'-]/g,''))+'" data-s="'+esc(c.en)+'">'+esc(w)+'</span>').join(' ');
+if(_gr)_gr.innerHTML='<div class="score" style="color:var(--'+(r.sc>=80?'ok':r.sc>=50?'pr':'bad')+')">'+r.sc+'%</div><div class="mu">Bạn nói: “'+esc(t)+'”</div><div>'+txt+'</div>';if(_qn)_qn.style.display='';autoNext(2200)}
 catch(e){st.textContent=sttErr(e)}});rc.kind='game';gmMicUI(true);st0.textContent='🎙️ Đang nghe… (tự dừng sau 1.5 giây im lặng)'}
 catch(e){gmMicUI(false);st0.textContent=micErr(e)}}
 /* ----- AI short story ----- */
@@ -1799,7 +1801,7 @@ aiWkBusy=true;if(!silent)toast(onlyDi!=null?'⏳ Đang lọc hội thoại & t�
 try{const ST=learnStats(P),isNewV=v=>v.date&&(P.rpTs?v.date>P.rpTs:Date.now()-v.date<14*864e5);
 const cat='Level '+L.n+' · '+L.name+' — '+(STAGES[L.st]||'')+' (trọng tâm: '+L.focus+')\nTuần '+w+'/'+L.wk+'. '+(onlyDi!=null?'Giáo án chỉ lập lại cho HÔM NAY; các ngày khác giữ nguyên.':'Giáo án chỉ được lập từ NGÀY MAI trở đi; hôm nay và quá khứ đã khóa.')+'\nDỮ LIỆU QUÁ TRÌNH HỌC THỰC TẾ: tổng '+ST.hours+'h nghe; hoàn thành đoạn trọng tâm '+ST.seg.done+'/'+ST.seg.tot+'; thẻ Cấp 5 đã tốt nghiệp '+ST.grad+'/'+ST.cards+' (Cấp ≥4: '+ST.lv4+'); Trạm Thu hoạch đạt '+ST.hvOk+'/'+ST.hvN+' lần gần nhất'+(ST.traps.length?'; bẫy nối âm hay gặp: '+ST.traps.join(' | '):'')+(ST.blind.length?'; điểm mù phát âm: '+ST.blind.join(', '):'')+'; điểm phát âm TB '+ST.avg+'.\nĐộ dài đoạn đã cắt theo Level (Lv1–3: 3–5 phút, Lv4–6: 5–8 phút, Lv7–9: 8–12 phút, Lv10–12: 12–15+ phút) và bám theo mạch nội dung. Thư viện video (V = video, S = đoạn trọng tâm có mốc giờ thật, kèm câu mở đầu và câu chốt ý):\n'+cand.map((c,i)=>'V'+(i+1)+' "'+c.v.title+'" '+(c.v.fit?fitLab(c.v.fit.pct)[1]+' ~'+c.v.fit.pct+'%'+(c.v.fit.wpm?', '+c.v.fit.wpm+' từ/phút':''):'(chưa đo độ vừa sức)')+(isNewV(c.v)?' · MỚI NẠP':'')+'\n'+c.segs.map(q=>'  S'+(q.si+1)+' '+fmt(q.st)+'–'+fmt(q.en)+' ('+Math.round((q.en-q.st)/6)/10+'p · thoại '+Math.round(q.cov*100)+'% · lặng tối đa '+Math.round(q.gap)+'s · '+q.dens.toFixed(1)+' câu/phút): mở "'+q.first+'" … chốt "'+q.last+'"').join('\n')).join('\n');
 const sys=pedaRules(L.n)+'Bạn là huấn luyện viên phương pháp Comprehensible Input (tiếp thu tự nhiên, không dịch từng từ, thẩm thấu ngữ pháp ngầm đúng cấp độ). Dựa vào dữ liệu quá trình học thực tế và mục tiêu của Chặng/Level, hãy: (1) chọn 8–12 đoạn (S) từ ít nhất 3 video khác nhau nếu có, sắp xếp từ dễ đến khó; ưu tiên video 🟢/🟡 sát mục tiêu và video MỚI NẠP nếu sát mục tiêu hơn; tránh 🔴 Quá khó; ưu tiên đoạn có câu mở ý và câu chốt ý trọn vẹn. Nếu hay sai ở Trạm Thu hoạch hoặc hoàn thành đoạn thấp thì chọn đoạn dễ/ngắn hơn; nếu làm tốt thì chọn đoạn thử thách hơn. (2) Mỗi đoạn đặt tên ngắn tiếng Việt (tối đa 6 từ) và 1 gợi ý học (dưới 14 từ). (3) Viết "summary": 2–3 câu tiếng Việt đời thường nêu rõ điểm mạnh và điểm cần bù đắp từ quá trình học cũ, cùng lý do chọn video/phương pháp cho NGÀY MAI. Các đoạn S đã vượt bộ lọc hội thoại cứng (thoại ≥60%, lặng liên tục ≤15 giây, ≥5 câu thoại có nghĩa/phút) nên chỉ chọn trong đó: ưu tiên đoạn có hội thoại tự nhiên, giàu ngữ cảnh nhất; nếu cần có thể tinh chỉnh "st" và "en" (giây, lệch tối đa ±20 giây) để khớp đúng đầu và cuối câu trọn vẹn, nếu không cần thì để nguyên mốc của S. Chỉ trả về JSON: {"summary":"...","segs":[{"v":1,"s":2,"st":190,"en":490,"name":"...","note":"..."}]} không markdown.';
-let named=[],summary='';try{const r=await ai([{role:'user',parts:[{text:cat}]}],sys),o=JSON.parse(r.match(/\{[\s\S]*\}/)[0]);summary=String(o.summary||'').trim().slice(0,420);
+let named=[],summary='';try{const r=await ai([{role:'user',parts:[{text:cat}]}],sys),o=_parseAiJson(r);summary=String(o.summary||'').trim().slice(0,420);
 (o.segs||[]).forEach(x=>{const c=cand[(+x.v)-1],sg=c&&c.segs.find(q=>q.si===(+x.s)-1);if(c&&sg&&!named.some(n=>n.c===c&&(n.sg0||n.sg)===sg))named.push({c,sg:(x.st!=null&&x.en!=null)?refineWindow(c.v.id,sg,x.st,x.en,L.n):sg,sg0:sg,name:String(x.name||'').trim().slice(0,50),note:String(x.note||'').trim().slice(0,90)})})}catch(e){}
 cand.forEach(c=>c.segs.slice(0,3).forEach(sg=>{if(named.length<10&&!named.some(n=>n.c===c&&(n.sg0||n.sg)===sg))named.push({c,sg,name:'Đoạn '+(sg.si+1)+' · '+sg.text.slice(0,28),note:''})}));
 named.forEach(n=>{if(!n.name)n.name='Đoạn '+(n.sg.si+1)+' · '+n.sg.text.slice(0,28)});
@@ -2059,7 +2061,7 @@ catch(e){shMicUI(false);const s4=$('#shs');if(s4)s4.textContent=micErr(e)}}
 async function shGo(){if(!SH||SH.busy)return;const ta=$('#sht'),ans=(ta&&ta.value||'').trim();if(!ans){toast('Hãy nói hoặc gõ câu của bạn');return}
 const h=SH;h.busy=true;const box=$('#shr');box.innerHTML='<div class="mu" style="margin:8px 0">⏳ AI đang nghe và nhận xét…</div>';
 try{const msg='Câu gốc người học vừa học: "'+h.en+'"\nYêu cầu: '+(h.tw[0]==='p'?'nói lại câu này và ':'kể lại câu này như thể chuyện ')+h.tw[1]+'.\nNgười học nói/viết: "'+ans+'"\nHãy nhận xét như một người bạn, 2–4 câu tiếng Việt đời thường: nghe tự nhiên chưa, chỗ nào người bản xứ sẽ nói khác. TUYỆT ĐỐI không dùng thuật ngữ ngữ pháp (không nói thì, chia động từ, chủ ngữ, mệnh đề, công thức…). Rồi đưa 1 câu tiếng Anh tự nhiên nhất cho yêu cầu này. Trả về JSON: {"fb":"...","better":"..."}',
-t=await ai([{role:'user',parts:[{text:msg}]}],'Bạn là người bạn bản xứ thân thiện giúp người Việt nói tiếng Anh tự nhiên. Chỉ trả về JSON.'),j=JSON.parse(t.match(/\{[\s\S]*\}/)[0]);
+t=await ai([{role:'user',parts:[{text:msg}]}],'Bạn là người bạn bản xứ thân thiện giúp người Việt nói tiếng Anh tự nhiên. Chỉ trả về JSON.'),j=_parseAiJson(t);
 h.busy=false;if(SH!==h)return;h.better=String(j.better||'').trim();
 box.innerHTML='<div class="card" style="margin-top:8px"><div>'+esc(String(j.fb||'').trim())+'</div>'+(h.better?'<div class="lrow" style="margin-top:8px"><div><b>'+esc(h.better)+'</b></div><button class="sp" data-a="shsay" aria-label="Nghe">🔊</button><button class="btn" data-a="shsave" style="flex:none;min-height:36px;font-size:13px;padding:0 10px">⭐ Lưu</button></div>':'')+'</div>'}
 catch(e){h.busy=false;box.innerHTML='<div class="mu" style="margin-top:8px">AI đang bận, thử lại sau ít phút nhé.</div>'}}
@@ -2070,7 +2072,7 @@ async function plTitles(){}
 async function plRank(mine){const L0=curLv();
 for(let k=0;k<mine.vids.length;k+=12){const part=mine.vids.slice(k,k+12);
 try{const t=await ai([{role:'user',parts:[{text:pedaRules(L0.n)+'Người học tiếng Anh (người Việt) đang ở Level '+L0.n+'/12 ("'+L0.name+'"). Đánh giá độ vừa sức của từng video theo TIÊU ĐỀ và kênh: g = 🟢 Vừa sức (≥85%), y = 🟡 Hơi thử thách (75–84%), r = 🔴 Quá khó (<75%). Danh sách:\n'+part.map((x,i)=>(i+1)+'. '+x.title+(x.ch?' ['+x.ch+']':'')).join('\n')+'\nTrả về đúng JSON: {"r":["g","y",...]} đúng '+part.length+' phần tử theo thứ tự.'}]}],'Bạn là cố vấn học tiếng Anh. Chỉ trả về JSON.');
-const j=JSON.parse(t.match(/\{[\s\S]*\}/)[0]);part.forEach((x,i)=>{const v=(j.r||[])[i];if(v==='g'||v==='y'||v==='r')x.lab=v})}catch(e){}
+const j=_parseAiJson(t);part.forEach((x,i)=>{const v=(j.r||[])[i];if(v==='g'||v==='y'||v==='r')x.lab=v})}catch(e){}
 if(PL!==mine)return;await sleep(700)}
 const o={g:0,y:1,r:2};mine.vids=mine.vids.map((x,i)=>({x,i})).sort((a,b)=>((o[a.x.lab]!==undefined?o[a.x.lab]:1)-(o[b.x.lab]!==undefined?o[b.x.lab]:1))||a.i-b.i).map(z=>z.x);if(PL===mine)plRender()}
 async function plBulk(ids){gmOpen('📥 Nạp nhiều video');GS=null;const box=$('#gmb'),have=new Set(S.videos.map(v=>v.id)),fresh=ids.filter(x=>!have.has(x)),dup=ids.length-fresh.length;
@@ -2350,7 +2352,7 @@ function vdcSet(k,e){try{const c=vdc();c[k]=e;localStorage.setItem(VDC_K,JSON.st
 const OFFD=(()=>{const m={};'no|noʊ|không;not|nɑːt|không (phủ định);yes|jɛs|vâng, có;guess|ɡɛs|đoán;choice|tʃɔɪs|sự lựa chọn;have|hæv|có;has|hæz|có;had|hæd|đã có;get|ɡɛt|nhận, lấy được;got|ɡɑːt|đã nhận;make|meɪk|làm, tạo ra;made|meɪd|đã làm;take|teɪk|lấy, mang;took|tʊk|đã lấy;come|kʌm|đến;came|keɪm|đã đến;go|ɡoʊ|đi;went|wɛnt|đã đi;going|ˈɡoʊɪŋ|đang đi;do|duː|làm;does|dʌz|làm;did|dɪd|đã làm;done|dʌn|xong;say|seɪ|nói;said|sɛd|đã nói;see|siː|thấy;saw|sɔː|đã thấy;know|noʊ|biết;knew|nuː|đã biết;think|θɪŋk|nghĩ;thought|θɔːt|đã nghĩ;want|wɑːnt|muốn;need|niːd|cần;like|laɪk|thích;love|lʌv|yêu;look|lʊk|nhìn;give|ɡɪv|cho;gave|ɡeɪv|đã cho;find|faɪnd|tìm thấy;found|faʊnd|đã tìm thấy;tell|tɛl|kể, bảo;told|toʊld|đã bảo;ask|æsk|hỏi;work|wɜːrk|làm việc;try|traɪ|thử;call|kɔːl|gọi;use|juːz|dùng;feel|fiːl|cảm thấy;leave|liːv|rời đi;put|pʊt|đặt;keep|kiːp|giữ;let|lɛt|để cho;begin|bɪˈɡɪn|bắt đầu;help|hɛlp|giúp;talk|tɔːk|nói chuyện;turn|tɜːrn|rẽ, quay;start|stɑːrt|bắt đầu;show|ʃoʊ|cho xem;hear|hɪr|nghe;play|pleɪ|chơi;run|rʌn|chạy;move|muːv|di chuyển;live|lɪv|sống;believe|bɪˈliːv|tin;bring|brɪŋ|mang đến;happen|ˈhæpən|xảy ra;write|raɪt|viết;sit|sɪt|ngồi;stand|stænd|đứng;lose|luːz|mất;pay|peɪ|trả tiền;meet|miːt|gặp;learn|lɜːrn|học;eat|iːt|ăn;drink|drɪŋk|uống;sleep|sliːp|ngủ;buy|baɪ|mua;wait|weɪt|chờ;watch|wɑːtʃ|xem;read|riːd|đọc;open|ˈoʊpən|mở;close|kloʊz|đóng;stop|stɑːp|dừng;walk|wɔːk|đi bộ;the|ðə|(mạo từ xác định);a|ə|một;an|ən|một;and|ænd|và;or|ɔːr|hoặc;but|bʌt|nhưng;if|ɪf|nếu;so|soʊ|vì vậy, rất;because|bɪˈkɔːz|bởi vì;of|ʌv|của;to|tuː|đến, để;in|ɪn|trong;on|ɑːn|trên;at|æt|tại;for|fɔːr|cho, vì;with|wɪð|với;from|frʌm|từ;by|baɪ|bởi;about|əˈbaʊt|về, khoảng;into|ˈɪntuː|vào trong;over|ˈoʊvər|qua, trên;after|ˈæftər|sau;before|bɪˈfɔːr|trước;up|ʌp|lên;down|daʊn|xuống;out|aʊt|ra ngoài;off|ɔːf|tắt, rời;again|əˈɡɛn|lại, lần nữa;then|ðɛn|sau đó;now|naʊ|bây giờ;here|hɪr|ở đây;there|ðɛr|ở đó;where|wɛr|ở đâu;when|wɛn|khi nào;what|wʌt|cái gì;who|huː|ai;why|waɪ|tại sao;how|haʊ|như thế nào;which|wɪtʃ|nào;i|aɪ|tôi;you|juː|bạn;he|hiː|anh ấy;she|ʃiː|cô ấy;it|ɪt|nó;we|wiː|chúng tôi;they|ðeɪ|họ;me|miː|tôi;him|hɪm|anh ấy;her|hɜːr|cô ấy;us|ʌs|chúng tôi;them|ðɛm|họ;my|maɪ|của tôi;your|jʊr|của bạn;his|hɪz|của anh ấy;our|aʊr|của chúng tôi;their|ðɛr|của họ;this|ðɪs|này;that|ðæt|đó;these|ðiːz|những cái này;those|ðoʊz|những cái đó;is|ɪz|là;am|æm|là;are|ɑːr|là;was|wʌz|đã là;were|wɜːr|đã là;be|biː|là, thì;been|bɪn|đã là;can|kæn|có thể;could|kʊd|có thể;will|wɪl|sẽ;would|wʊd|sẽ;should|ʃʊd|nên;must|mʌst|phải;may|meɪ|có thể;just|dʒʌst|chỉ, vừa;really|ˈrɪəli|thực sự;very|ˈvɛri|rất;also|ˈɔːlsoʊ|cũng;too|tuː|cũng, quá;only|ˈoʊnli|chỉ;even|ˈiːvən|thậm chí;still|stɪl|vẫn;always|ˈɔːlweɪz|luôn luôn;never|ˈnɛvər|không bao giờ;maybe|ˈmeɪbi|có lẽ;please|pliːz|làm ơn;thanks|θæŋks|cảm ơn;sorry|ˈsɑːri|xin lỗi;okay|oʊˈkeɪ|được rồi;good|ɡʊd|tốt;bad|bæd|xấu, tệ;big|bɪɡ|to;small|smɔːl|nhỏ;new|nuː|mới;old|oʊld|cũ, già;great|ɡreɪt|tuyệt vời;right|raɪt|đúng, bên phải;wrong|rɔːŋ|sai;sure|ʃʊr|chắc chắn;thing|θɪŋ|điều, vật;people|ˈpiːpəl|mọi người;time|taɪm|thời gian;day|deɪ|ngày;way|weɪ|cách, đường;man|mæn|người đàn ông;woman|ˈwʊmən|người phụ nữ;life|laɪf|cuộc sống;world|wɜːrld|thế giới;home|hoʊm|nhà;water|ˈwɔːtər|nước;food|fuːd|đồ ăn;money|ˈmʌni|tiền;friend|frɛnd|bạn bè;family|ˈfæməli|gia đình;name|neɪm|tên;place|pleɪs|nơi chốn;problem|ˈprɑːbləm|vấn đề;idea|aɪˈdiːə|ý tưởng;question|ˈkwɛstʃən|câu hỏi;answer|ˈænsər|câu trả lời;word|wɜːrd|từ;anything|ˈɛniθɪŋ|bất cứ điều gì;something|ˈsʌmθɪŋ|điều gì đó;nothing|ˈnʌθɪŋ|không gì cả;everything|ˈɛvriθɪŋ|mọi thứ;someone|ˈsʌmwʌn|ai đó;everyone|ˈɛvriwʌn|mọi người'.split(';').forEach(x=>{const p=x.split('|');if(p[2])m[p[0]]={ipa:p[1],meaning:p[2]}});return m})();
 const ftW=async(url,ms)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{return await fetch(url,{signal:c.signal})}finally{clearTimeout(t)}};
 async function t1ipa(w){try{const r=await ftW('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(w),3000);if(!r.ok)return '';const j=await r.json(),e=j[0]||{},ph=(e.phonetics||[]).map(x=>x.text).filter(Boolean);return String(ph[0]||e.phonetic||'').replace(/[\/\[\]]/g,'').trim()}catch(e){return ''}}
-async function t2ai(cw,en){try{const sys='Bạn là từ điển Anh-Việt. Chỉ trả về một JSON object.',txt=await aiFast([{role:'user',parts:[{text:'Giải nghĩa từ "'+cw+'" trong câu tiếng Anh: "'+en+'".\nTrả về JSON: {"ipa":"/phiên âm/","meaning":"nghĩa tiếng Việt ngắn gọn sát ngữ cảnh câu này (tối đa 6 từ)"}'}]}],sys),j=JSON.parse(txt.match(/\{[\s\S]*\}/)[0]);return{ipa:String(j.ipa||'').replace(/[\/\[\]]/g,'').trim(),m:String(j.meaning||'').trim()}}catch(e){return null}}
+async function t2ai(cw,en){try{const sys='Bạn là từ điển Anh-Việt. Chỉ trả về một JSON object.',txt=await aiFast([{role:'user',parts:[{text:'Giải nghĩa từ "'+cw+'" trong câu tiếng Anh: "'+en+'".\nTrả về JSON: {"ipa":"/phiên âm/","meaning":"nghĩa tiếng Việt ngắn gọn sát ngữ cảnh câu này (tối đa 6 từ)"}'}]}],sys),j=_parseAiJson(txt);return{ipa:String(j.ipa||'').replace(/[\/\[\]]/g,'').trim(),m:String(j.meaning||'').trim()}}catch(e){return null}}
 async function t3mean(w){try{const r=await ftW('https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=vi&dt=t&q='+encodeURIComponent(w),5000);if(r.ok){const j=await r.json(),t=((j[0]||[]).map(x=>x[0]).join('')||'').trim();if(t)return t}}catch(e){}
 try{const r=await ftW('https://api.mymemory.translated.net/get?q='+encodeURIComponent(w)+'&langpair=en|vi',5000);if(r.ok){const j=await r.json(),t=String(((j||{}).responseData||{}).translatedText||'').trim();if(t)return t}}catch(e){}return ''}
 async function lookupWord(cw,en){let ipa=ipaW(cw)||'';const [i1,a]=await Promise.all([ipa?Promise.resolve(ipa):t1ipa(cw),t2ai(cw,en)]);ipa=i1||(a&&a.ipa)||'';let m=a&&a.m||'';if(!m)m=await t3mean(cw);return{ipa,m}}
@@ -2502,19 +2504,22 @@ if(r.videos&&r.videos.length){
 }
 remBound.forEach(id=>{if(typeof isYtId==='function'&&isYtId(id)&&!(S.videos||[]).some(v=>v.id===id)){S.videos=S.videos||[];S.videos.push({id,title:remTitles[id]||('Video '+id),date:Date.now()})}});
 const _maxPosTs=cs=>{let mx=0;Object.values(cs||{}).forEach(st=>{if(st&&(st.activeDayAt||0)>mx)mx=st.activeDayAt||0});return mx};
-if(r.cur&&(!S.cur||_maxPosTs(remCS0)>=_maxPosTs(S.curState)))S.cur=r.cur;S.kid=!!r.kid;if(r.kidMode!=null)S.kidMode=r.kidMode;if(r.rollWin)S.rollWin=r.rollWin;S.cards=(r.cards&&r.cards.length)?r.cards:(S.cards||[]);S.hist=(r.hist&&r.hist.length)?r.hist:(S.hist||[]);S.stats=r.stats||S.stats||{days:{},words:{}};S.goal=r.goal||S.goal;S.pod=r.pod||S.pod;if(r.hvr){const a=S.hvr||(S.hvr={});for(const x in r.hvr){if(!a[x]||(r.hvr[x].t||0)>(a[x].t||0))a[x]=r.hvr[x]}}if(r.vp&&Object.keys(r.vp).length)S.videoProgress=Object.assign({},S.videoProgress||{},r.vp);if(r.plan)S.plan=r.plan;{const rf=(r.folders||[]).filter(f=>!df.has(f.id)),ids=new Set(rf.map(f=>f.id));S.folders=rf.concat((S.folders||[]).filter(f=>!ids.has(f.id)&&!df.has(f.id)))}S.libMode=r.lm||S.libMode;S.appVer=r.av||S.appVer;S.lastScannedLevel=r.ls||S.lastScannedLevel;S.activeSeg=r.as||S.activeSeg||null;
+if(r.cur&&(!S.cur||_maxPosTs(remCS0)>=_maxPosTs(S.curState)))S.cur=r.cur;S.kid=!!r.kid;if(r.kidMode!=null)S.kidMode=r.kidMode;if(r.rollWin)S.rollWin=r.rollWin;S.cards=(r.cards&&r.cards.length)?r.cards:(S.cards||[]);S.hist=(r.hist&&r.hist.length)?r.hist:(S.hist||[]);S.stats=r.stats||S.stats||{days:{},words:{}};S.goal=r.goal||S.goal;S.pod=r.pod||S.pod;if(r.vp&&Object.keys(r.vp).length)S.videoProgress=Object.assign({},S.videoProgress||{},r.vp);if(r.plan)S.plan=r.plan;{const rf=(r.folders||[]).filter(f=>!df.has(f.id)),ids=new Set(rf.map(f=>f.id));S.folders=rf.concat((S.folders||[]).filter(f=>!ids.has(f.id)&&!df.has(f.id)))}S.libMode=r.lm||S.libMode;S.appVer=r.av||S.appVer;S.lastScannedLevel=r.ls||S.lastScannedLevel;S.activeSeg=r.as||S.activeSeg||null;
 const _curResetMax=cs=>{let mx=0;Object.values(cs||{}).forEach(st=>{if(st&&(st.resetAt||0)>mx)mx=st.resetAt||0});return mx};
 const _curActMax=cs=>{let mx=0;Object.values(cs||{}).forEach(st=>{const a=(typeof curLatestActivityTs==='function')?curLatestActivityTs(st):((st&&st.activeDayAt)||0);if(a>mx)mx=a});return mx};
 const _prevResetMax=_curResetMax(S.curState),_locActMax=_curActMax(S.curState);
 const remCS=r.curState||r.cs;if(remCS)S.curState=typeof mergeCurState==='function'?mergeCurState(S.curState,remCS,!isBridgeHost&&!!(r.fromPC||r.cleanList)):remCS;
-const _remResetMax=_curResetMax(remCS);
+const _remResetMax=_curResetMax(remCS),_remActMax=_curActMax(remCS);
 const _didRemReset=(_remResetMax>_prevResetMax&&_remResetMax>_locActMax);
+const _didLocReset=(_prevResetMax>_remResetMax&&_prevResetMax>_remActMax);
 if(_didRemReset){
+  S.hvr=Object.assign({},r.hvr||{});
   S.lineComp=Object.assign({},r.lineComp||{});S.everFuzzy=Object.assign({},r.everFuzzy||{});S.sosLog=Object.assign({},r.sosLog||{});S.earPass=Object.assign({},r.earPass||{});
   if(typeof _stTprsAns!=='undefined')_stTprsAns={};
   if(typeof abClearMemState==='function')abClearMemState();
   if(typeof idbClearClips==='function')idbClearClips().catch(()=>{});
-}else{
+}else if(!_didLocReset){
+  if(r.hvr){const a=S.hvr||(S.hvr={});for(const x in r.hvr){if(!a[x]||(r.hvr[x].t||0)>(a[x].t||0))a[x]=r.hvr[x]}}
   const _mMap=(dst,src)=>{if(!src||typeof src!=='object')return dst||{};const o=Object.assign({},dst||{});Object.keys(src).forEach(k=>{if(src[k]&&typeof src[k]==='object'&&!Array.isArray(src[k]))o[k]=Object.assign({},o[k]||{},src[k]);else o[k]=src[k]});return o};
   if(r.lineComp)S.lineComp=_mMap(S.lineComp,r.lineComp);
   if(r.everFuzzy)S.everFuzzy=_mMap(S.everFuzzy,r.everFuzzy);
@@ -3034,8 +3039,8 @@ function _curMergeDayRec(ld, rd, preferRemBind){
     const lC = (ld.ccq && Array.isArray(ld.ccq.items) && ld.ccq.items.length && (!merged.vid || ld.ccq.vid === merged.vid)) ? ld.ccq : null;
     const rC = (rd.ccq && Array.isArray(rd.ccq.items) && rd.ccq.items.length && (!merged.vid || rd.ccq.vid === merged.vid)) ? rd.ccq : null;
     if(lC && rC){
-      const lN = ((lC.v === 2) ? 100 : 0) + Object.keys(lC.ans || {}).length;
-      const rN = ((rC.v === 2) ? 100 : 0) + Object.keys(rC.ans || {}).length;
+      const lN = (((lC.v || 0) >= 3) ? 100 : 0) + Object.keys(lC.ans || {}).length;
+      const rN = (((rC.v || 0) >= 3) ? 100 : 0) + Object.keys(rC.ans || {}).length;
       merged.ccq = (rN > lN) ? rC : lC;
     } else if(lC || rC){
       merged.ccq = lC || rC;
@@ -4958,6 +4963,7 @@ function smartMatchModal(mode, skipSongs, includeTransfer, strictFit){
   };
   const plan = buildSmartMatchPlan(opts);
   _SMART_PREVIEW = plan;
+  const _gmsEl = $('#gm .gms'), _prevGmTop = _gmsEl ? _gmsEl.scrollTop : 0;
   gmOpen('🧠 Ghép Video Chuẩn Giáo Trình 120 Ngày');
   GS = null;
 
@@ -5467,6 +5473,7 @@ function missingGuideModal(selStage){
     selStage = first >= 0 ? String(first) : (missTr.length ? 'tr' : '0');
   } else selStage = String(selStage);
 
+  const _gmsEl = $('#gm .gms'), _prevGmTop = _gmsEl ? _gmsEl.scrollTop : 0;
   gmOpen('🔍 Bù Bài Thiếu & Từ Khóa Tìm Video Chuẩn');
   GS = null;
 
@@ -8040,6 +8047,7 @@ async function curPickSearchYT(day, forTransfer, customQ){
 
     let probeErrBanner = '';
     const newlyGlobalBad = [], newlySlotRejected = [];
+    let newlyRejCnt = 0;
     if(wantLiveScore && dObj && _BR_INFO && _BR_INFO.probe_batch){
       const topProbe = sortedVids.slice(0, 8);
       if(resEl) resEl.innerHTML = '<div class="mu" style="padding:8px 0">⚡ Đã lọc ra <b>' + sortedVids.length + '</b> video MỚI' + (skippedOldCnt ? (' (ẩn ' + skippedOldCnt + ' bài cũ)') : '') + ' — đang đo phụ đề CC &amp; chấm Top ' + topProbe.length + '…</div>';
@@ -8092,6 +8100,7 @@ async function curPickSearchYT(day, forTransfer, customQ){
         scoredList.push(Object.assign({}, v, {measuredSc: null}));
       }
       if(newlyGlobalBad.length || newlySlotRejected.length) saveHuntMemory(newlyGlobalBad, newlySlotRejected.length ? {[slotKey]: {add_tried: newlySlotRejected}} : null);
+      newlyRejCnt = newlyGlobalBad.length + newlySlotRejected.length;
       scoredList.sort((a, b) => ((b.measuredSc != null ? b.measuredSc : -1) - (a.measuredSc != null ? a.measuredSc : -1)));
       sortedVids = scoredList;
       if(probed.rateLimited || (probed.length && ccOkCount === 0)){
@@ -8106,8 +8115,8 @@ async function curPickSearchYT(day, forTransfer, customQ){
       }
     }
 
-    const memNoteBanner = (skippedOldCnt > 0 || newlyRejected.length > 0)
-      ? '<div class="mu" style="font-size:11px;margin:4px 0;padding:4px 8px;border-radius:6px;background:var(--card)">🧠 Bộ lọc <code>' + esc(searchMode) + '</code> · Đã ẩn <b>' + skippedOldCnt + '</b> bài cũ/đã gắn' + (newlyRejected.length ? (' · Tự loại vĩnh viễn <b>' + newlyRejected.length + '</b> bài ≤ ' + curSc + 'đ') : '') + ' (chỉ tìm lại khi đổi thuật toán chấm <code>' + esc(SCORE_ALGO_VER) + '</code>)</div>'
+    const memNoteBanner = (skippedOldCnt > 0 || newlyRejCnt > 0)
+      ? '<div class="mu" style="font-size:11px;margin:4px 0;padding:4px 8px;border-radius:6px;background:var(--card)">🧠 Bộ lọc <code>' + esc(searchMode) + '</code> · Đã ẩn <b>' + skippedOldCnt + '</b> bài cũ/đã gắn' + (newlyRejCnt ? (' · Tự loại vĩnh viễn <b>' + newlyRejCnt + '</b> bài ≤ ' + curSc + 'đ') : '') + ' (chỉ tìm lại khi đổi thuật toán chấm <code>' + esc(SCORE_ALGO_VER) + '</code>)</div>'
       : '';
 
     _CPICK_YT_CACHE = {};
@@ -8226,7 +8235,7 @@ async function curPickWhisperTop3(day, forTransfer){
       return;
     }
     resEl.innerHTML = '<div style="margin-top:6px"><b style="font-size:12px">🎙️ Kết quả AI Whisper vừa nghe &amp; chấm 6 trục:</b>'
-      + (wpRejected.length ? ('<div class="mu" style="font-size:11px;margin:2px 0">🧠 Tự loại vĩnh viễn ' + wpRejected.length + ' bài ≤ ' + curSc + 'đ khỏi mọi lần tìm sau.</div>') : '')
+      + ((wpSlotRejected.length + wpGlobalBad.length) ? ('<div class="mu" style="font-size:11px;margin:2px 0">🧠 Tự loại vĩnh viễn ' + (wpSlotRejected.length + wpGlobalBad.length) + ' bài ≤ ' + curSc + 'đ khỏi mọi lần tìm sau.</div>') : '')
       + scored.map(v => '<div class="lrow" style="align-items:flex-start;gap:8px;padding:7px 0">'
         + '<div style="flex:1;min-width:0"><div style="font-weight:600;font-size:13px"><span class="cur-tag ' + (v.measuredSc>=85?'ok':(v.measuredSc>=70?'':'tr')) + '">' + v.measuredSc + 'đ' + (v.hardFail ? ' ⚠️' : '') + '</span> ' + (v.measuredSc > curSc && curSc > 0 ? '<span class="cur-tag ok">🔥 Vượt ' + curSc + 'đ!</span> ' : '') + (v.autoExcluded ? '<span class="cur-tag tr">⛔ Đã loại</span> ' : '') + esc(v.title) + '</div>'
         + '<div style="font-size:11px;color:var(--ok);margin-top:2px">' + esc(v.axesLine) + ' · đoạn ' + fmt(v.seg.st) + '–' + fmt(v.seg.en) + '</div>'
@@ -8270,6 +8279,7 @@ function curPickVidModal(day, forTransfer){
     + kwTargets.map(kw => '<button class="chip" data-a="cpickqchip" data-d="' + day + '" data-tr="' + (forTransfer ? 1 : 0) + '" data-kw="' + esc(smartJoinQuery(extractCleanTopicPhrase(d), kw)) + '" style="font-size:10.5px;min-height:22px;padding:1px 6px">' + esc(kw) + '</button>').join(' ')
     + '</div>'
   ) : '';
+  const _gmsEl = $('#gm .gms'), _prevGmTop = _gmsEl ? _gmsEl.scrollTop : 0;
   gmOpen((forTransfer ? '🧪 Chọn Video Chuyển Giao · Ngày ' : '🎬 Đổi Video YouTube · Ngày ') + day);
   GS = null;
   let h = '<div class="card" style="padding:10px;border:1.5px solid var(--pr)"><b>🌐 Tìm trực tiếp trên YouTube cho Ngày ' + day + ' (GĐ' + d.stage + ')</b>'
@@ -8463,9 +8473,10 @@ let _abPrevSeg = null;
 function abStopSeq(){ clearInterval(abSeqIv); abSeqIv = null; }
 function abStopA(){
   abStopSeq();
+  clearTimeout(abSentStopT); abSentStopT = null;
   abPlayingA = false;
   if(_abPrevSeg){ SEG = _abPrevSeg; _abPrevSeg = null; try{ segBarUI(); }catch(e){} }
-  else if(typeof SEG !== 'undefined' && SEG && SEG.card && SEG.nm === '▶ Câu mẫu A'){ SEG = null; try{ segBarUI(); }catch(e){} }
+  else if(typeof SEG !== 'undefined' && SEG && (SEG.abOwn || (SEG.card && SEG.nm === '▶ Câu mẫu A'))){ SEG = null; try{ segBarUI(); }catch(e){} }
   try{ yt('pauseVideo'); }catch(e){}
 }
 function abStopRec(){
@@ -9211,7 +9222,7 @@ async function abRunSpeechAI(quiet){
       const mt = abBlob.type || 'audio/webm';
       const ext = /mp4|aac|m4a/.test(mt) ? 'm4a' : (/ogg/.test(mt) ? 'ogg' : 'webm');
       const b64 = await abBlobToB64(abBlob);
-      const r = await fetch(_BRIDGE + '/api/transcribe_ab', {
+      const r = await fetch(bridgeBase() + '/api/transcribe_ab', {
         method: 'POST',
         headers: Object.assign({'Content-Type': 'application/json'}, gKey ? {'X-Groq-Key': gKey} : {}),
         body: JSON.stringify({b64, ext, groq_key: gKey || ''})
@@ -9287,7 +9298,8 @@ async function abRunCoachAI(){
   if(box) box.innerHTML = '<div class="mu" style="font-size:12px">🧠 Gia sư AI đang phân tích lỗi ngữ âm của bạn…</div>';
   try{
     const raw = await aiFast([{role: 'user', parts: [{text: prompt}]}], sys);
-    const j = JSON.parse(raw.replace(/^```json\s*|\s*```$/g, '').trim());
+    const _jm = String(raw || '').match(/\{[\s\S]*\}/);
+    const j = JSON.parse(_jm ? _jm[0] : String(raw || '').trim());
     abCoach = '<div style="margin-top:6px;padding:8px;border-radius:10px;background:rgba(59,130,246,.08);font-size:12.5px;line-height:1.5">'
       + '<div><b>🌟 Điểm mạnh:</b> ' + esc(j.praise || '') + '</div>'
       + (Array.isArray(j.fixes) && j.fixes.length ? ('<div style="margin-top:4px"><b>🎯 2 điểm cần sửa ngay:</b><ul style="margin:3px 0 3px 18px;padding:0">' + j.fixes.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>') : '')
@@ -9464,7 +9476,7 @@ async function abToggleStereo(){
       if(rOff && rOff.blob){ aBlob = rOff.blob; aIsClipped = false; }
     }
     if(!aBlob && _BR_INFO && _BR_INFO.ok && _BR_INFO.roll_audio && isYtId(bound.vid)){
-      const r = await fetch(_BRIDGE + '/api/clip_audio?id=' + encodeURIComponent(bound.vid) + '&st=' + Math.floor(bound.st) + '&en=' + Math.ceil(bound.en) + '&day=' + day);
+      const r = await fetch(bridgeBase() + '/api/clip_audio?id=' + encodeURIComponent(bound.vid) + '&st=' + Math.floor(bound.st) + '&en=' + Math.ceil(bound.en) + '&day=' + day);
       if(r.ok){
         const j = await r.json().catch(() => null);
         if(j && j.ok && j.b64){
@@ -9796,7 +9808,8 @@ function abGenerateOfflineCcq(bound, d, seedShift){
     const neg = /\b(not|never|don't|doesn't|didn't|won't|can't|couldn't|shouldn't|wouldn't|isn't|aren't|wasn't|weren't)\b/i.test(en);
     const aux = /\b(am|is|are|was|were|can|could|will|would|should|do|does|did|have|has|had)\b/i.test(en);
     const hasAnt = (en.toLowerCase().match(/[a-z']+/g) || []).some(w => !!ST_ANTONYMS[w]);
-    const sc = (wc >= 4 && wc <= 22 ? 20 : 6) + (hasAnt ? 22 : 0) + (neg ? 14 : 0) + (aux ? 10 : 0) + ((k + shift) % 5);
+    const isBareQ = /\?\s*$/.test(en);
+    const sc = (wc >= 4 && wc <= 22 ? 20 : 6) + (hasAnt ? 22 : 0) + (neg ? 14 : 0) + (aux ? 10 : 0) + (isBareQ ? -14 : 0) + ((k + shift) % 5);
     return {x, en, wc, aux, hasAnt, sc};
   }).filter(it => it.wc >= 3).sort((a, b) => b.sc - a.sc);
 
@@ -9940,13 +9953,39 @@ function abGenerateOfflineCcq(bound, d, seedShift){
   return questions;
 }
 
+function _abCcqNormNums(txt){
+  const wm = {zero:'0',oh:'0',one:'1',once:'1',two:'2',twice:'2',three:'3',four:'4',five:'5',six:'6',seven:'7',eight:'8',nine:'9',ten:'10',eleven:'11',twelve:'12',thirteen:'13',fourteen:'14',fifteen:'15',sixteen:'16',seventeen:'17',eighteen:'18',nineteen:'19',twenty:'20',thirty:'30',forty:'40',fifty:'50',sixty:'60',seventy:'70',eighty:'80',ninety:'90',hundred:'100'};
+  const s = String(txt || '').toLowerCase().replace(/(\d+):00\s*(?:a\.?m\.?|p\.?m\.?)?/g, '$1').replace(/(\d+)\s*(?:a\.?m\.?|p\.?m\.?|o'clock)/g, '$1');
+  const out = new Set();
+  (s.match(/\b\d+\b/g) || []).forEach(n => out.add(String(+n)));
+  (s.match(/\b[a-z]+\b/g) || []).forEach(w => { if(wm[w] != null) out.add(wm[w]); });
+  return [...out];
+}
+
+function abCcqFactGrounded(correctTxt, proofEn, expTxt){
+  const c = String(correctTxt || '').trim(), p = String(proofEn || '').trim();
+  if(!c || !p) return false;
+  if(/^([✅❌]|true\b|false\b)/i.test(c)) return true;
+  const cNums = _abCcqNormNums(c), pNums = new Set(_abCcqNormNums(p));
+  if(cNums.length){
+    return cNums.every(n => pNums.has(n));
+  }
+  const stop = new Set(['that','this','with','from','what','when','where','which','does','did','will','would','could','should','have','has','had','about','into','than','then','them','they','their','there','here','very','just','only','more','most','some','every','being','going']);
+  const toks = s => (String(s || '').toLowerCase().match(/[a-z']{3,}/g) || []).filter(w => !stop.has(w)).map(w => w.replace(/(?:ing|ed|es|s)$/, ''));
+  const cToks = toks(c), pSet = new Set(toks(p));
+  if(!cToks.length) return true;
+  if(cToks.some(w => pSet.has(w))) return true;
+  const eToks = expTxt ? toks(expTxt) : [];
+  return eToks.some(w => pSet.has(w));
+}
+
 function abEnsureCcq(day, bound, d, forceRegen){
   if(!bound) return null;
   const seg = abSegmentIndexedLines(bound);
   if(isYtId(bound.vid) && seg.length < 2) return null;
   const rec = curDayRec(day);
   const valid = rec.ccq
-    && rec.ccq.v === 2
+    && rec.ccq.v === 3
     && rec.ccq.vid === bound.vid
     && Math.abs((rec.ccq.st || 0) - (bound.st || 0)) <= 1.5
     && Math.abs((rec.ccq.en || 0) - (bound.en || 0)) <= 1.5
@@ -9957,7 +9996,7 @@ function abEnsureCcq(day, bound, d, forceRegen){
     const nextSeed = forceRegen ? (((rec.ccq && rec.ccq.seed) || 0) + 1) : 0;
     const items = abGenerateOfflineCcq(bound, d, nextSeed);
     if(!items.length) return null;
-    rec.ccq = {v: 2, vid: bound.vid, st: bound.st, en: bound.en, src: 'offline', items, ans: {}, seed: nextSeed};
+    rec.ccq = {v: 3, vid: bound.vid, st: bound.st, en: bound.en, src: 'offline', items, ans: {}, seed: nextSeed};
     if(forceRegen && rec.axis2Verified === 'ccq'){ rec.axis2Ok = false; rec.axis2Verified = ''; }
     save();
   }
@@ -9969,46 +10008,95 @@ async function abUpgradeCcqAI(day, bound, d, force){
   const rec = curDayRec(day);
   const ccq = abEnsureCcq(day, bound, d, false);
   if(!ccq) return;
-  if(!force && (ccq.src === 'ai' && ccq.v === 2 || Object.keys(ccq.ans || {}).length > 0)) return;
+  if(!force && ((ccq.src === 'ai' && ccq.v === 3) || Object.keys(ccq.ans || {}).length > 0)) return;
   const seg = abSegmentIndexedLines(bound);
   if(seg.length < 2) return;
   _abCcqBusy = true;
   if(force && abCtx && abCtx.day === day) abRender();
   const capped = seg.slice(0, 18);
   const linesTxt = capped.map((x, k) => '[' + (k + 1) + '] ' + x.l.en).join('\n');
-  const sys = 'You create 4 ZERO-VIETNAMESE Concept Check Questions (CCQs) in simple A1 English to verify a learner genuinely understood ONLY the numbered segment lines below. '
-    + 'ONLY ask about facts explicitly stated inside those numbered lines. NEVER invent or ask anything outside them. Return ONE JSON object ONLY: '
-    + '{"items":[{"q":"short A1 question","opts":["option A","option B","option C"],"ansIdx":0,"lineNo":1,"proofQuote":"exact short quote from that line","exp":"1 short A1 explanation"}]}. No Vietnamese.';
+  const sys = 'You create up to 4 ZERO-VIETNAMESE Concept Check Questions (CCQs) in simple A1 English for ONLY the numbered lines below. '
+    + 'STRICT RULES: (1) Each question MUST ask about a DIFFERENT line and fact (NEVER repeat or paraphrase the same question). '
+    + '(2) "correct" MUST be directly stated in that proof line (use exact words/numbers from that line). '
+    + '(3) "wrong" MUST contain 2 clearly false distractors that contradict the clip. '
+    + '(4) "proofQuote" MUST come from the line that STATES the answer, NOT a line asking a question. '
+    + 'Return ONE JSON object ONLY: {"items":[{"q":"short A1 question","correct":"exact true answer","wrong":["false A","false B"],"lineNo":1,"proofQuote":"exact short quote from the answer line","exp":"short A1 proof explanation"}]}. No Vietnamese.';
   try{
     const raw = await aiFast([{role: 'user', parts: [{text: 'Segment lines:\n' + linesTxt}]}], sys);
     const m = String(raw || '').match(/\{[\s\S]*\}/);
     const j = JSON.parse(m ? m[0] : raw);
     const fullArr = offLinesOf(bound.vid) || [];
     const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9']+/g, ' ').trim();
-    const items = (Array.isArray(j.items) ? j.items : []).slice(0, 4).map(it => {
-      const opts = Array.isArray(it.opts) ? it.opts.map(x => String(x || '').trim()).filter(Boolean).slice(0, 3) : [];
-      const ansIdx = Math.max(0, Math.min(opts.length - 1, +(it.ansIdx || 0)));
-      if(!it.q || opts.length < 2) return null;
-      let pItem = null;
+    const qStop = new Set(['what','when','where','which','who','whom','whose','why','how','does','did','do','is','are','was','were','will','would','can','could','the','and','for','with','from','about','this','that','line','clip','time','according']);
+    const qTokens = s => norm(s).split(' ').filter(w => w.length >= 2 && !qStop.has(w));
+    const seenQs = [], usedProofIdxs = new Set(), items = [];
+    const scoreLineMatch = (lineEn, ansTxt, expTxt) => {
+      const lnN = norm(lineEn), aToks = qTokens(ansTxt), eToks = qTokens(expTxt);
+      const aNums = _abCcqNormNums(ansTxt), lnNums = new Set(_abCcqNormNums(lineEn));
+      let sc = 0;
+      if(aNums.length){
+        const hitN = aNums.filter(n => lnNums.has(n)).length;
+        sc += (hitN === aNums.length) ? 3.0 : -2.0;
+      }
+      if(aToks.length) sc += (aToks.filter(w => lnN.includes(w)).length / aToks.length) * 2.0;
+      if(eToks.length) sc += (eToks.filter(w => lnN.includes(w)).length / eToks.length) * 0.8;
+      return sc;
+    };
+    const isUnansweredQLine = s => /\?$/.test(String(s || '').trim()) || /^(what|when|where|why|who|how)\b.*\b(are|do|did|will|is|can)\b/i.test(String(s || '').trim());
+
+    (Array.isArray(j.items) ? j.items : []).forEach((it, idxRaw) => {
+      if(items.length >= 4 || !it || !it.q) return;
+      let correct = String(it.correct || '').trim();
+      let wrong = Array.isArray(it.wrong) ? it.wrong.map(x => String(x || '').trim()).filter(Boolean) : [];
+      if(!correct && Array.isArray(it.opts) && it.opts.length >= 2){
+        const ai = Math.max(0, Math.min(it.opts.length - 1, +(it.ansIdx || 0)));
+        correct = String(it.opts[ai] || '').trim();
+        wrong = it.opts.filter((_, oi) => oi !== ai).map(x => String(x || '').trim()).filter(Boolean);
+      }
+      wrong = wrong.filter((w, wi) => norm(w) !== norm(correct) && wrong.findIndex(z => norm(z) === norm(w)) === wi).slice(0, 2);
+      if(!correct || wrong.length < 1) return;
+
+      const curQT = qTokens(it.q);
+      const isDupQ = seenQs.some(prevT => {
+        if(!prevT.length || !curQT.length) return false;
+        const hits = curQT.filter(w => prevT.includes(w)).length;
+        return (hits / Math.min(curQT.length, prevT.length)) >= 0.6;
+      });
+      if(isDupQ) return;
+
+      let pPos = -1;
       const qN = norm(it.proofQuote);
-      if(qN.length >= 6){
-        pItem = capped.find(x => norm(x.l.en).includes(qN));
+      if(qN.length >= 6) pPos = capped.findIndex(x => norm(x.l.en).includes(qN));
+      if(pPos >= 0 && isUnansweredQLine(capped[pPos].l.en) && !abCcqFactGrounded(correct, capped[pPos].l.en, it.exp)){
+        for(let adv = 1; adv <= 2 && pPos + adv < capped.length; adv++){
+          if(abCcqFactGrounded(correct, capped[pPos + adv].l.en, it.exp)){ pPos = pPos + adv; break; }
+        }
       }
-      if(!pItem){
-        const refWords = norm((it.exp || '') + ' ' + it.q + ' ' + (opts[ansIdx] || '')).split(' ').filter(w => w.length >= 4);
-        let bestSc = 0;
-        capped.forEach(x => {
-          const xn = norm(x.l.en);
-          const sc = refWords.length ? refWords.filter(w => xn.includes(w)).length / refWords.length : 0;
-          if(sc >= 0.35 && sc > bestSc){ bestSc = sc; pItem = x; }
+      if(pPos < 0 || !abCcqFactGrounded(correct, capped[pPos].l.en, it.exp)){
+        let bestSc = 0.45, bestPos = -1;
+        capped.forEach((x, pos) => {
+          const sc = scoreLineMatch(x.l.en, correct, it.exp || '');
+          if(sc > bestSc){ bestSc = sc; bestPos = pos; }
         });
+        if(bestPos >= 0) pPos = bestPos;
       }
-      if(!pItem){
+      if(pPos < 0){
         const lno = +(it.lineNo || it.proofIdx || 0);
-        if(lno >= 1 && lno <= capped.length) pItem = capped[lno - 1];
+        if(lno >= 1 && lno <= capped.length) pPos = lno - 1;
       }
-      if(!pItem) return null;
-      return {
+      if(pPos < 0) return;
+      const pItem = capped[pPos];
+      if(!abCcqFactGrounded(correct, pItem.l.en, it.exp)) return;
+
+      const poolRaw = [correct].concat(wrong);
+      const rot = (idxRaw + capped.length + pItem.idx + items.length) % poolRaw.length;
+      const opts = poolRaw.map((_, k) => poolRaw[(k + rot) % poolRaw.length]);
+      const ansIdx = opts.indexOf(correct);
+      if(ansIdx < 0) return;
+
+      seenQs.push(curQT);
+      usedProofIdxs.add(pItem.idx);
+      items.push({
         q: String(it.q).trim(),
         opts,
         ansIdx,
@@ -10017,12 +10105,27 @@ async function abUpgradeCcqAI(day, bound, d, force){
         proofEnd: abLineEndSec(pItem.l, fullArr[pItem.idx + 1]),
         proofEn: pItem.l.en,
         exp: String(it.exp || pItem.l.en).trim()
-      };
-    }).filter(Boolean);
+      });
+    });
+
+    if(items.length < 4){
+      const offItems = abGenerateOfflineCcq(bound, d, ((rec.ccq && rec.ccq.seed) || 0) + 1);
+      for(const oi of offItems){
+        if(items.length >= 4) break;
+        const oiQT = qTokens(oi.q);
+        const dupOff = usedProofIdxs.has(oi.proofIdx) || seenQs.some(pt => oiQT.length && pt.length && (oiQT.filter(w => pt.includes(w)).length / Math.min(oiQT.length, pt.length)) >= 0.6);
+        if(!dupOff){
+          seenQs.push(oiQT);
+          usedProofIdxs.add(oi.proofIdx);
+          items.push(oi);
+        }
+      }
+    }
+
     if(items.length >= 2 && rec.ccq && rec.ccq.vid === bound.vid){
       const curAns = rec.ccq.ans || {};
       if(force || Object.keys(curAns).length === 0){
-        rec.ccq.v = 2;
+        rec.ccq.v = 3;
         rec.ccq.st = bound.st;
         rec.ccq.en = bound.en;
         rec.ccq.items = items;
@@ -10030,7 +10133,7 @@ async function abUpgradeCcqAI(day, bound, d, force){
         rec.ccq.ans = {};
         if(force && rec.axis2Verified === 'ccq'){ rec.axis2Ok = false; rec.axis2Verified = ''; }
         save();
-        if(force) toast('✨ Đã tạo 4 câu CCQ kiểm chứng bằng AI (0% dịch Việt)!', 2400);
+        if(force) toast('✨ Đã tạo ' + items.length + ' câu CCQ kiểm chứng chuẩn xác (0% trùng/sai)!', 2400);
       }
     }
   }catch(e){
@@ -15244,8 +15347,9 @@ function fcFind3Contexts(cw, currentSent){
       }
     }
   }
-  if(out.length < 3 && typeof CURRICULUM_120D !== 'undefined' && CURRICULUM_120D && Array.isArray(CURRICULUM_120D.days)){
-    const days = CURRICULUM_120D.days;
+  const _cp = (typeof getCurPack === 'function') ? getCurPack() : null;
+  if(out.length < 3 && _cp && Array.isArray(_cp.days)){
+    const days = _cp.days;
     for(let di = 0; di < days.length && out.length < 3; di++){
       const d = days[di];
       const ls = ((d.lesson_script && d.lesson_script.lines) || []).concat((d.transfer_script && d.transfer_script.lines) || []);
@@ -15722,7 +15826,8 @@ async function fcDirectGlossBatch(list, quiet){
     const items = list.slice(0, 8).map((c, i) => ({i, en: c.en}));
     const sys = 'Help an English learner grasp sentence meaning INSTANTLY in English WITHOUT Vietnamese. Return ONLY valid JSON: {"items":[{"i":0,"def":"very simple A1 scene/meaning <=12 words","intent":"2-3 word communicative goal e.g. Sharing stress","reply":"short natural listener reaction <=8 words","kw":[{"w":"hard word from sentence","m":"1 emoji + 3-5 simple A1 words"}],"opp":"short opposite or N/A","emo":"2-3 scene emojis"}]}. ZERO Vietnamese words.';
     const raw = await aiFast([{role: 'user', parts: [{text: JSON.stringify(items)}]}], sys);
-    const j = JSON.parse(raw.replace(/^```json\s*|\s*```$/g, '').trim());
+    const _jm = String(raw || '').match(/\{[\s\S]*\}/);
+    const j = JSON.parse(_jm ? _jm[0] : String(raw || '').trim());
     let cnt = 0;
     (j.items || []).forEach(x => {
       const c = list[+x.i];
@@ -15751,7 +15856,8 @@ async function fcSosViOne(c){
   toast('🛟 Đang dịch nghĩa dự phòng…', 1500);
   try{
     const raw = await aiFast([{role: 'user', parts: [{text: c.en}]}], 'Dich 1 cau ngan gon tu nhien sang tieng Viet. Tra ve JSON {"vi":"nghia"}');
-    const j = JSON.parse(raw.replace(/^```json\s*|\s*```$/g, '').trim());
+    const _jm = String(raw || '').match(/\{[\s\S]*\}/);
+    const j = JSON.parse(_jm ? _jm[0] : String(raw || '').trim());
     if(j.vi){ c.vi = String(j.vi).trim(); save(); cards(); }
   }catch(e){ toast('Không dịch được lúc này'); }
 }
@@ -15799,7 +15905,7 @@ async function _fcRecordAndTranscribe(onText){
       if(_BR_INFO && _BR_INFO.ok && _BR_INFO.ab_stt){
         const mt = blob.type || 'audio/webm', ext = /mp4|aac|m4a/.test(mt) ? 'm4a' : 'webm';
         const b64 = await abBlobToB64(blob);
-        const r = await fetch(_BRIDGE + '/api/transcribe_ab', {
+        const r = await fetch(bridgeBase() + '/api/transcribe_ab', {
           method: 'POST',
           headers: Object.assign({'Content-Type': 'application/json'}, gKey ? {'X-Groq-Key': gKey} : {}),
           body: JSON.stringify({b64, ext, groq_key: gKey || ''})
@@ -16374,7 +16480,7 @@ stt = async function(blob){
       const mt = blob.type || 'audio/webm', ext = /mp4|aac|m4a/.test(mt) ? 'm4a' : 'webm';
       const b64 = await abBlobToB64(blob);
       const gKey = getGroq();
-      const r = await fetch(_BRIDGE + '/api/transcribe_ab', {
+      const r = await fetch(bridgeBase() + '/api/transcribe_ab', {
         method: 'POST',
         headers: Object.assign({'Content-Type': 'application/json'}, gKey ? {'X-Groq-Key': gKey} : {}),
         body: JSON.stringify({b64, ext, groq_key: gKey || ''})
@@ -18108,7 +18214,7 @@ function _stMergeAiXray(it, origEn, prevEn, dObj){
   } : fb.zwaan;
   return {
     v: 3,
-    zwaan,
+    zwaan: z,
     tone: (it.tone && !hasVi(it.tone) && stIsValidTone(it.tone, origEn)) ? String(it.tone).trim().slice(0, 95) : fb.tone,
     r1: cleanStr(it.r1, fb.r1, 115),
     r2: cleanStr(it.r2, fb.r2, 125),

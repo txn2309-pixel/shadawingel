@@ -474,7 +474,7 @@ body.fs-lg #lines .en,body.fs-lg #lines .ln{font-size:19.5px!important;line-heig
 .ec-opt.ok{background:rgba(46,158,91,.16);border-color:var(--ok);color:var(--ok)}
 .ec-opt.bad{background:rgba(214,69,69,.14);border-color:var(--bad);color:var(--bad)}
 #gm{z-index:9500!important;background:rgba(10,14,26,.88)!important;backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important}
-body:has(#gm.on) #vbox,body.shd-gm #vbox,body:has(#kbox[style*="block"]) #vbox,body:has(#hbox[style*="block"]) #vbox,body:has(#md.on) #vbox,body:has(#gm.on) #vbox iframe,body.shd-gm #vbox iframe,body:has(#kbox[style*="block"]) #vbox iframe,body:has(#hbox[style*="block"]) #vbox iframe,body:has(#md.on) #vbox iframe{visibility:hidden!important;pointer-events:none!important}
+body:has(#gm.on) #vbox,body.shd-gm #vbox,body:has(#kbox[style*="block"]) #vbox,body:has(#hbox[style*="block"]) #vbox,body:has(#md.on) #vbox{opacity:0.01!important;pointer-events:none!important}
 body:has(#wp.on) #vbox iframe,body:has(#wp[style*="block"]) #vbox iframe,body:has(#s-cards.on) #vbox iframe,body:has(#s-hist.on) #vbox iframe{visibility:hidden!important}
 #fab{position:static!important;right:auto!important;bottom:auto!important;min-height:28px!important;padding:2px 9px!important;font-size:11.5px!important;border-radius:999px!important;box-shadow:none!important;border:1px solid var(--ln)!important;flex:none;white-space:nowrap}
 #fab.on{border-color:var(--pr)!important}
@@ -551,14 +551,21 @@ input,textarea{border:1px solid var(--ln);background:var(--cd);border-radius:12p
 input:focus,textarea:focus{outline:none;border-color:var(--pr);box-shadow:0 0 0 3px var(--pr-soft)}
 .tb2{display:flex;gap:6px;margin-bottom:6px}
 .tb2 .btn{min-height:36px;border-radius:11px;font-size:13px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
-#studycur.study-cur{background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:8px 10px;margin:6px 0;box-shadow:var(--sh);gap:6px}
+#studycur.study-cur{background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:8px 10px;margin:6px 0 0;box-shadow:var(--sh);display:flex;flex-direction:column;gap:6px;width:100%;box-sizing:border-box}
+#studycur .st-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;font-size:12.5px}
+#studycur .st-title{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#studycur .st-pct{flex:none;font-size:11.5px;font-weight:700;color:var(--pr);background:var(--pr-soft);padding:2px 8px;border-radius:999px;font-variant-numeric:tabular-nums}
+#studycur .st-steps{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.22fr) minmax(0,.95fr) minmax(0,.95fr);gap:5px;width:100%}
+#studycur .st-steps .chip{justify-content:center;text-align:center;min-height:31px;padding:3px 4px;margin:0;border-radius:9px;font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #studycur .chip{min-height:28px;padding:3px 9px;font-size:11.5px;background:var(--sf);border-color:transparent;color:var(--tx)}
 #studycur .chip:hover{background:var(--pr-soft);color:var(--pr)}
 #studycur .chip.sel{background:var(--pr);color:#fff}
-#studycur .st-meter{margin-top:6px;padding-top:6px;border-top:1px solid var(--ln);font-variant-numeric:tabular-nums}
-#studycur .st-mbar{height:6px;border:0;background:var(--sf)}
+#studycur .chip.done{background:var(--ok-soft);color:var(--ok);border:1px solid rgba(16,185,129,.28)}
+#studycur .chip.done.sel{background:var(--ok);color:#fff}
+#studycur .st-meter{margin-top:0;padding-top:6px;border-top:1px solid var(--ln);font-variant-numeric:tabular-nums;gap:5px;justify-content:flex-start}
+#studycur .st-mbar{height:5px;border:0;background:var(--sf);width:100%;flex:none;border-radius:99px;overflow:hidden}
 #studycur .st-meter .chip[data-a="stxrayall"].sel{background:var(--ok-soft);color:var(--ok);border:1px solid rgba(16,185,129,.3)}
-.sb-card{background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:7px 11px;margin:0 0 8px;box-shadow:var(--sh)}
+.sb-card{background:var(--cd);border:1px solid var(--ln);border-radius:12px;padding:6px 10px;margin:4px 0 6px;box-shadow:var(--sh)}
 .sb-head{min-height:30px}
 .sb-phase{background:var(--pr-soft);border:1px solid rgba(37,99,235,.16);border-radius:10px;padding:7px 10px}
 .sb-kw{background:var(--sf);border:1px solid var(--ln);border-radius:999px;padding:4px 10px;font-size:12px}
@@ -566,13 +573,17 @@ input:focus,textarea:focus{outline:none;border-color:var(--pr);box-shadow:0 0 0 
 .sb-q{background:var(--sf);border:1px solid var(--ln);border-left:3px solid var(--pr);border-radius:10px;padding:8px 10px}
 #top #vbox{border-radius:16px;box-shadow:0 8px 24px rgba(15,23,42,.13);border:1px solid var(--ln);margin-top:6px}
 #top .vid{border-radius:15px}
+#top #vbox:has(.vid.au){width:100%!important;height:auto!important;max-height:none!important;min-height:0!important;aspect-ratio:auto!important}
+#top #vbox:has(.vid.au) .vid.au{height:auto!important;min-height:0!important}
 .r4{gap:6px;margin-top:8px}
 .r4 .btn{min-height:36px;border-radius:11px;font-size:12.5px;background:var(--cd);border:1px solid var(--ln);color:var(--tx);box-shadow:0 1px 2px rgba(15,23,42,.03)}
 .r4 .btn.on{background:var(--pr);border-color:transparent;color:#fff;box-shadow:0 2px 8px rgba(37,99,235,.25)}
-.sk2{background:var(--cd);border:1px solid var(--ln);border-radius:12px;padding:4px 6px;margin-top:6px;box-shadow:0 1px 2px rgba(15,23,42,.03)}
-.sk2 button{background:var(--sf);color:var(--tx);border-radius:8px;min-height:32px;min-width:42px;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
-.sk2 button:hover{background:var(--pr-soft);color:var(--pr)}
+.sk2{background:var(--sf);border:1px solid var(--ln);border-radius:11px;padding:3px 5px;margin-top:5px;box-shadow:none;gap:4px}
+.sk2 button{background:var(--cd);color:var(--mu);border:1px solid var(--ln);border-radius:7px;min-height:28px;min-width:38px;font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.sk2 button:hover{background:var(--pr-soft);color:var(--pr);border-color:rgba(37,99,235,.22)}
+.sk2 input[type="range"]{accent-color:var(--mu);opacity:.68;height:24px}
 .tl{background:var(--cd);border:1px solid var(--ln);border-radius:12px;padding:4px 6px;margin-top:6px}
+.tl input[type="range"]{accent-color:var(--pr)}
 .tl>button{background:var(--sf);color:var(--tx);border-radius:8px;min-height:32px;font-size:13px;font-weight:600}
 .tl>button:hover{background:var(--pr-soft);color:var(--pr)}
 .ln{background:var(--cd);border:1px solid var(--ln);border-radius:16px;box-shadow:var(--sh);padding:11px 14px 12px;margin-bottom:10px}
@@ -590,8 +601,10 @@ input:focus,textarea:focus{outline:none;border-color:var(--pr);box-shadow:0 0 0 
 #lines .ln .row .btn:hover{background:var(--pr-soft);color:var(--pr);border-color:rgba(37,99,235,.18)}
 #lines .ln .row .btn[data-a="ipa"]{background:var(--pr-soft);color:var(--pr);border-color:rgba(37,99,235,.18)}
 #lines .ln .row .btn[data-a="ipa"]:hover{background:var(--pr);color:#fff}
-#lwrap>div:first-child{background:var(--cd);border:1px solid var(--ln);border-radius:12px;padding:5px 8px;margin-bottom:4px;box-shadow:0 1px 2px rgba(15,23,42,.03)}
-.st-xray{margin-top:10px;padding:12px;border-radius:14px;background:var(--bg);border:1px solid var(--ln);box-shadow:inset 0 1px 2px rgba(15,23,42,.03)}
+#lwrap>div:first-child{background:var(--cd);border:1px solid var(--ln);border-radius:12px;padding:5px 9px;margin-bottom:4px;box-shadow:0 1px 2px rgba(15,23,42,.03);justify-content:space-between}
+#chips:empty{display:none!important}
+.lcnt{font-size:11.5px;font-weight:700;color:var(--mu);margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.st-xray{margin-top:9px;padding:10px 11px;border-radius:14px;background:var(--bg);border:1px solid var(--ln);box-shadow:inset 0 1px 2px rgba(15,23,42,.03)}
 .st-chunk-box{padding:10px 12px;border-radius:12px;background:var(--cd);border:1px solid var(--ln);font-size:14.5px;line-height:1.65;box-shadow:0 1px 2px rgba(15,23,42,.03)}
 .st-chunk-btn{width:26px;height:26px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:var(--sf);border:1px solid var(--ln);color:var(--pr);font-size:12px}
 .st-chunk-btn:hover{background:var(--pr);color:#fff;border-color:transparent}
@@ -678,6 +691,7 @@ html,body{height:100%;height:100dvh;overscroll-behavior-y:none}
   #top{display:block!important;max-height:calc(100dvh - 78px)}
   #vdock{position:static!important;padding:0;border:0;box-shadow:none;background:transparent}
   #lwrap{height:calc(100dvh - 78px);max-height:calc(100dvh - 78px)}
+  #sttopbtn{display:none!important}
 }
 #sttopbtn{position:fixed;right:12px;bottom:calc(68px + env(safe-area-inset-bottom,0px));z-index:22;display:inline-flex;align-items:center;gap:4px;padding:7px 12px;border-radius:999px;border:1px solid var(--ln);background:var(--cd);color:var(--pr);font-size:12px;font-weight:700;box-shadow:0 6px 20px rgba(15,23,42,.18);opacity:0;transform:translate3d(0,12px,0) scale(.92);pointer-events:none;transition:opacity .2s ease,transform .22s cubic-bezier(.22,1,.36,1)}
 #sttopbtn.on{opacity:1;transform:translate3d(0,0,0) scale(1);pointer-events:auto}
@@ -712,8 +726,8 @@ body.shd-gm #sttopbtn,body:has(#gm.on) #sttopbtn,body:has(#md.on) #sttopbtn,body
   <div id="studycur" class="study-cur"></div>
   <div id="scenebrief"></div>
 </div>
-<div id="lwrap"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><div id="chips" style="flex:1;min-width:0"></div><button id="fab" class="on" data-a="fab">🔄 Tự cuộn</button><button class="chip" data-a="lsearchtog" style="flex:none;margin:0;padding:4px 8px;font-size:11.5px" title="Tìm câu trong bài">🔎</button></div><div id="lsearchrow" class="sbar" style="display:none"><input id="lsearch" type="search" placeholder="🔍 Tìm từ / câu trong bài đang học…" style="flex:1;min-height:34px;font-size:13px"><span id="lsearchcnt" class="mu" style="font-size:11.5px;flex:none"></span><button class="chip" data-a="lsearchclr" style="margin:0;flex:none">✕</button></div><div id="lines"></div></div><button id="sttopbtn" data-a="sttop" type="button">⬆ Đầu trang</button>
-<div id="kbox" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px"><div style="display:flex;align-items:center;gap:6px"><b>⚙️ Cài đặt &amp; Đồng bộ</b><span class="kbadge" id="appverbadge">v14.14</span></div><div id="cloud"><i></i><span>Local</span></div></div><input type="file" id="offdir" webkitdirectory directory multiple style="display:none"><input id="ktxt" type="hidden"><details class="kgrp" open><summary><span>🎨 Giao diện, Cỡ chữ &amp; Đồng bộ nhanh</span></summary><div id="brstat" class="mu" style="font-size:12px;margin:2px 0 4px">⏳ Đang kết nối tự động…</div><div id="offpackst" class="mu" style="font-size:11.5px;margin:2px 0 6px"></div><div class="mu" style="font-size:12px;font-weight:600">Màu nền:</div><div class="opt" style="margin:3px 0 6px"><button class="chip" data-a="thm" data-v="auto">🌓 Tự động</button><button class="chip" data-a="thm" data-v="light">☀️ Sáng</button><button class="chip" data-a="thm" data-v="dark">🌙 Tối</button></div><div class="mu" style="font-size:12px;font-weight:600">Cỡ chữ phụ đề:</div><div class="opt" style="margin:3px 0 6px"><button class="chip" data-a="fsize" data-v="sm">A- Nhỏ</button><button class="chip sel" data-a="fsize" data-v="md">A Chuẩn</button><button class="chip" data-a="fsize" data-v="lg">A+ Lớn</button></div><div class="mu" style="font-size:12px;font-weight:600">Âm lượng Loa ngoài / Bluetooth:</div><div class="opt" style="margin:3px 0 6px"><button class="chip sel" data-a="aboost" data-v="1">🔊 1.0x Chuẩn</button><button class="chip" data-a="aboost" data-v="1.5">📢 1.5x To rõ</button><button class="chip" data-a="aboost" data-v="2">📣 2.0x Mạnh</button></div><button class="btn" data-a="afixvol" style="width:100%;min-height:36px;font-size:12.5px;margin-bottom:6px">🔧 Khôi phục âm lượng Loa ngoài / Bluetooth</button><div class="row"><button class="btn" data-a="cloudpull" style="min-height:36px;font-size:12.5px">📥 Kéo Cloud</button><button class="btn" data-a="cloudpush" style="min-height:36px;font-size:12.5px">⬆️ Đẩy Cloud</button></div></details><details class="kgrp"><summary><span>🔑 API Keys &amp; Firebase (AI &amp; Cloud)</span></summary><div class="mu" style="margin-top:4px">Groq API Key (miễn phí — console.groq.com/keys, để trống vẫn dùng được Whisper PC)</div><input id="qtxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Gemini API Key (Gia sư AI — aistudio.google.com/apikey)</div><input id="gtxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Mã đồng bộ cá nhân (Sync ID)</div><input id="stxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Firebase apiKey</div><input id="fkey" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Firebase appId</div><input id="fapp" autocapitalize="off" autocorrect="off" spellcheck="false"><div id="kmsg" class="mu" style="margin-top:6px"></div></details><details class="kgrp"><summary><span>📘 Giáo án 120 Ngày (.json)</span></summary><div id="cur-kstat" class="mu" style="font-size:12px;margin:2px 0 6px">Đang dùng giáo án chuẩn 120 ngày tích hợp sẵn</div><div class="row"><button class="btn pri" data-a="curimp" style="min-height:36px;font-size:12.5px">📂 Nhập file .json</button><button class="btn" data-a="curexp" style="min-height:36px;font-size:12.5px">💾 Xuất giáo án</button></div><button class="btn" data-a="currestart1" style="width:100%;margin-top:6px;min-height:36px;font-size:12.5px">🔄 Về học lại từ Ngày 1 / Ghép lại chuẩn giáo trình</button><button class="btn" id="cur-rst" data-a="curreset" style="width:100%;margin-top:6px;min-height:36px;font-size:12.5px;display:none">↩️ Khôi phục giáo án 120 ngày gốc</button><input type="file" id="curfile" accept=".json,application/json" style="display:none"></details><details class="kgrp"><summary><span>🛟 Sao lưu Backup &amp; Dọn dữ liệu</span></summary><div class="row"><button class="btn" data-a="bkexp" style="min-height:36px;font-size:12.5px">💾 Xuất Backup (.json)</button><button class="btn" data-a="bkimp" style="min-height:36px;font-size:12.5px">📂 Khôi phục từ file</button></div><input type="file" id="bkfile" accept=".json,application/json" style="display:none"><button class="btn" data-a="clh" style="width:100%;margin-top:8px;min-height:36px;font-size:12.5px;color:var(--bad)">🗑️ Xóa dữ liệu thống kê</button></details><div class="row" style="margin-top:10px"><button class="btn pri" data-a="ksave">Lưu</button><button class="btn" data-a="kclose">Đóng</button></div></div>
+<div id="lwrap"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><div id="chips" style="flex:1;min-width:0"></div><span id="lcnt" class="lcnt"></span><button id="fab" class="on" data-a="fab">🔄 Tự cuộn</button><button class="chip" data-a="lsearchtog" style="flex:none;margin:0;padding:4px 8px;font-size:11.5px" title="Tìm câu trong bài">🔎</button></div><div id="lsearchrow" class="sbar" style="display:none"><input id="lsearch" type="search" placeholder="🔍 Tìm từ / câu trong bài đang học…" style="flex:1;min-height:34px;font-size:13px"><span id="lsearchcnt" class="mu" style="font-size:11.5px;flex:none"></span><button class="chip" data-a="lsearchclr" style="margin:0;flex:none">✕</button></div><div id="lines"></div></div><button id="sttopbtn" data-a="sttop" type="button">⬆ Đầu trang</button>
+<div id="kbox" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px"><div style="display:flex;align-items:center;gap:6px"><b>⚙️ Cài đặt &amp; Đồng bộ</b><span class="kbadge" id="appverbadge">v14.17</span></div><div id="cloud"><i></i><span>Local</span></div></div><input type="file" id="offdir" webkitdirectory directory multiple style="display:none"><input id="ktxt" type="hidden"><details class="kgrp" open><summary><span>🎨 Giao diện, Cỡ chữ &amp; Đồng bộ nhanh</span></summary><div id="brstat" class="mu" style="font-size:12px;margin:2px 0 4px">⏳ Đang kết nối tự động…</div><div id="offpackst" class="mu" style="font-size:11.5px;margin:2px 0 6px"></div><div class="mu" style="font-size:12px;font-weight:600">Màu nền:</div><div class="opt" style="margin:3px 0 6px"><button class="chip" data-a="thm" data-v="auto">🌓 Tự động</button><button class="chip" data-a="thm" data-v="light">☀️ Sáng</button><button class="chip" data-a="thm" data-v="dark">🌙 Tối</button></div><div class="mu" style="font-size:12px;font-weight:600">Cỡ chữ phụ đề:</div><div class="opt" style="margin:3px 0 6px"><button class="chip" data-a="fsize" data-v="sm">A- Nhỏ</button><button class="chip sel" data-a="fsize" data-v="md">A Chuẩn</button><button class="chip" data-a="fsize" data-v="lg">A+ Lớn</button></div><div class="mu" style="font-size:12px;font-weight:600">Âm lượng Loa ngoài / Bluetooth:</div><div class="opt" style="margin:3px 0 6px"><button class="chip sel" data-a="aboost" data-v="1">🔊 1.0x Chuẩn</button><button class="chip" data-a="aboost" data-v="1.5">📢 1.5x To rõ</button><button class="chip" data-a="aboost" data-v="2">📣 2.0x Mạnh</button></div><button class="btn" data-a="afixvol" style="width:100%;min-height:36px;font-size:12.5px;margin-bottom:6px">🔧 Khôi phục âm lượng Loa ngoài / Bluetooth</button><div class="row"><button class="btn" data-a="cloudpull" style="min-height:36px;font-size:12.5px">📥 Kéo Cloud</button><button class="btn" data-a="cloudpush" style="min-height:36px;font-size:12.5px">⬆️ Đẩy Cloud</button></div></details><details class="kgrp"><summary><span>🔑 API Keys &amp; Firebase (AI &amp; Cloud)</span></summary><div class="mu" style="margin-top:4px">Groq API Key (miễn phí — console.groq.com/keys, để trống vẫn dùng được Whisper PC)</div><input id="qtxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Gemini API Key (Gia sư AI — aistudio.google.com/apikey)</div><input id="gtxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Mã đồng bộ cá nhân (Sync ID)</div><input id="stxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Firebase apiKey</div><input id="fkey" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Firebase appId</div><input id="fapp" autocapitalize="off" autocorrect="off" spellcheck="false"><div id="kmsg" class="mu" style="margin-top:6px"></div></details><details class="kgrp"><summary><span>📘 Giáo án 120 Ngày (.json)</span></summary><div id="cur-kstat" class="mu" style="font-size:12px;margin:2px 0 6px">Đang dùng giáo án chuẩn 120 ngày tích hợp sẵn</div><div class="row"><button class="btn pri" data-a="curimp" style="min-height:36px;font-size:12.5px">📂 Nhập file .json</button><button class="btn" data-a="curexp" style="min-height:36px;font-size:12.5px">💾 Xuất giáo án</button></div><button class="btn" data-a="currestart1" style="width:100%;margin-top:6px;min-height:36px;font-size:12.5px">🔄 Về học lại từ Ngày 1 / Ghép lại chuẩn giáo trình</button><button class="btn" id="cur-rst" data-a="curreset" style="width:100%;margin-top:6px;min-height:36px;font-size:12.5px;display:none">↩️ Khôi phục giáo án 120 ngày gốc</button><input type="file" id="curfile" accept=".json,application/json" style="display:none"></details><details class="kgrp"><summary><span>🛟 Sao lưu Backup &amp; Dọn dữ liệu</span></summary><div class="row"><button class="btn" data-a="bkexp" style="min-height:36px;font-size:12.5px">💾 Xuất Backup (.json)</button><button class="btn" data-a="bkimp" style="min-height:36px;font-size:12.5px">📂 Khôi phục từ file</button></div><input type="file" id="bkfile" accept=".json,application/json" style="display:none"><button class="btn" data-a="clh" style="width:100%;margin-top:8px;min-height:36px;font-size:12.5px;color:var(--bad)">🗑️ Xóa dữ liệu thống kê</button></details><div class="row" style="margin-top:10px"><button class="btn pri" data-a="ksave">Lưu</button><button class="btn" data-a="kclose">Đóng</button></div></div>
 </section>
 <section id="s-cards">
   <h2>🃏 Kho Thẻ Nhớ</h2>
@@ -782,7 +796,7 @@ body.shd-gm #sttopbtn,body:has(#gm.on) #sttopbtn,body:has(#md.on) #sttopbtn,body
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const K='shadow_v1';let S=null;
-let cardFil='day',cardQ='',cardPg={},cardOpen={},libOpen={},PL=null,BG=null,cqT=null;const FB={},FC=new WeakMap(),SGC={},DLC={};let LOWQ=[];const APP_VERSION='2026.12.14-shd120-studio-ui-v14.14';let bonusMin=10,fitOpen=false,SEG=null,apT=null,HV=null,SH=null,RS=null,_gl={t:0,n:1},_asLast='';
+let cardFil='day',cardQ='',cardPg={},cardOpen={},libOpen={},PL=null,BG=null,cqT=null;const FB={},FC=new WeakMap(),SGC={},DLC={};let LOWQ=[];const APP_VERSION='2026.12.14-shd120-studio-ui-v14.17';let bonusMin=10,fitOpen=false,SEG=null,apT=null,HV=null,SH=null,RS=null,_gl={t:0,n:1},_asLast='';
 function init(){return{videos:[],cur:'day_001',lines:{},cards:[],hist:[],kid:false,folders:[],offMedia:[]}}
 try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
 if(!S||!S.videos)S=init();
@@ -1884,7 +1898,7 @@ const sw=S.cur!==t.vid;if(sw){S.cur=t.vid;save();player();lines()}
 goTab(0);setTimeout(()=>{if(SEG&&SEG.vid===t.vid)segMode(m)},150);
 waitYt(()=>{if(!SEG||SEG.vid!==t.vid)return;SEG.go=1;SEG.ls=Date.now();yt('seekTo',[t.st,true]);yt('playVideo');T=t.st;toast((MI[m]||'📖')+' '+(ML[m]||'Ngắt câu')+' · '+fmt(t.st)+'–'+fmt(t.en))})}
 function segTask(x){if(x.noPlan||!x.w)return null;const P=S.plan;return P&&P.ai&&P.ai[x.w]&&P.ai[x.w].days&&P.ai[x.w].days[x.di]&&P.ai[x.w].days[x.di].tasks[x.ti]}
-function segTick(){if(!SEG||SEG.abOwn)return;if(S.cur!==SEG.vid){SEG=null;segBarUI();return}
+function segTick(){if(!SEG||SEG.abOwn||window._ecPlaying)return;if(S.cur!==SEG.vid){SEG=null;segBarUI();return}
 if(SEG.fin){if(PS===1&&T>=SEG.st-1&&T<SEG.en-0.5){SEG.fin=0;SEG.ok=1;if(SEG.maxLoops)SEG.loops=0;SEG.cool=Date.now()+1200;segBarUI()}return}
 if(!SEG.ok){if(T>=SEG.st-1&&T<SEG.en&&PS===1)SEG.ok=1;else if(SEG.go&&ytp&&ytp.ready&&Date.now()-SEG.ls>3500&&SEG.n<4){SEG.n++;SEG.ls=Date.now();yt('seekTo',[SEG.st,true]);yt('playVideo')}return}
 if(Date.now()<(SEG.cool||0))return;
@@ -2349,6 +2363,7 @@ function lpSet(i){const a=L(),l=a[i];if(!l||l.time==null)return false;
 const st=Math.max(0,l.time-0.03);let en=lineEndAt(a,i);if(en<st+0.6)en=st+0.6;loop={a:st,b:en,i};return true}
 function pzUI(ms){const c=$('#pzc');if(!ms){c.style.display='none';return}c.style.display='inline-block';c.textContent='⏳ '+(Math.ceil(ms/100)/10).toFixed(1)+'s'}
 function ctl(){
+if(window._ecPlaying||(typeof abPlayingA!=='undefined'&&abPlayingA))return;
 if(pz.until){const left=pz.until-Date.now();if(left<=0){pz.until=0;pzUI(0);if(loop)yt('seekTo',[loop.a,true]);else if(pz.nextT!=null){yt('seekTo',[pz.nextT,true]);T=pz.nextT;pz.nextT=null}yt('playVideo')}else pzUI(left);return}
 if(loop){if(T>=loop.b||T<loop.a-0.25){if(pz.on&&T>=loop.b){yt('pauseVideo');pz.until=Date.now()+pz.dur*1000;pzUI(pz.dur*1000)}else yt('seekTo',[loop.a,true])}return}
 const a=L(),i=idxAt(T);
@@ -2583,7 +2598,7 @@ if(typeof invalidateRankCache==='function')invalidateRankCache();
 const remCM=r.curMeta||r.cm;if(remCM&&(!S.curMeta||(remCM.importedAt||0)>=(S.curMeta.importedAt||0)))S.curMeta=remCM;
 if(Array.isArray(r.om)&&(!S.offMedia||!S.offMedia.length))S.offMedia=r.om;
 if(r.offPins)S.offPins=Object.assign({},r.offPins,S.offPins||{});
-const oldL=S.lines||{};S.lines={};for(const k in (r.lines||{})){if(isBridgeHost&&!r.fromPC&&oldL[k]&&oldL[k].length>=2){S.lines[k]=oldL[k]}else{S.lines[k]=r.lines[k]}}for(const k in oldL)if(!S.lines[k]&&(S.videos.some(v=>v.id===k)||/^off_/.test(k)))S.lines[k]=oldL[k];
+const oldL=S.lines||{};S.lines={};for(const k in (r.lines||{})){if(isBridgeHost&&!r.fromPC&&oldL[k]&&oldL[k].length>=2){S.lines[k]=oldL[k]}else{S.lines[k]=r.lines[k]}}for(const k in oldL)if(!S.lines[k]&&(S.videos.some(v=>v.id===k)||/^off_/.test(k)))S.lines[k]=oldL[k];if(typeof stPurgeLegacyXray==='function')stPurgeLegacyXray();
 S._ts=ts;if(r.keys){if(r.keys.sd)setKey(r.keys.sd);if(r.keys.gem&&!getGem())lsSet('gem_key',r.keys.gem);if(r.keys.groq&&!getGroq())lsSet('groq_key',r.keys.groq)}saveLocal();if(typeof idbSaveStateNow==='function')idbSaveStateNow();
 if(S.cur!==prev)player();
 if(!(document.activeElement&&document.activeElement.tagName==='TEXTAREA'))lines();
@@ -3444,6 +3459,7 @@ async function idbHydrateOnBoot(){
           addedL++;
         }
       }
+      if(addedL && typeof stPurgeLegacyXray === 'function') stPurgeLegacyXray();
       if(idbS.curState){
         S.curState = mergeCurState(S.curState, idbS.curState, false);
       }
@@ -6951,6 +6967,10 @@ function autoFill120FromLib(){
 
 function offMountPlayer(id){
   offStopTts();
+  if(typeof stStopEarAudio === 'function') stStopEarAudio();
+  if(typeof _stScene3Timer !== 'undefined'){ clearTimeout(_stScene3Timer); _stScene3Timer = null; }
+  if(typeof _stScene3Iv !== 'undefined'){ clearInterval(_stScene3Iv); _stScene3Iv = null; }
+  if(typeof _stScene3Seq !== 'undefined') _stScene3Seq++;
   if(_OFF_URL){ try{ URL.revokeObjectURL(_OFF_URL); }catch(e){} _OFF_URL = null; }
   T = 0; PS = 2; loop = null; DUR = 0; pz.until = 0; pz.prev = -1; rate = 1; ytp = null; act = -1;
   if($('#spd')) $('#spd').textContent = '🐢 1.0x';
@@ -7848,6 +7868,7 @@ async function cloudPullExtraLines(){
       }
     }
     if(added){
+      if(typeof stPurgeLegacyXray === 'function') stPurgeLegacyXray();
       if(typeof invalidateRankCache === 'function') invalidateRankCache();
       saveLocal();
       await idbSaveStateNow();
@@ -12423,7 +12444,7 @@ document.addEventListener('click', e => {
       const arr = L(), l = arr && arr[idx];
       const dObj = stCurrentDayObj();
       const prevEn = (arr[idx - 1] && arr[idx - 1].en) || '';
-      const rawXr = (l && l.xray && l.xray.truth) ? l.xray : ((l && stXrayCacheGet(l.en)) || {});
+      const rawXr = (l && l.xray && l.xray.v >= 4 && l.xray.truth) ? l.xray : ((l && stXrayCacheGet(l.en)) || {});
       const fb = l ? stOfflineXray(l.en, prevEn, dObj) : null;
       const ccq2 = (Array.isArray(rawXr.ccq2) && rawXr.ccq2.length >= 2) ? rawXr.ccq2 : (fb && fb.ccq2) || [];
       if(ccq2.length >= 2){
@@ -15775,22 +15796,23 @@ function fcMaskCloze(en){
     return cw ? ('<span class="fc-tok" data-a="fcword" data-w="' + esc(cw) + '" data-s="' + esc(String(en || '').slice(0, 140)) + '" title="Chạm nghe &amp; tra từ điển Anh–Anh">' + esc(w) + '</span>') : esc(w);
   }).join(' ');
 
-  // Build smart distractors (morphological endings + deck words)
+  // Build smart distractors (properly spelled morphological forms for inflected words + real deck words)
   const pool = new Set();
-  if(/ed$/.test(low) && low.length >= 4){
-    const stem = low.replace(/ied$/, 'y').replace(/ed$/, '');
-    if(stem.length >= 2){ pool.add(stem); pool.add(stem + 's'); pool.add(stem + 'ing'); }
-  } else if(/ies$/.test(low)){
-    const stem = low.replace(/ies$/, 'y');
-    pool.add(stem); pool.add(stem + 'ed'); pool.add(stem + 'ing');
-  } else if(/s$/.test(low) && low.length >= 4 && !/ss$/.test(low)){
+  if(/ied$/.test(low) && low.length >= 4){
+    const yStem = low.replace(/ied$/, 'y');
+    pool.add(yStem); pool.add(yStem.replace(/y$/, 'ies')); pool.add(yStem + 'ing');
+  } else if(/ed$/.test(low) && low.length >= 4){
+    const stem = low.replace(/ed$/, '');
+    if(stem.length >= 3 && !/[aeiou]y$/.test(stem)){ pool.add(stem); pool.add(stem + (/(s|x|z|ch|sh)$/.test(stem) ? 'es' : 's')); }
+  } else if(/ies$/.test(low) && low.length >= 4){
+    const yStem = low.replace(/ies$/, 'y');
+    pool.add(yStem); pool.add(yStem.replace(/y$/, 'ied')); pool.add(yStem + 'ing');
+  } else if(/s$/.test(low) && low.length >= 4 && !/(ss|us|is|ous|ness|less|this)$/.test(low)){
     const stem = low.replace(/es$/, '').replace(/s$/, '');
-    if(stem.length >= 2){ pool.add(stem); pool.add(stem + 'ed'); pool.add(stem + 'ing'); }
+    if(stem.length >= 3){ pool.add(stem); }
   } else if(/ing$/.test(low) && low.length >= 5){
     const stem = low.replace(/ing$/, '');
-    pool.add(stem); pool.add(stem + 'ed'); pool.add(stem + 's');
-  } else {
-    pool.add(low + 's'); pool.add(low + 'ed');
+    if(stem.length >= 3){ pool.add(stem); }
   }
   // Fill remaining up to 3 distractors from other cards
   const allW = [];
@@ -15800,7 +15822,7 @@ function fcMaskCloze(en){
       if(cw.length >= 3 && cw !== low && !pool.has(cw)) allW.push(cw);
     });
   });
-  const backup = ['morning', 'already', 'because', 'worked', 'started', 'today', 'before', 'around'];
+  const backup = ['morning', 'already', 'because', 'worked', 'started', 'today', 'before', 'around', 'friend', 'family', 'always', 'never', 'simple', 'change', 'helper', 'market'];
   let bi = 0;
   while(pool.size < 4 && (bi < allW.length || bi < allW.length + backup.length)){
     const pick = bi < allW.length ? allW[bi] : backup[bi - allW.length];
@@ -16265,7 +16287,9 @@ function fcSaveEditModal(ix){
 }
 
 /* --- ⚡ Đấu Trường Nghe–Điền 60s (Blitz Arcade) --- */
+let _fcBlitzSeq = 0;
 function fcStartBlitz(){
+  _fcBlitzSeq++;
   unlockTTS();
   const pool = deck();
   if(!pool.length){ toast('Chưa có thẻ nào — bấm 🧲 Rút từ Ngày đang học hoặc lưu câu trong video trước!'); return; }
@@ -16311,8 +16335,9 @@ function fcAnswerBlitz(guess, btnEl){
     say(_fcBlitz.card.en, 0.72);
   }
   fcRenderBlitz();
+  const seq = _fcBlitzSeq;
   setTimeout(() => {
-    if(_fcBlitz && GS && GS.mode === 'blitz' && Date.now() < _fcBlitz.end) fcNextBlitzQ();
+    if(seq === _fcBlitzSeq && _fcBlitz && GS && GS.mode === 'blitz' && Date.now() < _fcBlitz.end) fcNextBlitzQ();
   }, ok ? 550 : 1200);
 }
 
@@ -16714,6 +16739,21 @@ function toggleStudyFocus(silent){
   if(btn) btn.classList.toggle('on', on);
   if(!silent) toast(on ? '🧘 Đã bật chế độ Tập trung phụ đề' : '👁️ Đã hiện lại thanh tua', 1700);
 }
+function updateStudyLineCount(hit, total){
+  const el = $('#lcnt');
+  if(!el) return;
+  const arr = L() || [];
+  const tot = (typeof total === 'number') ? total : arr.length;
+  const dObj = typeof stCurrentDayObj === 'function' ? stCurrentDayObj() : null;
+  const dTag = dObj ? (' · N' + dObj.day) : '';
+  const inp = $('#lsearch');
+  const hasQ = !!((inp && inp.value.trim()) || _stFuzzyOnly);
+  if(hasQ && typeof hit === 'number'){
+    el.textContent = '🔍 ' + hit + '/' + tot + ' câu' + dTag;
+  } else {
+    el.textContent = tot ? ('📝 ' + tot + ' câu' + dTag) : '';
+  }
+}
 function filterStudyLines(rawQ){
   const q = fold(String(rawQ || '').trim());
   const rows = document.querySelectorAll('#lines .ln');
@@ -16729,6 +16769,7 @@ function filterStudyLines(rawQ){
   });
   const cnt = $('#lsearchcnt');
   if(cnt) cnt.textContent = (q || _stFuzzyOnly) ? (hit + '/' + rows.length) : '';
+  updateStudyLineCount(hit, rows.length);
 }
 
 function studyCurBarUI(){
@@ -16745,35 +16786,35 @@ function studyCurBarUI(){
   const abOk = !!(rec && (rec.status === 'passed' || rec.passedAt));
   const cs = stCompStats(S.cur);
   const arr = L(), idxs = stActiveSegIndices(S.cur);
-  const hasAi = !!(getGroq() || getGem());
   const cachedOffCount = idxs.filter(i => {
     const l = arr[i];
     if(!l || !l.en) return false;
-    const xr = (l.xray && l.xray.truth) ? l.xray : stXrayCacheGet(l.en);
-    return !!(xr && (xr.ai ? (xr.v >= 2 && !stIsBadPromptLeak(xr.r1) && !stIsBadPromptLeak(xr.r2)) : xr.v === 3) && xr.r1);
+    const xr = (l.xray && l.xray.v >= 4 && l.xray.truth) ? l.xray : stXrayCacheGet(l.en);
+    return !!(xr && xr.v >= 4 && (!xr.ai || (!stIsBadPromptLeak(xr.r1) && !stIsBadPromptLeak(xr.r2))) && xr.r1);
   }).length;
   const cachedAiCount = idxs.filter(i => {
     const l = arr[i];
     if(!l || !l.en) return false;
-    const xr = (l.xray && l.xray.truth) ? l.xray : stXrayCacheGet(l.en);
-    return !!(xr && xr.ai && xr.v >= 2 && !stIsBadPromptLeak(xr.r1) && !stIsBadPromptLeak(xr.r2));
+    const xr = (l.xray && l.xray.v >= 4 && l.xray.truth) ? l.xray : stXrayCacheGet(l.en);
+    return !!(xr && xr.ai && xr.v >= 4 && !stIsBadPromptLeak(xr.r1) && !stIsBadPromptLeak(xr.r2));
   }).length;
   const allCached = idxs.length > 0 && cachedOffCount === idxs.length;
   const allAi = idxs.length > 0 && cachedAiCount === idxs.length;
   bar.classList.add('on');
-  bar.innerHTML = '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;flex-wrap:wrap">'
-    + '<div style="min-width:130px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'
+  bar.innerHTML = '<div class="st-hdr">'
+    + '<div class="st-title">'
     + (hasSegDay ? ('<b>🔊 N' + d.day + ':</b> ') : ('<b>📘 Ngày ' + d.day + '</b> · '))
     + '<span class="mu">' + esc(ph) + '</span></div>'
-    + '<div style="display:flex;gap:4px;flex:0 1 auto;max-width:100%;flex-wrap:wrap">'
+    + (cs.total ? ('<span class="st-pct">🧠 ' + cs.ok + '/' + cs.total + ' (' + cs.pct + '%)</span>') : '')
+    + '</div>'
+    + (cs.total ? ('<div class="st-mbar"><i style="width:' + cs.pct + '%"></i></div>') : '')
+    + '<div class="st-steps">'
     + '<button class="chip' + (_stBriefOpen ? ' sel' : '') + '" data-a="stbrief" title="Bước 1: Mở/gấp thẻ Cảnh 5s trước khi nghe">① Cảnh 5s</button>'
     + '<button class="chip' + (_stSkeletonMode ? ' sel' : '') + '" data-a="stskeleton" title="Bước 2: Làm mờ từ đệm, chỉ nổi bật từ neo &amp; từ lật ý">② Khung xương</button>'
-    + '<button class="chip' + (earOk ? ' sel' : '') + '" data-a="stearcheck" title="Bước 3: Test tai 0 chữ chứng minh hiểu thật (30 giây)">' + (earOk ? '③ Test Tai ✓' : '③ Test Tai') + '</button>'
-    + '<button class="chip' + (abOk ? ' sel' : '') + '" data-a="abopen" data-d="' + d.day + '" data-tr="' + trFlag + '" title="Bước 4: Thu A/B, CCQ và chốt qua ngày">' + (abOk ? '④ Thu A/B ✓' : '④ Thu A/B') + '</button>'
-    + '</div></div>'
+    + '<button class="chip' + (earOk ? ' done' : '') + '" data-a="stearcheck" title="Bước 3: Test tai 0 chữ chứng minh hiểu thật (30 giây)">' + (earOk ? '③ Test Tai ✓' : '③ Test Tai') + '</button>'
+    + '<button class="chip' + (abOk ? ' done' : '') + '" data-a="abopen" data-d="' + d.day + '" data-tr="' + trFlag + '" title="Bước 4: Thu A/B, CCQ và chốt qua ngày">' + (abOk ? '④ Thu A/B ✓' : '④ Thu A/B') + '</button>'
+    + '</div>'
     + (cs.total ? ('<div class="st-meter">'
-      + '<span>🧠 Hiểu: <b>' + cs.ok + '/' + cs.total + '</b> (' + cs.pct + '%)</span>'
-      + '<div class="st-mbar"><i style="width:' + cs.pct + '%"></i></div>'
       + '<button class="chip' + (_stFuzzyOnly ? ' sel' : '') + '" data-a="stfuzzyonly" style="margin:0;padding:3px 8px;font-size:11px">❓ Mờ (' + cs.fuzzy + ')</button>'
       + '<button class="chip" data-a="stmarkallok" style="margin:0;padding:3px 8px;font-size:11px">✅ Hiểu hết</button>'
       + '<button class="chip' + (allCached ? ' sel' : '') + '" data-a="stxrayall" style="margin:0;padding:3px 8px;font-size:11px" title="Giải mã &amp; lưu sẵn cả đoạn + Cảnh 5s để học Offline 100%">' + (_stBatchBusy ? '⏳ Lưu…' : (allAi ? '📦✓ Offline AI' : (allCached ? '📦✓ Offline' : '📦 Offline'))) + '</button>'
@@ -16795,7 +16836,7 @@ function stSaveCurrentLine(){
   const dObj = typeof stCurrentDayObj === 'function' ? stCurrentDayObj() : getCurDayObj((st && st.activeDay) || 1);
   const curDay = dObj ? dObj.day : ((st && st.activeDay) || 1);
   const prevEn = (arr[idx - 1] && arr[idx - 1].en) || '';
-  const xr = (ln.xray && ln.xray.truth) ? ln.xray : (typeof stOfflineXray === 'function' ? stOfflineXray(en, prevEn, dObj) : {});
+  const xr = (ln.xray && ln.xray.v >= 4 && ln.xray.truth) ? ln.xray : (typeof stOfflineXray === 'function' ? stOfflineXray(en, prevEn, dObj) : {});
   const card = {
     en, vi: '', enDef: xr.r1 || xr.a1 || fcOfflineConcept(en) || '',
     reply: xr.reply || '', opp: xr.scale || '', note: xr.truth || '',
@@ -16845,7 +16886,7 @@ saveCardAI = async function(i){
   items.forEach((it, k) => {
     const nk = normK(it.en);
     if((S.cards || []).some(c => normK(c.en) === nk)){ acc += it.en.length; return; }
-    const xr = (l.xray && l.xray.truth && items.length === 1) ? l.xray : (typeof stOfflineXray === 'function' ? stOfflineXray(it.en, prevEn, dObj) : {});
+    const xr = (l.xray && l.xray.v >= 4 && l.xray.truth && items.length === 1) ? l.xray : (typeof stOfflineXray === 'function' ? stOfflineXray(it.en, prevEn, dObj) : {});
     const nc = {
       en: it.en, vi: '', enDef: xr.r1 || xr.a1 || fcOfflineConcept(it.en) || '',
       reply: xr.reply || '', opp: xr.scale || '', note: xr.truth || '',
@@ -16975,6 +17016,7 @@ lines = function(){
   renderSceneBrief();
   const inp = $('#lsearch');
   if((inp && inp.value.trim()) || _stFuzzyOnly) filterStudyLines(inp ? inp.value : '');
+  else updateStudyLineCount(null, (L() || []).length);
 };
 
 function fcWeeklyChartSvg(){
@@ -17013,12 +17055,15 @@ function fcWeeklyChartSvg(){
 
 function curPaceForecastHtml(){
   const st = curStateOf();
-  const logs = (st && st.logs) || {};
+  const daysMap = (st && st.days) || {};
   let passed = 0, abPassed = 0;
   for(let d = 1; d <= 120; d++){
-    const lg = logs['d' + d] || {};
-    if(lg.done || (lg.score || 0) >= 85) passed++;
-    if((lg.ab || 0) >= 9) abPassed++;
+    const r = daysMap[d] || {};
+    if(r.status === 'passed' || r.passedAt) passed++;
+    if(r.rubric && typeof r.rubric === 'object'){
+      const rSum = Object.values(r.rubric).reduce((s, v) => s + (+v || 0), 0);
+      if(rSum >= 9) abPassed++;
+    }
   }
   const rem = Math.max(0, 120 - passed);
   const pct = Math.round((passed / 120) * 100);
@@ -17453,7 +17498,7 @@ function stPromoteDecodedToCard(idx){
   const dObj = typeof stCurrentDayObj === 'function' ? stCurrentDayObj() : getCurDayObj((st && st.activeDay) || 1);
   const curDay = dObj ? dObj.day : ((st && st.activeDay) || 1);
   const prevEn = (arr[idx - 1] && arr[idx - 1].en) || '';
-  const xr = (l.xray && l.xray.truth) ? l.xray : stOfflineXray(l.en, prevEn, dObj);
+  const xr = (l.xray && l.xray.v >= 4 && l.xray.truth) ? l.xray : stOfflineXray(l.en, prevEn, dObj);
   S.cards.unshift({
     en: l.en.trim(), vi: '', enDef: xr.r1 || xr.a1 || fcOfflineConcept(l.en) || '',
     reply: xr.reply || '', opp: xr.scale || '', note: xr.truth || '',
@@ -17517,10 +17562,14 @@ function stMarkAllOk(){
 }
 
 /* --- 🎧 1-Minute Ear-Only Comprehension Drill (0 text until answered!) --- */
-let _ecClipTimer = null;
+let _ecClipTimer = null, _ecClipIv = null, _ecPlaySeq = 0;
 function stStopEarAudio(){
+  _ecPlaySeq++;
+  window._ecPlaying = false;
   clearTimeout(_ecClipTimer);
   _ecClipTimer = null;
+  clearInterval(_ecClipIv);
+  _ecClipIv = null;
   try{ speechSynthesis.cancel(); }catch(e){}
   const au = (typeof offAudioEl === 'function') ? offAudioEl() : null;
   if(au) try{ au.pause(); }catch(e){}
@@ -17534,20 +17583,49 @@ function stPlayEarLine(lineIdx, rateSpd, forceTts){
   if(!l || !l.en) return;
   const spd = rateSpd || 1.0;
   stStopEarAudio();
+  const mySeq = ++_ecPlaySeq;
+  window._ecPlaying = true;
   if(typeof unlockTTS === 'function') unlockTTS();
   if(typeof audioRestorePlaybackSession === 'function') audioRestorePlaybackSession(false);
   const nxt = arr[lineIdx + 1];
-  const durMs = Math.max(1800, Math.min(8500, ((nxt && nxt.time > l.time ? (nxt.time - l.time + 0.25) : 4.2) / spd) * 1000));
+  const hasNxt = !!(nxt && nxt.time != null && l.time != null && nxt.time > l.time + 0.15);
+  const rawEnd = (l.end && l.time != null && l.end > l.time + 0.3) ? l.end : (hasNxt ? nxt.time : ((l.time || 0) + 3.6));
+  const endT = hasNxt ? Math.min(rawEnd, nxt.time - 0.05) : rawEnd;
+  const clipSec = Math.max(0.85, Math.min(7.5, endT - (l.time || 0)));
+  const durMs = Math.max(1200, Math.min(8000, (clipSec / spd) * 1000));
   if(!forceTts && isYtId(S.cur) && l.time != null && typeof yt === 'function' && typeof waitYt === 'function'){
     try{
-      const st = Math.max(0, l.time - 0.08);
+      const st = Math.max(0, l.time - 0.04);
       waitYt(() => {
-        if(!GS || GS.mode !== 'earcheck') return;
+        if(mySeq !== _ecPlaySeq || !GS || GS.mode !== 'earcheck') return;
         if(typeof setPlaySpeed === 'function') setPlaySpeed(spd);
         yt('seekTo', [st, true]);
         yt('playVideo');
-        T = st;
-        _ecClipTimer = setTimeout(() => { try{ yt('pauseVideo'); }catch(e){} }, durMs + 450);
+        if(typeof _shdClockSet === 'function') _shdClockSet(st); else T = st;
+        const t0 = Date.now(), hardMaxMs = Math.max(5500, durMs + 5000);
+        let reachedRange = false, playStartMs = 0, seekRetried = false;
+        clearInterval(_ecClipIv);
+        _ecClipIv = setInterval(() => {
+          if(mySeq !== _ecPlaySeq || !GS || GS.mode !== 'earcheck'){
+            clearInterval(_ecClipIv); _ecClipIv = null; return;
+          }
+          const el = Date.now() - t0;
+          if(!reachedRange){
+            if(PS === 1 && T >= st - 0.45 && T < endT + 0.2){
+              reachedRange = true;
+              playStartMs = Date.now();
+            } else if(!seekRetried && el >= 550){
+              seekRetried = true;
+              try{ yt('seekTo', [st, true]); yt('playVideo'); }catch(e){}
+            }
+          }
+          const done = (reachedRange && (T >= endT - 0.04 || (Date.now() - playStartMs) >= durMs + 250)) || el >= hardMaxMs;
+          if(done){
+            clearInterval(_ecClipIv); _ecClipIv = null;
+            window._ecPlaying = false;
+            try{ yt('pauseVideo'); }catch(e){}
+          }
+        }, 80);
       });
       return;
     }catch(e){}
@@ -17555,17 +17633,59 @@ function stPlayEarLine(lineIdx, rateSpd, forceTts){
   const au = (typeof offAudioEl === 'function') ? offAudioEl() : null;
   if(!forceTts && au && l.time != null && !isYtId(S.cur)){
     try{
+      const st = Math.max(0, l.time);
       au.playbackRate = spd;
-      au.currentTime = Math.max(0, l.time);
+      au.currentTime = st;
       au.play().catch(() => say(l.en, spd));
-      _ecClipTimer = setTimeout(() => { try{ au.pause(); }catch(e){} }, durMs);
+      const t0 = Date.now(), hardMaxMs = Math.max(4500, durMs + 3000);
+      clearInterval(_ecClipIv);
+      _ecClipIv = setInterval(() => {
+        if(mySeq !== _ecPlaySeq || !GS || GS.mode !== 'earcheck'){
+          clearInterval(_ecClipIv); _ecClipIv = null; return;
+        }
+        const cur = au.currentTime || 0, el = Date.now() - t0;
+        if((cur >= endT - 0.04 && el > 400) || el >= durMs + 350 || el >= hardMaxMs || au.paused){
+          clearInterval(_ecClipIv); _ecClipIv = null;
+          window._ecPlaying = false;
+          try{ au.pause(); }catch(e){}
+        }
+      }, 80);
       return;
     }catch(e){}
   }
+  _ecClipTimer = setTimeout(() => { if(mySeq === _ecPlaySeq) window._ecPlaying = false; }, durMs + 1500);
   say(l.en, spd);
 }
 
-function stEarOptionForLine(en, xr){
+function stIsXrayCrossLinePolluted(candTxt, targetEn, allLines, targetIdx){
+  const c = String(candTxt || '').trim();
+  if(!c) return true;
+  if(typeof stIsBadPromptLeak === 'function' && stIsBadPromptLeak(c)) return true;
+  if(!Array.isArray(allLines) || targetIdx == null || targetIdx < 0) return false;
+  const cn = nw(c);
+  if(!cn) return true;
+  for(let k = 0; k < allLines.length; k++){
+    if(k === targetIdx || !allLines[k] || !allLines[k].en) continue;
+    if(nw(allLines[k].en) === cn && cn !== nw(targetEn)) return true;
+  }
+  const stop = new Set(['this','that','with','from','what','when','where','which','have','been','they','them','there','their','about','just','really','very','some','many','more','into','only','also','now','then','here','okay','sure','well','speaker','talking','people','scene']);
+  const cToks = (c.toLowerCase().match(/[a-z]{3,}/g) || []).filter(w => !stop.has(w));
+  if(cToks.length < 2) return false;
+  const tSet = new Set((String(targetEn || '').toLowerCase().match(/[a-z]{3,}/g) || []).filter(w => !stop.has(w)));
+  const tHits = cToks.filter(w => tSet.has(w)).length;
+  if(tHits > 0) return false;
+  for(let off = -2; off <= 2; off++){
+    if(!off) continue;
+    const nb = allLines[targetIdx + off];
+    if(!nb || !nb.en) continue;
+    const nSet = new Set((nb.en.toLowerCase().match(/[a-z]{3,}/g) || []).filter(w => !stop.has(w)));
+    const nHits = cToks.filter(w => nSet.has(w)).length;
+    if(nHits >= 2 && (nHits / cToks.length) >= 0.6) return true;
+  }
+  return false;
+}
+
+function stEarOptionForLine(en, xr, allLines, lineIdx){
   const s = String(en || '').trim();
   const spoken = new Set((s.toLowerCase().match(/[a-z]{4,}/g) || []));
   const leakRatio = txt => {
@@ -17573,7 +17693,20 @@ function stEarOptionForLine(en, xr){
     if(!ws.length) return 1;
     return ws.filter(w => spoken.has(w)).length / ws.length;
   };
-  if(xr && xr.ai && xr.r1 && leakRatio(xr.r1) <= 0.35) return xr.r1.slice(0, 110);
+  const safeOpt = res => {
+    const t = String(res || '').trim().slice(0, 110);
+    if(!t) return '';
+    if(Array.isArray(allLines) && lineIdx != null){
+      const tn = nw(t);
+      if(allLines.some((x, k) => k !== lineIdx && x && x.en && nw(x.en) === tn && tn !== nw(s))) return '';
+    }
+    return t;
+  };
+  const validXr = !!(xr && (xr.v || 0) >= 4 && xr.r1 && nw(xr.r1) !== nw(s) && !stIsXrayCrossLinePolluted(xr.r1, s, allLines, lineIdx));
+  if(validXr && xr.ai && leakRatio(xr.r1) <= 0.35){
+    const o = safeOpt(xr.r1);
+    if(o) return o;
+  }
 
   const tokens = stExtractContentTokens(s);
   const cues = [], seen = new Set();
@@ -17590,12 +17723,24 @@ function stEarOptionForLine(en, xr){
   const pref = neg ? '❌ NOT: ' : (qst ? '❓ Asking: ' : '');
   if(cues.length){
     const res = pref + cues.join(' · ');
-    if(leakRatio(res) <= 0.38) return res.slice(0, 110);
+    if(leakRatio(res) <= 0.38){
+      const o = safeOpt(res);
+      if(o) return o;
+    }
   }
   const simp = typeof stSimplifyToA2 === 'function' ? stSimplifyToA2(s) : '';
-  if(simp && simp !== s && leakRatio(simp) <= 0.45) return simp.slice(0, 110);
-  if(xr && xr.r1 && leakRatio(xr.r1) <= 0.4) return xr.r1.slice(0, 110);
-  if(xr && xr.reply && leakRatio(xr.reply) <= 0.3) return xr.reply.slice(0, 110);
+  if(simp && simp !== s && leakRatio(simp) <= 0.45){
+    const o = safeOpt(simp);
+    if(o) return o;
+  }
+  if(validXr && xr.r1 && leakRatio(xr.r1) <= 0.4){
+    const o = safeOpt(xr.r1);
+    if(o) return o;
+  }
+  if(validXr && xr.reply && !stIsXrayCrossLinePolluted(xr.reply, s, allLines, lineIdx) && leakRatio(xr.reply) <= 0.3){
+    const o = safeOpt(xr.reply);
+    if(o) return o;
+  }
   const cleanTruth = String((xr && xr.truth) || '').replace(/\s*\[[^\]]*\]\s*$/, '').trim();
   return cleanTruth || 'Everyday natural conversation moment.';
 }
@@ -17604,7 +17749,13 @@ function stStartEarCheck(){
   const vid = S.cur;
   const arr = L();
   const idxs = stActiveSegIndices(vid);
-  const cands = idxs.filter(i => arr[i] && arr[i].en && arr[i].en.trim().split(/\s+/).length >= 3);
+  const allCands = idxs.filter(i => arr[i] && arr[i].en && arr[i].en.trim().split(/\s+/).length >= 3);
+  const durCands = allCands.filter(i => {
+    const l = arr[i], nx = arr[i + 1];
+    const span = (nx && nx.time != null && l.time != null) ? (nx.time - l.time) : (l.end && l.time != null ? (l.end - l.time) : 2.5);
+    return span >= 1.35;
+  });
+  const cands = durCands.length >= 3 ? durCands : allCands;
   if(cands.length < 2){
     toast('Cần ít nhất 2 câu phụ đề trong đoạn để bật 🎧 Test Tai 0 chữ', 2600);
     return;
@@ -17625,14 +17776,16 @@ function stStartEarCheck(){
 
   const rounds = chosen.map((lineIdx, rNo) => {
     const l = arr[lineIdx];
-    const xr = (l.xray && l.xray.v === 3) ? l.xray : stOfflineXray(l.en);
-    const rightTxt = stEarOptionForLine(l.en, xr);
+    const prevEn = (arr[lineIdx - 1] && arr[lineIdx - 1].en) || '';
+    const xr = (l.xray && (l.xray.v || 0) >= 4 && !stIsXrayCrossLinePolluted(l.xray.r1, l.en, arr, lineIdx)) ? l.xray : stOfflineXray(l.en, prevEn);
+    const rightTxt = stEarOptionForLine(l.en, xr, arr, lineIdx);
     const dist = [];
     for(let k = 0; k < cands.length && dist.length < 2; k++){
       const oIdx = cands[(k + lineIdx + rNo + 1) % cands.length];
       if(oIdx === lineIdx || !arr[oIdx]) continue;
-      const oXr = (arr[oIdx].xray && arr[oIdx].xray.v === 3) ? arr[oIdx].xray : stOfflineXray(arr[oIdx].en);
-      const t = stEarOptionForLine(arr[oIdx].en, oXr);
+      const oPrev = (arr[oIdx - 1] && arr[oIdx - 1].en) || '';
+      const oXr = (arr[oIdx].xray && (arr[oIdx].xray.v || 0) >= 4 && !stIsXrayCrossLinePolluted(arr[oIdx].xray.r1, arr[oIdx].en, arr, oIdx)) ? arr[oIdx].xray : stOfflineXray(arr[oIdx].en, oPrev);
+      const t = stEarOptionForLine(arr[oIdx].en, oXr, arr, oIdx);
       if(t && t !== rightTxt && !dist.includes(t)) dist.push(t);
     }
     for(let f = 0; dist.length < 2 && f < neutralDistractors.length; f++){
@@ -17757,19 +17910,32 @@ function stRenderEarCheck(){
     + '</div>';
 }
 
+function stPurgeLegacyXray(){
+  try{ localStorage.removeItem('shd_xray_v1'); }catch(e){}
+  try{
+    if(S && S.lines){
+      Object.keys(S.lines).forEach(vid => {
+        const a = S.lines[vid];
+        if(Array.isArray(a)) a.forEach(l => { if(l && l.xray && (l.xray.v || 0) < 4) delete l.xray; });
+      });
+    }
+  }catch(e){}
+}
 function stXrayCacheGet(en){
   try{
-    const c = JSON.parse(localStorage.getItem('shd_xray_v1') || '{}');
-    return c[nw(en)] || null;
+    const c = JSON.parse(localStorage.getItem('shd_xray_v2') || '{}');
+    const obj = c[nw(en)] || null;
+    return (obj && (obj.v || 0) >= 4) ? obj : null;
   }catch(e){ return null; }
 }
 function stXrayCacheSet(en, obj){
   try{
-    const c = JSON.parse(localStorage.getItem('shd_xray_v1') || '{}');
+    if(!obj || (obj.v || 0) < 4) return;
+    const c = JSON.parse(localStorage.getItem('shd_xray_v2') || '{}');
     c[nw(en)] = obj;
     const ks = Object.keys(c);
     if(ks.length > 2000) delete c[ks[0]];
-    localStorage.setItem('shd_xray_v1', JSON.stringify(c));
+    localStorage.setItem('shd_xray_v2', JSON.stringify(c));
   }catch(e){}
 }
 
@@ -18185,8 +18351,8 @@ function stOfflineXray(en, prev, dObj){
   const hasRealPast = stHasPastTense(low);
   const zwPastClash = cached && cached.zwaan && cached.zwaan.when === '⏮️ Past' && !hasRealPast;
   const zwValid = cached && cached.zwaan && !zwPastClash && ['who','where','when','want','why'].every(k => /[a-zA-Z]{2,}/.test(String(cached.zwaan[k] || '')) && !stIsBadPromptLeak(cached.zwaan[k]));
-  const aiOk = cached && cached.ai && cached.v >= 2;
-  if(cached && (aiOk || cached.v === 3) && zwValid && cached.r1 && !stIsBadPromptLeak(cached.r1) && !/^Scene:\s/i.test(String(cached.r2 || '')) && !stIsBadPromptLeak(cached.r2) && (!cached.a1 || !stIsBadPromptLeak(cached.a1)) && (!cached.truth || !stIsBadPromptLeak(cached.truth)) && (!cached.reply || !stIsBadPromptLeak(cached.reply)) && (!cached.scale || !stIsBadPromptLeak(cached.scale)) && (!cached.tone || stIsValidTone(cached.tone, s)) && (!Array.isArray(cached.ex2) || cached.ex2.every(x => !stIsBadPromptLeak(x))) && Array.isArray(cached.comic) && cached.comic.length === 3 && cached.comic.every(x => !stIsBadPromptLeak(x)) && Array.isArray(cached.ccq2) && cached.ccq2.length >= 2){
+  const aiOk = cached && cached.ai && cached.v >= 4;
+  if(cached && (aiOk || cached.v === 4) && zwValid && cached.r1 && !stIsBadPromptLeak(cached.r1) && !/^Scene:\s/i.test(String(cached.r2 || '')) && !stIsBadPromptLeak(cached.r2) && (!cached.a1 || !stIsBadPromptLeak(cached.a1)) && (!cached.truth || !stIsBadPromptLeak(cached.truth)) && (!cached.reply || !stIsBadPromptLeak(cached.reply)) && (!cached.scale || !stIsBadPromptLeak(cached.scale)) && (!cached.tone || stIsValidTone(cached.tone, s)) && (!Array.isArray(cached.ex2) || cached.ex2.every(x => !stIsBadPromptLeak(x))) && Array.isArray(cached.comic) && cached.comic.length === 3 && cached.comic.every(x => !stIsBadPromptLeak(x)) && Array.isArray(cached.ccq2) && cached.ccq2.length >= 2){
     return cached;
   }
 
@@ -18324,7 +18490,7 @@ function stOfflineXray(en, prev, dObj){
     matchedScaleRow && matchedScaleRow[5] ? (matchedScaleRow[5] + (matchedScaleRow[6] ? (' · ' + matchedScaleRow[6]) : '')) : (visHits[0] ? ('A: "What does \'' + visHits[0].w + '\' look like in real life?" → B: "' + visHits[0].c + '."') : ('Situation 1: ' + reply)),
     oppHint ? ('Contrast practice: "' + oppHint + '" — picture BOTH sides clearly!') : ('Situation 2: Picture saying "' + r1 + '" out loud!')
   ];
-  return {v: 3, zwaan, tone, r1, r2, comic, ccq2, truth, scale, reply, a1, ex2, phraseCue, ai: !!(cached && cached.ai), matchedScale: !!matchedScaleRow};
+  return {v: 4, zwaan, tone, r1, r2, comic, ccq2, truth, scale, reply, a1, ex2, phraseCue, ai: !!(cached && cached.ai), matchedScale: !!matchedScaleRow};
 }
 
 function stSentenceWordDefs(en){
@@ -18378,12 +18544,14 @@ async function stHydrateLineWords(idx){
   if(got && open[idx]) lines();
 }
 
-function _stMergeAiXray(it, origEn, prevEn, dObj){
+function _stMergeAiXray(it, origEn, prevEn, dObj, allLines, lineIdx){
   const fb = stOfflineXray(origEn, prevEn, dObj);
   const hasVi = t => /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(String(t || ''));
-  const cleanStr = (v, fbStr, mx) => {
+  const cleanStr = (v, fbStr, mx, checkCross) => {
     const sv = _stAsText(v);
-    return (sv && !hasVi(sv) && !stIsBadPromptLeak(sv)) ? sv.replace(/\b[a-z]+\s+icon\b/gi, '✨').trim().slice(0, mx || 120) : fbStr;
+    if(!sv || hasVi(sv) || stIsBadPromptLeak(sv)) return fbStr;
+    if(checkCross && typeof stIsXrayCrossLinePolluted === 'function' && stIsXrayCrossLinePolluted(sv, origEn, allLines, lineIdx)) return fbStr;
+    return sv.replace(/\b[a-z]+\s+icon\b/gi, '✨').trim().slice(0, mx || 120);
   };
   const ex2 = Array.isArray(it.ex2) ? it.ex2.filter(x => x && !hasVi(x) && !stIsBadPromptLeak(x)).slice(0, 2).map(x => String(x).trim().slice(0, 140)) : fb.ex2;
   const comic = (Array.isArray(it.comic) && it.comic.length === 3 && it.comic.every(x => x && !hasVi(x) && !stIsBadPromptLeak(x)))
@@ -18404,17 +18572,17 @@ function _stMergeAiXray(it, origEn, prevEn, dObj){
     why: cleanZw(it.zwaan.why, fb.zwaan.why)
   } : fb.zwaan;
   return {
-    v: 3,
+    v: 4,
     zwaan: z,
     tone: (it.tone && !hasVi(it.tone) && stIsValidTone(it.tone, origEn)) ? String(it.tone).trim().slice(0, 95) : fb.tone,
-    r1: cleanStr(it.r1, fb.r1, 115),
-    r2: cleanStr(it.r2, fb.r2, 125),
+    r1: cleanStr(it.r1, fb.r1, 115, true),
+    r2: cleanStr(it.r2, fb.r2, 125, true),
     comic,
     ccq2,
     truth: cleanStr(it.truth, fb.truth, 120),
     scale: cleanStr(it.scale, fb.scale, 120),
     reply: cleanStr(it.reply, fb.reply, 120),
-    a1: cleanStr(it.a1 || it.r1, fb.a1, 140),
+    a1: cleanStr(it.a1 || it.r1, fb.a1, 140, true),
     ex2: ex2.length ? ex2 : fb.ex2,
     phraseCue: fb.phraseCue || null,
     ai: true
@@ -18422,19 +18590,20 @@ function _stMergeAiXray(it, origEn, prevEn, dObj){
 }
 
 async function stFetchLineXray(idx, forceAI){
+  const startVid = S.cur;
   const arr = L();
   const l = arr && arr[idx];
   if(!l || !l.en) return;
   const cached = stXrayCacheGet(l.en);
-  if(!forceAI && ((l.xray && l.xray.ai && l.xray.v >= 2 && !stIsBadPromptLeak(l.xray.r1) && !stIsBadPromptLeak(l.xray.r2)) || (cached && cached.ai && cached.v >= 2 && !stIsBadPromptLeak(cached.r1) && !stIsBadPromptLeak(cached.r2)))){
-    if(!l.xray && cached){ l.xray = cached; save(); }
+  if(!forceAI && ((l.xray && l.xray.ai && (l.xray.v || 0) >= 4 && !stIsBadPromptLeak(l.xray.r1) && !stIsBadPromptLeak(l.xray.r2)) || (cached && cached.ai && (cached.v || 0) >= 4 && !stIsBadPromptLeak(cached.r1) && !stIsBadPromptLeak(cached.r2)))){
+    if((!l.xray || (l.xray.v || 0) < 4) && cached){ l.xray = cached; save(); }
     return;
   }
   if(!getGroq() && !getGem()){
     if(forceAI) toast('💡 Cần Groq hoặc Gemini API Key (miễn phí) trong ⚙️ để AI tạo Thang 5 tuổi + Truyện 3 ô + Yes/No!', 3000);
     return;
   }
-  const key = S.cur + ':' + idx;
+  const key = startVid + ':' + idx;
   if(_stXrayBusy[key]) return;
   _stXrayBusy[key] = 1;
   if(forceAI) toast('✨ AI đang giải mã Thang 5 tuổi + Truyện 3 ô + 2 chạm CELTA (0% Việt)…', 2200);
@@ -18450,13 +18619,13 @@ async function stFetchLineXray(idx, forceAI){
     + (next ? ('\nNext: "' + next + '"') : '');
   try{
     const raw = await aiFast([{role: 'user', parts: [{text: prompt}]}], sys);
-    const m = String(raw || '').match(/\{[\s\S]*\}/);
-    const j = JSON.parse(m ? m[0] : raw);
-    const xray = _stMergeAiXray(j || {}, l.en, prev, dObj);
+    if(S.cur !== startVid) return;
+    const j = _parseAiJson(raw);
+    const xray = _stMergeAiXray(j || {}, l.en, prev, dObj, arr, idx);
     l.xray = xray;
     stXrayCacheSet(l.en, xray);
     save();
-    lines();
+    if(typeof stPatchLineXray === 'function' && stPatchLineXray(idx)){} else lines();
   }catch(e){
     if(forceAI) toast('⚠️ AI tạm bận — đang dùng bản Offline mượt mà', 2200);
   }finally{
@@ -18474,8 +18643,8 @@ function stAutoWarmSegment(vid){
   const need = idxs.some(i => {
     const l = arr[i];
     if(!l || !l.en) return false;
-    const xr = (l.xray && l.xray.truth) ? l.xray : stXrayCacheGet(l.en);
-    return !(xr && xr.ai && xr.v >= 2 && !stIsBadPromptLeak(xr.r1) && !stIsBadPromptLeak(xr.r2));
+    const xr = (l.xray && (l.xray.v || 0) >= 4 && l.xray.truth) ? l.xray : stXrayCacheGet(l.en);
+    return !(xr && xr.ai && (xr.v || 0) >= 4 && !stIsBadPromptLeak(xr.r1) && !stIsBadPromptLeak(xr.r2));
   });
   _stWarmedSegs[k] = 1;
   if(!need) return;
@@ -18486,7 +18655,8 @@ function stAutoWarmSegment(vid){
 
 async function stBatchXraySegment(silent){
   if(_stBatchBusy || !S.cur) return;
-  const arr = L(), idxs = stActiveSegIndices(S.cur);
+  const startVid = S.cur;
+  const arr = L(), idxs = stActiveSegIndices(startVid);
   if(!idxs.length){ if(!silent) toast('Chưa có câu phụ đề trong đoạn để lưu'); return; }
   const dObj = stCurrentDayObj();
   if(!getGroq() && !getGem()){
@@ -18495,13 +18665,13 @@ async function stBatchXraySegment(silent){
       const l = arr[i];
       if(!l || !l.en) return;
       const prevEn = (arr[i - 1] && arr[i - 1].en) || '';
-      if(!l.xray || l.xray.v !== 3) l.xray = stOfflineXray(l.en, prevEn, dObj);
+      if(!l.xray || (l.xray.v || 0) < 4) l.xray = stOfflineXray(l.en, prevEn, dObj);
       stXrayCacheSet(l.en, l.xray);
       cachedOff++;
     });
     const segLines = idxs.map(i => arr[i]).filter(Boolean);
-    const key = _stBriefKey(S.cur);
-    if(!stBriefCacheGet(key)) stBriefCacheSet(key, stBuildOfflineBrief(S.cur, segLines, dObj));
+    const key = _stBriefKey(startVid);
+    if(!stBriefCacheGet(key)) stBriefCacheSet(key, stBuildOfflineBrief(startVid, segLines, dObj));
     save();
     lines();
     if(!silent) toast('📦 Đã đóng gói Offline ' + cachedOff + ' câu (Thang A2 + Truyện 3 Ô + Yes/No)!', 3200);
@@ -18510,12 +18680,12 @@ async function stBatchXraySegment(silent){
   const needAll = idxs.filter(i => {
     const l = arr[i];
     if(!l || !l.en) return false;
-    const xr = (l.xray && l.xray.truth) ? l.xray : stXrayCacheGet(l.en);
-    if(xr && xr.ai && xr.v >= 2 && !stIsBadPromptLeak(xr.r1) && !l.xray) l.xray = xr;
-    return !(xr && xr.ai && xr.v >= 2 && !stIsBadPromptLeak(xr.r1) && !stIsBadPromptLeak(xr.r2));
+    const xr = (l.xray && (l.xray.v || 0) >= 4 && l.xray.truth) ? l.xray : stXrayCacheGet(l.en);
+    if(xr && xr.ai && (xr.v || 0) >= 4 && !stIsBadPromptLeak(xr.r1) && !stIsBadPromptLeak(xr.r2) && (!l.xray || (l.xray.v || 0) < 4)) l.xray = xr;
+    return !(xr && xr.ai && (xr.v || 0) >= 4 && !stIsBadPromptLeak(xr.r1) && !stIsBadPromptLeak(xr.r2));
   }).slice(0, silent ? 32 : 48);
   if(!needAll.length){
-    await stFetchBriefAI(S.cur, false);
+    await stFetchBriefAI(startVid, false);
     if(!silent) toast('✅ Toàn bộ câu trong đoạn đã được giải mã & lưu Offline sẵn!', 2400);
     else studyCurBarUI();
     return;
@@ -18524,42 +18694,64 @@ async function stBatchXraySegment(silent){
   studyCurBarUI(); renderSceneBrief();
   if(!silent) toast('📦 Đang giải mã & lưu Offline cho ' + needAll.length + ' câu (0% dịch Việt)…', 3200);
   const sys = 'You are an English-only comprehension coach (ZERO Vietnamese, NEVER write "icon", NEVER copy placeholders, use 5-year-old English + real emojis). '
-    + 'Return valid JSON ONLY following this concrete sample: '
-    + '{"items":[{"i":0,"r1":"Morning coffee maker stopped working.","r2":"My coffee machine broke this morning.","comic":["☕ Ready for coffee","💥 Machine stops dead","🔧 Needs fixing"],"ccq2":[{"q":"Did the coffee maker work?","a":false,"why":"No, it stopped working."}],"tone":"","reply":"Rough start!"}]}.'
+    + 'Each item MUST match the exact local line index [0], [1], ... AND include "src" (first 3-4 words of that line). Return valid JSON ONLY: '
+    + '{"items":[{"i":0,"src":"My coffee machine","r1":"Morning coffee maker stopped working.","r2":"My coffee machine broke this morning.","comic":["☕ Ready for coffee","💥 Machine stops dead","🔧 Needs fixing"],"ccq2":[{"q":"Did the coffee maker work?","a":false,"why":"No, it stopped working."}],"tone":"","reply":"Rough start!"}]}.'
     + ' Set "tone":"" for normal literal statements; ONLY fill "tone" for genuine sarcasm, idioms, or understatement.';
   let okN = 0;
   try{
     for(let off = 0; off < needAll.length; off += 12){
+      if(S.cur !== startVid) break;
       const chunk = needAll.slice(off, off + 12);
-      const body = chunk.map(i => '[' + i + '] ' + arr[i].en).join('\n');
+      const body = chunk.map((gIdx, pos) => '[' + pos + '] ' + arr[gIdx].en).join('\n');
       const raw = await aiFast([{role: 'user', parts: [{text: body}]}], sys);
-      const m = String(raw || '').match(/\{[\s\S]*\}/);
-      const j = JSON.parse(m ? m[0] : raw);
+      if(S.cur !== startVid) break;
+      const j = _parseAiJson(raw);
+      const lineWords = s => new Set((String(s || '').toLowerCase().match(/[a-z0-9]{2,}/g) || []));
       (Array.isArray(j.items) ? j.items : []).forEach(it => {
-        const idx = +(it.i);
-        const l = arr[idx];
-        if(!l) return;
+        if(!it) return;
+        const rawIdx = +(it.i);
+        let idx = (Number.isInteger(rawIdx) && rawIdx >= 0 && rawIdx < chunk.length) ? chunk[rawIdx] : (chunk.includes(rawIdx) ? rawIdx : -1);
+        const srcStr = _stAsText(it.src).trim();
+        if(srcStr){
+          const sw = lineWords(srcStr);
+          if(sw.size){
+            const curHit = (idx >= 0 && arr[idx]) ? [...sw].filter(w => lineWords(arr[idx].en).has(w)).length / sw.size : 0;
+            if(curHit < 0.5){
+              let bestG = -1, bestH = 0;
+              chunk.forEach(g => {
+                const lw = lineWords(arr[g] && arr[g].en);
+                const sc = [...sw].filter(w => lw.has(w)).length / sw.size;
+                if(sc > bestH){ bestH = sc; bestG = g; }
+              });
+              idx = bestH >= 0.5 ? bestG : -1;
+            }
+          }
+        }
+        const l = idx >= 0 ? arr[idx] : null;
+        if(!l || !l.en) return;
+        if(typeof stIsXrayCrossLinePolluted === 'function' && stIsXrayCrossLinePolluted(it.r1, l.en, arr, idx)) return;
         const prevEn = (arr[idx - 1] && arr[idx - 1].en) || '';
-        const xray = _stMergeAiXray(it, l.en, prevEn, dObj);
+        const xray = _stMergeAiXray(it, l.en, prevEn, dObj, arr, idx);
         l.xray = xray;
         stXrayCacheSet(l.en, xray);
         okN++;
       });
     }
-    await stFetchBriefAI(S.cur, false);
+    if(S.cur !== startVid) return;
+    await stFetchBriefAI(startVid, false);
     idxs.forEach(i => {
       const l = arr[i];
       if(!l || !l.en) return;
       const prevEn = (arr[i - 1] && arr[i - 1].en) || '';
-      const xr = (l.xray && (l.xray.v === 3 || l.xray.ai)) ? l.xray : stXrayCacheGet(l.en);
-      if(!xr || (!xr.ai && xr.v !== 3) || !xr.r1 || stIsBadPromptLeak(xr.r1)){
+      const xr = (l.xray && (l.xray.v || 0) >= 4) ? l.xray : stXrayCacheGet(l.en);
+      if(!xr || (xr.v || 0) < 4 || !xr.r1 || stIsBadPromptLeak(xr.r1)){
         l.xray = stOfflineXray(l.en, prevEn, dObj);
         stXrayCacheSet(l.en, l.xray);
       } else if(!l.xray){ l.xray = xr; }
     });
     const segLinesFallback = idxs.map(i => arr[i]).filter(Boolean);
-    const bKey = _stBriefKey(S.cur);
-    if(!stBriefCacheGet(bKey)) stBriefCacheSet(bKey, stBuildOfflineBrief(S.cur, segLinesFallback, dObj));
+    const bKey = _stBriefKey(startVid);
+    if(!stBriefCacheGet(bKey)) stBriefCacheSet(bKey, stBuildOfflineBrief(startVid, segLinesFallback, dObj));
     save();
     if(!silent) toast('🎉 Đã lưu Offline hoàn chỉnh ' + idxs.length + ' câu + Cảnh 5s!', 3200);
   }catch(e){
@@ -18567,15 +18759,15 @@ async function stBatchXraySegment(silent){
       const l = arr[i];
       if(!l || !l.en) return;
       const prevEn = (arr[i - 1] && arr[i - 1].en) || '';
-      const xr = (l.xray && (l.xray.v === 3 || l.xray.ai)) ? l.xray : stXrayCacheGet(l.en);
-      if(!xr || (!xr.ai && xr.v !== 3) || !xr.r1 || stIsBadPromptLeak(xr.r1)){
+      const xr = (l.xray && (l.xray.v || 0) >= 4) ? l.xray : stXrayCacheGet(l.en);
+      if(!xr || (xr.v || 0) < 4 || !xr.r1 || stIsBadPromptLeak(xr.r1)){
         l.xray = stOfflineXray(l.en, prevEn, dObj);
         stXrayCacheSet(l.en, l.xray);
       }
     });
     const segLinesFallback = idxs.map(i => arr[i]).filter(Boolean);
-    const bKey = _stBriefKey(S.cur);
-    if(!stBriefCacheGet(bKey)) stBriefCacheSet(bKey, stBuildOfflineBrief(S.cur, segLinesFallback, dObj));
+    const bKey = _stBriefKey(startVid);
+    if(!stBriefCacheGet(bKey)) stBriefCacheSet(bKey, stBuildOfflineBrief(startVid, segLinesFallback, dObj));
     save();
     if(!silent) toast(okN > 0 ? ('✅ Đã lưu Offline AI ' + okN + ' câu + bản Offline đầy đủ!') : '📦 AI tạm bận — đã đóng gói Offline 100% sẵn sàng!', 2600);
   }finally{
@@ -18673,12 +18865,12 @@ function stPatchLineXray(idx){
 function stAutoXrayOnOpen(idx){
   const l = L()[idx];
   if(!l || !l.en) return;
-  if(!l.xray){
+  if(!l.xray || (l.xray.v || 0) < 4){
     const c = stXrayCacheGet(l.en);
-    if(c) l.xray = c;
+    l.xray = c || null;
   }
   stHydrateLineWords(idx);
-  if((!l.xray || !l.xray.ai) && (getGroq() || getGem())){
+  if((!l.xray || !l.xray.ai || (l.xray.v || 0) < 4) && (getGroq() || getGem())){
     setTimeout(() => stFetchLineXray(idx, false), 60);
   }
 }
@@ -18717,11 +18909,13 @@ function stLoopOneLine(idx){
   }
 }
 
-let _stScene3Timer = null;
+let _stScene3Timer = null, _stScene3Iv = null, _stScene3Seq = 0;
 function stWatchScene3s(idx){
   const arr = L(), l = arr && arr[idx];
   if(!l || l.time == null || !S.cur || !isYtId(S.cur)) return;
   clearTimeout(_stScene3Timer);
+  clearInterval(_stScene3Iv); _stScene3Iv = null;
+  const mySeq = ++_stScene3Seq;
   try{ speechSynthesis.cancel(); }catch(e){}
   if($('#cov')) $('#cov').classList.add('off');
   const vb = $('#vbox');
@@ -18730,18 +18924,29 @@ function stWatchScene3s(idx){
     if(r.top < 0 || r.bottom > window.innerHeight) try{ safeScrollToEl(vb, 'start'); }catch(e){}
   }
   const nxt = arr[idx + 1];
-  const ts = Math.max(0, l.time - 0.5);
-  const durMs = Math.max(2600, Math.min(6200, (((nxt && nxt.time > l.time) ? (nxt.time - ts + 0.4) : 3.2) / 0.85) * 1000));
+  const ts = Math.max(0, l.time - 0.35);
+  const endT = (nxt && nxt.time > l.time) ? Math.min(nxt.time - 0.04, l.time + 5.2) : (l.time + 3.4);
+  const durMs = Math.max(2200, Math.min(6200, ((endT - ts) / 0.85) * 1000));
   if(typeof waitYt === 'function'){
     waitYt(() => {
+      if(mySeq !== _stScene3Seq) return;
       if(typeof setPlaySpeed === 'function') setPlaySpeed(0.85);
       yt('seekTo', [ts, true]);
       yt('playVideo');
-      T = ts;
-      _stScene3Timer = setTimeout(() => { try{ yt('pauseVideo'); }catch(e){} }, durMs + 450);
+      if(typeof _shdClockSet === 'function') _shdClockSet(ts); else T = ts;
+      const t0 = Date.now();
+      let reached = false, playT0 = 0;
+      _stScene3Iv = setInterval(() => {
+        if(mySeq !== _stScene3Seq){ clearInterval(_stScene3Iv); _stScene3Iv = null; return; }
+        if(!reached && PS === 1 && T >= ts - 0.4 && T < endT + 0.2){ reached = true; playT0 = Date.now(); }
+        if((reached && (T >= endT - 0.04 || Date.now() - playT0 >= durMs + 250)) || Date.now() - t0 >= durMs + 4500){
+          clearInterval(_stScene3Iv); _stScene3Iv = null;
+          try{ yt('pauseVideo'); }catch(e){}
+        }
+      }, 90);
     });
   } else {
-    _stScene3Timer = setTimeout(() => { try{ yt('pauseVideo'); }catch(e){} }, durMs);
+    _stScene3Timer = setTimeout(() => { if(mySeq === _stScene3Seq) try{ yt('pauseVideo'); }catch(e){} }, durMs);
   }
   toast('🎬 Xem cảnh thật 3s (0.85x) — quan sát biểu cảm & động tác nhân vật!', 2600);
 }
@@ -18876,8 +19081,8 @@ function stLineXrayHtml(l, i){
   const nextEn = (arr[i + 1] && arr[i + 1].en) || '';
   const dObj = stCurrentDayObj();
   const fb = stOfflineXray(l.en, prevEn, dObj);
-  const candXr = (l.xray && l.xray.truth) ? l.xray : (stXrayCacheGet(l.en) || {});
-  const rawXr = (candXr.ai || candXr.v === 3) ? candXr : {};
+  const candXr = (l.xray && (l.xray.v || 0) >= 4 && l.xray.truth) ? l.xray : (stXrayCacheGet(l.en) || {});
+  const rawXr = ((candXr.v || 0) >= 4) ? candXr : {};
   const baseZw = stBuildZwaan5(l.en, prevEn, dObj);
   const pickZw = k => {
     const v = rawXr.zwaan ? String(rawXr.zwaan[k] || '').trim() : '';
@@ -19022,18 +19227,19 @@ function stLineXrayHtml(l, i){
 }
 
 /* --- 🎬 Scene Brief & Story Flow + Pronoun Chain Resolver --- */
-function stBuildOfflineStoryFlow(segLines){
+function stBuildOfflineStoryFlow(segLines, baseIdxs){
   if(!segLines || segLines.length < 2) return {beats: [], pronouns: []};
   const n = segLines.length;
   const picks = n >= 3 ? [['1️⃣ Mở đầu', 0], ['2️⃣ Nút thắt / Giữa', Math.floor(n / 2)], ['3️⃣ Kết đoạn', n - 1]] : [['1️⃣ Mở đầu', 0], ['2️⃣ Tiếp theo', n - 1]];
-  const beats = picks.map(([lb, idx]) => {
-    const l = segLines[idx] || {};
+  const beats = picks.map(([lb, localIdx]) => {
+    const l = segLines[localIdx] || {};
     const txt = String(l.en || '').trim();
     const tag = /\b(but|however|although|except|unless)\b/i.test(txt) ? '⚡ Twist'
       : (/\b(because|since)\b/i.test(txt) ? '⬅️ Why'
       : (/\b(so|therefore|finally|eventually)\b/i.test(txt) ? '➡️ Result'
       : (/\?\s*$/.test(txt) ? '❓ Ask' : emoLocal(txt))));
-    return {lb, idx, time: l.time, tag, text: txt.slice(0, 74) + (txt.length > 74 ? '…' : '')};
+    const gIdx = (Array.isArray(baseIdxs) && baseIdxs[localIdx] != null) ? baseIdxs[localIdx] : localIdx;
+    return {lb, idx: gIdx, time: l.time, tag, text: txt.slice(0, 74) + (txt.length > 74 ? '…' : '')};
   });
 
   const pronouns = [];
@@ -19044,7 +19250,8 @@ function stBuildOfflineStoryFlow(segLines){
     const prev = String((segLines[i - 1] && segLines[i - 1].en) || '');
     const refs = stExtractContentTokens(prev).slice(0, 3);
     if(refs.length){
-      pronouns.push('“' + m[1].toLowerCase() + '” (#' + (i + 1) + ') → ' + refs.join(' / '));
+      const realNum = (Array.isArray(baseIdxs) && baseIdxs[i] != null) ? (baseIdxs[i] + 1) : (i + 1);
+      pronouns.push('“' + m[1].toLowerCase() + '” (#' + realNum + ') → ' + refs.join(' / '));
     }
   }
   return {beats, pronouns};
@@ -19106,7 +19313,8 @@ function stBuildOfflineBrief(vid, segLines, dObj){
   const focusQ = qLine
     ? ('Watch & listen: how does the speaker answer "' + qLine.en.slice(0, 56) + (qLine.en.length > 56 ? '…' : '') + '"?')
     : (dObj && dObj.title ? ('Scene goal (' + dObj.title + '): What happens first, and how does it end?') : 'Watch the visual mood first: Who is speaking, and what do they want?');
-  const flowObj = stBuildOfflineStoryFlow(segLines);
+  const _segIdxs = stActiveSegIndices(vid);
+  const flowObj = stBuildOfflineStoryFlow(segLines, _segIdxs);
   return {
     v: 2,
     scene: (whereTag && whereTag !== '🌍 Daily scene' ? (whereTag + ' · ') : (emo + ' ')) + (spks.size >= 2 ? (spks.size + ' speakers talking') : '1 main speaker') + ' · ' + segLines.length + ' lines',
@@ -19148,7 +19356,7 @@ async function stFetchBriefAI(vid, force){
     const m = String(raw || '').match(/\{[\s\S]*\}/);
     const j = JSON.parse(m ? m[0] : raw);
     const offFb = stBuildOfflineBrief(vid, segLines, dObj);
-    const offFlow = stBuildOfflineStoryFlow(segLines);
+    const offFlow = stBuildOfflineStoryFlow(segLines, idxs);
     const segLow = text.toLowerCase();
     const kws = Array.isArray(j.keywords)
       ? j.keywords.slice(0, 4).map(x => ({w: _stAsText(x && x.w).replace(/^'+|'+$/g, ''), cue: _stAsText(x && x.cue)})).filter(x => {
@@ -19158,7 +19366,7 @@ async function stFetchBriefAI(vid, force){
       : [];
     const flowTexts = Array.isArray(j.flow) ? j.flow.map(x => _stAsText(x)).filter(x => x && !stIsBadPromptLeak(x)) : [];
     const flow = flowTexts.length
-      ? flowTexts.slice(0, 3).map((txtBeat, bIdx) => ({lb: ['1️⃣ Mở đầu', '2️⃣ Diễn biến', '3️⃣ Kết đoạn'][bIdx] || ('• ' + (bIdx + 1)), idx: Math.min(segLines.length - 1, Math.floor(bIdx * segLines.length / 3)), time: (segLines[Math.min(segLines.length - 1, Math.floor(bIdx * segLines.length / 3))] || {}).time, tag: '✨', text: txtBeat}))
+      ? flowTexts.slice(0, 3).map((txtBeat, bIdx) => { const lp = Math.min(segLines.length - 1, Math.floor(bIdx * segLines.length / 3)); return {lb: ['1️⃣ Mở đầu', '2️⃣ Diễn biến', '3️⃣ Kết đoạn'][bIdx] || ('• ' + (bIdx + 1)), idx: idxs[lp] != null ? idxs[lp] : lp, time: (segLines[lp] || {}).time, tag: '✨', text: txtBeat}; })
       : offFlow.beats;
     const pronTexts = Array.isArray(j.pronouns) ? j.pronouns.map(x => _stAsText(x)).filter(x => x && !stIsBadPromptLeak(x)) : [];
     const pronouns = pronTexts.length ? pronTexts.slice(0, 3) : offFlow.pronouns;
@@ -19203,8 +19411,8 @@ function renderSceneBrief(){
     stBriefCacheSet(key, cachedB);
   }
   const brief = cachedB || stBuildOfflineBrief(S.cur, segLines, dObj);
-  if(!brief.flow) brief.flow = stBuildOfflineStoryFlow(segLines).beats;
-  if(!brief.pronouns) brief.pronouns = stBuildOfflineStoryFlow(segLines).pronouns;
+  if(!brief.flow) brief.flow = stBuildOfflineStoryFlow(segLines, idxs).beats;
+  if(!brief.pronouns) brief.pronouns = stBuildOfflineStoryFlow(segLines, idxs).pronouns;
   const km = typeof getKidMode === 'function' ? getKidMode() : 0;
   const busy = !!_stBriefBusy[key];
 
@@ -19583,21 +19791,26 @@ gmClose = function(){ document.body.classList.remove('shd-gm'); abStopRec(); abS
 
 try{
   const _mnEl = $('#main');
+  const _syncDockTopState = () => {
+    const isDesk = window.matchMedia('(orientation:landscape) and (min-width:768px)').matches;
+    const onStudy = !!($('#s-study') && $('#s-study').classList.contains('on'));
+    const stTop = _mnEl ? _mnEl.scrollTop : 0;
+    const btn = $('#sttopbtn');
+    if(btn) btn.classList.toggle('on', !isDesk && onStudy && stTop > 240);
+    const vd = $('#vdock');
+    if(vd) vd.classList.toggle('stuck', !isDesk && onStudy && stTop > 28);
+  };
   if(_mnEl){
     let _scRaf = 0;
     _mnEl.addEventListener('scroll', () => {
       if(_scRaf) return;
       _scRaf = requestAnimationFrame(() => {
         _scRaf = 0;
-        const onStudy = !!($('#s-study') && $('#s-study').classList.contains('on'));
-        const stTop = _mnEl.scrollTop;
-        const btn = $('#sttopbtn');
-        if(btn) btn.classList.toggle('on', onStudy && stTop > 240);
-        const vd = $('#vdock');
-        if(vd) vd.classList.toggle('stuck', onStudy && stTop > 28);
+        _syncDockTopState();
       });
     }, {passive: true});
   }
+  window.addEventListener('resize', _syncDockTopState, {passive: true});
   document.addEventListener('focusout', () => {
     setTimeout(() => {
       const ae = document.activeElement;
@@ -19636,6 +19849,10 @@ function offInitCurrent(){
       if(btn) btn.classList.add('on');
     }
   }catch(e){}
+  if(typeof _stScene3Timer !== 'undefined'){ clearTimeout(_stScene3Timer); _stScene3Timer = null; }
+  if(typeof _stScene3Iv !== 'undefined'){ clearInterval(_stScene3Iv); _stScene3Iv = null; }
+  if(typeof _stScene3Seq !== 'undefined') _stScene3Seq++;
+  if(typeof stPurgeLegacyXray === 'function') stPurgeLegacyXray();
   fcSanitizeCards();
   getCurPack();
   restorePosAnchor(false);

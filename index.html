@@ -605,6 +605,27 @@ input:focus,textarea:focus{outline:none;border-color:var(--pr);box-shadow:0 0 0 
 #chips:empty{display:none!important}
 .lcnt{font-size:11.5px;font-weight:700;color:var(--mu);margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
 .st-xray{margin-top:9px;padding:10px 11px;border-radius:14px;background:var(--bg);border:1px solid var(--ln);box-shadow:inset 0 1px 2px rgba(15,23,42,.03)}
+.st-fnav{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 8px;margin-bottom:8px;border-radius:11px;background:rgba(245,158,11,.10);border:1px solid rgba(245,158,11,.30);flex-wrap:wrap}
+.st-fnav-mid{font-size:11.5px;font-weight:800;color:#b45309;text-align:center;flex:1;min-width:96px;font-variant-numeric:tabular-nums}
+.st-fnav-btn{min-height:30px;padding:3px 9px;border-radius:8px;border:1px solid var(--ln);background:var(--cd);color:var(--tx);font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.st-fnav-btn:hover{border-color:var(--pr);color:var(--pr);background:var(--pr-soft)}
+.st-steph{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;font-weight:800;color:var(--pr);margin-top:8px}
+.st-steph:first-child{margin-top:0}
+.st-reality{display:flex;flex-wrap:wrap;gap:4px;margin:5px 0 6px}
+.st-rung.notm{border-color:rgba(239,68,68,.24);border-left:3.5px solid #ef4444;background:linear-gradient(90deg,rgba(239,68,68,.06),transparent 42%),var(--cd)}
+.st-rung.notm .st-rbadge{background:rgba(239,68,68,.12);color:#dc2626}
+.st-clauses{display:flex;flex-direction:column;gap:5px;margin:7px 0}
+.st-clause{padding:7px 9px;border-radius:10px;background:var(--cd);border:1px solid var(--ln);font-size:12.5px;line-height:1.42}
+.st-crole{font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:6px;background:var(--pr-soft);color:var(--pr);display:inline-block;margin-right:6px;vertical-align:baseline}
+.st-csimp{display:block;margin-top:3px;padding-left:7px;border-left:2px solid var(--ok);font-size:12px;color:var(--ok);font-weight:600}
+mark.st-swap{background:rgba(16,185,129,.15);color:inherit;padding:0 3px;border-radius:4px;font-weight:700}
+.st-mirror{display:flex;align-items:center;gap:7px;padding:7px 10px;margin:7px 0;border-radius:11px;background:var(--cd);border:1px solid rgba(37,99,235,.22);font-size:12.5px;line-height:1.4}
+.st-sec{margin-top:7px;padding:7px 9px;border-radius:11px;background:var(--cd);border:1px solid var(--ln)}
+.st-sec>summary{font-size:11.5px;font-weight:800;color:var(--pr);cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.st-sec>summary::-webkit-details-marker{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .st-fnav-mid{color:#fbbf24}:root:not([data-theme="light"]) .st-rung.notm .st-rbadge{color:#fca5a5}}
+:root[data-theme="dark"] .st-fnav-mid{color:#fbbf24}
+:root[data-theme="dark"] .st-rung.notm .st-rbadge{color:#fca5a5}
 .st-chunk-box{padding:10px 12px;border-radius:12px;background:var(--cd);border:1px solid var(--ln);font-size:14.5px;line-height:1.65;box-shadow:0 1px 2px rgba(15,23,42,.03)}
 .st-chunk-btn{width:26px;height:26px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:var(--sf);border:1px solid var(--ln);color:var(--pr);font-size:12px}
 .st-chunk-btn:hover{background:var(--pr);color:#fff;border-color:transparent}
@@ -727,7 +748,7 @@ body.shd-gm #sttopbtn,body:has(#gm.on) #sttopbtn,body:has(#md.on) #sttopbtn,body
   <div id="scenebrief"></div>
 </div>
 <div id="lwrap"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><div id="chips" style="flex:1;min-width:0"></div><span id="lcnt" class="lcnt"></span><button id="fab" class="on" data-a="fab">🔄 Tự cuộn</button><button class="chip" data-a="lsearchtog" style="flex:none;margin:0;padding:4px 8px;font-size:11.5px" title="Tìm câu trong bài">🔎</button></div><div id="lsearchrow" class="sbar" style="display:none"><input id="lsearch" type="search" placeholder="🔍 Tìm từ / câu trong bài đang học…" style="flex:1;min-height:34px;font-size:13px"><span id="lsearchcnt" class="mu" style="font-size:11.5px;flex:none"></span><button class="chip" data-a="lsearchclr" style="margin:0;flex:none">✕</button></div><div id="lines"></div></div><button id="sttopbtn" data-a="sttop" type="button">⬆ Đầu trang</button>
-<div id="kbox" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px"><div style="display:flex;align-items:center;gap:6px"><b>⚙️ Cài đặt &amp; Đồng bộ</b><span class="kbadge" id="appverbadge">v14.17</span></div><div id="cloud"><i></i><span>Local</span></div></div><input type="file" id="offdir" webkitdirectory directory multiple style="display:none"><input id="ktxt" type="hidden"><details class="kgrp" open><summary><span>🎨 Giao diện, Cỡ chữ &amp; Đồng bộ nhanh</span></summary><div id="brstat" class="mu" style="font-size:12px;margin:2px 0 4px">⏳ Đang kết nối tự động…</div><div id="offpackst" class="mu" style="font-size:11.5px;margin:2px 0 6px"></div><div class="mu" style="font-size:12px;font-weight:600">Màu nền:</div><div class="opt" style="margin:3px 0 6px"><button class="chip" data-a="thm" data-v="auto">🌓 Tự động</button><button class="chip" data-a="thm" data-v="light">☀️ Sáng</button><button class="chip" data-a="thm" data-v="dark">🌙 Tối</button></div><div class="mu" style="font-size:12px;font-weight:600">Cỡ chữ phụ đề:</div><div class="opt" style="margin:3px 0 6px"><button class="chip" data-a="fsize" data-v="sm">A- Nhỏ</button><button class="chip sel" data-a="fsize" data-v="md">A Chuẩn</button><button class="chip" data-a="fsize" data-v="lg">A+ Lớn</button></div><div class="mu" style="font-size:12px;font-weight:600">Âm lượng Loa ngoài / Bluetooth:</div><div class="opt" style="margin:3px 0 6px"><button class="chip sel" data-a="aboost" data-v="1">🔊 1.0x Chuẩn</button><button class="chip" data-a="aboost" data-v="1.5">📢 1.5x To rõ</button><button class="chip" data-a="aboost" data-v="2">📣 2.0x Mạnh</button></div><button class="btn" data-a="afixvol" style="width:100%;min-height:36px;font-size:12.5px;margin-bottom:6px">🔧 Khôi phục âm lượng Loa ngoài / Bluetooth</button><div class="row"><button class="btn" data-a="cloudpull" style="min-height:36px;font-size:12.5px">📥 Kéo Cloud</button><button class="btn" data-a="cloudpush" style="min-height:36px;font-size:12.5px">⬆️ Đẩy Cloud</button></div></details><details class="kgrp"><summary><span>🔑 API Keys &amp; Firebase (AI &amp; Cloud)</span></summary><div class="mu" style="margin-top:4px">Groq API Key (miễn phí — console.groq.com/keys, để trống vẫn dùng được Whisper PC)</div><input id="qtxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Gemini API Key (Gia sư AI — aistudio.google.com/apikey)</div><input id="gtxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Mã đồng bộ cá nhân (Sync ID)</div><input id="stxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Firebase apiKey</div><input id="fkey" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Firebase appId</div><input id="fapp" autocapitalize="off" autocorrect="off" spellcheck="false"><div id="kmsg" class="mu" style="margin-top:6px"></div></details><details class="kgrp"><summary><span>📘 Giáo án 120 Ngày (.json)</span></summary><div id="cur-kstat" class="mu" style="font-size:12px;margin:2px 0 6px">Đang dùng giáo án chuẩn 120 ngày tích hợp sẵn</div><div class="row"><button class="btn pri" data-a="curimp" style="min-height:36px;font-size:12.5px">📂 Nhập file .json</button><button class="btn" data-a="curexp" style="min-height:36px;font-size:12.5px">💾 Xuất giáo án</button></div><button class="btn" data-a="currestart1" style="width:100%;margin-top:6px;min-height:36px;font-size:12.5px">🔄 Về học lại từ Ngày 1 / Ghép lại chuẩn giáo trình</button><button class="btn" id="cur-rst" data-a="curreset" style="width:100%;margin-top:6px;min-height:36px;font-size:12.5px;display:none">↩️ Khôi phục giáo án 120 ngày gốc</button><input type="file" id="curfile" accept=".json,application/json" style="display:none"></details><details class="kgrp"><summary><span>🛟 Sao lưu Backup &amp; Dọn dữ liệu</span></summary><div class="row"><button class="btn" data-a="bkexp" style="min-height:36px;font-size:12.5px">💾 Xuất Backup (.json)</button><button class="btn" data-a="bkimp" style="min-height:36px;font-size:12.5px">📂 Khôi phục từ file</button></div><input type="file" id="bkfile" accept=".json,application/json" style="display:none"><button class="btn" data-a="clh" style="width:100%;margin-top:8px;min-height:36px;font-size:12.5px;color:var(--bad)">🗑️ Xóa dữ liệu thống kê</button></details><div class="row" style="margin-top:10px"><button class="btn pri" data-a="ksave">Lưu</button><button class="btn" data-a="kclose">Đóng</button></div></div>
+<div id="kbox" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px"><div style="display:flex;align-items:center;gap:6px"><b>⚙️ Cài đặt &amp; Đồng bộ</b><span class="kbadge" id="appverbadge">v14.19</span></div><div id="cloud"><i></i><span>Local</span></div></div><input type="file" id="offdir" webkitdirectory directory multiple style="display:none"><input id="ktxt" type="hidden"><details class="kgrp" open><summary><span>🎨 Giao diện, Cỡ chữ &amp; Đồng bộ nhanh</span></summary><div id="brstat" class="mu" style="font-size:12px;margin:2px 0 4px">⏳ Đang kết nối tự động…</div><div id="offpackst" class="mu" style="font-size:11.5px;margin:2px 0 6px"></div><div class="mu" style="font-size:12px;font-weight:600">Màu nền:</div><div class="opt" style="margin:3px 0 6px"><button class="chip" data-a="thm" data-v="auto">🌓 Tự động</button><button class="chip" data-a="thm" data-v="light">☀️ Sáng</button><button class="chip" data-a="thm" data-v="dark">🌙 Tối</button></div><div class="mu" style="font-size:12px;font-weight:600">Cỡ chữ phụ đề:</div><div class="opt" style="margin:3px 0 6px"><button class="chip" data-a="fsize" data-v="sm">A- Nhỏ</button><button class="chip sel" data-a="fsize" data-v="md">A Chuẩn</button><button class="chip" data-a="fsize" data-v="lg">A+ Lớn</button></div><div class="mu" style="font-size:12px;font-weight:600">Âm lượng Loa ngoài / Bluetooth:</div><div class="opt" style="margin:3px 0 6px"><button class="chip sel" data-a="aboost" data-v="1">🔊 1.0x Chuẩn</button><button class="chip" data-a="aboost" data-v="1.5">📢 1.5x To rõ</button><button class="chip" data-a="aboost" data-v="2">📣 2.0x Mạnh</button></div><button class="btn" data-a="afixvol" style="width:100%;min-height:36px;font-size:12.5px;margin-bottom:6px">🔧 Khôi phục âm lượng Loa ngoài / Bluetooth</button><div class="row"><button class="btn" data-a="cloudpull" style="min-height:36px;font-size:12.5px">📥 Kéo Cloud</button><button class="btn" data-a="cloudpush" style="min-height:36px;font-size:12.5px">⬆️ Đẩy Cloud</button></div></details><details class="kgrp"><summary><span>🔑 API Keys &amp; Firebase (AI &amp; Cloud)</span></summary><div class="mu" style="margin-top:4px">Groq API Key (miễn phí — console.groq.com/keys, để trống vẫn dùng được Whisper PC)</div><input id="qtxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Gemini API Key (Gia sư AI — aistudio.google.com/apikey)</div><input id="gtxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Mã đồng bộ cá nhân (Sync ID)</div><input id="stxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Firebase apiKey</div><input id="fkey" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Firebase appId</div><input id="fapp" autocapitalize="off" autocorrect="off" spellcheck="false"><div id="kmsg" class="mu" style="margin-top:6px"></div></details><details class="kgrp"><summary><span>📘 Giáo án 120 Ngày (.json)</span></summary><div id="cur-kstat" class="mu" style="font-size:12px;margin:2px 0 6px">Đang dùng giáo án chuẩn 120 ngày tích hợp sẵn</div><div class="row"><button class="btn pri" data-a="curimp" style="min-height:36px;font-size:12.5px">📂 Nhập file .json</button><button class="btn" data-a="curexp" style="min-height:36px;font-size:12.5px">💾 Xuất giáo án</button></div><button class="btn" data-a="currestart1" style="width:100%;margin-top:6px;min-height:36px;font-size:12.5px">🔄 Về học lại từ Ngày 1 / Ghép lại chuẩn giáo trình</button><button class="btn" id="cur-rst" data-a="curreset" style="width:100%;margin-top:6px;min-height:36px;font-size:12.5px;display:none">↩️ Khôi phục giáo án 120 ngày gốc</button><input type="file" id="curfile" accept=".json,application/json" style="display:none"></details><details class="kgrp"><summary><span>🛟 Sao lưu Backup &amp; Dọn dữ liệu</span></summary><div class="row"><button class="btn" data-a="bkexp" style="min-height:36px;font-size:12.5px">💾 Xuất Backup (.json)</button><button class="btn" data-a="bkimp" style="min-height:36px;font-size:12.5px">📂 Khôi phục từ file</button></div><input type="file" id="bkfile" accept=".json,application/json" style="display:none"><button class="btn" data-a="clh" style="width:100%;margin-top:8px;min-height:36px;font-size:12.5px;color:var(--bad)">🗑️ Xóa dữ liệu thống kê</button></details><div class="row" style="margin-top:10px"><button class="btn pri" data-a="ksave">Lưu</button><button class="btn" data-a="kclose">Đóng</button></div></div>
 </section>
 <section id="s-cards">
   <h2>🃏 Kho Thẻ Nhớ</h2>
@@ -796,7 +817,7 @@ body.shd-gm #sttopbtn,body:has(#gm.on) #sttopbtn,body:has(#md.on) #sttopbtn,body
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const K='shadow_v1';let S=null;
-let cardFil='day',cardQ='',cardPg={},cardOpen={},libOpen={},PL=null,BG=null,cqT=null;const FB={},FC=new WeakMap(),SGC={},DLC={};let LOWQ=[];const APP_VERSION='2026.12.14-shd120-studio-ui-v14.17';let bonusMin=10,fitOpen=false,SEG=null,apT=null,HV=null,SH=null,RS=null,_gl={t:0,n:1},_asLast='';
+let cardFil='day',cardQ='',cardPg={},cardOpen={},libOpen={},PL=null,BG=null,cqT=null;const FB={},FC=new WeakMap(),SGC={},DLC={};let LOWQ=[];const APP_VERSION='2026.12.14-shd120-studio-ui-v14.19';let bonusMin=10,fitOpen=false,SEG=null,apT=null,HV=null,SH=null,RS=null,_gl={t:0,n:1},_asLast='';
 function init(){return{videos:[],cur:'day_001',lines:{},cards:[],hist:[],kid:false,folders:[],offMedia:[]}}
 try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
 if(!S||!S.videos)S=init();
@@ -1259,7 +1280,7 @@ el.innerHTML=h;if(old&&$('#nfn'))$('#nfn').value=old}
 function foldPick(vid){const F=FD();gmOpen('📁 Thêm vào danh sách');GS=null;$('#gmb').innerHTML=(F.length?F.map(f=>'<div class="lrow" data-a="vadd" data-f="'+f.id+'" data-v="'+vid+'"><div><b>'+(f.type==='album'?'💿 ':'📁 ')+esc(f.name)+'</b><div class="mu" style="font-size:12px">'+f.vids.length+' video</div></div></div>').join(''):'<div class="mu">Chưa có danh sách nào — tạo mới bên dưới.</div>')+'<div class="tb" style="margin-top:12px"><input id="pnf" placeholder="Tên danh sách mới…" maxlength="60"><button class="btn pri" data-a="vaddnew" data-v="'+vid+'" style="font-size:13px">➕ Tạo &amp; thêm</button></div>'}
 /* events */
 const line=e=>{const n=e.closest('[data-i]');return n?+n.dataset.i:-1};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b){const c=e.target.closest&&e.target.closest('#lines .ln');if(c&&!e.target.closest('button,textarea,input,a,.ipa'))seekCard(+c.dataset.i);return}const a=b.dataset.a,i=line(b),d=(typeof fcViewDeck==='function'?fcViewDeck():deck());
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=line(b),d=(typeof fcViewDeck==='function'?fcViewDeck():deck());
 switch(a){
 case'tab':$('#main').classList.toggle('fix',b.dataset.v==='study');$$('section').forEach(s=>s.classList.toggle('on',s.id==='s-'+b.dataset.v));$$('nav button').forEach(n=>n.classList.toggle('on',n===b));if(b.dataset.v==='hist')hist();if(b.dataset.v==='cards'){cards();const _sl=$('#sub-l');if(_sl&&_sl.style.display!=='none')lib();}$('#main').scrollTop=0;if(typeof resetOuterScroll==='function')resetOuterScroll();const _tbBtn=$('#sttopbtn');if(_tbBtn)_tbBtn.classList.remove('on');const _vd0=$('#vdock');if(_vd0)_vd0.classList.remove('stuck');if(typeof savePosAnchor==='function')savePosAnchor();break;
 case'load':{$('#urlrow').style.display='none';const u=$('#url').value.trim(),pl=plId(u),id=vidId(u),bk=bulkIds(u);if(bk.length>1&&!(pl&&!/^(RD|UL|LL|WL|FL)/.test(pl))){$('#url').value='';plBulkBridge(bk);break}if(pl&&!/^(RD|UL|LL|WL|FL)/.test(pl)){$('#url').value='';plOpenBridge(u,id);break}if(!id){$('#urlrow').style.display='flex';return toast('Link YouTube chưa hợp lệ')}loadVid(id);break}
@@ -1297,7 +1318,7 @@ const nf=fbCfg();if(nf.apiKey!==of.apiKey||nf.appId!==of.appId){toast('Đang áp
 if(sidCh){cloud.first=false;cloudStart();toast('Đã đổi Sync ID')}else toast('Đã lưu cài đặt');
 if(v!==oldKey&&!L().some(l=>l.time!=null))fetchSubs(S.cur);break}
 case'kclose':$('#kbox').style.display='none';break;
-case'unl':{const l=L()[i],tm=l&&l.time!=null;if(tm){yt('seekTo',[l.time,true]);yt('playVideo');if(loop)lpSet(i)}if(S.kid&&!unl[i]){unl[i]=true;markHelp(i);lines();break}if(!tm)startEdit(b.closest('[data-i]'),i);break}
+case'unl':{const km=typeof getKidMode==='function'?getKidMode():(S.kid?2:0);if(km>0&&!unl[i]){unl[i]=true;markHelp(i);lines();break}const l=L()[i];if(l&&l.time==null)startEdit(b.closest('[data-i]'),i);break}
 case'edit':startEdit(b.closest('[data-i]'),i);break;
 case'ipa':open[i]=!open[i];if(open[i]){markHelp(i);if(typeof stAutoXrayOnOpen==='function')stAutoXrayOnOpen(i);}if(typeof stPatchLineXray==='function'&&stPatchLineXray(i))break;lines();break;
 case'editvi':{if(b.querySelector('textarea'))break;const l=L()[i];b.innerHTML='<textarea style="min-height:64px;margin-top:4px"></textarea>';const t=b.firstChild;t.value=l.vi||'';t.focus();t.onblur=()=>{l.vi=t.value.trim();S.cards.forEach(c=>{if(c.en===l.en)c.vi=l.vi});save();lines()};break}
@@ -12422,6 +12443,12 @@ document.addEventListener('click', e => {
       }, 60);
     }
   }
+  else if(a === 'stfuzzynav'){
+    const dir = +(b.dataset.dir || 1);
+    const lnEl = b.closest('[data-i]');
+    const curIdx = lnEl ? +lnEl.dataset.i : (typeof act === 'number' ? act : -1);
+    if(typeof stJumpFuzzy === 'function') stJumpFuzzy(curIdx, dir);
+  }
   else if(a === 'stask'){
     const lnEl = b.closest('[data-i]');
     if(lnEl){
@@ -17517,11 +17544,32 @@ function stSetLineComp(idx, val){
   S.everFuzzy = S.everFuzzy || {};
   const m = S.lineComp[S.cur] || (S.lineComp[S.cur] = {});
   const ef = S.everFuzzy[S.cur] || (S.everFuzzy[S.cur] = {});
+  const wasFuzzy = (m[idx] === 2);
+  const wasOpen = !!open[idx];
   const next = m[idx] === val ? 0 : val;
   if(next) m[idx] = next; else delete m[idx];
   if(next === 2) ef[idx] = 1;
   let promoted = false;
   if(next === 1 && ef[idx]) promoted = stPromoteDecodedToCard(idx);
+  if(wasFuzzy && next === 1 && wasOpen){
+    delete open[idx];
+    const rem = stCompStats(S.cur).fuzzyIdxs || [];
+    if(rem.length > 0){
+      const after = rem.find(x => x > idx);
+      const nextF = after != null ? after : rem[0];
+      open[nextF] = true;
+      stAutoXrayOnOpen(nextF);
+      act = nextF;
+      save();
+      lines();
+      setTimeout(() => {
+        const el = document.querySelector('#lines .ln[data-i="' + nextF + '"]');
+        if(el) safeScrollToEl(el, 'start');
+      }, 60);
+      toast('✅ Xong câu #' + (idx + 1) + ' → Chuyển câu mờ tiếp (#' + (nextF + 1) + ', còn ' + rem.length + ' câu)', 2600);
+      return;
+    }
+  }
   if(_stFuzzyOnly && stCompStats(S.cur).fuzzy === 0){
     _stFuzzyOnly = false;
     toast(promoted ? '🎉 Hết 100% câu mờ & đã lưu câu vừa mở vào Thẻ Nhớ ôn ngày mai!' : '🎉 Đã xử lý xong 100% câu mờ — hiện lại toàn bộ bài!', 2600);
@@ -17530,10 +17578,51 @@ function stSetLineComp(idx, val){
   } else if(next === 1){
     toast('✅ Đã đánh dấu hiểu thẳng câu #' + (idx + 1), 1500);
   } else if(next === 2){
-    toast('❓ Đã đánh dấu câu #' + (idx + 1) + ' còn mờ — mở 💡 Hiểu để giải mã 4 neo!', 2200);
+    toast('❓ Đã đánh dấu câu #' + (idx + 1) + ' còn mờ — mở 💡 Hiểu để giải mã 4 bước!', 2200);
   }
   save();
   lines();
+}
+
+function stJumpFuzzy(curIdx, dir){
+  if(!S.cur) return;
+  const stats = stCompStats(S.cur);
+  const fList = stats.fuzzyIdxs || [];
+  if(!fList.length){
+    toast('✅ Hiện không còn câu nào bị ❓ Mờ!', 1800);
+    return;
+  }
+  const d = dir < 0 ? -1 : 1;
+  const pos = fList.indexOf(curIdx);
+  let targetIdx = fList[0];
+  if(pos >= 0){
+    targetIdx = fList[(pos + d + fList.length) % fList.length];
+  } else if(d < 0){
+    const prevList = fList.filter(x => x < curIdx);
+    targetIdx = prevList.length ? prevList[prevList.length - 1] : fList[fList.length - 1];
+  } else {
+    const nextList = fList.filter(x => x > curIdx);
+    targetIdx = nextList.length ? nextList[0] : fList[0];
+  }
+  if(curIdx >= 0 && curIdx !== targetIdx) delete open[curIdx];
+  open[targetIdx] = true;
+  stAutoXrayOnOpen(targetIdx);
+  act = targetIdx;
+  const tCard = document.querySelector('#lines .ln[data-i="' + targetIdx + '"]');
+  const tVis = !!(tCard && tCard.style.display !== 'none');
+  if(tVis && typeof stPatchLineXray === 'function'){
+    if(curIdx >= 0 && curIdx !== targetIdx) stPatchLineXray(curIdx);
+    stPatchLineXray(targetIdx);
+    document.querySelectorAll('#lines .ln.act').forEach(el => el.classList.remove('act'));
+    tCard.classList.add('act');
+  } else {
+    lines();
+  }
+  setTimeout(() => {
+    const el = document.querySelector('#lines .ln[data-i="' + targetIdx + '"]');
+    if(el) safeScrollToEl(el, 'start');
+  }, 45);
+  toast('❓ Câu mờ ' + (fList.indexOf(targetIdx) + 1) + '/' + fList.length + ' · Câu #' + (targetIdx + 1), 1700);
 }
 
 function stMarkAllOk(){
@@ -18261,13 +18350,124 @@ function stMatchContrastScale(s){
 }
 
 const _ST_A2_MAP = [
-  [/\bput(ting)?\s+off\b/gi, 'delay'],
-  [/\beven\s+though\b/gi, 'although'],
+  [/\bputting\s+off\b/gi, 'delaying'],
+  [/\bputs\s+off\b/gi, 'delays'],
+  [/\bput\s+off\b/gi, 'delay'],
+  [/\bfiguring\s+out\b/gi, 'solving'],
+  [/\bfigures\s+out\b/gi, 'solves'],
+  [/\bfigured\s+out\b/gi, 'solved'],
+  [/\bfigure\s+out\b/gi, 'solve'],
+  [/\bcoming\s+up\s+with\b/gi, 'thinking of'],
+  [/\bcomes\s+up\s+with\b/gi, 'thinks of'],
+  [/\bcame\s+up\s+with\b/gi, 'thought of'],
+  [/\bcome\s+up\s+with\b/gi, 'think of'],
+  [/\bended\s+up\b/gi, 'finally ended'],
+  [/\bends\s+up\b/gi, 'finally ends'],
+  [/\bend\s+up\b/gi, 'finally end'],
+  [/\bturned\s+out\b/gi, 'proved to be'],
+  [/\bturns\s+out\b/gi, 'proves to be'],
+  [/\bturn\s+out\b/gi, 'prove to be'],
+  [/\bgiving\s+up\b/gi, 'stopping'],
+  [/\bgave\s+up\b/gi, 'stopped trying'],
+  [/\bgive\s+up\b/gi, 'stop trying'],
+  [/\bhanging\s+out\b/gi, 'relaxing together'],
+  [/\bhung\s+out\b/gi, 'relaxed together'],
+  [/\bhang\s+out\b/gi, 'relax together'],
+  [/\bfreaked\s+out\b/gi, 'panicked'],
+  [/\bfreak\s+out\b/gi, 'panic'],
+  [/\bpointed\s+out\b/gi, 'showed clearly'],
+  [/\bpoints\s+out\b/gi, 'shows clearly'],
+  [/\bpoint\s+out\b/gi, 'show clearly'],
+  [/\bran\s+out\s+of\b/gi, 'had none left of'],
+  [/\brunning\s+out\s+of\b/gi, 'having none left of'],
+  [/\brun\s+out\s+of\b/gi, 'have none left of'],
+  [/\bgot\s+over\b/gi, 'recovered from'],
+  [/\bget\s+over\b/gi, 'recover from'],
+  [/\bbrought\s+up\b/gi, 'mentioned'],
+  [/\bbring\s+up\b/gi, 'mention'],
+  [/\blooking\s+forward\s+to\b/gi, 'feeling excited for'],
+  [/\blook\s+forward\s+to\b/gi, 'feel excited for'],
+  [/\bdealt\s+with\b/gi, 'handled'],
+  [/\bdeal\s+with\b/gi, 'handle'],
+  [/\bdepended\s+on\b/gi, 'relied on'],
+  [/\bdepends\s+on\b/gi, 'relies on'],
+  [/\bdepend\s+on\b/gi, 'rely on'],
+  [/\bcalmed\s+down\b/gi, 'got calm'],
+  [/\bcalm\s+down\b/gi, 'get calm'],
+  [/\bslowed\s+down\b/gi, 'went slower'],
+  [/\bslow\s+down\b/gi, 'go slower'],
+  [/\bcut\s+down(?:\s+on)?\b/gi, 'reduce'],
+  [/\bbroke\s+down\b/gi, 'stopped working'],
+  [/\bbreaks\s+down\b/gi, 'stops working'],
+  [/\bbreak\s+down\b/gi, 'stop working'],
+  [/\b(?:burned|burnt)\s+out\b/gi, 'totally worn out'],
+  [/\bburn\s+out\b/gi, 'get worn out'],
+  [/\bmessed\s+up\b/gi, 'made a mistake'],
+  [/\bmess\s+up\b/gi, 'make a mistake'],
+  [/\bscrewed\s+up\b/gi, 'made a big mistake'],
+  [/\bscrew\s+up\b/gi, 'make a big mistake'],
+  [/\bcarried\s+on\b/gi, 'kept going'],
+  [/\bcarry\s+on\b/gi, 'keep going'],
+  [/\bfound\s+out\b/gi, 'learned'],
+  [/\bfind\s+out\b/gi, 'learn'],
+  [/\bwrapped\s+up\b/gi, 'finished'],
+  [/\bwrap\s+up\b/gi, 'finish'],
+  [/\b(?:hold|hang)\s+on\b/gi, 'wait'],
+  [/\bgot\s+rid\s+of\b/gi, 'threw away'],
+  [/\bget\s+rid\s+of\b/gi, 'throw away'],
+  [/\bmake\s+sense\b/gi, 'sound clear'],
+  [/\bmakes\s+sense\b/gi, 'sounds clear'],
   [/\bin\s+terms\s+of\b/gi, 'about'],
   [/\bat\s+the\s+end\s+of\s+the\s+day\b/gi, 'in the end'],
-  [/\bfigure(d|s)?\s+out\b/gi, 'solve'],
-  [/\bcome\s+up\s+with\b/gi, 'think of'],
-  [/\bcame\s+up\s+with\b/gi, 'thought of'],
+  [/\bin\s+the\s+long\s+run\b/gi, 'over time'],
+  [/\bout\s+of\s+nowhere\b/gi, 'all of a sudden'],
+  [/\bon\s+purpose\b/gi, 'by plan'],
+  [/\bby\s+accident\b/gi, 'not by plan'],
+  [/\bright\s+away\b/gi, 'right now'],
+  [/\ba\s+(?:bunch|ton)\s+of\b/gi, 'lots of'],
+  [/\bplenty\s+of\b/gi, 'more than enough'],
+  [/\bno\s+wonder\b/gi, 'easy to see why'],
+  [/\bimpress\b/gi, 'amaze'],
+  [/\bimpressed\b/gi, 'amazed'],
+  [/\bimpressing\b/gi, 'amazing'],
+  [/\bhosting\b/gi, 'holding'],
+  [/\bhosted\b/gi, 'held'],
+  [/\bfancy\b/gi, 'special'],
+  [/\bhomemade\b/gi, 'home-made'],
+  [/\bexhausted\b/gi, 'very tired'],
+  [/\bstarving\b/gi, 'very hungry'],
+  [/\bfreezing\b/gi, 'very cold'],
+  [/\bhilarious\b/gi, 'super funny'],
+  [/\bawkward\b/gi, 'uncomfortable'],
+  [/\bembarrassing\b/gi, 'shy-making'],
+  [/\bembarrassed\b/gi, 'feeling shy'],
+  [/\bfrustrating\b/gi, 'annoying'],
+  [/\bfrustrated\b/gi, 'annoyed'],
+  [/\bdisappointed\b/gi, 'sad'],
+  [/\brelieved\b/gi, 'calm now'],
+  [/\bgrateful\b/gi, 'thankful'],
+  [/\bconfident\b/gi, 'sure'],
+  [/\bcurious\b/gi, 'wanting to know'],
+  [/\bstubborn\b/gi, 'not changing mind'],
+  [/\bgenerous\b/gi, 'glad to share'],
+  [/\bcomplicated\b/gi, 'hard to follow'],
+  [/\bobvious\b/gi, 'clear'],
+  [/\bobviously\b/gi, 'clearly'],
+  [/\bridiculous\b/gi, 'very silly'],
+  [/\bunexpected\b/gi, 'surprise'],
+  [/\baffordable\b/gi, 'cheap enough'],
+  [/\bconvenient\b/gi, 'easy to use'],
+  [/\breliable\b/gi, 'steady and safe'],
+  [/\befficient\b/gi, 'fast and smart'],
+  [/\b(?:barely|hardly)\b/gi, 'almost not'],
+  [/\bnearly\b/gi, 'almost'],
+  [/\beventually\b/gi, 'finally'],
+  [/\b(?:literally|genuinely)\b/gi, 'truly'],
+  [/\b(?:definitely|certainly)\b/gi, '100% surely'],
+  [/\bsuddenly\b/gi, 'very fast'],
+  [/\bespecially\b/gi, 'most of all'],
+  [/\b(?:instead\s+of|rather\s+than)\b/gi, 'and not'],
+  [/\beven\s+though\b/gi, 'although'],
   [/\bconsensus\b/gi, 'shared agreement'],
   [/\bsarcasm\b/gi, 'joking opposite words'],
   [/\boverwhelming\b/gi, 'too heavy to handle'],
@@ -18333,13 +18533,114 @@ const _ST_A2_MAP = [
   [/\bgotta\b/gi, 'must']
 ];
 
-function stSimplifyToA2(en){
+function _stApplyA2(en, markSwaps){
   let out = String(en || '').trim();
   if(!out) return '';
+  const slots = [];
   for(let i = 0; i < _ST_A2_MAP.length; i++){
-    out = out.replace(_ST_A2_MAP[i][0], _ST_A2_MAP[i][1]);
+    const rx = _ST_A2_MAP[i][0], rep = _ST_A2_MAP[i][1];
+    out = out.replace(rx, function(){
+      const idx = slots.length;
+      const args = arguments;
+      const resolved = rep.replace(/\$(\d)/g, (_, n) => args[+n] || '');
+      slots.push(resolved);
+      return '\uE000' + idx + '\uE001';
+    });
   }
-  return out.replace(/\s+/g, ' ').trim();
+  out = out.replace(/\s+/g, ' ').trim();
+  if(!markSwaps) return out.replace(/\uE000(\d+)\uE001/g, (_, k) => slots[+k] || '');
+  return out.split(/(\uE000\d+\uE001)/).map(part => {
+    const m = part.match(/^\uE000(\d+)\uE001$/);
+    if(m) return '<mark class="st-swap">' + esc(slots[+m[1]] || '') + '</mark>';
+    return esc(part);
+  }).join('');
+}
+
+function stSimplifyToA2(en){
+  return _stApplyA2(en, false);
+}
+
+function stSimplifyToA2Html(en){
+  return _stApplyA2(en, true);
+}
+
+function _stClauseRoleLabel(txt, isOpener){
+  const t = String(txt || '').trim();
+  if(isOpener) return '⏱️ Khi nào';
+  if(/^by\s+[a-z]+ing\b|^(?:using|through)\s+/i.test(t)) return '🛠️ Bằng cách nào';
+  if(/^(?:in\s+order\s+to|so\s+that|to\s+[a-z]+)/i.test(t)) return '🎯 Để làm gì';
+  if(/^(?:because|since|as\s+a\s+result)\b/i.test(t)) return '⬅️ Lý do';
+  if(/^(?:so|therefore)\b/i.test(t)) return '➡️ Kết quả';
+  if(/^(?:but|however|although|even\s+though|though|despite|unless|instead\s+of|rather\s+than)\b/i.test(t)) return '⚡ Lật ý';
+  if(/^(?:if|when|while|until|before|after|as\s+soon\s+as)\b/i.test(t)) return '⏳ Lúc / Điều kiện';
+  if(/^(?:which|who|where)\b/i.test(t)) return '🧩 Bổ sung';
+  return '🙋 Ý chính';
+}
+
+function stBuildClauseMap(en){
+  const s = String(en || '').trim();
+  if(!s) return [];
+  const pieces = [];
+  let rest = s;
+  const openM = rest.match(/^((?:So\s+)?(?:last\s+\w+|next\s+\w+|this\s+\w+|every\s+\w+|yesterday|today|tonight|tomorrow|in\s+\d{4}|at\s+first|in\s+the\s+end|after\s+that|one\s+day|for\s+(?:years|months|days)|recently|meanwhile|actually|honestly))(?:\s*,\s*|\s+)(.+)$/i);
+  if(openM && openM[2].trim().split(/\s+/).length >= 4){
+    pieces.push({orig: openM[1].trim(), isOpener: true});
+    rest = openM[2].trim();
+  }
+  const splitBody = rest
+    .replace(/([,;])\s+/g, '$1 |CL| ')
+    .replace(/\s+(because|since|so\s+that|in\s+order\s+to|even\s+though|although|though|despite|unless|instead\s+of|rather\s+than|however|whereas|while|until|before|after|as\s+soon\s+as|by\s+[a-z]+ing)\b/gi, ' |CL| $1')
+    .replace(/\s+(but|so|when|if|which)\s+/gi, (m, w, off) => off >= 14 ? (' |CL| ' + w + ' ') : m);
+  let raw = splitBody.split(/\s*\|CL\|\s*/).map(x => x.trim()).filter(Boolean);
+  if(raw.length === 1 && raw[0].split(/\s+/).length >= 9){
+    const toSplit = raw[0].replace(/\s+(to\s+(?:impress|amaze|help|make|find|get|learn|keep|avoid|save|check|test|prove|show|build|fix|reach|start|finish|meet|buy|pay|eat|drink|hear|see|understand|explain)\b.+)$/i, ' |CL| $1');
+    raw = toSplit.split(/\s*\|CL\|\s*/).map(x => x.trim()).filter(Boolean);
+  }
+  const merged = [];
+  raw.forEach((chunk, ci) => {
+    if(merged.length && (chunk.split(/\s+/).length < 2 || merged[merged.length - 1].split(/\s+/).length < 2)) merged[merged.length - 1] += ' ' + chunk;
+    else merged.push(chunk);
+  });
+  merged.slice(0, 4).forEach(orig => pieces.push({orig, isOpener: false}));
+  const out = pieces.map(p => {
+    const simp = stSimplifyToA2(p.orig);
+    const hasSwap = !!(simp && simp.toLowerCase() !== p.orig.toLowerCase());
+    return {
+      role: _stClauseRoleLabel(p.orig, p.isOpener),
+      orig: p.orig,
+      simple: hasSwap ? simp : '',
+      simpleHtml: hasSwap ? stSimplifyToA2Html(p.orig) : ''
+    };
+  });
+  if(out.length <= 1 && (!out[0] || !out[0].simple)) return [];
+  return out;
+}
+
+function stBuildNotMeans(en, ctx){
+  const s = String(en || '').trim();
+  if(!s) return '';
+  const low = s.toLowerCase();
+  const c = ctx || {};
+  if(c.tone) return 'Do NOT take the positive words literally — speaker feels ironic or frustrated.';
+  if(/\b(almost|nearly)\b/i.test(low)) return 'Stopped right BEFORE 100% — did NOT fully happen!';
+  if(/\b(barely|hardly|scarcely)\b/i.test(low)) return 'NOT plenty or easy — almost ZERO (~5% only)!';
+  if(/\b(?:am|is|are|was|were|get|got|getting|'m|'re|'s)\s+used\s+to\b/i.test(low)) return 'NOT an old stopped habit — feels normal NOW after practice.';
+  if(/\bused\s+to\b/i.test(low)) return 'NOT happening anymore today — old past habit only.';
+  if(/\b(?:should|could|would)\s+(?:have|'ve)\b|\b(?:shoulda|coulda|woulda)\b/i.test(low)) return 'Did NOT really happen — only imagining a different past.';
+  if(/\b(?:even\s+though|although|though|despite)\b/i.test(low)) return 'The obstacle did NOT stop the second part from happening.';
+  if(/\b(?:instead\s+of|rather\s+than)\b/i.test(low)) return 'The part RIGHT AFTER "instead of / rather than" was DROPPED — did NOT happen.';
+  if(/\bunless\b/i.test(low)) return 'NOT automatic — fails if the key condition does NOT happen.';
+  if(/\btoo\s+[a-z]+\s+to\b/i.test(low)) return 'Could NOT do it because it passed the safe limit.';
+  if(/\b(?:not\s+anymore|no\s+longer)\b/i.test(low)) return 'Stopped now — NOT continuing today.';
+  if(/\btried\s+to\b/i.test(low)) return '"Tried to" = clear effort/goal — does NOT guarantee 100% success!';
+  if(/\bsupposed\s+to\b/i.test(low)) return 'Expected plan/rule — often did NOT turn out that way.';
+  if(/\bcouldn't\s+care\s+less\b/i.test(low)) return '0% care — speaker does NOT worry or mind at all.';
+  if(c.qst || /\?\s*$/.test(s)) return 'Speaker is NOT stating a known fact — asking to find out.';
+  if(c.neg) return 'Action did NOT happen (0% / blocked) — opposite of saying yes.';
+  if(c.oppHint) return 'Opposite side: ' + c.oppHint + ' — picture what is excluded.';
+  if(/\bbut\b|\bhowever\b/i.test(low)) return 'First part is NOT the final answer — focus after "but/however".';
+  if(stHasPastTense(low)) return 'Happened earlier BEFORE now — not happening right this second.';
+  return '';
 }
 
 const _ST_EASY_A1 = new Set(['going','make','made','get','got','good','time','day','today','tomorrow','yesterday','people','person','know','knew','think','thought','want','need','come','came','take','took','give','gave','look','see','saw','say','said','tell','told','work','thing','year','way','man','woman','back','first','new','right','great','little','big','long','old','even','also','still','much','many','more','most','some','very','just','now','here','there','well','really','use','used','using','feel','felt','start','try','call','find','found','put','keep','let','begin','seem','help','talk','turn','show','hear','play','run','move','live','bring','happen','write','sit','stand','lose','pay','meet','include','continue','set','learn','change','lead','understand','watch','follow','stop','create','speak','read','allow','add','spend','grow','open','walk','win','offer','remember','love','consider','appear','buy','wait','serve','die','send','expect','build','stay','fall','cut','reach','kill','remain']);
@@ -18411,7 +18712,13 @@ function stOfflineXray(en, prev, dObj){
   const scale = (cached && cached.ai && cached.scale && !stIsBadPromptLeak(cached.scale)) ? cached.scale : (oppHint ? oppHint : (neg ? '0% NOT happening ≠ real' : (phraseCue ? phraseCue.scale : 'Everyday direct fact')));
   const reply = (cached && cached.ai && cached.reply && !stIsBadPromptLeak(cached.reply)) ? cached.reply : (intent.reply || 'Friend nods: "Got it, makes total sense!"');
 
+  const notMeans = (cached && cached.ai && cached.notMeans && !stIsBadPromptLeak(cached.notMeans)) ? cached.notMeans : stBuildNotMeans(s, {tone, neg, qst, oppHint});
+  const clauses = stBuildClauseMap(s);
+  const simplified = stSimplifyToA2(s);
+  const hasRealSimp = !!(simplified && simplified.toLowerCase() !== low);
+
   let a1 = (cached && cached.ai && cached.a1 && !stIsBadPromptLeak(cached.a1)) ? cached.a1 : '';
+  if(!a1 && hasRealSimp && s.split(/\s+/).length >= 6) a1 = simplified;
   if(!a1){
     for(let k = 0; k < FC_CONCEPT_DICT.length; k++){
       if(FC_CONCEPT_DICT[k][0].test(s)){ a1 = FC_CONCEPT_DICT[k][1]; break; }
@@ -18423,7 +18730,8 @@ function stOfflineXray(en, prev, dObj){
       return v.e + ' ' + v.w + (sc ? (' (' + sc + ')') : '');
     }).filter(Boolean);
     const pfx = neg ? '❌ NOT: ' : (qst ? '❓ Asking: ' : (fut ? '⏭️ Plan: ' : (past ? '⏮️ Earlier: ' : '')));
-    if(cleanVis.length >= 2) a1 = pfx + cleanVis[0] + ' · ' + cleanVis[1];
+    if(hasRealSimp) a1 = simplified;
+    else if(cleanVis.length >= 2) a1 = pfx + cleanVis[0] + ' · ' + cleanVis[1];
     else if(cleanVis.length === 1) a1 = (pfx || 'Focus: ') + cleanVis[0];
     else a1 = neg ? 'They did NOT do or allow this.' : (qst ? 'They are asking directly to know the answer.' : (hasCause ? 'Explaining why this happened.' : 'Sharing a clear everyday scene.'));
   }
@@ -18431,13 +18739,12 @@ function stOfflineXray(en, prev, dObj){
   // Sentence-faithful Rung 1 (5-year-old level) & Rung 2 (A2 bridge of THIS exact sentence!)
   const r1 = (cached && cached.ai && cached.r1 && !stIsBadPromptLeak(cached.r1)) ? cached.r1 : a1;
   const r2Cached = (cached && cached.ai && cached.r2 && !/^Scene:\s/i.test(cached.r2) && !stIsBadPromptLeak(cached.r2)) ? cached.r2 : '';
-  const simplified = stSimplifyToA2(s);
-  const r2Vis = visHits.map(v => v.c.replace(/\s*\([^)]*\)/g, '').split(',')[0].trim()).filter(Boolean).slice(0, 2).join(' + ');
+  const r2Vis = visHits.map(v => v.w + ': ' + v.c.replace(/\s*\([^)]*\)/g, '').split(',')[0].trim()).filter(Boolean).slice(0, 2).join(' · ');
   const mainWhoTxt = /\bwe\b/i.test(s) ? 'We' : (/\byou\b/i.test(s) ? 'You' : (/\bhe\b/i.test(s) ? 'He' : (/\bshe\b/i.test(s) ? 'She' : (/\bthey\b/i.test(s) ? 'They' : (/\bi\b/i.test(s) ? 'Speaker' : 'This point')))));
-  const r2Action = neg ? 'does NOT involve ' : (qst ? 'asks clearly about ' : (past ? 'talked earlier about ' : 'focuses on '));
+  const r2Action = neg ? 'is NOT about ' : (qst ? 'asks clearly about ' : 'highlights ');
   const r2 = r2Cached
-    || ((simplified && simplified.toLowerCase() !== low) ? simplified : '')
-    || (r2Vis ? (mainWhoTxt + ' ' + r2Action + r2Vis + '.') : (tokens.length ? (mainWhoTxt + ' ' + r2Action + tokens.slice(0, 4).join(' ') + '.') : s));
+    || (hasRealSimp ? simplified : '')
+    || (r2Vis ? (mainWhoTxt + ' ' + r2Action + r2Vis + '.') : s);
 
   // 3-Panel Visual Micro-Story [Before, Event, Result]
   let comic = (cached && Array.isArray(cached.comic) && cached.comic.length === 3 && cached.comic.every(x => !stIsBadPromptLeak(x))) ? cached.comic : null;
@@ -18465,9 +18772,15 @@ function stOfflineXray(en, prev, dObj){
   const ccq2 = [];
   const mainSubj = /\bwe\b/i.test(s) ? 'we' : (/\byou\b/i.test(s) ? 'you' : (/\bhe\b/i.test(s) ? 'he' : (/\bshe\b/i.test(s) ? 'she' : (/\bthey\b/i.test(s) ? 'they' : 'the speaker'))));
   if(qst){
-    ccq2.push({q: 'Does the speaker ALREADY know the answer 100%?', a: false, why: 'No — they are asking to find out.'});
+    ccq2.push({q: 'Does ' + mainSubj + ' ALREADY know the answer 100%?', a: false, why: 'No — asking to find out.'});
   } else if(/\b(should have|could have|would have)\b/i.test(low)){
     ccq2.push({q: 'Did this imagined past choice actually happen?', a: false, why: 'No — it is imagining a different past.'});
+  } else if(/\b(almost|nearly)\b/i.test(low)){
+    ccq2.push({q: 'Did it finish 100% all the way?', a: false, why: 'No — "almost/nearly" stopped just before 100%.'});
+  } else if(/\b(barely|hardly)\b/i.test(low)){
+    ccq2.push({q: 'Was there a huge easy amount (plenty)?', a: false, why: 'No — "barely/hardly" means almost zero (~5%).'});
+  } else if(/\btried\s+to\b/i.test(low)){
+    ccq2.push({q: 'Did ' + mainSubj + ' make a real effort here?', a: true, why: 'Yes — "tried to" clearly shows effort toward a goal.'});
   } else if(neg){
     ccq2.push({q: 'Did this action actually happen (Yes = happened)?', a: false, why: 'No — sentence says NOT / did NOT happen.'});
   } else {
@@ -18475,6 +18788,8 @@ function stOfflineXray(en, prev, dObj){
   }
   if(hasTwist){
     ccq2.push({q: 'Is there a surprise contrast or obstacle inside this line?', a: true, why: 'Yes — signal word flips or pushes past a block.'});
+  } else if(hasCause){
+    ccq2.push({q: 'Does this line explain a clear reason or result?', a: true, why: 'Yes — links cause and outcome.'});
   } else if(fut){
     ccq2.push({q: 'Is this already 100% finished yesterday?', a: false, why: 'No — looking forward to what comes next.'});
   } else if(past){
@@ -18487,10 +18802,10 @@ function stOfflineXray(en, prev, dObj){
   }
 
   const ex2 = (cached && cached.ai && Array.isArray(cached.ex2) && cached.ex2.length && cached.ex2.every(x => !stIsBadPromptLeak(x))) ? cached.ex2 : [
-    matchedScaleRow && matchedScaleRow[5] ? (matchedScaleRow[5] + (matchedScaleRow[6] ? (' · ' + matchedScaleRow[6]) : '')) : (visHits[0] ? ('A: "What does \'' + visHits[0].w + '\' look like in real life?" → B: "' + visHits[0].c + '."') : ('Situation 1: ' + reply)),
-    oppHint ? ('Contrast practice: "' + oppHint + '" — picture BOTH sides clearly!') : ('Situation 2: Picture saying "' + r1 + '" out loud!')
+    matchedScaleRow && matchedScaleRow[5] ? (matchedScaleRow[5] + (matchedScaleRow[6] ? (' · ' + matchedScaleRow[6]) : '')) : (visHits[0] ? ('"' + visHits[0].w + '" → ' + visHits[0].c + '.') : ('Reaction: ' + reply)),
+    oppHint ? ('Contrast practice: "' + oppHint + '" — picture BOTH sides clearly!') : ('Say out loud: "' + r1 + '"')
   ];
-  return {v: 4, zwaan, tone, r1, r2, comic, ccq2, truth, scale, reply, a1, ex2, phraseCue, ai: !!(cached && cached.ai), matchedScale: !!matchedScaleRow};
+  return {v: 4, zwaan, tone, r1, r2, notMeans, clauses, comic, ccq2, truth, scale, reply, a1, ex2, phraseCue, ai: !!(cached && cached.ai), matchedScale: !!matchedScaleRow};
 }
 
 function stSentenceWordDefs(en){
@@ -18577,6 +18892,8 @@ function _stMergeAiXray(it, origEn, prevEn, dObj, allLines, lineIdx){
     tone: (it.tone && !hasVi(it.tone) && stIsValidTone(it.tone, origEn)) ? String(it.tone).trim().slice(0, 95) : fb.tone,
     r1: cleanStr(it.r1, fb.r1, 115, true),
     r2: cleanStr(it.r2, fb.r2, 125, true),
+    notMeans: cleanStr(it.notMeans, fb.notMeans, 110),
+    clauses: fb.clauses || [],
     comic,
     ccq2,
     truth: cleanStr(it.truth, fb.truth, 120),
@@ -18612,7 +18929,7 @@ async function stFetchLineXray(idx, forceAI){
   const dObj = stCurrentDayObj();
   const sys = 'You are a ZERO-TRANSLATION English comprehension coach (STRICTLY simple English + real Unicode emojis, ZERO Vietnamese, NEVER copy schema labels). '
     + 'Use ONLY top-300 5-year-old English. Return ONE valid JSON object ONLY with real values for the target line, modeled on this concrete example: '
-    + '{"r1":"My alarm rang late, so I rushed out.","r2":"Even though I woke up late, I skipped work prep.","comic":["⏰ 7 AM: Alarm missed","🏃 Rushed out fast","🏢 Reached desk late"],"ccq2":[{"q":"Did the speaker wake up early?","a":false,"why":"No, the alarm rang late."},{"q":"Did they hurry out?","a":true,"why":"Yes, they rushed to work."}],"zwaan":{"who":"🙋 Speaker (I)","where":"📍 Morning / Home","when":"⏮️ Past","want":"🎯 Sharing rush","why":"⚡ Unexpected delay"},"tone":"","reply":"Friend nods: Rough morning!","ex2":["I put off work = I delayed work.","She rushed out = She left fast."]}.'
+    + '{"r1":"My alarm rang late, so I rushed out.","r2":"Even though I woke up late, I skipped work prep.","notMeans":"Did NOT wake up early on time.","comic":["⏰ 7 AM: Alarm missed","🏃 Rushed out fast","🏢 Reached desk late"],"ccq2":[{"q":"Did the speaker wake up early?","a":false,"why":"No, the alarm rang late."},{"q":"Did they hurry out?","a":true,"why":"Yes, they rushed to work."}],"zwaan":{"who":"🙋 Speaker (I)","where":"📍 Morning / Home","when":"⏮️ Past","want":"🎯 Sharing rush","why":"⚡ Unexpected delay"},"tone":"","reply":"Friend nods: Rough morning!","ex2":["I put off work = I delayed work.","She rushed out = She left fast."]}.'
     + ' Set "tone":"" for normal literal statements; ONLY fill "tone" for genuine sarcasm, idioms, or understatement.';
   const prompt = (prev ? ('Prev: "' + prev + '"\n') : '')
     + 'Target: "' + l.en + '"'
@@ -18695,7 +19012,7 @@ async function stBatchXraySegment(silent){
   if(!silent) toast('📦 Đang giải mã & lưu Offline cho ' + needAll.length + ' câu (0% dịch Việt)…', 3200);
   const sys = 'You are an English-only comprehension coach (ZERO Vietnamese, NEVER write "icon", NEVER copy placeholders, use 5-year-old English + real emojis). '
     + 'Each item MUST match the exact local line index [0], [1], ... AND include "src" (first 3-4 words of that line). Return valid JSON ONLY: '
-    + '{"items":[{"i":0,"src":"My coffee machine","r1":"Morning coffee maker stopped working.","r2":"My coffee machine broke this morning.","comic":["☕ Ready for coffee","💥 Machine stops dead","🔧 Needs fixing"],"ccq2":[{"q":"Did the coffee maker work?","a":false,"why":"No, it stopped working."}],"tone":"","reply":"Rough start!"}]}.'
+    + '{"items":[{"i":0,"src":"My coffee machine","r1":"Morning coffee maker stopped working.","r2":"My coffee machine broke this morning.","notMeans":"Coffee is NOT ready yet.","comic":["☕ Ready for coffee","💥 Machine stops dead","🔧 Needs fixing"],"ccq2":[{"q":"Did the coffee maker work?","a":false,"why":"No, it stopped working."}],"tone":"","reply":"Rough start!"}]}.'
     + ' Set "tone":"" for normal literal statements; ONLY fill "tone" for genuine sarcasm, idioms, or understatement.';
   let okN = 0;
   try{
@@ -19105,6 +19422,8 @@ function stLineXrayHtml(l, i){
     ex2: (Array.isArray(rawXr.ex2) && rawXr.ex2.length && rawXr.ex2.every(x => !stIsBadPromptLeak(x))) ? rawXr.ex2 : fb.ex2,
     r1: (rawXr.r1 && !stIsBadPromptLeak(rawXr.r1)) ? rawXr.r1 : fb.r1,
     r2: (rawXr.r2 && !/^Scene:\s/i.test(rawXr.r2) && !stIsBadPromptLeak(rawXr.r2)) ? rawXr.r2 : fb.r2,
+    notMeans: (rawXr.notMeans && !stIsBadPromptLeak(rawXr.notMeans)) ? rawXr.notMeans : fb.notMeans,
+    clauses: (Array.isArray(fb.clauses) && fb.clauses.length) ? fb.clauses : stBuildClauseMap(l.en),
     phraseCue: fb.phraseCue || rawXr.phraseCue || null,
     comic: (Array.isArray(rawXr.comic) && rawXr.comic.length === 3 && rawXr.comic.every(x => !stIsBadPromptLeak(x))) ? rawXr.comic : fb.comic,
     ccq2: (Array.isArray(rawXr.ccq2) && rawXr.ccq2.length >= 2 && rawXr.ccq2.every(x => x && !stIsBadPromptLeak(x.q))) ? rawXr.ccq2 : fb.ccq2
@@ -19117,14 +19436,32 @@ function stLineXrayHtml(l, i){
   const busy = !!_stXrayBusy[S.cur + ':' + i];
   const wDefs = stSentenceWordDefs(l.en).slice(0, 4);
   const earHints = stSpokenFormHints(l.en);
+  const fList = stats.fuzzyIdxs || [];
+  const fPos = fList.indexOf(i);
+  const fuzzyNavHtml = stats.fuzzy > 0
+    ? ('<div class="st-fnav">'
+      + (stc === 2
+        ? (stats.fuzzy > 1
+          ? ('<button type="button" class="st-fnav-btn" data-a="stfuzzynav" data-dir="-1">⬅️ Mờ trước</button>'
+            + '<span class="st-fnav-mid">❓ Mờ ' + (fPos + 1) + '/' + stats.fuzzy + ' · Câu #' + (i + 1) + '</span>'
+            + '<button type="button" class="st-fnav-btn" data-a="stfuzzynav" data-dir="1">Mờ tiếp ➡️</button>')
+          : ('<span class="st-fnav-mid">❓ Câu mờ duy nhất (1/1 · Câu #' + (i + 1) + ')</span>'))
+        : ('<span class="st-fnav-mid">❓ Bài còn ' + stats.fuzzy + ' câu mờ</span>'
+          + '<button type="button" class="st-fnav-btn" data-a="stfuzzynav" data-dir="1">➡️ Tới câu mờ</button>'))
+      + '</div>')
+    : '';
+
   const startsMid = !!(prevEn && (!/[.!?]["']?\s*$/.test(prevEn.trim()) || /^[a-z]/.test(l.en.trim()) || /^(and|but|or|so|because|while|which|that|who|where|when|if|though|although|however|than|to|of|in|for|with|as)\b/i.test(l.en.trim())));
   const endsMid = !!(nextEn && !/[.!?]["']?\s*$/.test(l.en.trim()));
+  const refProM = prevEn ? String(l.en || '').match(/\b(it|that|this|they|them|he|she|these|those)\b/i) : null;
+  const showCtx = startsMid || endsMid || ((stc === 2 || !!refProM) && !!(prevEn || nextEn));
   const tailWords = str => { const ws = String(str || '').trim().split(/\s+/); return (ws.length > 9 ? '…' : '') + ws.slice(-9).join(' '); };
   const headWords = str => { const ws = String(str || '').trim().split(/\s+/); return ws.slice(0, 9).join(' ') + (ws.length > 9 ? '…' : ''); };
-  const ctxBridgeHtml = (startsMid || endsMid)
+  const ctxBridgeHtml = showCtx
     ? ('<div class="st-ctx-bridge">'
-      + (startsMid ? ('<div class="st-ctx-row"><button class="st-ctx-jump" data-a="stjump" data-idx="' + (i - 1) + '">⬅️ Nối câu trước (#' + i + '):</button><span class="mu">"' + esc(tailWords(prevEn)) + '"</span></div>') : '')
-      + (endsMid ? ('<div class="st-ctx-row"><button class="st-ctx-jump" data-a="stjump" data-idx="' + (i + 1) + '">➡️ Nối câu sau (#' + (i + 2) + '):</button><span class="mu">"' + esc(headWords(nextEn)) + '"</span></div>') : '')
+      + (refProM && prevEn ? ('<div style="font-size:11px;font-weight:700;color:var(--pr);margin-bottom:3px">🔗 Từ “' + esc(refProM[1].toLowerCase()) + '” đang nối ý với câu trước:</div>') : '')
+      + (prevEn && (startsMid || stc === 2 || refProM) ? ('<div class="st-ctx-row"><button class="st-ctx-jump" data-a="stjump" data-idx="' + (i - 1) + '">⬅️ Câu trước (#' + i + '):</button><span class="mu">"' + esc(tailWords(prevEn)) + '"</span></div>') : '')
+      + (nextEn && (endsMid || stc === 2) ? ('<div class="st-ctx-row"><button class="st-ctx-jump" data-a="stjump" data-idx="' + (i + 1) + '">➡️ Câu sau (#' + (i + 2) + '):</button><span class="mu">"' + esc(headWords(nextEn)) + '"</span></div>') : '')
       + '</div>')
     : '';
   const exOpen = !!_stExOpen[S.cur + ':' + i];
@@ -19135,7 +19472,7 @@ function stLineXrayHtml(l, i){
     ? ('<div style="margin-top:4px;font-size:12.5px"><span class="vi" data-a="editvi" style="display:block;padding:3px 0">' + esc(l.vi || (TB[l.en] ? '⏳ Đang mở SOS…' : '— Chạm để tự ghi nghĩa khẩn')) + '</span>'
       + (stats.sosPct > 20 ? '<div class="st-sos-warn" style="margin-top:4px">⚠️ Đã dùng SOS ' + stats.sosCount + '/' + stats.total + ' câu (' + stats.sosPct + '% &gt; 20%). Hãy nghe lại với ① Cảnh 5s!</div>' : '')
       + '</div>')
-    : ('<div class="mu" style="font-size:11.5px;margin-top:4px">Chỉ dùng khi đã xem Thang 5 tuổi + Truyện 3 ô + Ảnh thật mà vẫn tắc.</div>'
+    : ('<div class="mu" style="font-size:11.5px;margin-top:4px">Chỉ dùng khi đã xem Thang 5 tuổi + Bóc từng vế + Ảnh thật mà vẫn tắc.</div>'
       + '<button class="chip" data-a="stsos" style="margin:5px 0 0;font-size:11.5px">🌐 Mở 1 lần SOS câu này</button>');
 
   const ccq2Html = (Array.isArray(xr.ccq2) && xr.ccq2.length >= 2)
@@ -19167,7 +19504,7 @@ function stLineXrayHtml(l, i){
     ? ('<div class="st-kw-head">🔑 Từ khóa chính trong câu (chạm để xem ảnh &amp; phát âm)</div><div class="st-wdefs">' + wDefs.map(wd => '<button class="st-wdef" data-a="fcword" data-w="' + esc(wd.w) + '" data-s="' + esc(l.en.slice(0, 120)) + '"><b>' + esc(wd.w) + '</b>: <span class="mu">' + esc(wd.cue) + '</span></button>').join('') + '</div>')
     : '';
   const deepDrawerHtml = deepCount
-    ? ('<details class="st-deep"' + (exOpen ? ' open' : '') + '><summary><span>🔬 Soi sâu · Sơ đồ lực · Đối chiếu · Ví dụ</span><span class="kbadge">' + deepCount + ' mục</span></summary>'
+    ? ('<details class="st-deep"' + (exOpen ? ' open' : '') + '><summary><span>🔬 Bước ④ · Soi sâu · Sơ đồ lực · Cặp dễ nhầm · Ví dụ</span><span class="kbadge">' + deepCount + ' mục</span></summary>'
       + '<div style="margin-top:6px">'
       + schemaHtml
       + minPairHtml
@@ -19177,10 +19514,36 @@ function stLineXrayHtml(l, i){
       + '</div><button class="chip' + (exOpen ? ' sel' : '') + '" data-a="stex2" style="margin:6px 0 0;font-size:11px">' + (exOpen ? '📌 Đang ghim mở sẵn' : '📌 Ghim mở sẵn ngăn này') + '</button></div></details>')
     : '';
 
+  const showR2 = !!(xr.r2 && nw(xr.r2) !== nw(xr.r1) && nw(xr.r2) !== nw(l.en));
+  const r2Html = showR2 ? (xr.ai ? fcWordsTappableHtml(xr.r2, l.en) : (typeof stSimplifyToA2Html === 'function' ? stSimplifyToA2Html(l.en) : fcWordsTappableHtml(xr.r2, l.en))) : '';
+  const clausesArr = Array.isArray(xr.clauses) ? xr.clauses : [];
+  const clausesHtml = clausesArr.length
+    ? ('<div style="font-size:11.5px;font-weight:700;color:var(--mu);margin-top:6px">🧩 Bóc tách từng vế (từ khó → từ dễ):</div>'
+      + '<div class="st-clauses">' + clausesArr.map(cl =>
+        '<div class="st-clause"><span class="st-crole">' + esc(cl.role) + '</span><span>' + fcWordsTappableHtml(cl.orig, l.en) + '</span>'
+        + (cl.simpleHtml ? ('<span class="st-csimp">↳ ' + cl.simpleHtml + '</span>') : '')
+        + '</div>'
+      ).join('') + '</div>')
+    : '';
+  const notMeansHtml = xr.notMeans
+    ? ('<div class="st-rung notm"><span class="st-rbadge">❌ Đừng hiểu nhầm</span><span style="flex:1">' + fcWordsTappableHtml(xr.notMeans, xr.notMeans) + '</span></div>')
+    : '';
+  const mirrorHtml = xr.reply
+    ? ('<div class="st-mirror"><span style="flex:none;font-weight:800;color:var(--pr)">💬 Phản xạ:</span><span style="flex:1">' + fcWordsTappableHtml(xr.reply, xr.reply) + '</span><button class="st-chunk-btn" data-a="stsaychunk" data-t="' + esc(xr.reply) + '" title="Nghe phản xạ tự nhiên">🔊</button></div>')
+    : '';
+  const comicHtml = (Array.isArray(xr.comic) && xr.comic.length === 3)
+    ? ('<div class="st-comic">'
+      + '<div class="st-panel"><div class="st-plb">1 · Before</div>' + esc(xr.comic[0]) + '</div>'
+      + '<div class="st-panel"><div class="st-plb">2 · Moment</div>' + esc(xr.comic[1]) + '</div>'
+      + '<div class="st-panel"><div class="st-plb">3 · Result</div>' + esc(xr.comic[2]) + '</div>'
+      + '</div>')
+    : '';
+
   return '<div class="st-xray">'
-    + '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">'
-    + '<b style="font-size:12px;color:var(--pr)">🌴 Tầng 1 · Nghe Rõ ↔ Thực Chiến <span class="mu">(nét chấm = vùng nén âm)</span></b>'
-    + '<span class="mu" style="font-size:11.5px">' + esc(ipaS(l.en)) + '</span></div>'
+    + fuzzyNavHtml
+    + '<div class="st-steph">'
+    + '<span>🌴 Bước ① · Nghe Rõ &amp; Tách Cụm <span class="mu" style="font-weight:500">(nét chấm = vùng nén âm)</span></span>'
+    + '<span class="mu" style="font-size:11.5px;font-weight:600">' + esc(ipaS(l.en)) + '</span></div>'
     + stStageCoachHtml(dObj)
     + '<div class="st-chunk-box">' + stChunkSentenceHtml(l.en) + '</div>'
     + (earHints.length ? ('<div class="st-ears">' + earHints.map(eh => '<span class="st-ear-pill">🗣️ ' + esc(eh) + '</span>').join('') + '</div>') : '')
@@ -19190,28 +19553,24 @@ function stLineXrayHtml(l, i){
     + (l.time != null ? '<button class="chip" data-a="seek">🌴 Nghe gốc</button>' : '')
     + (!(xr.ai && xr.v >= 2 && !stIsBadPromptLeak(xr.r1) && !stIsBadPromptLeak(xr.r2)) && (getGroq() || getGem()) ? '<button class="chip" data-a="stxrayai">' + (busy ? '⏳ AI…' : '✨ AI sâu') + '</button>' : '')
     + '</div>'
-    + ctxBridgeHtml
-    + '<div style="font-size:12px;font-weight:700;color:var(--pr);margin-top:7px">🧭 Tầng 2 · Bộ Phim &amp; Thang A2 (0% dịch Việt)' + (xr.ai ? ' · <span style="color:var(--ok)">✨ AI</span>' : '') + '</div>'
-    + '<div class="st-zwaan">'
-    + (zw.who ? '<span class="st-zw">' + esc(zw.who) + '</span>' : '')
-    + (zw.where ? '<span class="st-zw">' + esc(zw.where) + '</span>' : '')
+    + '<div class="st-steph"><span>🧭 Bước ② · Hiểu Thẳng 0% Việt' + (xr.ai ? ' · <span style="color:var(--ok)">✨ AI</span>' : '') + '</span></div>'
+    + '<div class="st-reality">'
     + (zw.when ? '<span class="st-zw">' + esc(zw.when) + '</span>' : '')
-    + (zw.want ? '<span class="st-zw">' + esc(zw.want) + '</span>' : '')
+    + (zw.where ? '<span class="st-zw">' + esc(zw.where) + '</span>' : '')
     + (zw.why ? '<span class="st-zw">' + esc(zw.why) + '</span>' : '')
     + '</div>'
     + (xr.tone ? '<div class="st-tone">' + esc(xr.tone) + '</div>' : '')
     + '<div class="st-ladder">'
-    + '<div class="st-rung r1"><span class="st-rbadge">1️⃣ Dễ nhất</span><span style="flex:1">' + fcWordsTappableHtml(xr.r1, l.en) + '</span><button class="st-chunk-btn" data-a="stsaychunk" data-t="' + esc(xr.r1) + '" title="Nghe nấc dễ nhất">🔊</button></div>'
-    + '<div class="st-rung"><span class="st-rbadge">2️⃣ Cầu nối A2</span><span style="flex:1">' + fcWordsTappableHtml(xr.r2, l.en) + '</span><button class="st-chunk-btn" data-a="stsaychunk" data-t="' + esc(xr.r2) + '" title="Nghe nấc cầu nối A2">🔊</button></div>'
+    + '<div class="st-rung r1"><span class="st-rbadge">✅ Ý thật (Siêu dễ)</span><span style="flex:1">' + fcWordsTappableHtml(xr.r1, l.en) + '</span><button class="st-chunk-btn" data-a="stsaychunk" data-t="' + esc(xr.r1) + '" title="Nghe ý thật siêu dễ">🔊</button></div>'
+    + notMeansHtml
+    + (showR2 ? ('<div class="st-rung"><span class="st-rbadge">2️⃣ Viết lại dễ</span><span style="flex:1">' + r2Html + '</span><button class="st-chunk-btn" data-a="stsaychunk" data-t="' + esc(xr.r2) + '" title="Nghe câu viết lại dễ">🔊</button></div>') : '')
     + '</div>'
+    + clausesHtml
     + phraseHtml
     + wordDefsHtml
-    + (Array.isArray(xr.comic) && xr.comic.length === 3 ? ('<div class="st-comic">'
-      + '<div class="st-panel"><div class="st-plb">1 · Before</div>' + esc(xr.comic[0]) + '</div>'
-      + '<div class="st-panel"><div class="st-plb">2 · Moment</div>' + esc(xr.comic[1]) + '</div>'
-      + '<div class="st-panel"><div class="st-plb">3 · Result</div>' + esc(xr.comic[2]) + '</div>'
-      + '</div>') : '')
-    + ccq2Html
+    + mirrorHtml
+    + ctxBridgeHtml
+    + ((comicHtml || ccq2Html) ? ('<details class="st-sec" open><summary><span>🎞️ Bước ③ · Cảnh 3 Ô &amp; Kiểm chứng 2 chạm</span><span class="kbadge">Thu gọn / Mở</span></summary>' + comicHtml + ccq2Html + '</details>') : '')
     + deepDrawerHtml
     + '<details style="margin-top:6px"' + (askOut ? ' open' : '') + '><summary style="font-size:11.5px;color:var(--pr);cursor:pointer;font-weight:600">💬 Crosstalk 1-1 (Hỏi Tiếng Việt → AI đáp &amp; đọc Anh 5 tuổi)</summary>'
     + '<div class="st-ask-row"><button class="chip" data-a="stctmic" style="margin:0;flex:none;padding:0 9px" title="Bấm nói câu hỏi bằng Tiếng Việt">🎙️</button><input id="stask-' + i + '" placeholder="Gõ/nói thắc mắc (VD: put off là sao?)" value="" autocomplete="off"><button class="chip sel" data-a="stask" style="margin:0;flex:none">Hỏi 0% Việt</button></div>'
@@ -19219,8 +19578,11 @@ function stLineXrayHtml(l, i){
     + '</details>'
     + '<details class="fc-vi-sos" style="margin-top:7px"' + (sosUnlocked ? ' open' : '') + '><summary style="font-size:11.5px">🛟 Tầng 3 · SOS Khẩn cấp' + (sosUnlocked ? ' (đã dùng)' : '') + '</summary>' + sosBody + '</details>'
     + '<div class="st-xbar">'
-    + '<button class="chip' + (stc === 1 ? ' sel' : '') + '" data-a="stcomp" data-v="1">✅ Đã hiểu thẳng câu này</button>'
-    + '<button class="chip' + (stc === 2 ? ' sel' : '') + '" data-a="stcomp" data-v="2">❓ Vẫn còn mờ</button>'
+    + (stc === 2 && stats.fuzzy > 1
+      ? ('<button class="chip sel" data-a="stcomp" data-v="1">✅ Đã hiểu → Câu mờ tiếp</button>'
+        + '<button class="chip" data-a="stfuzzynav" data-dir="1">⏭️ Bỏ qua sang mờ tiếp</button>')
+      : ('<button class="chip' + (stc === 1 ? ' sel' : '') + '" data-a="stcomp" data-v="1">✅ Đã hiểu thẳng câu này</button>'
+        + '<button class="chip' + (stc === 2 ? ' sel' : '') + '" data-a="stcomp" data-v="2">❓ Vẫn còn mờ</button>'))
     + (gLv() >= 7 ? '<button class="chip" data-a="shift" data-src="line">🔄 Đổi góc nhìn</button>' : '')
     + '</div>'
     + '</div>';

@@ -277,6 +277,15 @@ textarea,input[type=text],input:not([type]){-webkit-user-select:text;user-select
 .fc-qbar i{display:block;height:100%;background:linear-gradient(90deg,var(--pr),var(--ok));transition:width .25s}
 .fc-fils{display:flex;gap:5px;overflow-x:auto;padding:1px 0 4px;-webkit-overflow-scrolling:touch}
 .fc-fils .chip{flex:none;margin:0;font-size:12px;padding:5px 10px}
+.fc-stages{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 8px}
+.fc-stg{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 9px;border-radius:11px;border:1px solid var(--ln);background:var(--sf);color:var(--tx);font-size:12px;cursor:pointer;text-align:left;min-width:0;transition:.15s}
+.fc-stg.on{border-color:var(--pr);background:rgba(74,144,184,.12);box-shadow:0 0 0 1px rgba(74,144,184,.18)}
+.fc-stg.done{border-color:rgba(46,158,91,.42);background:rgba(46,158,91,.09)}
+.fc-stg b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.fc-stg small{font-size:11px;color:var(--mu);white-space:nowrap;font-variant-numeric:tabular-nums;flex-shrink:0}
+.fc-sbar{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 10px;border-radius:10px;margin-bottom:8px;font-size:12px;font-weight:600}
+.fc-sbar.s1{background:rgba(74,144,184,.11);color:var(--pr);border:1px solid rgba(74,144,184,.25)}
+.fc-sbar.s2{background:rgba(217,119,6,.10);color:#b45309;border:1px solid rgba(217,119,6,.25)}
 .fc-tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;padding-top:6px;border-top:1px dashed var(--ln)}
 .fc-tools .chip{margin:0;font-size:11.5px;padding:4px 9px}
 .card.fc{text-align:left;padding:13px 14px;border:1px solid var(--ln)}
@@ -344,6 +353,14 @@ textarea,input[type=text],input:not([type]){-webkit-user-select:text;user-select
 .fc-ans-res{margin-top:8px;padding:8px 9px;border-radius:10px;background:var(--bg);border:1px solid var(--ln);font-size:13px;line-height:1.55}
 .fc-emo-hero{font-size:34px;line-height:1.15;margin:4px 0;text-align:center}
 .fc-emo-sm{font-size:24px;line-height:1.15;margin:2px 0;text-align:center}
+.fc-vstrip{display:flex;align-items:center;justify-content:center;gap:6px;margin:6px 0 4px;flex-wrap:wrap}
+.fc-vtile{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;background:var(--sf);border:1px solid var(--ln);font-size:25px;line-height:1;box-shadow:0 2px 6px rgba(15,23,42,.06)}
+.fc-vtile.neg{background:rgba(214,69,69,.10);border-color:rgba(214,69,69,.28)}
+.fc-vtile.ask{background:rgba(139,92,246,.10);border-color:rgba(139,92,246,.28)}
+.fc-vconn{font-size:13px;font-weight:700;color:var(--mu);opacity:.78;user-select:none}
+.fc-vstrip.sm{gap:4px;margin:3px 0}
+.fc-vstrip.sm .fc-vtile{width:34px;height:34px;border-radius:10px;font-size:18px}
+.fc-vstrip.sm .fc-vconn{font-size:11px}
 .fc-dict-hdr{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .fc-dict-pos{font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--sf);color:var(--pr);text-transform:uppercase}
 .fc-dict-def{margin-top:4px;font-size:13.5px;line-height:1.4;color:var(--tx);font-weight:500}
@@ -749,7 +766,7 @@ body.shd-gm #sttopbtn,body:has(#gm.on) #sttopbtn,body:has(#md.on) #sttopbtn,body
   <div id="scenebrief"></div>
 </div>
 <div id="lwrap"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><div id="chips" style="flex:1;min-width:0"></div><span id="lcnt" class="lcnt"></span><button id="fab" class="on" data-a="fab">🔄 Tự cuộn</button><button class="chip" data-a="lsearchtog" style="flex:none;margin:0;padding:4px 8px;font-size:11.5px" title="Tìm câu trong bài">🔎</button></div><div id="lsearchrow" class="sbar" style="display:none"><input id="lsearch" type="search" placeholder="🔍 Tìm từ / câu trong bài đang học…" style="flex:1;min-height:34px;font-size:13px"><span id="lsearchcnt" class="mu" style="font-size:11.5px;flex:none"></span><button class="chip" data-a="lsearchclr" style="margin:0;flex:none">✕</button></div><div id="lines"></div></div><button id="sttopbtn" data-a="sttop" type="button">⬆ Đầu trang</button>
-<div id="kbox" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px"><div style="display:flex;align-items:center;gap:6px"><b>⚙️ Cài đặt &amp; Đồng bộ</b><span class="kbadge" id="appverbadge">v14.26</span></div><div id="cloud"><i></i><span>Local</span></div></div><input type="file" id="offdir" webkitdirectory directory multiple style="display:none"><input id="ktxt" type="hidden"><details class="kgrp" open><summary><span>🎨 Giao diện, Cỡ chữ &amp; Đồng bộ nhanh</span></summary><div id="brstat" class="mu" style="font-size:12px;margin:2px 0 4px">⏳ Đang kết nối tự động…</div><div id="offpackst" class="mu" style="font-size:11.5px;margin:2px 0 6px"></div><div class="mu" style="font-size:12px;font-weight:600">Màu nền:</div><div class="opt" style="margin:3px 0 6px"><button class="chip" data-a="thm" data-v="auto">🌓 Tự động</button><button class="chip" data-a="thm" data-v="light">☀️ Sáng</button><button class="chip" data-a="thm" data-v="dark">🌙 Tối</button></div><div class="mu" style="font-size:12px;font-weight:600">Cỡ chữ phụ đề:</div><div class="opt" style="margin:3px 0 6px"><button class="chip" data-a="fsize" data-v="sm">A- Nhỏ</button><button class="chip sel" data-a="fsize" data-v="md">A Chuẩn</button><button class="chip" data-a="fsize" data-v="lg">A+ Lớn</button></div><div class="mu" style="font-size:12px;font-weight:600">Âm lượng Loa ngoài / Bluetooth:</div><div class="opt" style="margin:3px 0 6px"><button class="chip sel" data-a="aboost" data-v="1">🔊 1.0x Chuẩn</button><button class="chip" data-a="aboost" data-v="1.5">📢 1.5x To rõ</button><button class="chip" data-a="aboost" data-v="2">📣 2.0x Mạnh</button></div><button class="btn" data-a="afixvol" style="width:100%;min-height:36px;font-size:12.5px;margin-bottom:6px">🔧 Khôi phục âm lượng Loa ngoài / Bluetooth</button><div class="row"><button class="btn" data-a="cloudpull" style="min-height:36px;font-size:12.5px">📥 Kéo Cloud</button><button class="btn" data-a="cloudpush" style="min-height:36px;font-size:12.5px">⬆️ Đẩy Cloud</button></div></details><details class="kgrp"><summary><span>🔑 API Keys &amp; Firebase (AI &amp; Cloud)</span></summary><div class="mu" style="margin-top:4px">Groq API Key (miễn phí — console.groq.com/keys, để trống vẫn dùng được Whisper PC)</div><input id="qtxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Gemini API Key (Gia sư AI — aistudio.google.com/apikey)</div><input id="gtxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Mã đồng bộ cá nhân (Sync ID)</div><input id="stxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Firebase apiKey</div><input id="fkey" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Firebase appId</div><input id="fapp" autocapitalize="off" autocorrect="off" spellcheck="false"><div id="kmsg" class="mu" style="margin-top:6px"></div></details><details class="kgrp"><summary><span>📘 Giáo án 120 Ngày (.json)</span></summary><div id="cur-kstat" class="mu" style="font-size:12px;margin:2px 0 6px">Đang dùng giáo án chuẩn 120 ngày tích hợp sẵn</div><div class="row"><button class="btn pri" data-a="curimp" style="min-height:36px;font-size:12.5px">📂 Nhập file .json</button><button class="btn" data-a="curexp" style="min-height:36px;font-size:12.5px">💾 Xuất giáo án</button></div><button class="btn" data-a="currestart1" style="width:100%;margin-top:6px;min-height:36px;font-size:12.5px">🔄 Về học lại từ Ngày 1 / Ghép lại chuẩn giáo trình</button><button class="btn" id="cur-rst" data-a="curreset" style="width:100%;margin-top:6px;min-height:36px;font-size:12.5px;display:none">↩️ Khôi phục giáo án 120 ngày gốc</button><input type="file" id="curfile" accept=".json,application/json" style="display:none"></details><details class="kgrp"><summary><span>🛟 Sao lưu Backup &amp; Dọn dữ liệu</span></summary><div class="row"><button class="btn" data-a="bkexp" style="min-height:36px;font-size:12.5px">💾 Xuất Backup (.json)</button><button class="btn" data-a="bkimp" style="min-height:36px;font-size:12.5px">📂 Khôi phục từ file</button></div><input type="file" id="bkfile" accept=".json,application/json" style="display:none"><button class="btn" data-a="clh" style="width:100%;margin-top:8px;min-height:36px;font-size:12.5px;color:var(--bad)">🗑️ Xóa dữ liệu thống kê</button></details><div class="row" style="margin-top:10px"><button class="btn pri" data-a="ksave">Lưu</button><button class="btn" data-a="kclose">Đóng</button></div></div>
+<div id="kbox" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px"><div style="display:flex;align-items:center;gap:6px"><b>⚙️ Cài đặt &amp; Đồng bộ</b><span class="kbadge" id="appverbadge">v14.29</span></div><div id="cloud"><i></i><span>Local</span></div></div><input type="file" id="offdir" webkitdirectory directory multiple style="display:none"><input id="ktxt" type="hidden"><details class="kgrp" open><summary><span>🎨 Giao diện, Cỡ chữ &amp; Đồng bộ nhanh</span></summary><div id="brstat" class="mu" style="font-size:12px;margin:2px 0 4px">⏳ Đang kết nối tự động…</div><div id="offpackst" class="mu" style="font-size:11.5px;margin:2px 0 6px"></div><div class="mu" style="font-size:12px;font-weight:600">Màu nền:</div><div class="opt" style="margin:3px 0 6px"><button class="chip" data-a="thm" data-v="auto">🌓 Tự động</button><button class="chip" data-a="thm" data-v="light">☀️ Sáng</button><button class="chip" data-a="thm" data-v="dark">🌙 Tối</button></div><div class="mu" style="font-size:12px;font-weight:600">Cỡ chữ phụ đề:</div><div class="opt" style="margin:3px 0 6px"><button class="chip" data-a="fsize" data-v="sm">A- Nhỏ</button><button class="chip sel" data-a="fsize" data-v="md">A Chuẩn</button><button class="chip" data-a="fsize" data-v="lg">A+ Lớn</button></div><div class="mu" style="font-size:12px;font-weight:600">Âm lượng Loa ngoài / Bluetooth:</div><div class="opt" style="margin:3px 0 6px"><button class="chip sel" data-a="aboost" data-v="1">🔊 1.0x Chuẩn</button><button class="chip" data-a="aboost" data-v="1.5">📢 1.5x To rõ</button><button class="chip" data-a="aboost" data-v="2">📣 2.0x Mạnh</button></div><button class="btn" data-a="afixvol" style="width:100%;min-height:36px;font-size:12.5px;margin-bottom:6px">🔧 Khôi phục âm lượng Loa ngoài / Bluetooth</button><div class="row"><button class="btn" data-a="cloudpull" style="min-height:36px;font-size:12.5px">📥 Kéo Cloud</button><button class="btn" data-a="cloudpush" style="min-height:36px;font-size:12.5px">⬆️ Đẩy Cloud</button></div></details><details class="kgrp"><summary><span>🔑 API Keys &amp; Firebase (AI &amp; Cloud)</span></summary><div class="mu" style="margin-top:4px">Groq API Key (miễn phí — console.groq.com/keys, để trống vẫn dùng được Whisper PC)</div><input id="qtxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Gemini API Key (Gia sư AI — aistudio.google.com/apikey)</div><input id="gtxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Mã đồng bộ cá nhân (Sync ID)</div><input id="stxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Firebase apiKey</div><input id="fkey" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Firebase appId</div><input id="fapp" autocapitalize="off" autocorrect="off" spellcheck="false"><div id="kmsg" class="mu" style="margin-top:6px"></div></details><details class="kgrp"><summary><span>📘 Giáo án 120 Ngày (.json)</span></summary><div id="cur-kstat" class="mu" style="font-size:12px;margin:2px 0 6px">Đang dùng giáo án chuẩn 120 ngày tích hợp sẵn</div><div class="row"><button class="btn pri" data-a="curimp" style="min-height:36px;font-size:12.5px">📂 Nhập file .json</button><button class="btn" data-a="curexp" style="min-height:36px;font-size:12.5px">💾 Xuất giáo án</button></div><button class="btn" data-a="currestart1" style="width:100%;margin-top:6px;min-height:36px;font-size:12.5px">🔄 Về học lại từ Ngày 1 / Ghép lại chuẩn giáo trình</button><button class="btn" id="cur-rst" data-a="curreset" style="width:100%;margin-top:6px;min-height:36px;font-size:12.5px;display:none">↩️ Khôi phục giáo án 120 ngày gốc</button><input type="file" id="curfile" accept=".json,application/json" style="display:none"></details><details class="kgrp"><summary><span>🛟 Sao lưu Backup &amp; Dọn dữ liệu</span></summary><div class="row"><button class="btn" data-a="bkexp" style="min-height:36px;font-size:12.5px">💾 Xuất Backup (.json)</button><button class="btn" data-a="bkimp" style="min-height:36px;font-size:12.5px">📂 Khôi phục từ file</button></div><input type="file" id="bkfile" accept=".json,application/json" style="display:none"><button class="btn" data-a="clh" style="width:100%;margin-top:8px;min-height:36px;font-size:12.5px;color:var(--bad)">🗑️ Xóa dữ liệu thống kê</button></details><div class="row" style="margin-top:10px"><button class="btn pri" data-a="ksave">Lưu</button><button class="btn" data-a="kclose">Đóng</button></div></div>
 </section>
 <section id="s-cards">
   <h2>🃏 Kho Thẻ Nhớ</h2>
@@ -818,7 +835,7 @@ body.shd-gm #sttopbtn,body:has(#gm.on) #sttopbtn,body:has(#md.on) #sttopbtn,body
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const K='shadow_v1';let S=null;
-let cardFil='day',cardQ='',cardPg={},cardOpen={},libOpen={},PL=null,BG=null,cqT=null;const FB={},FC=new WeakMap(),SGC={},DLC={};let LOWQ=[];const APP_VERSION='2026.12.14-shd120-studio-ui-v14.26';let bonusMin=10,fitOpen=false,SEG=null,apT=null,HV=null,SH=null,RS=null,_gl={t:0,n:1},_asLast='';
+let cardFil='day',cardQ='',cardPg={},cardOpen={},libOpen={},PL=null,BG=null,cqT=null;const FB={},FC=new WeakMap(),SGC={},DLC={};let LOWQ=[];const APP_VERSION='2026.12.23-shd120-studio-ui-v14.29';let bonusMin=10,fitOpen=false,SEG=null,apT=null,HV=null,SH=null,RS=null,_gl={t:0,n:1},_asLast='';
 function init(){return{videos:[],cur:'day_001',lines:{},cards:[],hist:[],kid:false,folders:[],offMedia:[]}}
 try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
 if(!S||!S.videos)S=init();
@@ -833,7 +850,7 @@ try{const pri=typeof _cloudPriIds==='function'?_cloudPriIds():[],priSet=new Set(
 const slimV=v=>{const o={id:v.id,title:String(v.title||'').slice(0,90),date:v.date||0};if(v.ch)o.ch=String(v.ch).slice(0,40);if(v.dur)o.dur=v.dur;if(v.subSrc)o.subSrc=v.subSrc;if(v.cls)o.cls={stage:v.cls.stage,wpm:v.cls.wpm,isSong:!!v.cls.isSong};return o};
 pri.forEach(id=>{const v=byId.get(id);if(v)compactV.push(slimV(v))});
 for(let i=(S.videos||[]).length-1;i>=0&&compactV.length<180;i--){const v=S.videos[i];if(v&&!priSet.has(v.id))compactV.push(slimV(v))}
-const m={_ts:S._ts||Date.now(),_idb:1,cur:S.cur,kid:S.kid,kidMode:S.kidMode||0,rollWin:S.rollWin||20,preferRollMp3:!!S.preferRollMp3,rollLocal:S.rollLocal||{},videos:compactV,lines:{},cards:(S.cards||[]).slice(-350),hist:(S.hist||[]).slice(-150),stats:typeof _compactStats==='function'?_compactStats(S.stats):(S.stats||{days:{},words:{}}),goal:S.goal||null,pod:S.pod||null,hvr:typeof _compactHvr==='function'?_compactHvr(S.hvr):{},curState:S.curState||{},curMeta:S.curMeta||null,lineComp:S.lineComp||{},everFuzzy:S.everFuzzy||{},sosLog:S.sosLog||{},earPass:S.earPass||{},offPins:S.offPins||{},offMedia:(S.offMedia||[]).slice(0,30),delv:(S.delv||[]).slice(-3000),delf:(S.delf||[]).slice(-60),folders:(S.folders||[]).slice(0,15)};
+const m={_ts:S._ts||Date.now(),_idb:1,cur:S.cur,kid:S.kid,kidMode:S.kidMode||0,rollWin:S.rollWin||20,preferRollMp3:!!S.preferRollMp3,rollLocal:S.rollLocal||{},videos:compactV,lines:{},cards:(S.cards||[]).slice(-350),fcSchemaV:S.fcSchemaV||0,fcResetAt:S.fcResetAt||0,fcCap:S.fcCap||null,fcDel:(S.fcDel||[]).slice(-400),hist:(S.hist||[]).slice(-150),stats:typeof _compactStats==='function'?_compactStats(S.stats):(S.stats||{days:{},words:{}}),goal:S.goal||null,pod:S.pod||null,hvr:typeof _compactHvr==='function'?_compactHvr(S.hvr):{},curState:S.curState||{},curMeta:S.curMeta||null,lineComp:S.lineComp||{},everFuzzy:S.everFuzzy||{},sosLog:S.sosLog||{},earPass:S.earPass||{},offPins:S.offPins||{},offMedia:(S.offMedia||[]).slice(0,30),delv:(S.delv||[]).slice(-3000),delf:(S.delf||[]).slice(-60),folders:(S.folders||[]).slice(0,15)};
 localStorage.setItem(K,JSON.stringify(m))}catch(e){try{localStorage.removeItem(K);localStorage.setItem(K,JSON.stringify({_ts:S._ts||Date.now(),_idb:1,cur:S.cur,curState:S.curState||{},curMeta:S.curMeta||null}))}catch(e2){}}};
 const save=()=>{S._ts=Date.now();saveLocal();if(typeof cloudPush==='function')cloudPush()};
 let tm;const toast=(m,d)=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tm);tm=setTimeout(()=>t.style.display='none',d||2600)};
@@ -1381,7 +1398,7 @@ case'qnext':qnext();break;
 case'gmic':gmMic();break;
 case'pmode':POD().mode=b.dataset.v;save();podUI();break;
 case'ptim':POD().min=+b.dataset.v;save();podUI();break;
-case'delc':S.cards.splice(S.cards.indexOf(d[ci]),1);save();flip=false;ci=0;cards();break;
+case'delc':{const c=d[ci];if(c){const ix=S.cards.indexOf(c);if(ix>=0){S.fcDel=S.fcDel||[];const n=nw(c.en);if(n&&!S.fcDel.includes(n))S.fcDel.push(n);if(S.fcDel.length>400)S.fcDel=S.fcDel.slice(-400);S.cards.splice(ix,1)}}save();flip=false;ci=0;cards();break}
 case'openv':S.cur=S.videos[i].id;save();player();lines();genChunks(S.cur);$('#hbox').style.display='none';$$('nav button')[0].click();break;
 case'delv':{const v=S.videos[i];if(S.videos.length===1)return toast('Cần giữ lại ít nhất 1 video');S.videos.splice(i,1);delete S.lines[v.id];(S.delv||(S.delv=[])).push(v.id);FD().forEach(f=>{f.vids=f.vids.filter(x=>x!==v.id)});if(S.videoProgress)delete S.videoProgress[v.id];if(S.cur===v.id){S.cur=S.videos[0].id;player();lines()}save();lib();hlist();break}
 case'clh':{if(!confirm('Xóa toàn bộ thống kê (lịch sử điểm, từ hay sai, giờ tắm ngôn ngữ)?'))break;S.hist=[];S.stats={days:{},words:{}};save();hist();toast('Đã xóa dữ liệu thống kê');break}
@@ -2560,7 +2577,7 @@ const pickedV=[];pri.forEach(id=>{const v=byId.get(id);if(v)pickedV.push(_compac
 for(let i=allV.length-1;i>=0&&pickedV.length<260;i--){const v=allV[i];if(v&&!priSet.has(v.id)&&(S.lines[v.id]&&S.lines[v.id].length>=2)&&!(v.cls&&v.cls.isSong))pickedV.push(_compactCloudVid(v))}
 const pickedSet=new Set(pickedV.map(v=>v.id));
 const isFromPC=!!(typeof _BR_INFO==='object'&&_BR_INFO&&_BR_INFO.ok);
-const o={cleanList:true,fromPC:isFromPC,videos:pickedV,cur:S.cur,kid:S.kid,kidMode:S.kidMode||0,rollWin:S.rollWin||20,cards:_compactCards(S.cards),hist:(S.hist||[]).slice(-150),lines:{},keys:{sd:getKey()||(window._ckeys||{}).sd||'',gem:getGem()||(window._ckeys||{}).gem||'',groq:getGroq()||(window._ckeys||{}).groq||''},stats:_compactStats(S.stats),goal:S.goal||null,pod:S.pod||null,hvr:_compactHvr(S.hvr),vp:{},plan:null,folders:(S.folders||[]).slice(0,12).map(f=>({id:f.id,name:f.name,type:f.type,vids:(f.vids||[]).filter(id=>pickedSet.has(id)).slice(0,60)})).filter(f=>f.vids.length),lm:S.libMode||'ch',av:S.appVer||'',ls:S.lastScannedLevel||0,as:null,ph:[],bs:[],dv:(S.delv||[]).filter(id=>!priSet.has(id)).slice(-120),df:(S.delf||[]).slice(-30),curState:S.curState||{},curMeta:S.curMeta||null,lineComp:S.lineComp||{},everFuzzy:S.everFuzzy||{},sosLog:S.sosLog||{},earPass:S.earPass||{},offPins:S.offPins||{},om:(S.offMedia||[]).slice(0,30)};
+const o={cleanList:true,fromPC:isFromPC,videos:pickedV,cur:S.cur,kid:S.kid,kidMode:S.kidMode||0,rollWin:S.rollWin||20,cards:_compactCards(S.cards),fcSchemaV:S.fcSchemaV||0,fcResetAt:S.fcResetAt||0,fcCap:S.fcCap||null,fcDel:(S.fcDel||[]).slice(-400),hist:(S.hist||[]).slice(-150),lines:{},keys:{sd:getKey()||(window._ckeys||{}).sd||'',gem:getGem()||(window._ckeys||{}).gem||'',groq:getGroq()||(window._ckeys||{}).groq||''},stats:_compactStats(S.stats),goal:S.goal||null,pod:S.pod||null,hvr:_compactHvr(S.hvr),vp:{},plan:null,folders:(S.folders||[]).slice(0,12).map(f=>({id:f.id,name:f.name,type:f.type,vids:(f.vids||[]).filter(id=>pickedSet.has(id)).slice(0,60)})).filter(f=>f.vids.length),lm:S.libMode||'ch',av:S.appVer||'',ls:S.lastScannedLevel||0,as:null,ph:[],bs:[],dv:(S.delv||[]).filter(id=>!priSet.has(id)).slice(-120),df:(S.delf||[]).slice(-30),curState:S.curState||{},curMeta:S.curMeta||null,lineComp:S.lineComp||{},everFuzzy:S.everFuzzy||{},sosLog:S.sosLog||{},earPass:S.earPass||{},offPins:S.offPins||{},om:(S.offMedia||[]).slice(0,30)};
 if(byteLen(JSON.stringify(o))>480000){o.hvr={};o.hist=o.hist.slice(-60);o.cards=o.cards.slice(-200);o.videos=pickedV.filter(v=>priSet.has(v.id))}
 let room=Math.max(0,620000-byteLen(JSON.stringify(o))),omit=0;_overflowLineIds=[];
 const ord=pri.concat(pickedV.map(v=>v.id).filter(x=>!priSet.has(x)));
@@ -2593,7 +2610,7 @@ if(r.videos&&r.videos.length){
 }
 remBound.forEach(id=>{if(typeof isYtId==='function'&&isYtId(id)&&!(S.videos||[]).some(v=>v.id===id)){S.videos=S.videos||[];S.videos.push({id,title:remTitles[id]||('Video '+id),date:Date.now()})}});
 const _maxPosTs=cs=>{let mx=0;Object.values(cs||{}).forEach(st=>{if(st&&(st.activeDayAt||0)>mx)mx=st.activeDayAt||0});return mx};
-if(r.cur&&(!S.cur||_maxPosTs(remCS0)>=_maxPosTs(S.curState)))S.cur=r.cur;S.kid=!!r.kid;if(r.kidMode!=null)S.kidMode=r.kidMode;if(r.rollWin)S.rollWin=r.rollWin;S.cards=(r.cards&&r.cards.length)?r.cards:(S.cards||[]);S.hist=(r.hist&&r.hist.length)?r.hist:(S.hist||[]);S.stats=r.stats||S.stats||{days:{},words:{}};S.goal=r.goal||S.goal;S.pod=r.pod||S.pod;if(r.vp&&Object.keys(r.vp).length)S.videoProgress=Object.assign({},S.videoProgress||{},r.vp);if(r.plan)S.plan=r.plan;{const rf=(r.folders||[]).filter(f=>!df.has(f.id)),ids=new Set(rf.map(f=>f.id));S.folders=rf.concat((S.folders||[]).filter(f=>!ids.has(f.id)&&!df.has(f.id)))}S.libMode=r.lm||S.libMode;S.appVer=r.av||S.appVer;S.lastScannedLevel=r.ls||S.lastScannedLevel;S.activeSeg=r.as||S.activeSeg||null;
+if(r.cur&&(!S.cur||_maxPosTs(remCS0)>=_maxPosTs(S.curState)))S.cur=r.cur;S.kid=!!r.kid;if(r.kidMode!=null)S.kidMode=r.kidMode;if(r.rollWin)S.rollWin=r.rollWin;{const _rfv=r.fcSchemaV||0,_lfv=S.fcSchemaV||0,_rfr=r.fcResetAt||0,_lfr=S.fcResetAt||0;if(_rfv>_lfv||(_rfv===_lfv&&_rfr>_lfr)){S.cards=Array.isArray(r.cards)?r.cards:[];S.fcSchemaV=_rfv;S.fcResetAt=_rfr;S.fcCap=r.fcCap||null;S.fcDel=Array.isArray(r.fcDel)?r.fcDel.slice(-400):[]}else if(_lfv>_rfv||(_lfv===_rfv&&_lfr>_rfr)){try{setTimeout(()=>{if(typeof cloudPush==='function')cloudPush(true)},400)}catch(e){}}else{S.cards=(r.cards&&r.cards.length)?r.cards:(S.cards||[]);if(Array.isArray(r.fcDel)){const _ds=new Set((S.fcDel||[]).concat(r.fcDel));S.fcDel=[..._ds].slice(-400)}if(r.fcCap){if(!S.fcCap||r.fcCap.dk>S.fcCap.dk)S.fcCap=r.fcCap;else if(r.fcCap.dk===S.fcCap.dk)S.fcCap={dk:r.fcCap.dk,used:Math.max(S.fcCap.used||0,r.fcCap.used||0),extra:Math.max(S.fcCap.extra||0,r.fcCap.extra||0)}}}}S.hist=(r.hist&&r.hist.length)?r.hist:(S.hist||[]);S.stats=r.stats||S.stats||{days:{},words:{}};S.goal=r.goal||S.goal;S.pod=r.pod||S.pod;if(r.vp&&Object.keys(r.vp).length)S.videoProgress=Object.assign({},S.videoProgress||{},r.vp);if(r.plan)S.plan=r.plan;{const rf=(r.folders||[]).filter(f=>!df.has(f.id)),ids=new Set(rf.map(f=>f.id));S.folders=rf.concat((S.folders||[]).filter(f=>!ids.has(f.id)&&!df.has(f.id)))}S.libMode=r.lm||S.libMode;S.appVer=r.av||S.appVer;S.lastScannedLevel=r.ls||S.lastScannedLevel;S.activeSeg=r.as||S.activeSeg||null;
 const _curResetMax=cs=>{let mx=0;Object.values(cs||{}).forEach(st=>{if(st&&(st.resetAt||0)>mx)mx=st.resetAt||0});return mx};
 const _curActMax=cs=>{let mx=0;Object.values(cs||{}).forEach(st=>{const a=(typeof curLatestActivityTs==='function')?curLatestActivityTs(st):((st&&st.activeDayAt)||0);if(a>mx)mx=a});return mx};
 const _prevResetMax=_curResetMax(S.curState),_locActMax=_curActMax(S.curState);
@@ -2624,6 +2641,7 @@ const oldL=S.lines||{};S.lines={};for(const k in (r.lines||{})){if(isBridgeHost&
 S._ts=ts;if(r.keys){if(r.keys.sd)setKey(r.keys.sd);if(r.keys.gem&&!getGem())lsSet('gem_key',r.keys.gem);if(r.keys.groq&&!getGroq())lsSet('groq_key',r.keys.groq)}saveLocal();if(typeof idbSaveStateNow==='function')idbSaveStateNow();
 if(S.cur!==prev)player();
 if(!(document.activeElement&&document.activeElement.tagName==='TEXTAREA'))lines();
+if(typeof _fcLastSyncSig!=='undefined')_fcLastSyncSig='';if(typeof _fcHistBackfillSig!=='undefined')_fcHistBackfillSig='';
 try{repairLibrary()}catch(e){}if(typeof curKStat==='function')curKStat();if(typeof studyCurBarUI==='function')studyCurBarUI();cards();lib();hist()}
 async function cloudStart(){
 if(/[?&]nocloud=1\b/.test(location.search)){cs('','Local (Test)');return}
@@ -2747,8 +2765,8 @@ let _CUR = null, curStageOpen = null, curLibStageOpen = 0;
 let abRec = null, abBlob = null, abUrl = null, abTimer = null, abSec = 0, abCtx = null, abCdIv = null, abSyncEnd = 0;
 let abClipKey = '', abAcoustic = null, abSpeech = null, abCoach = '', abVuIv = null, abVuCtx = null, abSeqIv = null, abPlayingA = false, abBSpd = 1.0, abShowTele = false, abAnalyzing = false, abPrevDiag = null, abLastResHtml = '';
 let abTakes = [], abActiveTake = -1, abSentWeakOnly = false, abStereoCtx = null, abStereoOn = false, abStereoOff = -0.35, abSentStopT = null, abShowSents = true;
-let _fcMode = 'flash', _fcFilter = 'all', _fcClz = null, _fcClzPick = null, _fcClzAns = '', _fcRec = null, _fcRecRes = null, _fcRecShow = false, _fcRecBusy = false, _fcRecHint = false, _fcBlitz = null, _fcBlitzIv = null, _fcViBusy = false, _fcWordPop = null;
-let _fcAnsDraft = '', _fcAnsRes = null, _fcAnsCardKey = '';
+let _fcMode = 'flash', _fcFilter = 'smart', _fcClz = null, _fcClzPick = null, _fcClzAns = '', _fcRec = null, _fcRecRes = null, _fcRecShow = false, _fcRecBusy = false, _fcRecHint = false, _fcBlitz = null, _fcBlitzIv = null, _fcViBusy = false, _fcWordPop = null;
+let _fcAnsDraft = '', _fcAnsRes = null, _fcAnsCardKey = '', _fcLastSyncSig = '', _fcHistBackfillSig = '';
 function fcResetAnsState(){ _fcAnsDraft = ''; _fcAnsRes = null; _fcAnsCardKey = ''; }
 let _OFF_URL = null, _OFF_TTS = null, _OFF_DIR_URLS = {};
 
@@ -3511,10 +3529,29 @@ async function idbHydrateOnBoot(){
       if(idbS.offPins){
         S.offPins = Object.assign({}, idbS.offPins, S.offPins || {});
       }
-      if(idbS.cards && idbS.cards.length > (S.cards || []).length){
-        const haveC = new Set((S.cards || []).map(c => c.en));
-        S.cards = S.cards || [];
-        idbS.cards.forEach(c => { if(c && c.en && !haveC.has(c.en)) S.cards.push(c); });
+      {
+        const idbFv = idbS.fcSchemaV || 0, locFv = S.fcSchemaV || 0;
+        const idbFr = idbS.fcResetAt || 0, locFr = S.fcResetAt || 0;
+        if(idbFv > locFv || (idbFv === locFv && idbFr > locFr)){
+          S.cards = Array.isArray(idbS.cards) ? idbS.cards : [];
+          S.fcSchemaV = idbFv; S.fcResetAt = idbFr;
+          S.fcDel = Array.isArray(idbS.fcDel) ? idbS.fcDel.slice(-400) : [];
+          if(idbS.fcCap) S.fcCap = idbS.fcCap;
+        } else if(idbFv === locFv && idbFr === locFr){
+          if(Array.isArray(idbS.fcDel)){
+            const ds = new Set((S.fcDel || []).concat(idbS.fcDel));
+            S.fcDel = [...ds].slice(-400);
+          }
+          if(idbS.fcCap){
+            if(!S.fcCap || idbS.fcCap.dk > S.fcCap.dk) S.fcCap = idbS.fcCap;
+            else if(idbS.fcCap.dk === S.fcCap.dk) S.fcCap = {dk: idbS.fcCap.dk, used: Math.max(S.fcCap.used || 0, idbS.fcCap.used || 0), extra: Math.max(S.fcCap.extra || 0, idbS.fcCap.extra || 0)};
+          }
+          if(idbS.cards && idbS.cards.length > (S.cards || []).length){
+            const haveC = new Set((S.cards || []).map(c => c.en));
+            S.cards = S.cards || [];
+            idbS.cards.forEach(c => { if(c && c.en && !haveC.has(c.en)) S.cards.push(c); });
+          }
+        }
       }
       if(idbTs > locTs) S._ts = idbTs;
       if(addedV || addedL || idbS.curState) changed = true;
@@ -3522,6 +3559,8 @@ async function idbHydrateOnBoot(){
   }catch(e){}
   if(changed){
     try{ if(typeof fcSanitizeCards === 'function') fcSanitizeCards(); }catch(e){}
+    if(typeof _fcLastSyncSig !== 'undefined') _fcLastSyncSig = '';
+    if(typeof _fcHistBackfillSig !== 'undefined') _fcHistBackfillSig = '';
     curKStat();
     try{ if(typeof studyCurBarUI === 'function') studyCurBarUI(); }catch(e){}
     lines(); cards(); lib();
@@ -5816,6 +5855,7 @@ async function fetchSubsAuto(id, opts){
     const cls = classifyVideoSmart(id, true);
     save();
     curRefineBoundSegs(id);
+    if(typeof fcSyncActiveLessonCards === 'function'){ _fcLastSyncSig = ''; _fcHistBackfillSig = ''; fcSyncActiveLessonCards(null, {quiet: true}); }
     if(S.cur === id){ open = {}; unl = {}; act = -1; lines(); }
     try{ genChunks(id); assess(id, false, true); }catch(e){}
     lib();
@@ -7985,6 +8025,7 @@ function curSetActiveDay(day, opts){
       try{ player(); lines(); }catch(e){}
     }
   }
+  if(typeof fcSyncActiveLessonCards === 'function') fcSyncActiveLessonCards(day, {quiet: true, force: true});
   savePosAnchor();
   save();
   if(opts.flush !== false){
@@ -8586,7 +8627,9 @@ function curBind(day, forTransfer, vid, st, en){
   const needSub = isYtId(vid) && !(S.lines[vid] && S.lines[vid].length >= 2);
   if(forTransfer){ rec.trVid = vid; rec.trSt = st; rec.trEn = en; rec.trAutoSeg = needSub; }
   else { resetDayStudyForVidChange(rec, vid); rec.vid = vid; rec.st = st; rec.en = en; rec.autoSeg = needSub; }
-  save(); gmClose(); hist();
+  save();
+  if(typeof fcSyncActiveLessonCards === 'function'){ _fcLastSyncSig = ''; _fcHistBackfillSig = ''; fcSyncActiveLessonCards(day, {quiet: true, force: true}); }
+  gmClose(); hist();
   if(needSub){
     toast('🎬 Đã gắn video cho Ngày ' + day + ' — đang tự động tải phụ đề AI 3 tầng…', 3400);
     fetchSubsAuto(vid, {quiet: false});
@@ -8621,6 +8664,7 @@ function curRunStep(day, stepNo){
   if(isTr){ rec.trVid = bound.vid; rec.trSt = bound.st; rec.trEn = bound.en; }
   else { rec.vid = bound.vid; rec.st = bound.st; rec.en = bound.en; }
   rec.steps[stepNo] = Date.now();
+  if(typeof fcSyncActiveLessonCards === 'function') fcSyncActiveLessonCards(day, {quiet: true});
   savePosAnchor();
   save();
 
@@ -11119,6 +11163,7 @@ function abGrade(){
       st.maxUnlocked = day + 1;
       st.activeDay = day + 1;
       st.activeDayAt = Date.now();
+      if(typeof fcSyncActiveLessonCards === 'function') fcSyncActiveLessonCards(day + 1, {quiet: true, force: true});
     }
     savePosAnchor();
     save();
@@ -11460,6 +11505,11 @@ async function curRestartDay1Run(mode){
     S.everFuzzy = {};
     S.sosLog = {};
     S.earPass = {};
+    S.cards = (S.cards || []).filter(c => !(c && c.src === 'day_auto' && (c.day || 0) > 1));
+    S.fcCap = null;
+    S.fcDel = [];
+    _fcLastSyncSig = '';
+    _fcHistBackfillSig = '';
     if(typeof _stTprsAns !== 'undefined') _stTprsAns = {};
     pack.days.forEach(d => {
       const r = st.days[d.day];
@@ -11491,6 +11541,7 @@ async function curRestartDay1Run(mode){
   _HIST_TAB = 'today';
   savePosAnchor();
   save();
+  if(typeof fcSyncActiveLessonCards === 'function') fcSyncActiveLessonCards(1, {quiet: true, force: true});
   try{ player(); lines(); lib(); }catch(e){}
   goTab(2);
   try{ const anc = $('#todayAnchor'); if(anc) safeScrollToEl(anc, 'start'); }catch(e){}
@@ -11839,6 +11890,7 @@ document.addEventListener('click', e => {
     if(typeof segBarUI === 'function') segBarUI();
     if(typeof studyCurBarUI === 'function') studyCurBarUI();
     if(typeof renderSceneBrief === 'function') renderSceneBrief();
+    if(bf && typeof fcSyncActiveLessonCards === 'function' && bf.day <= fcMaxUnlockedDay()) fcSyncActiveLessonCards(bf.day, {quiet: true});
     if(bf && bf.st > 0 && isYtId(vid)){
       setTimeout(() => { try{ yt('seekTo', [bf.st, true]); T = bf.st; }catch(e){} }, 250);
     }
@@ -12137,10 +12189,26 @@ document.addEventListener('click', e => {
   else if(a === 'unpm'){ b.classList.toggle('unp'); }
   /* --- v9.0 SRS Reflex & Phonetic Repair Studio Handlers --- */
   else if(a === 'fcharvest'){
+    const curD = typeof fcActiveUnlockedDay === 'function' ? fcActiveUnlockedDay() : ((curStateOf() && curStateOf().activeDay) || 1);
     const n = fcHarvestFrom120(false);
     cards();
-    if(n > 0) toast('🧲 Đã rút ' + n + ' thẻ tinh hoa & lỗi thực tế từ Ngày ' + ((curStateOf() && curStateOf().activeDay) || 1) + '!', 3200);
-    else toast('✅ Toàn bộ câu/lỗi trọng tâm của bài đang học đã có trong Kho Thẻ nhớ!', 2800);
+    if(n > 0) toast('📘 Đã đồng bộ thêm ' + n + ' câu trong đoạn học Ngày ' + curD + ' vào Tầng 1!', 3000);
+    else toast('✅ Toàn bộ câu trong đoạn học Ngày ' + curD + ' đã sẵn sàng ở Tầng 1!', 2600);
+  }
+  else if(a === 'fcmoreold'){
+    const capSt = fcCapState();
+    capSt.extra = (capSt.extra || 0) + 10;
+    _fcFilter = 'smart';
+    _fcFolderFilter = null;
+    listView = false; ci = 0; flip = false; fcResetAnsState();
+    save();
+    cards();
+    toast('➕ Đã mở thêm 10 thẻ bài cũ cho hôm nay!', 2400);
+  }
+  else if(a === 'fcresetall'){
+    const curD = typeof fcActiveUnlockedDay === 'function' ? fcActiveUnlockedDay() : 1;
+    if(!confirm('Reset sạch toàn bộ Thẻ nhớ và nạp lại đúng các câu trong đoạn học theo Ngày ' + curD + '?\n\n(Không ảnh hưởng tiến trình 120 ngày, video hay bản ghi âm của bạn)')) return;
+    fcResetAllCards(false);
   }
   else if(a === 'fcfil'){ fcResetAnsState(); _fcFolderFilter = null; _fcFilter = b.dataset.v || 'all'; ci = 0; flip = false; listView = false; _fcClz = null; _fcRecRes = null; cards(); }
   else if(a === 'fcmode'){
@@ -15360,22 +15428,366 @@ const FC_EMO_RULES = [
   [/\b(help|support|protect|care|take care|borrow|lend|generous|share)\b/i, '🤲🛡️']
 ];
 
-emoLocal = function(en){
-  const t = String(en || '').trim().toLowerCase();
-  if(!t) return '🧠💬';
-  for(let i = 0; i < FC_EMO_RULES.length; i++){
-    if(FC_EMO_RULES[i][0].test(t)) return FC_EMO_RULES[i][1];
+const FC_SCENE_PHRASES = [
+  [/\b(?:wake|wakes|woke|waking)\s+up\b|\b(?:get|gets|got|getting)\s+up\b/i, ['⏰', '🛏️'], 3.4],
+  [/\b(?:wash|washes|washed|washing)\s+(?:my|your|his|her|our|their|the)?\s*face\b/i, ['🧼', '💧'], 3.5],
+  [/\b(?:brush|brushes|brushed|brushing)\s+(?:my|your|his|her|our|their|the)?\s*teeth\b/i, ['🪥', '😁'], 3.5],
+  [/\b(?:take|takes|took|taking|have|has|had)\s+a\s+(?:shower|bath)\b/i, ['🚿'], 3.5],
+  [/\b(?:glass|cup)\s+of\s+(?:warm\s+|cold\s+|hot\s+|iced\s+)?water\b/i, ['🥛', '💧'], 3.5],
+  [/\b(?:cup|mug)\s+of\s+(?:hot\s+|iced\s+)?coffee\b|\b(?:make|made|drink|drank|drinking|brew)\s+coffee\b/i, ['☕'], 3.4],
+  [/\b(?:cup|mug)\s+of\s+(?:hot\s+|green\s+)?tea\b/i, ['🍵'], 3.4],
+  [/\beggs?\s+and\s+toast\b/i, ['🍳', '🍞'], 3.6],
+  [/\b(?:fry|fries|fried|cook|cooks|cooked|scramble|make|made)\s+(?:some\s+|two\s+|my\s+)?eggs?\b/i, ['🍳'], 3.5],
+  [/\b(?:eat|eats|ate|have|has|had|make|made|cook|cooks|cooked)\s+(?:my\s+|a\s+)?breakfast\b/i, ['🌅', '🍳'], 3.3],
+  [/\b(?:eat|eats|ate|have|has|had)\s+(?:my\s+|a\s+)?lunch\b/i, ['🍱'], 3.3],
+  [/\b(?:eat|eats|ate|have|has|had|cook|cooks|cooked)\s+(?:my\s+|a\s+)?dinner\b/i, ['🍽️', '🌆'], 3.3],
+  [/\b(?:go|goes|went|going)\s+to\s+bed\b|\b(?:fall|fell)\s+asleep\b/i, ['🛏️', '😴'], 3.5],
+  [/\b(?:give|gives|gave|giving)\s+up\b/i, ['🏳️'], 3.4],
+  [/\b(?:run|runs|ran|running)\s+out\s+of\b/i, ['🪫'], 3.4],
+  [/\b(?:figure|figures|figured|figuring)\s+out\b/i, ['🧩', '💡'], 3.4],
+  [/\b(?:work|works|worked|working)\s+out\b(?=\s|$|[.,!?]|\s+(?:at|every|in|today|morning|evening|with))/i, ['🏋️'], 3.4],
+  [/\b(?:look|looks|looked|looking)\s+forward\s+to\b/i, ['🤩', '📅'], 3.3],
+  [/\b(?:calm|calms|calmed)\s+down\b/i, ['😮‍💨', '🧘'], 3.4],
+  [/\b(?:take|takes|took|taking)\s+a\s+break\b|\bshort\s+break\b/i, ['☕', '⏸️'], 3.4],
+  [/\b(?:run|runs|ran|running)\s+late\b|\blate\s+for\b/i, ['⏰', '🏃'], 3.5],
+  [/\bon\s+time\b/i, ['⏰', '✅'], 3.2],
+  [/\b(?:check|checks|checked|checking)\s+(?:my|your|his|her|the)?\s*phone\b/i, ['📱', '👀'], 3.4],
+  [/\broom\s+number\b/i, ['🚪', '🔢'], 3.6],
+  [/\b(?:check|checking)\s+in\b|\bhotel\s+room\b/i, ['🏨', '🔑'], 3.5],
+  [/\b(?:beach\s+walk|walk\s+on\s+the\s+beach)\b/i, ['🏖️', '🚶'], 3.6],
+  [/\b(?:catch|take|took|miss|missed|wait\s+for)\s+(?:the|a|my)?\s*(?:bus|shuttle)\b/i, ['🚌'], 3.4],
+  [/\b(?:catch|take|took|miss|missed|ride)\s+(?:the|a|my)?\s*(?:train|subway|metro)\b/i, ['🚆'], 3.4],
+  [/\b(?:catch|take|miss|missed|board)\s+(?:the|a|my)?\s*(?:flight|plane)\b/i, ['✈️'], 3.5],
+  [/\btraffic\s+jam\b|\brush\s+hour\b|\bstuck\s+in\s+traffic\b/i, ['🚗', '🚦'], 3.6],
+  [/\b(?:hang|hangs|hung|hanging)\s+out\b/i, ['🧑‍🤝‍🧑', '☕'], 3.3],
+  [/\bpay\s+attention\b/i, ['👀', '🎯'], 3.3],
+  [/\b(?:make|makes|made)\s+sense\b/i, ['💡', '✅'], 3.3],
+  [/\bsave\s+money\b|\bsaving\s+money\b/i, ['💰', '🏦'], 3.4],
+  [/\bspend\s+money\b|\bspent\s+a\s+lot\b/i, ['💸'], 3.4],
+  [/\btake\s+care\b/i, ['🫶'], 3.3],
+  [/\bused\s+to\b/i, ['⏪', '🔄'], 3.2],
+  [/\b(?:break|breaks|broke|broken)\s+down\b/i, ['🔧', '💥'], 3.4],
+  [/\b(?:turn|turns|turned)\s+up\b/i, ['🔊'], 3.3],
+  [/\b(?:turn|turns|turned)\s+down\b/i, ['✋', '🚫'], 3.3],
+  [/\b(?:catch|caught|have|has|had)\s+a\s+cold\b/i, ['🤧'], 3.5],
+  [/\bsound\s+designer\b|\bdocumentary\b|\bpodcast\b|\beveryday\s+audio\b/i, ['🎙️', '🎧'], 3.6],
+  [/\bgood\s+morning\b/i, ['🌅', '👋'], 3.5],
+  [/\bgood\s+afternoon\b/i, ['☀️', '👋'], 3.4],
+  [/\bgood\s+evening\b/i, ['🌆', '👋'], 3.4],
+  [/\bgood\s+night\b/i, ['🌙', '👋'], 3.5],
+  [/\bnice\s+to\s+meet\b|\bpleased\s+to\s+meet\b/i, ['🤝', '😊'], 3.5],
+  [/\bsee\s+you\b|\btalk\s+to\s+you\s+later\b/i, ['👋'], 3.4],
+  [/\b(?:do|doing|did|finish)\s+(?:my|the)?\s*homework\b/i, ['📚', '✏️'], 3.5],
+  [/\b(?:watch|watching|watched)\s+(?:a\s+)?(?:movie|film|tv|show|video)\b/i, ['🎬', '📺'], 3.4],
+  [/\b(?:read|reading)\s+(?:a\s+)?(?:book|magazine|article|novel)\b/i, ['📖'], 3.4],
+  [/\b(?:wash|do|doing)\s+(?:the\s+)?dishes\b/i, ['🍽️', '🫧'], 3.5],
+  [/\b(?:do|doing)\s+(?:the\s+)?laundry\b/i, ['🧺'], 3.5],
+  [/\b(?:clean|tidy)\s+(?:up\s+)?(?:the\s+|my\s+)?(?:house|room|kitchen|apartment)\b/i, ['🧹'], 3.5],
+  [/\b(?:phone\s+call|make\s+a\s+call|call\s+you|give\s+me\s+a\s+call)\b/i, ['📞'], 3.4],
+  [/\b(?:send|write|check|reply\s+to)\s+(?:an?\s+|my\s+)?emails?\b/i, ['📧'], 3.4],
+  [/\bjob\s+interview\b/i, ['🎤', '💼'], 3.6],
+  [/\b(?:have|has|had|in)\s+a\s+meeting\b/i, ['👥', '📊'], 3.5],
+  [/\bgo\s+(?:to|into)\s+work\b|\bgo\s+to\s+the\s+office\b/i, ['💼'], 3.2],
+  [/\bgo\s+home\b|\bcome\s+home\b|\bback\s+home\b/i, ['🏠'], 3.2],
+  [/\bgo\s+shopping\b|\bgrocery\s+store\b|\bsupermarket\b/i, ['🛒'], 3.4],
+  [/\bcredit\s+card\b|\bpay\s+(?:by|with)\s+card\b/i, ['💳'], 3.4],
+  [/\bbirthday\s+party\b|\bhappy\s+birthday\b/i, ['🎂', '🎉'], 3.6],
+  [/\b(?:thank\s+you|thanks\s+a\s+lot|really\s+appreciate)\b/i, ['🙏'], 3.4],
+  [/\b(?:i'm\s+sorry|so\s+sorry|my\s+apologies|excuse\s+me)\b/i, ['🙇'], 3.4],
+  [/\b(?:of\s+course|sounds\s+good|sounds\s+great|no\s+problem|you're\s+welcome)\b/i, ['👍', '✅'], 3.3],
+  [/\b(?:at\s+least)\b/i, ['📈'], 3.0],
+  [/\b(?:kind\s+of|sort\s+of)\s+(?:music|food|movie|book|job|place|day)\b/i, ['🗂️'], 3.1],
+  [/\b(?:miss\s+the|missed\s+the)\s+deadline\b|\bdeadline\b/i, ['📅', '⚠️'], 3.4],
+  [/\b(?:go|goes|went)\s+for\s+a\s+walk\b|\btake\s+a\s+walk\b/i, ['🚶'], 3.4],
+  [/\b(?:go|goes|went)\s+for\s+a\s+run\b|\bgo\s+jogging\b/i, ['🏃'], 3.4],
+  [/\b(?:stay|stays|stayed)\s+calm\b|\bdeep\s+breath\b/i, ['🧘'], 3.3],
+  [/\b(?:wait|waiting)\s+in\s+line\b|\blong\s+line\b/i, ['⏳', '🧍'], 3.3],
+  [/\b(?:open|close|lock)\s+(?:the\s+)?door\b/i, ['🚪'], 3.3],
+  [/\b(?:turn|switch)\s+off\s+(?:the\s+)?lights?\b/i, ['🌙', '💡'], 3.3],
+  [/\b(?:set|sets|set\s+my)\s+(?:an?\s+)?alarm\b/i, ['⏰'], 3.4],
+  [/\b(?:miss|missing)\s+you\b/i, ['💭', '❤️'], 3.3],
+  [/\b(?:fell|fall|in)\s+love\b/i, ['❤️'], 3.3],
+  [/\b(?:give|gave)\s+(?:me\s+)?a\s+hand\b|\bhelp\s+me\b/i, ['🤝'], 3.3],
+  [/\b(?:take|takes|took)\s+(?:a\s+)?(?:photo|picture|selfie)\b/i, ['📸'], 3.4],
+  [/\b(?:brush|comb)\s+(?:my|your)?\s*hair\b/i, ['💇'], 3.3],
+  [/\b(?:put|puts)\s+on\s+(?:my\s+|a\s+)?(?:coat|jacket|shoes|clothes)\b/i, ['🧥'], 3.3],
+  [/\b(?:pack|packing)\s+(?:my\s+)?(?:bag|suitcase|luggage)\b/i, ['🧳'], 3.4],
+  [/\b(?:check|checking)\s+(?:the\s+)?weather\b/i, ['🌦️'], 3.4]
+];
+
+const FC_EXACT_WORD_EMO = {
+  egg:'🍳', eggs:'🍳', toast:'🍞', bread:'🍞', butter:'🧈', cheese:'🧀', rice:'🍚', noodle:'🍜', noodles:'🍜',
+  soup:'🍲', salad:'🥗', sandwich:'🥪', pizza:'🍕', burger:'🍔', pasta:'🍝', chicken:'🍗', fish:'🐟', meat:'🥩',
+  apple:'🍎', banana:'🍌', orange:'🍊', fruit:'🍎', vegetable:'🥦', vegetables:'🥦', cake:'🎂', icecream:'🍦',
+  water:'💧', milk:'🥛', coffee:'☕', cafe:'☕', tea:'🍵', juice:'🧃', beer:'🍺', wine:'🍷', glass:'🥛', bottle:'🍾',
+  breakfast:'🌅', lunch:'🍱', dinner:'🍽️', meal:'🍽️', kitchen:'🍽️', restaurant:'🍽️', cook:'🍳', cooking:'🍳', fry:'🍳',
+  eat:'🍽️', eating:'🍽️', drink:'🥤', drinking:'🥤', hungry:'🍽️', thirsty:'💧',
+  wake:'⏰', alarm:'⏰', clock:'⏰', early:'⏰', late:'⏰', morning:'🌅', afternoon:'☀️', evening:'🌆', night:'🌙', tonight:'🌙',
+  bed:'🛏️', sleep:'😴', sleeping:'😴', asleep:'😴', tired:'😮‍💨', exhausted:'😮‍💨', sleepy:'🥱', nap:'😴', dream:'💭',
+  wash:'🧼', soap:'🧼', shower:'🚿', bath:'🛁', brush:'🪥', teeth:'🦷', toothbrush:'🪥', clean:'🧹', tidy:'🧹', laundry:'🧺',
+  home:'🏠', house:'🏠', apartment:'🏢', room:'🚪', door:'🚪', window:'🪟', key:'🔑', keys:'🔑', sofa:'🛋️', table:'🪑',
+  bus:'🚌', train:'🚆', subway:'🚇', metro:'🚇', taxi:'🚕', car:'🚗', drive:'🚗', driving:'🚗', road:'🛣️', bike:'🚲', bicycle:'🚲',
+  plane:'✈️', flight:'✈️', fly:'✈️', airport:'✈️', passport:'🛂', ticket:'🎫', luggage:'🧳', suitcase:'🧳', hotel:'🏨', trip:'🧳', travel:'✈️', vacation:'🏖️',
+  beach:'🏖️', ocean:'🌊', sea:'🌊', island:'🏝️', sun:'☀️', sunny:'☀️', rain:'🌧️', raining:'🌧️', rainy:'🌧️', umbrella:'☂️', storm:'⛈️', cloud:'☁️', snow:'❄️', winter:'❄️', wind:'💨', windy:'💨', weather:'🌦️',
+  park:'🌳', tree:'🌳', garden:'🌿', flower:'🌸', forest:'🌲', mountain:'🏔️', hike:'🥾', hiking:'🥾', river:'🏞️',
+  work:'💼', office:'💼', job:'💼', career:'💼', boss:'👔', manager:'👔', colleague:'👥', coworker:'👥', meeting:'📊', presentation:'📊', project:'📋', report:'📄', deadline:'📅', schedule:'📅', calendar:'📅', interview:'🎤',
+  money:'💰', cash:'💵', pay:'💳', paid:'💳', price:'🏷️', cost:'💰', salary:'💰', budget:'💰', bank:'🏦', tax:'🧾', bill:'🧾', card:'💳', buy:'🛒', shop:'🛒', shopping:'🛒', store:'🏪', market:'🛒', gift:'🎁', present:'🎁',
+  phone:'📱', smartphone:'📱', call:'📞', text:'💬', message:'📩', email:'📧', inbox:'📧', laptop:'💻', computer:'💻', wifi:'📶', internet:'🌐', app:'📱', website:'🌐', photo:'📸', picture:'📸', camera:'📸',
+  music:'🎵', song:'🎵', sing:'🎤', concert:'🎤', movie:'🎬', film:'🎬', video:'🎬', watch:'👀', tv:'📺', show:'📺', sound:'🎧', audio:'🎧', voice:'🎙️', podcast:'🎙️', radio:'📻', listen:'👂', hear:'👂',
+  book:'📖', read:'📖', reading:'📖', magazine:'📰', news:'📰', study:'📚', learn:'📚', school:'🏫', class:'📚', teacher:'👩‍🏫', student:'🧑‍🎓', exam:'📝', test:'📝', homework:'✏️', library:'📚', write:'✍️', note:'📝',
+  doctor:'🩺', hospital:'🏥', clinic:'🏥', medicine:'💊', pill:'💊', sick:'🤒', ill:'🤒', fever:'🤒', cough:'😷', headache:'🤕', pain:'🤕', hurt:'🩹', health:'❤️', gym:'🏋️', exercise:'🏋️', workout:'🏋️', muscle:'💪', yoga:'🧘', meditate:'🧘',
+  run:'🏃', running:'🏃', jog:'🏃', walk:'🚶', walking:'🚶', swim:'🏊', dance:'💃', sport:'⚽', soccer:'⚽', football:'⚽', basketball:'🏀',
+  dog:'🐶', puppy:'🐶', cat:'🐱', kitten:'🐱', bird:'🐦', horse:'🐴', pet:'🐾',
+  friend:'🧑‍🤝‍🧑', friends:'🧑‍🤝‍🧑', buddy:'🧑‍🤝‍🧑', family:'👨‍👩‍👧', mom:'👩', mother:'👩', dad:'👨', father:'👨', baby:'👶', kid:'🧒', child:'🧒', party:'🎉', celebrate:'🎉', birthday:'🎂', wedding:'💍',
+  happy:'😊', glad:'😊', smile:'😊', joy:'😄', excited:'🤩', proud:'😌', awesome:'✨', amazing:'✨', great:'👍', wonderful:'🌟',
+  sad:'😢', cry:'😢', crying:'😢', upset:'😞', lonely:'😔', disappointed:'😞',
+  angry:'😤', mad:'😠', annoyed:'😒', frustrated:'😤', fight:'⚡', argument:'⚡',
+  worried:'😰', nervous:'😰', anxious:'😰', stressed:'😫', scared:'😨', afraid:'😨', fear:'😨', panic:'😱',
+  love:'❤️', heart:'❤️', hug:'🤗', laugh:'😂', funny:'😂', joke:'😂', surprised:'😲', shocked:'😱', wow:'😲', awkward:'😅',
+  think:'💭', thought:'💭', idea:'💡', understand:'💡', realize:'💡', know:'🧠', remember:'🧠', forget:'🤯', forgot:'🤯',
+  check:'🔍', search:'🔍', find:'🔍', look:'👀', see:'👀', speak:'🗣️', talk:'🗣️', say:'🗣️', tell:'🗣️', conversation:'🗣️', story:'📖', stories:'📖', english:'🇬🇧', language:'🗣️',
+  help:'🤝', support:'🤝', share:'🤲', fix:'🔧', repair:'🔧', problem:'⚠️', mistake:'❌', wrong:'❌', error:'❌', broken:'💔',
+  wait:'⏳', waiting:'⏳', hurry:'🏃', quick:'⚡', fast:'⚡', slow:'🐢', hot:'🔥', warm:'☀️', cold:'🥶', freezing:'🥶',
+  sorry:'🙇', apologize:'🙇', thank:'🙏', thanks:'🙏', grateful:'🙏', welcome:'👋', hello:'👋', hi:'👋', hey:'👋', bye:'👋', goodbye:'👋',
+  agree:'🤝', deal:'🤝', yes:'✅', sure:'✅', rule:'☝️', rules:'☝️', law:'⚖️', secret:'🤫', quiet:'🤫', loud:'🔊', noise:'📢',
+  number:'🔢', three:'3️⃣', two:'2️⃣', one:'1️⃣', first:'1️⃣', second:'2️⃣', time:'⏰', hour:'⏰', minute:'⏱️', everyday:'🔄', daily:'🔄',
+  star:'⭐', fire:'🔥', rainstorm:'⛈️', coat:'🧥', jacket:'🧥', shirt:'👕', dress:'👗', shoes:'👟', bag:'👜', ring:'💍',
+  station:'🚉', traffic:'🚦', bridge:'🌉', city:'🏙️', country:'🌍', world:'🌍', street:'🛣️', restaurant:'🍽️', bakery:'🥐',
+  name:'🪪', david:'🧑', samira:'👩', john:'🧑', anna:'👩'
+};
+
+const FC_EMO_GROUPS = [
+  ['😀','😃','😄','😁','😊','🙂','☺️','🥰'],
+  ['🍽️','🍴','🥄'],
+  ['⏰','🕐','⏱️','🕰️'],
+  ['😢','😭','😞','😔'],
+  ['😤','😠','😡'],
+  ['😰','😨','😱','😫'],
+  ['👋','🤚','🖐️'],
+  ['🗣️','💬','💭']
+];
+const FC_EMO_BAD_GENERIC = new Set(['💬','📌','🔹','🔸','🏷️','📄','▪️','▫️','•']);
+
+function _fcEmoGroup(em){
+  for(let i = 0; i < FC_EMO_GROUPS.length; i++){
+    if(FC_EMO_GROUPS[i].includes(em)) return i;
   }
-  if(/\?\s*$/.test(t)) return '❓🤔';
-  if(/!\s*$/.test(t)) return '😮✨';
-  if(/\b(say|said|tell|told|ask|asked|talk|speak|mention|explain|suggest)\b/.test(t)) return '🗣️💬';
-  if(/\b(go|went|come|came|make|made|get|got|take|took|give|gave|put|keep|kept|bring|brought)\b/.test(t)) return '⚡🎬';
-  return '🧠💬';
+  return -1;
+}
+function _fcFirstEmoji(str){
+  const ms = String(str || '').match(EMO_RE);
+  if(!ms) return '';
+  for(let i = 0; i < ms.length; i++){
+    const e = ms[i];
+    if(e && !FC_EMO_BAD_GENERIC.has(e)) return e;
+  }
+  return '';
+}
+function _fcStemCandidates(w){
+  const out = [w];
+  if(w.length > 4 && w.endsWith('ies')) out.push(w.slice(0, -3) + 'y');
+  if(w.length > 4 && w.endsWith('ing')){ out.push(w.slice(0, -3)); out.push(w.slice(0, -3) + 'e'); }
+  if(w.length > 3 && w.endsWith('ed')){ out.push(w.slice(0, -2)); out.push(w.slice(0, -1)); }
+  if(w.length > 3 && w.endsWith('es')) out.push(w.slice(0, -2));
+  if(w.length > 2 && w.endsWith('s') && !w.endsWith('ss')) out.push(w.slice(0, -1));
+  return out;
+}
+
+const FC_STOP_VIS = new Set(['the','a','an','is','are','am','was','were','be','been','being','to','of','in','on','at','for','with','by','from','as','into','and','or','but','so','if','then','than','that','this','these','those','it','its','i','im','you','your','he','him','his','she','her','we','our','us','they','them','their','my','me','mine','do','does','did','done','have','has','had','can','could','will','would','shall','should','may','might','must','very','really','just','also','too','about','there','here','when','where','what','who','why','how','which','some','any','all','every','each','more','most','much','many','up','down','out','off','over','under','again','still','even','only','own','same','well','now','get','got','go','going','went','make','made','take','took','come','came','give','gave','let','put','keep','say','said','tell','told','very','warm','good','nice','kind','sort','lot','lots','bit','thing','things','way','today','day','days']);
+
+function fcBuildStoryboard(cOrEn, ctxAroundOpt){
+  const isObj = !!(cOrEn && typeof cOrEn === 'object');
+  const s = String(isObj ? (cOrEn.en || '') : (cOrEn || '')).trim();
+  if(!s) return { beats: [{emo: '🧠', kind: '', connBefore: ''}], flat: '🧠' };
+  let ctxAround = ctxAroundOpt || '';
+  if(!ctxAround && isObj && typeof fcContextWindow === 'function'){
+    try{
+      const cw = fcContextWindow(cOrEn);
+      if(cw) ctxAround = ((cw.prev || '') + ' ' + (cw.next || '')).trim();
+    }catch(e){}
+  }
+  const low = s.toLowerCase();
+  const isQ = /\?\s*$/.test(s);
+  const contrastM = low.match(/\b(but|however|although|even though|though|yet|instead)\b/);
+  const hasContrast = !!contrastM;
+  const pivIdx = contrastM ? contrastM.index : -1;
+  const negM = low.match(/\b(don't|doesn't|didn't|can't|couldn't|won't|wouldn't|shouldn't|isn't|aren't|wasn't|weren't|never|without|no longer|not)\b/);
+  const hasNeg = !!negM;
+  const negIdx = negM ? negM.index : -1;
+
+  const consumed = [];
+  const isCovered = (st, en) => consumed.some(([a, b]) => st < b && en > a);
+  const cands = [];
+
+  // Pass 1: High-precision multi-word scene phrases & idioms
+  for(let i = 0; i < FC_SCENE_PHRASES.length; i++){
+    const [re, emos, pri] = FC_SCENE_PHRASES[i];
+    const m = s.match(re);
+    if(!m) continue;
+    const st = m.index, en = st + m[0].length;
+    if(isCovered(st, en)) continue;
+    consumed.push([st, en]);
+    emos.forEach((em, k) => {
+      cands.push({ pos: st + k * 0.5, emo: em, pri: pri - k * 0.05, kind: '' });
+    });
+  }
+
+  // Pass 2: Context-bound contrast/idiom scale matcher (e.g., at least, kind of, used to)
+  try{
+    if(typeof stMatchContrastScale === 'function'){
+      const scHit = stMatchContrastScale(s, ctxAround);
+      if(scHit && scHit.cue){
+        const em = _fcFirstEmoji(scHit.cue);
+        if(em){
+          const pm = scHit.phrase ? low.indexOf(String(scHit.phrase).toLowerCase()) : -1;
+          const pos = pm >= 0 ? pm : 0;
+          if(pm < 0 || !isCovered(pos, pos + String(scHit.phrase).length)){
+            cands.push({ pos, emo: em, pri: 2.9, kind: '' });
+          }
+        }
+      }
+    }
+  }catch(e){}
+
+  // Pass 3: Token-level Context WSD -> Exact concrete word map -> 2,532-entry FC_WORD_VISUALS
+  const tokRe = /[A-Za-z']+/g;
+  let tm;
+  while((tm = tokRe.exec(s)) !== null){
+    const rawW = tm[0];
+    const wLow = rawW.toLowerCase().replace(/^'+|'+$/g, '');
+    const st = tm.index, en = st + rawW.length;
+    if(!wLow || wLow.length < 3 || isCovered(st, en)) continue;
+    if(FC_STOP_VIS.has(wLow) && !FC_EXACT_WORD_EMO[wLow]) continue;
+    let pickedEmo = '', pri = 0;
+
+    // 3a. Context-aware WSD first (handles polysemous words accurately!)
+    if(typeof stContextWordCue === 'function' && !FC_STOP_VIS.has(wLow)){
+      try{
+        const wsd = stContextWordCue(wLow, s, ctxAround);
+        if(wsd && wsd.e && !FC_EMO_BAD_GENERIC.has(wsd.e)){
+          pickedEmo = _fcFirstEmoji(wsd.e);
+          pri = 2.6;
+        }
+      }catch(e){}
+    }
+    // 3b. Exact concrete word dictionary (if WSD wasn't specific or had higher concreteness)
+    if(!pickedEmo){
+      const stems = _fcStemCandidates(wLow);
+      for(let k = 0; k < stems.length; k++){
+        if(FC_EXACT_WORD_EMO[stems[k]]){
+          pickedEmo = FC_EXACT_WORD_EMO[stems[k]];
+          pri = stems[k] === wLow ? 2.5 : 2.35;
+          break;
+        }
+      }
+    }
+    // 3c. 2,532-entry FC_WORD_VISUALS fallback
+    if(!pickedEmo && typeof FC_WORD_VISUALS === 'object' && !FC_STOP_VIS.has(wLow)){
+      const stems = _fcStemCandidates(wLow);
+      for(let k = 0; k < stems.length; k++){
+        const vis = FC_WORD_VISUALS[stems[k]];
+        if(vis){
+          const em = _fcFirstEmoji(vis);
+          if(em && em !== '📏'){
+            pickedEmo = em;
+            pri = stems[k] === wLow ? 1.85 : 1.7;
+            break;
+          }
+        }
+      }
+    }
+    if(pickedEmo){
+      cands.push({ pos: st, emo: pickedEmo, pri, kind: '' });
+    }
+  }
+
+  // Pass 4: Pick top distinct beats (no duplicates or synonym-group clones), then sort chronologically!
+  const ranked = cands.slice().sort((a, b) => b.pri - a.pri || a.pos - b.pos);
+  const chosen = [];
+  const usedEmo = new Set();
+  const usedGrp = new Set();
+  const maxContentBeats = (hasNeg && isQ) ? 2 : 3;
+  for(let i = 0; i < ranked.length && chosen.length < maxContentBeats; i++){
+    const b = ranked[i];
+    if(usedEmo.has(b.emo)) continue;
+    const g = _fcEmoGroup(b.emo);
+    if(g >= 0 && usedGrp.has(g)) continue;
+    usedEmo.add(b.emo);
+    if(g >= 0) usedGrp.add(g);
+    chosen.push({ pos: b.pos, emo: b.emo, kind: b.kind });
+  }
+
+  // Add negation tile accurately at negation position if not already represented
+  if(hasNeg && !chosen.some(b => b.emo === '🚫' || b.emo === '❌')){
+    chosen.push({ pos: negIdx, emo: '🚫', kind: 'neg' });
+  }
+
+  // Chronological narrative left-to-right order
+  chosen.sort((a, b) => a.pos - b.pos);
+
+  // Add question marker cleanly at end for questions
+  if(isQ && !chosen.some(b => b.emo === '❓')){
+    if(chosen.length >= 4) chosen.pop();
+    chosen.push({ pos: s.length + 1, emo: '❓', kind: 'ask' });
+  }
+
+  // Fallback for ultra-short abstract phrases
+  if(!chosen.length){
+    for(let i = 0; i < FC_EMO_RULES.length; i++){
+      if(FC_EMO_RULES[i][0].test(low)){
+        const ms = (FC_EMO_RULES[i][1].match(EMO_RE) || []).slice(0, 2);
+        ms.forEach((em, k) => chosen.push({ pos: k, emo: em, kind: '' }));
+        break;
+      }
+    }
+  }
+  if(!chosen.length){
+    if(isQ) chosen.push({ pos: 0, emo: '🤔', kind: '' }, { pos: 1, emo: '❓', kind: 'ask' });
+    else if(/!\s*$/.test(s)) chosen.push({ pos: 0, emo: '😮', kind: '' }, { pos: 1, emo: '✨', kind: '' });
+    else if(/\b(say|said|tell|told|ask|talk|speak|explain)\b/.test(low)) chosen.push({ pos: 0, emo: '🗣️', kind: '' });
+    else chosen.push({ pos: 0, emo: '💡', kind: '' });
+  }
+
+  // Assign narrative connectors: '↔️' right across a contrast pivot, else '→'
+  const beats = chosen.slice(0, 4).map((b, k) => {
+    let conn = '';
+    if(k > 0){
+      const prev = chosen[k - 1];
+      conn = (hasContrast && prev.pos < pivIdx && b.pos >= pivIdx) ? '↔️' : '→';
+    }
+    return { emo: b.emo, kind: b.kind || '', connBefore: conn };
+  });
+
+  return { beats, flat: beats.map(b => b.emo).join('') };
+}
+
+function fcVisualStageHtml(cOrEn, compact){
+  const isObj = !!(cOrEn && typeof cOrEn === 'object');
+  let beats = null;
+  if(isObj && cOrEn.emo && (cOrEn.emoV || 0) >= 2 && cOrEn.emo !== '💬'){
+    const ms = (String(cOrEn.emo).match(EMO_RE) || []).filter(e => !FC_EMO_BAD_GENERIC.has(e)).slice(0, 4);
+    if(ms.length){
+      beats = ms.map((e, k) => ({
+        emo: e,
+        kind: e === '🚫' ? 'neg' : (e === '❓' ? 'ask' : ''),
+        connBefore: k ? '→' : ''
+      }));
+    }
+  }
+  if(!beats) beats = fcBuildStoryboard(cOrEn).beats;
+  return '<div class="fc-vstrip' + (compact ? ' sm' : '') + '">'
+    + beats.map(b => (b.connBefore ? '<span class="fc-vconn">' + esc(b.connBefore) + '</span>' : '')
+      + '<span class="fc-vtile' + (b.kind ? (' ' + b.kind) : '') + '">' + esc(b.emo) + '</span>').join('')
+    + '</div>';
+}
+
+emoLocal = function(en){
+  return fcBuildStoryboard(en).flat;
 };
 
 cardEmo = function(c){
-  if(c && c.emo && c.emo !== '💬') return c.emo;
-  return emoLocal(c && c.en);
+  if(c && c.emo && (c.emoV || 0) >= 2 && c.emo !== '💬') return c.emo;
+  return fcBuildStoryboard(c).flat;
 };
 
 function fcSanitizeCards(){
@@ -15383,7 +15795,8 @@ function fcSanitizeCards(){
   (S.cards || []).forEach(c => {
     if(!c) return;
     if(typeof c.enDef === 'string' && /\bundefined\b/i.test(c.enDef)){ c.enDef = ''; dirty = true; }
-    if(c.emo === '💬'){ c.emo = ''; dirty = true; }
+    if(c.emo && !c.emoV){ c.emo = ''; dirty = true; }
+    if(c.intent === '💬 Real-life statement'){ c.intent = ''; dirty = true; }
   });
   if(dirty) save();
 }
@@ -15904,18 +16317,64 @@ async function fcShowWordConcept(w, anchorEl, sent, opts){
   }
 }
 
-function fcInferSceneAndIntent(en){
+function fcInferSceneAndIntent(en, ctxAround){
   const s = String(en || '').trim();
   const low = s.toLowerCase();
-  if(/\?$/.test(s)) return {intent: '❓ Asking a question', reply: 'Listener gives a direct answer or shares info.'};
-  if(/\b(sorry|apolog|excuse me|my bad)\b/.test(low)) return {intent: '🙇 Saying sorry', reply: 'Other person: "No problem, don’t worry about it!"'};
+  const ctxLow = String(ctxAround || '').toLowerCase();
+  const both = low + ' ' + ctxLow;
+  const wcN = s.split(/\s+/).filter(Boolean).length;
+
+  // Questions by pragmatic type
+  if(/\?\s*$/.test(s)){
+    if(/^(?:can|could|may|would|will)\s+(?:i|you|we)\b/.test(low)) return {intent: '🙋 Polite request', reply: 'Other person agrees ("Sure!") or gently declines.'};
+    if(/^(?:why|how come)\b/.test(low)) return {intent: '❓ Asking why', reply: 'Listener gives a reason or explanation.'};
+    if(/^where\b/.test(low)) return {intent: '❓ Asking where', reply: 'Listener names a place or direction.'};
+    if(/^(?:when|what time)\b/.test(low)) return {intent: '❓ Asking when', reply: 'Listener gives a time or schedule.'};
+    if(/^who\b/.test(low)) return {intent: '❓ Asking who', reply: 'Listener identifies the person.'};
+    if(/^how\b/.test(low)) return {intent: '❓ Asking how', reply: 'Listener explains the way or steps.'};
+    if(/\b(?:want to|would you like|shall we|how about|why don't we)\b/.test(low)) return {intent: '🤝 Inviting / Suggesting', reply: 'Other person says "Sounds great!" or "Maybe next time."'};
+    return {intent: '❓ Asking a question', reply: 'Listener gives a direct answer or shares info.'};
+  }
+  // Strong social / pragmatic speech acts
+  if(/\b(good morning|good afternoon|good evening|hello|hi,|hi\b|hey\b|welcome|nice to meet|my name is)\b/.test(low)) return {intent: '👋 Greeting / Opening', reply: 'Other person smiles back: "Hi! Nice to meet you!"'};
+  if(/\b(goodbye|bye|see you|take care|good night|talk soon)\b/.test(low)) return {intent: '👋 Saying goodbye', reply: 'Other person waves: "See you soon!"'};
   if(/\b(thank|appreciate|grateful)\b/.test(low)) return {intent: '🙏 Expressing thanks', reply: 'Other person: "You’re welcome! Anytime!"'};
-  if(/\b(should|shouldn't|must|have to|don't forget|be careful|make sure)\b/.test(low)) return {intent: '⚠️ Advice / Reminder', reply: 'Listener nods: "Good point, I’ll do that."'};
-  if(/\b(let's|why don't we|how about|want to|would you like)\b/.test(low)) return {intent: '🤝 Making an invite / plan', reply: 'Other person: "Sure, sounds good!" or "Maybe later."'};
-  if(/\b(tired|exhausted|overwhelmed|stressed|tough|hard|worried|nervous|frustrated)\b/.test(low)) return {intent: '😮‍💨 Sharing a hard feeling', reply: 'Friend reacts: "Hang in there — take a short break!"'};
+  if(/\b(sorry|apolog|excuse me|my bad|forgive)\b/.test(low)) return {intent: '🙇 Saying sorry', reply: 'Other person: "No problem, don’t worry about it!"'};
+  if(/\b(deal|sounds good|sounds great|of course|definitely|absolutely|for sure|no problem|i agree)\b/.test(low)) return {intent: '👍 Agreeing / Confirming', reply: 'Both sides are on the same page!'};
+  if(/\b(i can't|cannot|no thanks|not really|i'd rather not|afraid not|unfortunately not)\b/.test(low)) return {intent: '✋ Declining / Setting a limit', reply: 'Listener acknowledges and adjusts the plan.'};
+  if(/\b(rule|check .* three times|make sure|don't forget|must|have to|be careful|remember to)\b/.test(low)) return {intent: '📋 Rule / Reminder', reply: 'Listener nods: "Got it, I’ll make sure to do that."'};
+  if(/\b(should|shouldn't|why not|try to|i recommend|better to)\b/.test(low)) return {intent: '⚠️ Advice / Suggestion', reply: 'Listener considers the tip: "Good idea!"'};
+  if(/\b(let's|why don't we|how about)\b/.test(low)) return {intent: '🤝 Making a plan together', reply: 'Other person: "Sure, let’s do it!" or "Maybe later."'};
+  if(/\b(don't worry|hang in there|it's okay|it'll be fine|you got this|no rush)\b/.test(low)) return {intent: '🫶 Reassuring / Encouraging', reply: 'Listener feels calmer and supported.'};
+  if(/\b(but|however|although|even though|unfortunately|instead)\b/.test(low)) return {intent: '↩️ Contrast / Twist', reply: 'Expect a surprise turn in the second half!'};
+  if(/\b(because|since|so that|therefore|as a result)\b/.test(low)) return {intent: '🔗 Cause & Effect', reply: 'Connects the reason directly to the result.'};
+  if(/\b(tired|exhausted|overwhelmed|stressed|tough|hard|worried|nervous|frustrated|sad|upset)\b/.test(low)) return {intent: '😮‍💨 Sharing a hard feeling', reply: 'Friend reacts: "Hang in there — take a short break!"'};
   if(/\b(love|excited|awesome|amazing|great|happy|glad|proud|looking forward)\b/.test(low)) return {intent: '✨ Sharing good energy', reply: 'Friend reacts: "That’s awesome! Happy for you!"'};
-  if(/\b(but|however|although|even though|unfortunately)\b/.test(low)) return {intent: '↩️ Contrast / Twist', reply: 'Expect a surprise turn in the second half of the sentence!'};
-  return {intent: '💬 Real-life statement', reply: ''};
+  if(/\b(i think|i believe|in my opinion|feels like|i guess|i suppose|i wonder)\b/.test(low)) return {intent: '💭 Sharing a thought', reply: 'Listener responds with their own view.'};
+
+  // Time / Routine / Aspect
+  if(/\b(wake up|get up|wash my face|brush my teeth|breakfast|six thirty|morning)\b/.test(low)) return {intent: '🌅 Morning routine', reply: 'Paints the start of a normal day.'};
+  if(/\b(every day|usually|always|normally|often|routine|habit)\b/.test(low)) return {intent: '🔄 Daily habit / routine', reply: 'Describes something repeated regularly.'};
+
+  // Situational domains (check line first, then nearby context)
+  if(/\b(coffee|espresso|latte|tea|cafe|take a break)\b/.test(low)) return {intent: '☕ Coffee & Break', reply: 'Casual pause to recharge.'};
+  if(/\b(egg|toast|bread|rice|soup|salad|lunch|dinner|cook|fry|kitchen|meal|eat|hungry|water|drink)\b/.test(low)) return {intent: '🍳 Food & Meals', reply: 'Everyday eating or cooking moment.'};
+  if(/\b(audio|sound|documentary|podcast|voice|speaker|microphone|record|music|song)\b/.test(low)) return {intent: '🎙️ Audio & Media', reply: 'Talks about sound, stories, or listening.'};
+  if(/\b(hotel|room number|check in|luggage|airport|flight|passport|beach|trip|vacation|travel)\b/.test(low)) return {intent: '🏨 Travel & Trip', reply: 'Happens while traveling or staying away.'};
+  if(/\b(bus|train|subway|metro|traffic|commute|drive|driving|car|station|bike)\b/.test(low)) return {intent: '🚆 Travel & Commute', reply: 'Getting from one place to another.'};
+  if(/\b(office|work|job|boss|colleague|meeting|deadline|project|presentation|interview|salary)\b/.test(low)) return {intent: '💼 Work & Meetings', reply: 'Professional task or office conversation.'};
+  if(/\b(money|cash|pay|price|cost|buy|shop|shopping|store|market|budget|save|bill|card)\b/.test(low)) return {intent: '🛒 Shopping & Money', reply: 'Buying, paying, or budgeting moment.'};
+  if(/\b(doctor|hospital|clinic|medicine|sick|fever|headache|gym|workout|exercise|health|sleep)\b/.test(low)) return {intent: '🩺 Health & Body', reply: 'About feeling well, rest, or fitness.'};
+  if(/\b(clean|laundry|dishes|home|house|apartment|room|sofa|door|key)\b/.test(low)) return {intent: '🏠 Home & Daily life', reply: 'Inside-the-home scene or chore.'};
+  if(/\b(phone|email|message|text|laptop|computer|app|website|wifi|internet|video|camera)\b/.test(low)) return {intent: '📱 Tech & Messages', reply: 'Using devices or communicating online.'};
+  if(/\b(school|class|teacher|student|homework|exam|test|study|learn|book|read|english)\b/.test(low)) return {intent: '📚 Study & Practice', reply: 'Learning or practicing a skill.'};
+  if(/\b(rain|umbrella|sun|sunny|snow|cold|hot|wind|weather|park|mountain|hike|tree)\b/.test(low)) return {intent: '🌦️ Weather & Outdoors', reply: 'Describes outside weather or nature.'};
+  if(/\b(friend|family|mom|dad|mother|father|sister|brother|kid|child|party|birthday|wedding)\b/.test(low)) return {intent: '👨‍👩‍👧 Family & Friends', reply: 'Warm moment with close people.'};
+  if(/\b(tomorrow|next week|next month|going to|gonna|plan to|will\b)\b/.test(low)) return {intent: '🔮 Future plan', reply: 'Points ahead to what happens next.'};
+  if(/\b(yesterday|last night|last week|ago|used to|when i was)\b/.test(low)) return {intent: '⏪ Past experience', reply: 'Looks back at something that already happened.'};
+  if(/\b(hotel|trip|beach)\b/.test(both)) return {intent: '🏨 Travel scene', reply: ''};
+  if(/\b(kitchen|breakfast|dinner|lunch)\b/.test(both)) return {intent: '🍳 Home & Meals', reply: ''};
+  return {intent: wcN <= 3 ? '🗣️ Quick reply' : '🗣️ Everyday scene', reply: ''};
 }
 
 function fcOfflineConcept(en){
@@ -16064,22 +16523,57 @@ function fcMaskCloze(en){
 }
 
 function fcCheckCloze(guess, btnEl){
+  const planBefore = fcBrainPlan();
   const d = fcViewDeck(), c = d[ci];
   if(!c || !_fcClz) return;
   const ok = nw(guess) === nw(_fcClz.clean);
   _fcClzPick = guess;
   _fcClzAns = ok ? 'ok' : 'bad';
   if(ok){
+    const now = Date.now();
+    const isCur = fcIsCurDayCard(c, planBefore.curD, planBefore.bd);
+    const wasStage1 = (_fcFilter === 'smart' && !_fcFolderFilter && planBefore.activeStage === 1);
+    const oldLv = c.lv || 1;
     c.reps = (c.reps || 0) + 1;
-    srs(c, true);
-    try{ touchDay('cardrev'); }catch(e){}
+    c.seen = now;
+    delete c._relearn;
+    let msgTxt = '';
+    if(oldLv >= 5){
+      c.lv = 5; c.grad = true; c.gradAt = now; c.due = now + FC_SRS_IV[6];
+      msgTxt = '🎓 Chuẩn (' + _fcClz.why + ')! Tốt nghiệp Cấp 5!';
+    } else {
+      c.lv = oldLv + 1; c.due = now + FC_SRS_IV[c.lv];
+      const nextLab = ['', '10p', '1 ngày', '3 ngày', '7 ngày', '14 ngày'][c.lv] || '14 ngày';
+      msgTxt = '✅ Chuẩn (' + _fcClz.why + ')! Lên Cấp ' + c.lv + ' · Hẹn ôn sau ' + nextLab;
+    }
+    if(!isCur){
+      const capSt = fcCapState();
+      capSt.used = (capSt.used || 0) + 1;
+    }
+    try{ touchDay('cardrev'); touchDay('p'); }catch(e){}
     save();
-    toast('✅ Chuẩn (' + _fcClz.why + ')! +1 Cấp SRS (' + LV[c.lv || 1] + ')', 2200);
+    const planAfter = fcBrainPlan();
+    if(wasStage1 && planAfter.stage1Due.length === 0){
+      if(planAfter.stage2Queue.length > 0){
+        msgTxt = '✅ Xong 100% Bài Ngày ' + planAfter.curD + '! Tự động chuyển sang Tầng 2: Ôn bài cũ theo đường cong quên.';
+      } else if(planAfter.oldCappedCount > 0){
+        msgTxt = '🎉 Xong 100% Bài Ngày ' + planAfter.curD + '! Đã đạt trần bài cũ hôm nay.';
+      } else {
+        msgTxt = '🎉 Xong 100% Bài Ngày ' + planAfter.curD + '! Hôm nay không còn bài cũ đến hạn.';
+      }
+    }
+    toast(msgTxt, 2400);
     cards();
     setTimeout(() => {
       if($('#s-cards') && $('#s-cards').classList.contains('on') && _fcMode === 'cloze'){
         const d2 = fcViewDeck();
-        if(d2.length){ ci = (ci + 1) % d2.length; _fcClz = null; _fcClzPick = null; _fcClzAns = ''; cards(); if(d2[ci]) say(d2[ci].en, 0.92); }
+        if(d2.length){
+          ci = (_fcFilter === 'smart' && !_fcFolderFilter) ? 0 : ((ci + 1) % d2.length);
+          _fcClz = null; _fcClzPick = null; _fcClzAns = ''; cards();
+          if(d2[ci]) say(d2[ci].en, 0.92);
+        } else {
+          ci = 0; _fcClz = null; _fcClzPick = null; _fcClzAns = ''; cards();
+        }
       }
     }, 950);
   } else {
@@ -16090,17 +16584,264 @@ function fcCheckCloze(guess, btnEl){
 }
 
 let _fcFolderFilter = null;
-function fcViewDeck(){
+const FC_OLD_DAILY_CAP = 15;
+const FC_SRS_IV = [0, 600000, 86400000, 3 * 86400000, 7 * 86400000, 14 * 86400000, 30 * 86400000];
+
+gradSweep = function(){
+  let n = 0;
+  (S.cards || []).forEach(c => {
+    if(c && (c.lv || 1) >= 6 && !c.grad && !c.dn){
+      c.lv = 5; c.grad = true; c.gradAt = c.gradAt || c.seen || Date.now(); n++;
+    }
+  });
+  if(n){ try{ save(); }catch(e){ try{ saveLocal(); }catch(_){} } }
+};
+
+function fcCapState(){
+  const dk = dayKey(Date.now());
+  if(!S.fcCap || S.fcCap.dk !== dk){
+    S.fcCap = { dk, used: 0, extra: 0 };
+  }
+  return S.fcCap;
+}
+
+function fcMaxUnlockedDay(){
+  const st = curStateOf();
+  if(!st) return 1;
+  let m = Math.max(1, st.maxUnlocked || 1);
+  try{
+    if(typeof curComputeMinUnlocked === 'function') m = Math.max(m, curComputeMinUnlocked(st));
+  }catch(e){}
+  return m;
+}
+
+function fcActiveUnlockedDay(){
+  const st = curStateOf();
+  const maxU = fcMaxUnlockedDay();
+  if(typeof SEG !== 'undefined' && SEG && SEG.curDay && SEG.curDay >= 1 && SEG.curDay <= maxU){
+    return SEG.curDay | 0;
+  }
+  const active = (st && st.activeDay) ? (st.activeDay | 0) : 1;
+  return Math.max(1, Math.min(maxU, active));
+}
+
+function fcIsCurDayCard(c, curD, bd){
+  if(!c) return false;
+  if(c.day === curD) return true;
+  if(bd && bd.vid && c.vid === bd.vid && (!c.day || c.day === curD)) return true;
+  return false;
+}
+
+function fcSyncActiveLessonCards(dayOpt, opts){
+  opts = opts || {};
+  try{ getCurPack(); }catch(e){ return 0; }
+  const maxU = fcMaxUnlockedDay();
+  const targetDay = (dayOpt != null) ? (dayOpt | 0) : fcActiveUnlockedDay();
+  if(!targetDay || targetDay < 1 || targetDay > maxU) return 0;
+  const dObj = getCurDayObj(targetDay);
+  if(!dObj) return 0;
+  const bd = curResolveLesson(dObj, false);
+  if(!bd || !bd.vid) return 0;
+  // STRICT: Pull ONLY lines from the bound lesson video segment [bd.st, bd.en] (never full video!)
+  const idxLines = abSegmentIndexedLines(bd);
+  if(!idxLines.length) return 0;
+  const sig = targetDay + '|' + bd.vid + '|' + (bd.st == null ? '' : Math.round(bd.st * 10)) + '|' + (bd.en == null ? '' : Math.round(bd.en * 10)) + '|' + idxLines.length;
+  if(!opts.force && _fcLastSyncSig === sig && dayOpt == null) return 0;
+
+  const rec = curDayRec(targetDay);
+  const abMissed = (rec && rec.abDiag && Array.isArray(rec.abDiag.missed)) ? rec.abDiag.missed : [];
+  const lcMap = (S.lineComp && S.lineComp[bd.vid]) || {};
+  const targetStage = typeof stStageCode === 'function' ? stStageCode(dObj) : '';
+  const targetFocus = (dObj.phonological_targets && dObj.phonological_targets[0]) ? dObj.phonological_targets[0].feature : '';
+
+  S.cards = S.cards || [];
+  const delSet = new Set(S.fcDel || []);
+  const existingByNorm = new Map();
+  S.cards.forEach(c => {
+    if(!c || !c.en) return;
+    const n = nw(c.en);
+    if(!n) return;
+    const prev = existingByNorm.get(n);
+    if(!prev || (!fcIsCurDayCard(prev, targetDay, bd) && fcIsCurDayCard(c, targetDay, bd))){
+      existingByNorm.set(n, c);
+    }
+  });
+
   const now = Date.now();
-  const st = curStateOf(), curD = (typeof stCurrentDayObj === 'function' && S.cur) ? stCurrentDayObj().day : ((st && st.activeDay) || 1);
+  const added = [];
+  let updated = false;
+  for(let pos = 0; pos < idxLines.length; pos++){
+    const item = idxLines[pos];
+    if(!item || !item.l || !item.l.en) continue;
+    const clean = String(item.l.en).trim().replace(/\s+/g, ' ');
+    if(!clean || /^[\[\(].*[\]\)]$/.test(clean)) continue;
+    const wcN = clean.split(/\s+/).filter(Boolean).length;
+    if(wcN < 2) continue;
+    const n = nw(clean);
+    if(!n || delSet.has(n)) continue;
+    const isFuzzy = (lcMap[item.idx] === -1);
+    const padClean = ' ' + clean.toLowerCase().replace(/[^a-z0-9']+/g, ' ') + ' ';
+    const abHit = abMissed.find(w => {
+      const wn = nw(w);
+      return wn && wn.length >= 2 && padClean.includes(' ' + wn + ' ');
+    });
+    const prev = existingByNorm.get(n);
+    if(prev){
+      if(fcIsCurDayCard(prev, targetDay, bd)){
+        if(prev.segIdx == null){ prev.segIdx = pos; updated = true; }
+        if(prev.day == null){ prev.day = targetDay; updated = true; }
+        if(prev.time == null && item.l.time != null){ prev.time = item.l.time; updated = true; }
+        if(prev.end == null && item.l.end != null){ prev.end = item.l.end; updated = true; }
+        if(!prev.stage && targetStage){ prev.stage = targetStage; updated = true; }
+        if(!prev.focus && targetFocus){ prev.focus = targetFocus; updated = true; }
+        if(isFuzzy && prev.src === 'day_auto'){ prev.src = 'fuzzy'; prev.why = 'Đánh dấu ? Mờ trong bài'; prev.rv = true; updated = true; }
+        if(abHit && prev.src !== 'ab'){ prev.src = 'ab'; prev.why = 'Sót từ "' + abHit + '" khi Thu A/B'; prev.rv = true; updated = true; }
+      }
+      continue;
+    }
+    const card = {
+      en: clean,
+      vi: String(item.l.vi || '').trim(),
+      ipa: ipaS(clean),
+      rv: !!(abHit || isFuzzy),
+      dn: false,
+      added: now,
+      lv: 1,
+      due: now,
+      vid: bd.vid,
+      time: item.l.time != null ? item.l.time : (bd.st || 0),
+      end: item.l.end != null ? item.l.end : null,
+      day: targetDay,
+      stage: targetStage,
+      focus: targetFocus,
+      segIdx: pos,
+      src: abHit ? 'ab' : (isFuzzy ? 'fuzzy' : 'day_auto'),
+      why: abHit ? ('Sót từ "' + abHit + '" khi Thu A/B') : (isFuzzy ? 'Đánh dấu ? Mờ trong bài' : ('Đoạn học Ngày ' + targetDay))
+    };
+    existingByNorm.set(n, card);
+    added.push(card);
+  }
+  if(dayOpt == null || targetDay === fcActiveUnlockedDay()) _fcLastSyncSig = sig;
+  if(added.length || updated){
+    if(added.length) S.cards = S.cards.concat(added);
+    save();
+    if(added.length && !opts.skipAiGloss && (getGroq() || getGem())){
+      const needGloss = added.filter(c => !c.enDef).slice(0, 8);
+      if(needGloss.length) fcDirectGlossBatch(needGloss, true);
+    }
+  }
+  return added.length;
+}
+
+function fcResetAllCards(silent){
+  S.cards = [];
+  S.fcCap = null;
+  S.fcDel = [];
+  S.fcSchemaV = 1427;
+  S.fcResetAt = Date.now();
+  _fcLastSyncSig = '';
+  _fcHistBackfillSig = '';
+  _fcFolderFilter = null;
+  _fcFilter = 'smart';
+  listView = false; ci = 0; flip = false; fcResetAnsState();
+  fcSyncActiveLessonCards(null, {quiet: true, force: true});
+  fcSyncUnlockedHistory();
+  save();
+  try{ idbSaveStateNow().catch(()=>{}); }catch(e){}
+  if(typeof cloudPush === 'function') cloudPush(true);
+  if(!silent){
+    const d = fcActiveUnlockedDay();
+    cards();
+    toast('🔄 Đã reset sạch kho thẻ & nạp lại đúng đoạn học theo Ngày ' + d + '!', 3000);
+  }
+}
+
+function fcEnsureV1427Reset(){
+  if((S.fcSchemaV || 0) >= 1427) return false;
+  fcResetAllCards(true);
+  return true;
+}
+
+function fcSyncUnlockedHistory(){
+  const maxU = fcMaxUnlockedDay();
+  const curD = fcActiveUnlockedDay();
+  const subCnt = Object.keys(S.lines || {}).length;
+  const hSig = maxU + '|' + curD + '|' + subCnt;
+  if(maxU <= 1 || _fcHistBackfillSig === hSig) return 0;
+  _fcHistBackfillSig = hSig;
+  let totalAdded = 0;
+  const hasDay = new Set((S.cards || []).filter(c => c && c.day).map(c => c.day));
+  for(let d = 1; d <= maxU; d++){
+    if(d === curD) continue;
+    if(!hasDay.has(d)){
+      totalAdded += fcSyncActiveLessonCards(d, {quiet: true, skipAiGloss: true, force: true});
+    }
+  }
+  return totalAdded;
+}
+
+function fcBrainPlan(){
+  const now = Date.now();
+  const maxU = fcMaxUnlockedDay();
+  const curD = fcActiveUnlockedDay();
   const dObj = getCurDayObj(curD), bd = dObj ? curResolveLesson(dObj, false) : null;
+  const unlocked = (S.cards || []).filter(c => c && c.en && (!c.day || c.day <= maxU));
+  const active = unlocked.filter(c => !c.dn && !c.grad);
+  const stage1All = active.filter(c => fcIsCurDayCard(c, curD, bd));
+  const stage1Total = unlocked.filter(c => !c.dn && fcIsCurDayCard(c, curD, bd)).length;
+  const stage1Due = stage1All.filter(c => (c.due || 0) <= now || !!c._relearn).sort((a, b) => {
+    const ra = a._relearn ? 1 : 0, rb = b._relearn ? 1 : 0;
+    if(ra !== rb) return ra - rb;
+    if(ra) return (a._relearn || 0) - (b._relearn || 0);
+    const wa = fcIsWeakCard(a) && a.src !== 'day_auto' ? 0 : 1;
+    const wb = fcIsWeakCard(b) && b.src !== 'day_auto' ? 0 : 1;
+    if(wa !== wb) return wa - wb;
+    const sa = (a.segIdx != null ? a.segIdx : 9999), sb = (b.segIdx != null ? b.segIdx : 9999);
+    if(sa !== sb) return sa - sb;
+    return (a.time || 0) - (b.time || 0);
+  });
+  const stage1Done = Math.max(0, stage1Total - stage1Due.length);
+
+  const oldPool = active.filter(c => !fcIsCurDayCard(c, curD, bd));
+  const oldDueRaw = oldPool.filter(c => (c.due || 0) <= now || !!c._relearn).sort((a, b) => {
+    const ra = a._relearn ? 1 : 0, rb = b._relearn ? 1 : 0;
+    if(ra !== rb) return ra - rb;
+    if(ra) return (a._relearn || 0) - (b._relearn || 0);
+    const la = ((a.lapses || 0) > 0 || (a.src === 'ab' || a.src === 'hv' || a.src === 'fuzzy' || a.src === 'word')) ? 0 : 1;
+    const lb = ((b.lapses || 0) > 0 || (b.src === 'ab' || b.src === 'hv' || b.src === 'fuzzy' || b.src === 'word')) ? 0 : 1;
+    if(la !== lb) return la - lb;
+    const rna = (a.day && curD - a.day >= 1 && curD - a.day <= 3) ? 0 : 1;
+    const rnb = (b.day && curD - b.day >= 1 && curD - b.day <= 3) ? 0 : 1;
+    if(rna !== rnb) return rna - rnb;
+    return (a.due || 0) - (b.due || 0);
+  });
+  const oldRelearn = oldDueRaw.filter(c => !!c._relearn);
+  const oldFresh = oldDueRaw.filter(c => !c._relearn);
+  const capSt = fcCapState();
+  const cap = FC_OLD_DAILY_CAP + (capSt.extra || 0);
+  const remCap = Math.max(0, cap - (capSt.used || 0));
+  const oldAllowedFresh = oldFresh.slice(0, remCap);
+  const stage2Queue = oldAllowedFresh.concat(oldRelearn);
+  const oldCappedCount = Math.max(0, oldFresh.length - oldAllowedFresh.length);
+  const activeStage = stage1Due.length > 0 ? 1 : (stage2Queue.length > 0 ? 2 : 0);
+
+  return {
+    maxU, curD, bd, unlocked, active,
+    stage1All, stage1Total, stage1Due, stage1Done,
+    oldPool, oldDueRaw, stage2Queue,
+    cap, usedOld: capSt.used || 0, remCap, oldCappedCount, activeStage
+  };
+}
+
+function fcViewDeck(){
+  const plan = fcBrainPlan();
   const priScore = c => {
-    const isDue = (c.due || 0) <= now ? 0 : 1;
-    const isCur = (c.day === curD || (bd && c.vid === bd.vid)) ? 0 : 1;
+    const isDue = (c.due || 0) <= Date.now() ? 0 : 1;
+    const isCur = fcIsCurDayCard(c, plan.curD, plan.bd) ? 0 : 1;
     const isWk = fcIsWeakCard(c) ? 0 : 1;
     return isDue * 10 + isCur * 4 + isWk * 2;
   };
-  let base = deck().slice().sort((a, b) => priScore(a) - priScore(b) || (a.due || 0) - (b.due || 0));
+  const base = plan.active.slice().sort((a, b) => priScore(a) - priScore(b) || (a.due || 0) - (b.due || 0));
   if(_fcFolderFilter){
     const sub = base.filter(c => _fcFolderFilter.mode === 'day'
       ? (String(c.day || '_') === _fcFolderFilter.key)
@@ -16108,146 +16849,100 @@ function fcViewDeck(){
     if(sub.length) return sub;
     _fcFolderFilter = null;
   }
-  if(_fcFilter === 'due'){
-    return base.filter(c => (c.due || 0) <= now);
+  if(_fcFilter === 'smart'){
+    return plan.stage1Due.length ? plan.stage1Due : plan.stage2Queue;
   }
   if(_fcFilter === 'curday'){
-    const arr = base.filter(c => c.day === curD || (bd && c.vid === bd.vid));
-    return arr.length ? arr : base;
+    if(plan.stage1All.length) return plan.stage1Due.length ? plan.stage1Due : plan.stage1All;
+    return plan.unlocked.filter(c => !c.dn && fcIsCurDayCard(c, plan.curD, plan.bd));
+  }
+  if(_fcFilter === 'olddue' || _fcFilter === 'due'){
+    return plan.stage2Queue;
   }
   if(_fcFilter === 'weak'){
     const arr = base.filter(fcIsWeakCard);
-    return arr.length ? arr : base;
+    return arr.length ? arr : [];
   }
   if(_fcFilter === 'near'){
-    const arr = base.filter(c => (c.lv || 1) >= 3);
-    return arr.length ? arr : base;
+    return base.filter(c => (c.lv || 1) >= 3);
   }
   return base;
 }
 
 function fcRateCurrent(grade){
+  const planBefore = fcBrainPlan();
   const d = fcViewDeck(), c = d[ci];
   if(!c) return;
   const now = Date.now();
+  const isCur = fcIsCurDayCard(c, planBefore.curD, planBefore.bd);
+  const wasStage1 = (_fcFilter === 'smart' && !_fcFolderFilter && planBefore.activeStage === 1);
   c.reps = (c.reps || 0) + 1;
   c.seen = now;
   const oldLv = c.lv || 1;
   let msgTxt = '';
   if(grade === 0){
-    c.lv = 1; c.lapses = (c.lapses || 0) + 1; c.due = now + 600000; c.grad = false; delete c.gradAt;
-    msgTxt = '🔁 Đặt lại Cấp 1 — gặp lại sau 10 phút!';
+    c.lv = 1; c.lapses = (c.lapses || 0) + 1; c.due = now + 600000; c._relearn = now; c.grad = false; delete c.gradAt;
+    msgTxt = '🔁 Đặt cuối hàng — gặp lại để khóa ký ức!';
   } else if(grade === 1){
-    c.lv = Math.max(1, oldLv); c.due = now + 12 * 3600000;
+    c.lv = Math.max(1, oldLv); c.due = now + 12 * 3600000; delete c._relearn;
     msgTxt = '📌 Giữ Cấp ' + c.lv + ' — ôn lại sau 12 giờ';
   } else if(grade === 2){
-    srs(c, true);
-    msgTxt = (c.lv >= 5 ? '🎓 Tốt nghiệp Cấp 5!' : ('⬆️ Lên Cấp ' + c.lv + ' (' + LV[c.lv] + ')'));
+    delete c._relearn;
+    if(oldLv >= 5){
+      c.lv = 5; c.grad = true; c.gradAt = now; c.due = now + FC_SRS_IV[6];
+      msgTxt = '🎓 Tốt nghiệp Cấp 5!';
+    } else {
+      c.lv = oldLv + 1; c.due = now + FC_SRS_IV[c.lv];
+      const nextLab = ['', '10p', '1 ngày', '3 ngày', '7 ngày', '14 ngày'][c.lv] || '14 ngày';
+      msgTxt = '⬆️ Lên Cấp ' + c.lv + ' · Hẹn ôn sau ' + nextLab;
+    }
   } else {
-    const jump = oldLv <= 2 ? 2 : 1;
-    c.lv = Math.min(5, oldLv + jump);
-    c.due = now + IV[c.lv];
-    if(c.lv >= 5){ c.grad = true; c.gradAt = now; msgTxt = '🚀 Tốt nghiệp thẳng Cấp 5! 🎓'; }
-    else msgTxt = '🚀 Vượt cấp → Cấp ' + c.lv + ' (' + LV[c.lv] + ')';
+    delete c._relearn;
+    c.lv = 5; c.grad = true; c.gradAt = now; c.due = now + FC_SRS_IV[6];
+    msgTxt = '⚡ Đã tốt nghiệp luôn — không lặp lại ở Tầng 2!';
+  }
+  if(!isCur && grade >= 1){
+    const capSt = fcCapState();
+    capSt.used = (capSt.used || 0) + 1;
   }
   try{ touchDay('cardrev'); touchDay('p'); }catch(e){}
   save();
-  toast(msgTxt, 2000);
+  const planAfter = fcBrainPlan();
+  if(wasStage1 && planAfter.stage1Due.length === 0){
+    if(planAfter.stage2Queue.length > 0){
+      msgTxt = '✅ Xong 100% Bài Ngày ' + planAfter.curD + '! Tự động chuyển sang Tầng 2: Ôn bài cũ theo đường cong quên.';
+    } else if(planAfter.oldCappedCount > 0){
+      msgTxt = '🎉 Xong 100% Bài Ngày ' + planAfter.curD + '! Đã đạt trần bài cũ hôm nay.';
+    } else {
+      msgTxt = '🎉 Xong 100% Bài Ngày ' + planAfter.curD + '! Hôm nay không còn bài cũ đến hạn.';
+    }
+  }
+  toast(msgTxt, 2400);
   flip = false; _fcClz = null; _fcRecRes = null; _fcRecHint = false; fcResetAnsState();
   const nextD = fcViewDeck();
   if(nextD.length){
-    ci = ci % nextD.length;
-    if(nextD[ci] === c && nextD.length > 1) ci = (ci + 1) % nextD.length;
+    if(_fcFilter === 'smart' && !_fcFolderFilter){
+      ci = 0;
+    } else {
+      ci = ci % nextD.length;
+      if(nextD[ci] === c && nextD.length > 1) ci = (ci + 1) % nextD.length;
+    }
   } else ci = 0;
   cards();
   if(nextD[ci] && (_fcMode === 'flash' || _fcMode === 'cloze')) setTimeout(() => say(nextD[ci].en), 120);
 }
 
 function fcIntervalLabel(lv, grade){
-  if(grade === 0) return '10p · C1';
+  if(grade === 0) return '10p · Ôn lại';
   if(grade === 1) return '12h · Giữ';
-  const next2 = Math.min(5, lv + 1);
-  const next3 = Math.min(5, lv + (lv <= 2 ? 2 : 1));
-  const mapD = {1: '10p', 2: '1 ngày', 3: '3 ngày', 4: '7 ngày', 5: '🎓 Xong'};
-  return grade === 2 ? mapD[next2] : mapD[next3];
+  if(grade === 3) return '🎓 Bỏ qua luôn';
+  if(lv >= 5) return '🎓 Xong';
+  const mapD = {1: '10p', 2: '1 ngày', 3: '3 ngày', 4: '7 ngày', 5: '14 ngày'};
+  return mapD[lv + 1] || '14 ngày';
 }
 
 function fcHarvestFrom120(quiet){
-  getCurPack();
-  const st = curStateOf();
-  const curDay = (typeof stCurrentDayObj === 'function' && S.cur) ? stCurrentDayObj().day : ((st && st.activeDay) || 1);
-  const dObj = getCurDayObj(curDay);
-  if(!dObj) return 0;
-  const bd = curResolveLesson(dObj, false);
-  const rec = curDayRec(curDay);
-  const existing = new Set((S.cards || []).map(c => nw(c.en)));
-  const candidates = [];
-  const srcLines = (bd && (offLinesOf(bd.vid) || [])) || [];
-  const winLines = abSegmentLines(bd);
-  const targetStage = typeof stStageCode === 'function' ? stStageCode(dObj) : '';
-  const targetFocus = (dObj.phonological_targets && dObj.phonological_targets[0]) ? dObj.phonological_targets[0].feature : '';
-
-  const pushCand = (en, vi, time, src, why) => {
-    const clean = String(en || '').trim().replace(/\s+/g, ' ');
-    const n = nw(clean);
-    const wcN = clean.split(/\s+/).filter(Boolean).length;
-    if(!clean || wcN < 3 || wcN > 16 || existing.has(n)) return;
-    existing.add(n);
-    candidates.push({
-      en: clean, vi: String(vi || '').trim(), ipa: ipaS(clean),
-      rv: src !== 'day', dn: false, added: Date.now(), lv: 1, due: Date.now(),
-      vid: bd ? bd.vid : S.cur, time: time != null ? time : (bd ? bd.st : 0),
-      day: curDay, stage: targetStage, focus: targetFocus, src, why: why || ''
-    });
-  };
-
-  // 1. Pull missed words from Thu A/B X-Ray mapped back into full context sentences!
-  const abMissed = (rec && rec.abDiag && rec.abDiag.missed) || [];
-  abMissed.forEach(w => {
-    const wn = nw(w);
-    if(!wn) return;
-    const hitLine = winLines.find(l => nw(l.en).includes(wn)) || srcLines.find(l => nw(l.en).includes(wn));
-    if(hitLine) pushCand(hitLine.en, hitLine.vi, hitLine.time, 'ab', 'Sót từ "' + w + '" khi Thu A/B');
-  });
-
-  // 2. Pull missed lines from Thu hoạch (Blind Harvest)
-  const hvAll = Object.values(S.hvr || {});
-  hvAll.slice(-10).forEach(h => {
-    (h && h.r && h.r.missed || []).slice(0, 3).forEach(m => {
-      if(m && m.en) pushCand(m.en, m.vi || '', m.t, 'hv', 'Nghe sót khi Thu hoạch');
-    });
-  });
-
-  // 3. Pull high-error pronunciation words from S.stats.words mapped to context lines
-  const badWords = Object.entries((S.stats && S.stats.words) || {})
-    .filter(([, o]) => o && o.b > 0)
-    .sort((a, b) => b[1].b - a[1].b)
-    .slice(0, 8)
-    .map(([w]) => nw(w));
-  badWords.forEach(wn => {
-    const hitLine = winLines.find(l => (' ' + String(l.en).toLowerCase() + ' ').includes(' ' + wn + ' '))
-      || srcLines.find(l => (' ' + String(l.en).toLowerCase() + ' ').includes(' ' + wn + ' '));
-    if(hitLine) pushCand(hitLine.en, hitLine.vi, hitLine.time, 'word', 'Hay phát âm vấp "' + wn + '"');
-  });
-
-  // 4. Pull highest-value C-V linking / -s/-ed sentences from today's active lesson
-  const scoredDay = winLines.map(l => {
-    const info = fcAnalyzePhrase(l.en);
-    const sc = info.endings * 20 + info.links * 12 + (info.words >= 4 && info.words <= 11 ? 15 : 0);
-    return {l, sc};
-  }).sort((a, b) => b.sc - a.sc);
-  scoredDay.slice(0, 5).forEach(x => {
-    if(candidates.length < 10) pushCand(x.l.en, x.l.vi, x.l.time, 'day', 'Trọng tâm Ngày ' + curDay);
-  });
-
-  if(!candidates.length) return 0;
-  const pick = candidates.slice(0, 8);
-  S.cards = (S.cards || []).concat(pick);
-  save();
-  // Quietly enrich missing English-only simple A1 definitions + scenes (Zero Vietnamese!)
-  const needGloss = pick.filter(c => !c.enDef);
-  if(needGloss.length && (getGroq() || getGem())) fcDirectGlossBatch(needGloss, true);
-  return pick.length;
+  return fcSyncActiveLessonCards(null, {quiet: !!quiet, force: true});
 }
 
 async function fcDirectGlossBatch(list, quiet){
@@ -16259,8 +16954,11 @@ async function fcDirectGlossBatch(list, quiet){
   _fcViBusy = true;
   if(!quiet) toast('💡 AI đang tạo Cảnh + Từ khóa + Giải nghĩa Anh–Anh cho ' + list.length + ' thẻ…', 2200);
   try{
-    const items = list.slice(0, 8).map((c, i) => ({i, en: c.en}));
-    const sys = 'Help an English learner grasp sentence meaning INSTANTLY in English WITHOUT Vietnamese. Return ONLY valid JSON: {"items":[{"i":0,"def":"very simple A1 scene/meaning <=12 words","intent":"2-3 word communicative goal e.g. Sharing stress","reply":"short natural listener reaction <=8 words","kw":[{"w":"hard word from sentence","m":"1 emoji + 3-5 simple A1 words"}],"opp":"short opposite or N/A","emo":"2-3 scene emojis"}]}. ZERO Vietnamese words.';
+    const items = list.slice(0, 8).map((c, i) => {
+      const cw = fcContextWindow(c);
+      return {i, en: c.en, prev: (cw && cw.prev) ? String(cw.prev).slice(0, 100) : '', next: (cw && cw.next) ? String(cw.next).slice(0, 100) : ''};
+    });
+    const sys = 'Help an English learner grasp sentence meaning INSTANTLY in English WITHOUT Vietnamese. Return ONLY valid JSON: {"items":[{"i":0,"def":"very simple A1 scene/meaning <=12 words","intent":"2-3 word communicative goal e.g. Morning routine","reply":"short natural listener reaction <=8 words","kw":[{"w":"hard word from sentence","m":"1 emoji + 3-5 simple A1 words"}],"opp":"short opposite or N/A","emo":"2-3 concrete chronological scene emojis"}]}. Rules for emo: NEVER use generic speech bubbles 💬, NEVER use chef 👨‍🍳 unless literally a chef, use concrete actions/objects matching the exact sentence in order (e.g. "wash my face and drink warm water" -> "🧼💧🥛"). ZERO Vietnamese words.';
     const raw = await aiFast([{role: 'user', parts: [{text: JSON.stringify(items)}]}], sys);
     const _jm = String(raw || '').match(/\{[\s\S]*\}/);
     const j = JSON.parse(_jm ? _jm[0] : String(raw || '').trim());
@@ -16269,12 +16967,12 @@ async function fcDirectGlossBatch(list, quiet){
       const c = list[+x.i];
       if(c && x.def){
         c.enDef = String(x.def).trim();
-        if(x.intent) c.intent = String(x.intent).trim();
+        if(x.intent && !/real-life statement/i.test(String(x.intent))) c.intent = String(x.intent).trim();
         if(x.reply) c.reply = String(x.reply).trim();
         if(Array.isArray(x.kw)) c.kw = x.kw.filter(k => k && k.w && k.m).slice(0, 3).map(k => ({w: String(k.w).trim(), m: String(k.m).trim()}));
         if(x.opp && !/^n\/?a$/i.test(String(x.opp).trim())) c.opp = String(x.opp).trim();
-        const em = String(x.emo || '').match(EMO_RE);
-        if(em && em.length) c.emo = em.slice(0, 3).join('');
+        const em = (String(x.emo || '').match(EMO_RE) || []).filter(e => !FC_EMO_BAD_GENERIC.has(e));
+        if(em.length){ c.emo = em.slice(0, 3).join(''); c.emoV = 2; }
         cnt++;
       }
     });
@@ -16285,6 +16983,34 @@ async function fcDirectGlossBatch(list, quiet){
     _fcViBusy = false;
   }
 }
+
+emoFill = async function(list){
+  if(_emoBusy) return;
+  const need = (list || []).filter(c => c && c.en && (!c.emo || (c.emoV || 0) < 2) && (!c.emoT || Date.now() - c.emoT > 864e5)).slice(0, 10);
+  if(!need.length || (!getGroq() && !getGem())) return;
+  _emoBusy = true;
+  need.forEach(c => { c.emoT = Date.now(); });
+  try{
+    const payload = need.map((c, i) => {
+      const cw = fcContextWindow(c);
+      return {i, en: String(c.en).slice(0, 160), prev: (cw && cw.prev) ? String(cw.prev).slice(0, 80) : ''};
+    });
+    const msg = 'Choose 2-3 CONCRETE chronological emojis showing the exact actions/objects/feeling of each English sentence. NEVER use generic 💬 or chef 👨‍🍳 unless the person is literally a professional chef. Use 🚫 for negation and ❓ for questions. Return ONLY JSON: {"items":[{"i":0,"emo":"🧼💧🥛"}]}\nSentences: ' + JSON.stringify(payload);
+    const t = await aiFast([{role: 'user', parts: [{text: msg}]}], 'Visual storyboard icon designer for English learners. Return ONLY one JSON object.');
+    const j = _parseAiJson(t);
+    let n = 0;
+    (j.items || []).forEach(x => {
+      const c = need[+x.i];
+      const em = (String(x.emo || '').match(EMO_RE) || []).filter(e => !FC_EMO_BAD_GENERIC.has(e));
+      if(c && em.length){ c.emo = em.slice(0, 3).join(''); c.emoV = 2; n++; }
+    });
+    if(n){
+      save();
+      if(typeof flip !== 'undefined' && !flip && $('#s-cards') && $('#s-cards').classList.contains('on') && !listView) cards();
+    }
+  }catch(e){}
+  finally{ _emoBusy = false; }
+};
 
 async function fcSosViOne(c){
   if(!c || !c.en) return;
@@ -16520,7 +17246,8 @@ let _fcBlitzSeq = 0;
 function fcStartBlitz(){
   _fcBlitzSeq++;
   unlockTTS();
-  const pool = deck();
+  const maxU = typeof fcMaxUnlockedDay === 'function' ? fcMaxUnlockedDay() : 120;
+  const pool = deck().filter(c => !c.day || c.day <= maxU);
   if(!pool.length){ toast('Chưa có thẻ nào — bấm 🧲 Rút từ Ngày đang học hoặc lưu câu trong video trước!'); return; }
   clearInterval(_fcBlitzIv);
   _fcBlitz = {pool: shuf(pool.slice()), idx: 0, score: 0, combo: 0, right: 0, tot: 0, end: Date.now() + 60000, clz: null, picked: null};
@@ -16538,7 +17265,8 @@ function fcStartBlitz(){
 
 function fcNextBlitzQ(){
   if(!_fcBlitz) return;
-  if(_fcBlitz.idx >= _fcBlitz.pool.length){ _fcBlitz.pool = shuf(deck()); _fcBlitz.idx = 0; }
+  const _maxUBl = typeof fcMaxUnlockedDay === 'function' ? fcMaxUnlockedDay() : 120;
+  if(_fcBlitz.idx >= _fcBlitz.pool.length){ _fcBlitz.pool = shuf(deck().filter(c => !c.day || c.day <= _maxUBl)); _fcBlitz.idx = 0; }
   const c = _fcBlitz.pool[_fcBlitz.idx++];
   _fcBlitz.card = c;
   _fcBlitz.clz = fcMaskCloze(c.en);
@@ -16577,7 +17305,7 @@ function fcRenderBlitz(){
   const directCue = c.enDef || fcOfflineConcept(c.en);
   const sceneMeta = fcInferSceneAndIntent(c.en);
   $('#gmb').innerHTML = '<div class="card"><div style="display:flex;justify-content:space-between;font-size:13px"><b>🏆 Điểm: ' + b.score + ' <span class="mu">(Kỷ lục ' + Math.max(best, b.score) + ')</span></b><span style="color:var(--ok);font-weight:700">' + b.right + '/' + b.tot + ' đúng · 🔥 x' + b.combo + '</span></div>'
-    + '<div style="text-align:center;margin:8px 0"><div class="fc-emo-sm">' + esc(cardEmo(c)) + '</div>'
+    + '<div style="text-align:center;margin:8px 0">' + fcVisualStageHtml(c, true)
     + '<div style="margin:4px 0"><span class="fc-intent" style="margin:0">' + esc(c.intent || sceneMeta.intent) + '</span></div>'
     + '<button class="big sm" id="fcblspk" aria-label="Nghe">🔊</button>'
     + '<div class="mu" style="font-size:11.5px;margin-top:4px">Nghe câu và chạm đúng từ bị che (<b>' + esc(z.why) + '</b>) · chạm từ để tra từ điển</div></div>'
@@ -16609,7 +17337,8 @@ function fcFinishBlitz(){
 }
 
 function fcStartDrill5(){
-  const pool = deck().slice().sort((a, b) => (a.lv || 1) - (b.lv || 1) || (b.lapses || 0) - (a.lapses || 0));
+  const maxU = typeof fcMaxUnlockedDay === 'function' ? fcMaxUnlockedDay() : 120;
+  const pool = deck().filter(c => !c.day || c.day <= maxU).sort((a, b) => (a.lv || 1) - (b.lv || 1) || (b.lapses || 0) - (a.lapses || 0));
   if(!pool.length){ toast('Chưa có thẻ nào — hãy rút câu từ bài 120 ngày hoặc lưu câu trong video!'); return; }
   const top5 = pool.slice(0, 5);
   openPr(top5[0].en, top5.map(x => x.en), 0);
@@ -16619,11 +17348,13 @@ function fcStartDrill5(){
 /* Override legacy flat lvSummary(), cards(), and storyGo() cleanly with v9.1 Studio */
 lvSummary = function(){
   const e = $('#lvs'); if(!e) return;
-  const tot = (S.cards || []).length;
+  const maxU = typeof fcMaxUnlockedDay === 'function' ? fcMaxUnlockedDay() : 120;
+  const pool = (S.cards || []).filter(c => c && (!c.day || c.day <= maxU));
+  const tot = pool.length;
   if(!tot){ e.innerHTML = ''; return; }
   const n = [0, 0, 0, 0, 0, 0];
-  S.cards.forEach(c => n[Math.min(5, Math.max(1, c.lv || 1))]++);
-  const labs = ['', 'C1 Mới', 'C2 Quen', 'C3 Hiểu', 'C4 Nhại', 'C5 🎓'];
+  pool.forEach(c => n[c.grad ? 5 : Math.min(5, Math.max(1, c.lv || 1))]++);
+  const labs = ['', 'C1 Mới', 'C2 1n', 'C3 3n', 'C4 7n', 'C5/🎓'];
   const cols = ['', '#94a3b8', '#60a5fa', '#4a90b8', '#8b5cf6', '#2e9e5b'];
   e.innerHTML = '<div class="fc-funnel-wrap"><div class="fc-fbar">'
     + [1, 2, 3, 4, 5].filter(k => n[k] > 0).map(k => '<i style="width:' + Math.max(2, (n[k] / tot) * 100).toFixed(1) + '%;background:' + cols[k] + '" title="' + labs[k] + ': ' + n[k] + '"></i>').join('')
@@ -16667,54 +17398,82 @@ storyGo = async function(){
 
 function fcRenderDash(){
   const dash = $('#fcdash'); if(!dash) return;
-  const st = curStateOf(), curDay = (typeof stCurrentDayObj === 'function' && S.cur) ? stCurrentDayObj().day : ((st && st.activeDay) || 1);
+  const plan = fcBrainPlan();
+  const curDay = plan.curD;
   const dk = dayKey(Date.now()), todayN = (((S.stats || {}).days || {})[dk] || {}).cardrev || 0;
-  const total = (S.cards || []).length;
-  const dueN = (S.cards || []).filter(c => !c.dn && !c.grad && (c.due || 0) <= Date.now()).length;
-  const curD = getCurDayObj(curDay), bd = curD ? curResolveLesson(curD, false) : null;
-  const curN = (S.cards || []).filter(c => !c.dn && !c.grad && (c.day === curDay || (bd && c.vid === bd.vid))).length;
-  const weakN = (S.cards || []).filter(c => !c.dn && !c.grad && fcIsWeakCard(c)).length;
-  const nearN = (S.cards || []).filter(c => !c.dn && !c.grad && (c.lv || 1) >= 3).length;
-  const strongN = (S.cards || []).filter(c => c.grad || (c.lv || 1) >= 3).length;
+  const total = plan.unlocked.length;
+  const weakN = plan.active.filter(fcIsWeakCard).length;
+  const strongN = plan.unlocked.filter(c => c.grad || (c.lv || 1) >= 3).length;
   const memPct = total ? Math.round((strongN / total) * 100) : 0;
-  const missGloss = (S.cards || []).filter(c => c && c.en && !c.enDef).length;
-  const goalPct = Math.min(100, Math.round((todayN / 10) * 100));
-  const needDayHighlight = curN === 0;
+  const missGloss = plan.unlocked.filter(c => c && c.en && !c.enDef).length;
+  const s1Pct = plan.stage1Total ? Math.round((plan.stage1Done / plan.stage1Total) * 100) : 0;
+  const s1Done = plan.stage1Total > 0 && plan.stage1Due.length === 0;
+  const s2Status = plan.stage2Queue.length > 0
+    ? (plan.usedOld + '/' + plan.cap + ' · còn ' + plan.stage2Queue.length)
+    : (plan.oldCappedCount > 0 ? ('✓ Trần ' + plan.usedOld + '/' + plan.cap) : '✓ Sạch');
 
   let h = '<div class="fc-dash"><div class="fc-kpi">'
-    + '<span style="font-variant-numeric:tabular-nums">🎯 <b>' + todayN + '/10</b> hôm nay · 🧠 <b style="color:var(--ok)">' + memPct + '%</b></span>'
+    + '<span style="font-variant-numeric:tabular-nums">🎯 <b>' + todayN + '</b> lượt · 🧠 <b style="color:var(--ok)">' + memPct + '%</b></span>'
     + '<div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap">'
-    + '<button class="chip' + (needDayHighlight ? ' sel' : '') + '" data-a="fcharvest" style="margin:0;padding:4px 8px;font-weight:700">' + (needDayHighlight ? '✨ N' + curDay : '🧲 N' + curDay) + '</button>'
+    + '<button class="chip' + (plan.stage1Total === 0 ? ' sel' : '') + '" data-a="fcharvest" style="margin:0;padding:4px 8px;font-weight:700" title="Đồng bộ lại đoạn học Ngày ' + curDay + '">🧲 N' + curDay + '</button>'
+    + '<button class="chip" data-a="fcresetall" style="margin:0;padding:4px 8px" title="Reset sạch kho thẻ &amp; nạp lại theo ngày đang học">🔄</button>'
     + '<button class="chip" data-a="fcadd" style="margin:0;padding:4px 8px" title="Thêm thẻ">➕</button>'
     + (missGloss ? '<button class="chip" data-a="fcviall" style="margin:0;padding:4px 8px" title="Tạo nghĩa Anh–Anh">💡 ' + missGloss + '</button>' : '')
     + '<button class="chip' + (listView ? ' sel' : '') + '" data-a="clist" style="margin:0;padding:4px 8px">' + (listView ? '🃏 Thẻ' : '☰ Kho (' + total + ')') + '</button>'
     + '</div></div>'
-    + '<div class="fc-qbar"><i style="width:' + goalPct + '%"></i></div>'
-    + (_fcFolderFilter ? '<div style="margin:0 0 6px;display:flex;align-items:center;justify-content:space-between;padding:4px 8px;border-radius:8px;background:rgba(59,130,246,.1);font-size:12px"><span>📁 Đang ôn: <b>' + esc(_fcFolderFilter.label || _fcFolderFilter.key) + '</b></span><button class="chip" data-a="fcfil" data-v="all" style="margin:0;padding:2px 7px;font-size:11px">✕ Thoát</button></div>' : '')
+    + '<div class="fc-stages">'
+    + '<button class="fc-stg' + (s1Done ? ' done' : (plan.activeStage === 1 && (_fcFilter === 'smart' || _fcFilter === 'curday') ? ' on' : '')) + '" data-a="fcfil" data-v="curday"><b>① Bài Ngày ' + curDay + '</b><small>' + (s1Done ? '✓ Xong' : (plan.stage1Done + '/' + plan.stage1Total)) + '</small></button>'
+    + '<button class="fc-stg' + (plan.stage2Queue.length === 0 ? ' done' : (plan.activeStage === 2 && _fcFilter === 'smart' || _fcFilter === 'olddue' ? ' on' : '')) + '" data-a="fcfil" data-v="olddue"><b>② Bài cũ' + (plan.maxU > 1 ? (curDay === plan.maxU ? (' (N1–' + (curDay - 1) + ')') : ' (Ngày khác)') : '') + '</b><small>' + s2Status + '</small></button>'
+    + '</div>'
+    + '<div class="fc-qbar"><i style="width:' + s1Pct + '%"></i></div>'
+    + (_fcFolderFilter ? '<div style="margin:0 0 6px;display:flex;align-items:center;justify-content:space-between;padding:4px 8px;border-radius:8px;background:rgba(59,130,246,.1);font-size:12px"><span>📁 Đang ôn: <b>' + esc(_fcFolderFilter.label || _fcFolderFilter.key) + '</b></span><button class="chip" data-a="fcfil" data-v="smart" style="margin:0;padding:2px 7px;font-size:11px">✕ Thoát</button></div>' : '')
     + '<div class="fc-fils">'
-    + '<button class="chip' + (_fcFilter === 'all' && !_fcFolderFilter ? ' sel' : '') + '" data-a="fcfil" data-v="all">📚 Tất cả (' + deck().length + ')</button>'
-    + '<button class="chip' + (_fcFilter === 'due' ? ' sel' : '') + '" data-a="fcfil" data-v="due">⏰ Đến hạn (' + dueN + ')</button>'
-    + '<button class="chip' + (_fcFilter === 'curday' ? ' sel' : '') + '" data-a="fcfil" data-v="curday">📘 Ngày ' + curDay + ' (' + curN + ')</button>'
+    + '<button class="chip' + (_fcFilter === 'smart' && !_fcFolderFilter ? ' sel' : '') + '" data-a="fcfil" data-v="smart">🧠 Lộ trình</button>'
+    + '<button class="chip' + (_fcFilter === 'curday' ? ' sel' : '') + '" data-a="fcfil" data-v="curday">📘 Ngày ' + curDay + ' (' + plan.stage1Total + ')</button>'
+    + '<button class="chip' + (_fcFilter === 'olddue' ? ' sel' : '') + '" data-a="fcfil" data-v="olddue">🕰️ Bài cũ (' + plan.stage2Queue.length + ')</button>'
     + '<button class="chip' + (_fcFilter === 'weak' ? ' sel' : '') + '" data-a="fcfil" data-v="weak">🎯 Lỗi (' + weakN + ')</button>'
-    + '<button class="chip' + (_fcFilter === 'near' ? ' sel' : '') + '" data-a="fcfil" data-v="near">⭐ Sắp xong (' + nearN + ')</button>'
+    + '<button class="chip' + (_fcFilter === 'all' ? ' sel' : '') + '" data-a="fcfil" data-v="all">📚 Tất cả (' + plan.active.length + ')</button>'
     + '</div></div>';
   dash.innerHTML = h;
 }
 
 cards = function(){
+  fcEnsureV1427Reset();
+  fcSyncActiveLessonCards(null, {quiet: true});
+  fcSyncUnlockedHistory();
   gradSweep();
+  const plan = fcBrainPlan();
   const d = fcViewDeck(), el = $('#deck');
   fcRenderDash(); lvSummary(); podUI();
-  if(!S.cards.length){
-    const st = curStateOf(), curDay = (st && st.activeDay) || 1;
-    el.innerHTML = '<div class="card" style="text-align:center"><div class="mu" style="margin-bottom:8px">Chưa có thẻ phản xạ nào. Hãy rút ngay câu &amp; trọng tâm từ <b>Ngày ' + curDay + '</b> hoặc bấm ⭐ trong lúc học video!</div><button class="btn pri big2" data-a="fcharvest" style="width:100%">🧲 Rút câu tinh hoa từ Ngày ' + curDay + '</button></div>';
+  if(!plan.unlocked.length){
+    el.innerHTML = '<div class="card" style="text-align:center"><div class="mu" style="margin-bottom:8px">Chưa có câu trong đoạn học <b>Ngày ' + plan.curD + '</b>. Hãy mở video/bài học Ngày ' + plan.curD + ' để tải phụ đề hoặc bấm đồng bộ!</div><button class="btn pri big2" data-a="fcharvest" style="width:100%">🧲 Đồng bộ đoạn học Ngày ' + plan.curD + '</button></div>';
     return;
   }
   if(listView){ el.innerHTML = khoHtml(); khoRender(); return; }
   if(!d.length){
-    const msg = _fcFilter === 'due' ? '🎉 Bạn đã ôn sạch thẻ đến hạn hôm nay!' : '🎓 Không còn thẻ nào ở bộ lọc này!';
+    if(_fcFilter === 'smart' && !_fcFolderFilter){
+      if(plan.stage1Total === 0){
+        el.innerHTML = '<div class="card" style="text-align:center"><div class="mu" style="margin-bottom:8px">Chưa có phụ đề đoạn học cho <b>Ngày ' + plan.curD + '</b> — mở video Ngày ' + plan.curD + ' để tải phụ đề hoặc bấm đồng bộ.</div><button class="btn pri big2" data-a="fcharvest" style="width:100%">🧲 Đồng bộ đoạn học Ngày ' + plan.curD + '</button></div>';
+        return;
+      }
+      if(plan.oldCappedCount > 0){
+        el.innerHTML = '<div class="card" style="text-align:center"><div style="font-size:15px;font-weight:800;color:var(--ok);margin-bottom:6px">🎉 Hoàn thành mục tiêu não hôm nay!</div>'
+          + '<div class="mu" style="margin-bottom:10px">✅ Xong 100% Bài Ngày ' + plan.curD + ' · 🧠 Đã ôn <b>' + plan.usedOld + '</b> thẻ bài cũ (còn <b>' + plan.oldCappedCount + '</b> thẻ bài cũ được dời sang mai để tránh quá tải).</div>'
+          + '<button class="btn pri big2" data-a="fcmoreold" style="width:100%;margin-bottom:8px">➕ Ôn thêm 10 thẻ bài cũ</button>'
+          + '<div class="row"><button class="btn" data-a="fcfil" data-v="curday">📘 Ôn lại Bài Ngày ' + plan.curD + '</button><button class="btn" data-a="clist">☰ Kho theo ngày</button></div></div>';
+        return;
+      }
+      el.innerHTML = '<div class="card" style="text-align:center"><div style="font-size:15px;font-weight:800;color:var(--ok);margin-bottom:6px">🎉 Đã khóa sạch 100% Bài Ngày ' + plan.curD + ' &amp; bài cũ đến hạn hôm nay!</div>'
+        + '<div class="mu" style="margin-bottom:10px">Hẹn gặp lại các câu cần củng cố theo đúng mốc ghi nhớ Ebbinghaus <b>1 → 3 → 7 → 14 ngày</b>.</div>'
+        + '<div class="row"><button class="btn pri" data-a="fcfil" data-v="curday">📘 Luyện lại Bài Ngày ' + plan.curD + '</button><button class="btn" data-a="gradview">🏆 Thẻ đã tốt nghiệp</button></div></div>';
+      return;
+    }
+    const msg = (_fcFilter === 'olddue' || _fcFilter === 'due')
+      ? (plan.oldCappedCount > 0 ? ('🎉 Đã đạt trần ' + plan.usedOld + '/' + plan.cap + ' thẻ bài cũ hôm nay (còn ' + plan.oldCappedCount + ' thẻ dời sang mai).') : '🎉 Bạn đã ôn sạch thẻ bài cũ đến hạn hôm nay!')
+      : '🎓 Không còn thẻ nào ở bộ lọc này!';
     el.innerHTML = '<div class="card" style="text-align:center"><div class="mu" style="margin-bottom:8px">' + msg + '</div>'
-      + '<div class="row"><button class="btn pri" data-a="fcfil" data-v="all">📚 Xem tất cả thẻ</button><button class="btn" data-a="gradview">🏆 Thẻ đã tốt nghiệp</button></div></div>';
+      + (plan.oldCappedCount > 0 && (_fcFilter === 'olddue' || _fcFilter === 'due') ? '<button class="btn pri big2" data-a="fcmoreold" style="width:100%;margin-bottom:8px">➕ Ôn thêm 10 thẻ bài cũ</button>' : '')
+      + '<div class="row"><button class="btn pri" data-a="fcfil" data-v="smart">🧠 Về Lộ trình</button><button class="btn" data-a="gradview">🏆 Thẻ đã tốt nghiệp</button></div></div>';
     return;
   }
   if(ci >= d.length) ci = 0;
@@ -16725,6 +17484,13 @@ cards = function(){
   const hasOriginAudio = !!(c.vid && c.time != null);
 
   let h = '<div class="card fc">';
+  if(_fcFilter === 'smart' && !_fcFolderFilter){
+    if(plan.activeStage === 1){
+      h += '<div class="fc-sbar s1"><span>' + (c._relearn ? ('🔁 Ôn lại câu vừa quên · Ngày ' + plan.curD) : ('📘 Tầng 1 · Bài Ngày ' + plan.curD + ' (ưu tiên học trước)')) + '</span><span>còn ' + plan.stage1Due.length + '/' + plan.stage1Total + '</span></div>';
+    } else if(plan.activeStage === 2){
+      h += '<div class="fc-sbar s2"><span>✅ Xong Bài Ngày ' + plan.curD + ' · 🧠 Tầng 2: Bài cũ</span><span>' + plan.usedOld + '/' + plan.cap + ' hôm nay</span></div>';
+    }
+  }
 
   // Clean Top Metadata Line (Left: Level + Origin | Right: Index + Due Status)
   h += '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">'
@@ -16748,9 +17514,11 @@ cards = function(){
     + '</div>';
 
   const enConcept = c.enDef || fcOfflineConcept(c.en);
-  const sceneMeta = fcInferSceneAndIntent(c.en);
+  const cwMeta = fcContextWindow(c);
+  const ctxAround = cwMeta ? ((cwMeta.prev || '') + ' ' + (cwMeta.next || '')) : '';
+  const sceneMeta = fcInferSceneAndIntent(c.en, ctxAround);
   const kwChips = fcAutoWordChips(c);
-  const intentTxt = c.intent || sceneMeta.intent;
+  const intentTxt = (c.intent && c.intent !== '💬 Real-life statement') ? c.intent : sceneMeta.intent;
   const replyTxt = c.reply || sceneMeta.reply;
   const schemaHtml = (typeof stForceSchemaSvg === 'function') ? stForceSchemaSvg(c.en) : '';
   const directMeanHtml = '<div class="fc-gloss">'
@@ -16774,7 +17542,7 @@ cards = function(){
   if(_fcMode === 'cloze'){
     if(!_fcClz || _fcClz._en !== c.en){ _fcClz = fcMaskCloze(c.en); _fcClz._en = c.en; _fcClzPick = null; _fcClzAns = ''; }
     h += '<div class="fc-stage">'
-      + '<div class="fc-emo-sm">' + esc(cardEmo(c)) + '</div>'
+      + fcVisualStageHtml(c, true)
       + '<div style="margin:4px 0"><span class="fc-intent" style="margin:0">' + esc(intentTxt) + '</span></div>'
       + '<div style="margin-top:6px"><button class="big sm" data-a="spk" aria-label="Nghe">🔊</button> <button class="btn" data-a="fcslow" style="vertical-align:middle;min-height:40px;font-size:13px">🐢 0.72x</button></div></div>'
       + '<div class="mu" style="text-align:center;font-size:12px">Nghe và bắt đúng từ bị che (<b>' + esc(_fcClz.why) + '</b>) · chạm từ để tra từ điển:</div>'
@@ -16793,7 +17561,7 @@ cards = function(){
   }
   else if(_fcMode === 'speak'){
     h += '<div class="fc-stage">'
-      + '<div class="fc-emo-sm">' + esc(cardEmo(c)) + '</div>'
+      + fcVisualStageHtml(c, true)
       + '<div style="margin:4px 0"><span class="fc-intent" style="margin:0">' + esc(intentTxt) + '</span></div>'
       + '<div class="mu" style="font-size:12px">Nghe mẫu rồi nói bật lại trong 3 giây (tưởng tượng đúng cảnh!)</div>'
       + '<div style="margin:8px 0"><button class="big sm" data-a="spk">🔊</button> <button class="btn" data-a="fcslow" style="min-height:40px;font-size:13px">🐢 0.72x</button> <button class="btn" data-a="fcrectog" style="min-height:40px;font-size:13px">' + (_fcRecShow ? '🙈 Che chữ' : '👁️ Hiện chữ') + '</button></div></div>';
@@ -16813,17 +17581,17 @@ cards = function(){
     }
     h += '<div id="fcwpop" class="fc-wpop" style="' + (_fcWordPop && _fcWordPop.w && nw(c.en).includes(nw(_fcWordPop.w)) ? '' : 'display:none') + '">' + (_fcWordPop ? ('🔊 <b>' + esc(_fcWordPop.w) + '</b> → ' + esc(_fcWordPop.m)) : '') + '</div>';
     h += '<div class="fc-rates">'
-      + '<button class="fc-rbtn g0" data-a="fcrate" data-g="0"><span>😵 Khựng</span><small>' + fcIntervalLabel(lv, 0) + '</small></button>'
-      + '<button class="fc-rbtn g1" data-a="fcrate" data-g="1"><span>😬 Hơi vấp</span><small>' + fcIntervalLabel(lv, 1) + '</small></button>'
-      + '<button class="fc-rbtn g2" data-a="fcrate" data-g="2"><span>🙂 Chuẩn</span><small>' + fcIntervalLabel(lv, 2) + '</small></button>'
-      + '<button class="fc-rbtn g3" data-a="fcrate" data-g="3"><span>🚀 Bật ngay</span><small>' + fcIntervalLabel(lv, 3) + '</small></button>'
+      + '<button class="fc-rbtn g0" data-a="fcrate" data-g="0"><span>😵 Quên</span><small>' + fcIntervalLabel(lv, 0) + '</small></button>'
+      + '<button class="fc-rbtn g1" data-a="fcrate" data-g="1"><span>😬 Khựng</span><small>' + fcIntervalLabel(lv, 1) + '</small></button>'
+      + '<button class="fc-rbtn g2" data-a="fcrate" data-g="2"><span>🙂 Nhớ rõ</span><small>' + fcIntervalLabel(lv, 2) + '</small></button>'
+      + '<button class="fc-rbtn g3" data-a="fcrate" data-g="3"><span>⚡ Quá dễ</span><small>' + fcIntervalLabel(lv, 3) + '</small></button>'
       + '</div><div class="fc-foot"><button class="btn" data-a="cprac" style="flex:1">🔬 Phòng luyện âm sâu</button></div>';
   }
   else if(_fcMode === 'recall' && !flip){
     const hintStr = c.en.split(/\s+/).map(w => w.length <= 1 ? w : w[0] + w.slice(1).replace(/[a-zA-Z]/g, '_')).join(' ');
     const cw = fcContextWindow(c);
     h += '<div class="fc-stage">'
-      + '<div class="fc-emo-hero">' + esc(cardEmo(c)) + '</div>'
+      + fcVisualStageHtml(c, false)
       + '<div style="margin:2px 0 6px"><span class="fc-intent" style="margin:0">' + esc(intentTxt) + '</span></div>'
       + '<div class="mu" style="font-size:12px;margin-bottom:6px">🧠 Nhìn cảnh &amp; tình huống Anh–Anh → gõ hoặc nói ra câu tiếng Anh (0 dịch Việt!)</div>'
       + (cw && (cw.prev || cw.next) ? ('<div style="padding:7px 9px;border-radius:10px;background:var(--sf);font-size:12.5px;text-align:left;margin-bottom:8px">'
@@ -16854,8 +17622,8 @@ cards = function(){
       + '<div class="fc-rates">'
       + '<button class="fc-rbtn g0" data-a="fcrate" data-g="0"><span>😵 Quên</span><small>' + fcIntervalLabel(lv, 0) + '</small></button>'
       + '<button class="fc-rbtn g1" data-a="fcrate" data-g="1"><span>😬 Khựng</span><small>' + fcIntervalLabel(lv, 1) + '</small></button>'
-      + '<button class="fc-rbtn g2" data-a="fcrate" data-g="2"><span>🙂 Hiểu thẳng</span><small>' + fcIntervalLabel(lv, 2) + '</small></button>'
-      + '<button class="fc-rbtn g3" data-a="fcrate" data-g="3"><span>🚀 Bật ngay</span><small>' + fcIntervalLabel(lv, 3) + '</small></button>'
+      + '<button class="fc-rbtn g2" data-a="fcrate" data-g="2"><span>🙂 Nhớ rõ</span><small>' + fcIntervalLabel(lv, 2) + '</small></button>'
+      + '<button class="fc-rbtn g3" data-a="fcrate" data-g="3"><span>⚡ Quá dễ</span><small>' + fcIntervalLabel(lv, 3) + '</small></button>'
       + '</div>'
       + '<div class="fc-foot">'
       + '<button class="btn" data-a="spk">🔊 Nghe</button>'
@@ -16869,7 +17637,7 @@ cards = function(){
     // Crisp Think-in-English Front Stage (Visual Scene + Direct Audio + Active Answer Input/Mic)
     const cwFront = fcContextWindow(c);
     h += '<div class="fc-stage">'
-      + '<div class="fc-emo-hero">' + esc(cardEmo(c)) + '</div>'
+      + fcVisualStageHtml(c, false)
       + '<div style="margin:2px 0 4px"><span class="fc-intent" style="margin:0">' + esc(intentTxt) + '</span></div>'
       + '<div style="margin:8px 0;display:flex;justify-content:center;align-items:center;gap:12px">'
       + '<button class="big sm" data-a="spk" aria-label="Nghe chuẩn">🔊</button>'
@@ -17145,8 +17913,10 @@ saveCardAI = async function(i){
 
 /* --- Override khoHtml / khoRow / khoRender for Clean Folders, Day Grouping & Quick Play --- */
 khoHtml = function(){
+  const _maxU = typeof fcMaxUnlockedDay === 'function' ? fcMaxUnlockedDay() : 120;
+  const _uTot = (S.cards || []).filter(c => c && !c.dn && (!c.day || c.day <= _maxU)).length;
   return '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px">'
-    + '<b>☰ Kho Thẻ Nhớ (' + S.cards.length + ')</b>'
+    + '<b>☰ Kho Thẻ Nhớ (' + _uTot + ')</b>'
     + '<div style="display:flex;gap:4px"><button class="chip" data-a="cfoldall" style="margin:0;padding:4px 8px">📂 Mở/Gấp</button><button class="btn" data-a="clist" style="min-height:34px;font-size:12.5px;padding:0 10px">🃏 Luyện thẻ</button></div></div>'
     + '<input id="cq" type="search" placeholder="🔍 Tìm câu tiếng Anh, khái niệm hoặc Ngày..." value="' + esc(cardQ) + '" autocapitalize="off" autocorrect="off" spellcheck="false">'
     + '<div class="cfil">'
@@ -17176,7 +17946,8 @@ khoRender = function(){
   const box = $('#clr');
   if(!box) return;
   const q = fold(cardQ.trim()), PG = 15;
-  let src = S.cards.filter(c => !c.dn);
+  const maxU = typeof fcMaxUnlockedDay === 'function' ? fcMaxUnlockedDay() : 120;
+  let src = S.cards.filter(c => c && !c.dn && (!c.day || c.day <= maxU));
   if(cardFil === 'grad') src = src.filter(c => c.grad).sort((a, b) => (b.gradAt || 0) - (a.gradAt || 0));
   else {
     src = src.filter(c => !c.grad);
@@ -21716,7 +22487,7 @@ gmRender = function(){
   if(GS.step === 'listen'){
     b.innerHTML = head
       + '<div style="text-align:center;margin:14px 0">'
-      + '<div class="fc-emo-hero">' + esc(emoStr) + '</div>'
+      + fcVisualStageHtml(c, false)
       + '<div style="margin:4px 0 10px"><span class="fc-intent" style="margin:0">' + esc(intentStr) + '</span></div>'
       + '<button class="big" data-a="jsay">🔊</button>'
       + '<div class="mu" style="margin-top:10px">Bước 1/3 · Nhìn cảnh &amp; nghe thật kỹ (chữ đang ẩn)</div>'
@@ -21729,7 +22500,7 @@ gmRender = function(){
       + ((GS.jig.ok || GS.jig.shown) ? '<div class="row"><button class="btn pri big2" data-a="qnext">Tiếp tục: Đọc lại ➡️</button></div>' : '');
   } else {
     b.innerHTML = head
-      + '<div class="fc-emo-sm">' + esc(emoStr) + '</div>'
+      + fcVisualStageHtml(c, true)
       + '<div class="mu" style="text-align:center">Bước 3/3 · Đọc to câu sau (chạm từ bất kỳ để tra từ điển Anh–Anh)</div>'
       + '<div class="fc-phbox" style="text-align:center;margin:10px 0">' + fcRichEnHtml(c.en) + '</div>'
       + '<div id="gmwords" style="text-align:center"></div>'
@@ -21753,7 +22524,7 @@ openPr = function(en, list, idx){
       mref.parentNode.insertBefore(emoEl, mref);
     }
     const intentObj = fcInferSceneAndIntent(en);
-    emoEl.innerHTML = '<div class="fc-emo-sm">' + esc(cardEmo({en})) + '</div>'
+    emoEl.innerHTML = fcVisualStageHtml({en}, true)
       + '<div style="margin:2px 0 6px"><span class="fc-intent" style="margin:0">' + esc(intentObj.intent) + '</span></div>'
       + '<div class="mu" style="font-size:11px;margin-bottom:4px">Chạm bất kỳ từ nào để nghe chậm &amp; tra từ điển Anh–Anh</div>';
   }

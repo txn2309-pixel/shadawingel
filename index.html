@@ -361,6 +361,8 @@ textarea,input[type=text],input:not([type]){-webkit-user-select:text;user-select
 .fc-vstrip.sm{gap:4px;margin:3px 0}
 .fc-vstrip.sm .fc-vtile{width:34px;height:34px;border-radius:10px;font-size:18px}
 .fc-vstrip.sm .fc-vconn{font-size:11px}
+#bgbtn.on{background:rgba(79,70,229,.16);border-color:rgba(79,70,229,.45);color:#4f46e5;box-shadow:0 0 0 1px rgba(79,70,229,.18)}
+.bg-pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(79,70,229,.12);color:#4f46e5;margin-left:4px}
 .fc-dict-hdr{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .fc-dict-pos{font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--sf);color:var(--pr);text-transform:uppercase}
 .fc-dict-def{margin-top:4px;font-size:13.5px;line-height:1.4;color:var(--tx);font-weight:500}
@@ -756,7 +758,7 @@ body.shd-gm #sttopbtn,body:has(#gm.on) #sttopbtn,body:has(#md.on) #sttopbtn,body
   <div id="vdock">
     <div id="vbox"><div class="vid" id="player"></div><div id="cov" data-a="cov">🙈 Chạm để xem chữ</div><div id="pz"><span id="pzc"></span><button data-a="pzd" data-v="2">2s</button><button class="sel" data-a="pzd" data-v="2.5">2.5s</button><button data-a="pzd" data-v="4">4s</button></div></div><div id="yh" style="display:none"></div>
     <div class="r4"><button class="btn" id="spd" data-a="spd">🐢 1.0x</button><button class="btn" id="lp" data-a="loop">🔁 Lặp câu</button><button class="btn" id="pzb" data-a="pz" title="Chế độ Repetition: tự dừng sau mỗi câu để nhại lại">⏸️ Repeat</button><button class="btn" id="kid" data-a="kid">👶 Che chữ</button></div>
-    <div class="tl"><button id="pinb" data-a="pin" aria-label="Ghim đoạn">🚩 Ghim</button><div class="tlw"><input type="range" id="prog" min="0" max="1000" step="1" value="0"><div id="pins"></div></div><button id="pinall" data-a="pinall" style="display:none">✕ Xóa hết</button><button data-a="eye" aria-label="Nghe nhắm mắt">🎧</button></div>
+    <div class="tl"><button id="pinb" data-a="pin" aria-label="Ghim đoạn">🚩 Ghim</button><div class="tlw"><input type="range" id="prog" min="0" max="1000" step="1" value="0"><div id="pins"></div></div><button id="pinall" data-a="pinall" style="display:none">✕ Xóa hết</button><button id="bgbtn" data-a="bgmode" aria-label="Nghe nền tắt màn hình iPhone" title="Nghe nền tắt màn hình (iPhone Safari / PWA)">🌙</button><button data-a="eye" aria-label="Nghe nhắm mắt">🎧</button></div>
   </div>
   <div class="sk2"><button data-a="jump" data-v="-10">-10s</button><button data-a="jump" data-v="-3">-3s</button><input type="range" id="sl" min="-10" max="10" step="1" value="0"><button data-a="jump" data-v="3">+3s</button><button data-a="jump" data-v="10">+10s</button></div>
   <div id="fitb"></div>
@@ -766,7 +768,7 @@ body.shd-gm #sttopbtn,body:has(#gm.on) #sttopbtn,body:has(#md.on) #sttopbtn,body
   <div id="scenebrief"></div>
 </div>
 <div id="lwrap"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><div id="chips" style="flex:1;min-width:0"></div><span id="lcnt" class="lcnt"></span><button id="fab" class="on" data-a="fab">🔄 Tự cuộn</button><button class="chip" data-a="lsearchtog" style="flex:none;margin:0;padding:4px 8px;font-size:11.5px" title="Tìm câu trong bài">🔎</button></div><div id="lsearchrow" class="sbar" style="display:none"><input id="lsearch" type="search" placeholder="🔍 Tìm từ / câu trong bài đang học…" style="flex:1;min-height:34px;font-size:13px"><span id="lsearchcnt" class="mu" style="font-size:11.5px;flex:none"></span><button class="chip" data-a="lsearchclr" style="margin:0;flex:none">✕</button></div><div id="lines"></div></div><button id="sttopbtn" data-a="sttop" type="button">⬆ Đầu trang</button>
-<div id="kbox" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px"><div style="display:flex;align-items:center;gap:6px"><b>⚙️ Cài đặt &amp; Đồng bộ</b><span class="kbadge" id="appverbadge">v14.29</span></div><div id="cloud"><i></i><span>Local</span></div></div><input type="file" id="offdir" webkitdirectory directory multiple style="display:none"><input id="ktxt" type="hidden"><details class="kgrp" open><summary><span>🎨 Giao diện, Cỡ chữ &amp; Đồng bộ nhanh</span></summary><div id="brstat" class="mu" style="font-size:12px;margin:2px 0 4px">⏳ Đang kết nối tự động…</div><div id="offpackst" class="mu" style="font-size:11.5px;margin:2px 0 6px"></div><div class="mu" style="font-size:12px;font-weight:600">Màu nền:</div><div class="opt" style="margin:3px 0 6px"><button class="chip" data-a="thm" data-v="auto">🌓 Tự động</button><button class="chip" data-a="thm" data-v="light">☀️ Sáng</button><button class="chip" data-a="thm" data-v="dark">🌙 Tối</button></div><div class="mu" style="font-size:12px;font-weight:600">Cỡ chữ phụ đề:</div><div class="opt" style="margin:3px 0 6px"><button class="chip" data-a="fsize" data-v="sm">A- Nhỏ</button><button class="chip sel" data-a="fsize" data-v="md">A Chuẩn</button><button class="chip" data-a="fsize" data-v="lg">A+ Lớn</button></div><div class="mu" style="font-size:12px;font-weight:600">Âm lượng Loa ngoài / Bluetooth:</div><div class="opt" style="margin:3px 0 6px"><button class="chip sel" data-a="aboost" data-v="1">🔊 1.0x Chuẩn</button><button class="chip" data-a="aboost" data-v="1.5">📢 1.5x To rõ</button><button class="chip" data-a="aboost" data-v="2">📣 2.0x Mạnh</button></div><button class="btn" data-a="afixvol" style="width:100%;min-height:36px;font-size:12.5px;margin-bottom:6px">🔧 Khôi phục âm lượng Loa ngoài / Bluetooth</button><div class="row"><button class="btn" data-a="cloudpull" style="min-height:36px;font-size:12.5px">📥 Kéo Cloud</button><button class="btn" data-a="cloudpush" style="min-height:36px;font-size:12.5px">⬆️ Đẩy Cloud</button></div></details><details class="kgrp"><summary><span>🔑 API Keys &amp; Firebase (AI &amp; Cloud)</span></summary><div class="mu" style="margin-top:4px">Groq API Key (miễn phí — console.groq.com/keys, để trống vẫn dùng được Whisper PC)</div><input id="qtxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Gemini API Key (Gia sư AI — aistudio.google.com/apikey)</div><input id="gtxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Mã đồng bộ cá nhân (Sync ID)</div><input id="stxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Firebase apiKey</div><input id="fkey" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Firebase appId</div><input id="fapp" autocapitalize="off" autocorrect="off" spellcheck="false"><div id="kmsg" class="mu" style="margin-top:6px"></div></details><details class="kgrp"><summary><span>📘 Giáo án 120 Ngày (.json)</span></summary><div id="cur-kstat" class="mu" style="font-size:12px;margin:2px 0 6px">Đang dùng giáo án chuẩn 120 ngày tích hợp sẵn</div><div class="row"><button class="btn pri" data-a="curimp" style="min-height:36px;font-size:12.5px">📂 Nhập file .json</button><button class="btn" data-a="curexp" style="min-height:36px;font-size:12.5px">💾 Xuất giáo án</button></div><button class="btn" data-a="currestart1" style="width:100%;margin-top:6px;min-height:36px;font-size:12.5px">🔄 Về học lại từ Ngày 1 / Ghép lại chuẩn giáo trình</button><button class="btn" id="cur-rst" data-a="curreset" style="width:100%;margin-top:6px;min-height:36px;font-size:12.5px;display:none">↩️ Khôi phục giáo án 120 ngày gốc</button><input type="file" id="curfile" accept=".json,application/json" style="display:none"></details><details class="kgrp"><summary><span>🛟 Sao lưu Backup &amp; Dọn dữ liệu</span></summary><div class="row"><button class="btn" data-a="bkexp" style="min-height:36px;font-size:12.5px">💾 Xuất Backup (.json)</button><button class="btn" data-a="bkimp" style="min-height:36px;font-size:12.5px">📂 Khôi phục từ file</button></div><input type="file" id="bkfile" accept=".json,application/json" style="display:none"><button class="btn" data-a="clh" style="width:100%;margin-top:8px;min-height:36px;font-size:12.5px;color:var(--bad)">🗑️ Xóa dữ liệu thống kê</button></details><div class="row" style="margin-top:10px"><button class="btn pri" data-a="ksave">Lưu</button><button class="btn" data-a="kclose">Đóng</button></div></div>
+<div id="kbox" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px"><div style="display:flex;align-items:center;gap:6px"><b>⚙️ Cài đặt &amp; Đồng bộ</b><span class="kbadge" id="appverbadge">v14.30</span></div><div id="cloud"><i></i><span>Local</span></div></div><input type="file" id="offdir" webkitdirectory directory multiple style="display:none"><input id="ktxt" type="hidden"><details class="kgrp" open><summary><span>🎨 Giao diện, Cỡ chữ &amp; Đồng bộ nhanh</span></summary><div id="brstat" class="mu" style="font-size:12px;margin:2px 0 4px">⏳ Đang kết nối tự động…</div><div id="offpackst" class="mu" style="font-size:11.5px;margin:2px 0 6px"></div><div class="mu" style="font-size:12px;font-weight:600">Màu nền:</div><div class="opt" style="margin:3px 0 6px"><button class="chip" data-a="thm" data-v="auto">🌓 Tự động</button><button class="chip" data-a="thm" data-v="light">☀️ Sáng</button><button class="chip" data-a="thm" data-v="dark">🌙 Tối</button></div><div class="mu" style="font-size:12px;font-weight:600">Cỡ chữ phụ đề:</div><div class="opt" style="margin:3px 0 6px"><button class="chip" data-a="fsize" data-v="sm">A- Nhỏ</button><button class="chip sel" data-a="fsize" data-v="md">A Chuẩn</button><button class="chip" data-a="fsize" data-v="lg">A+ Lớn</button></div><div class="mu" style="font-size:12px;font-weight:600">Âm lượng Loa ngoài / Bluetooth:</div><div class="opt" style="margin:3px 0 6px"><button class="chip sel" data-a="aboost" data-v="1">🔊 1.0x Chuẩn</button><button class="chip" data-a="aboost" data-v="1.5">📢 1.5x To rõ</button><button class="chip" data-a="aboost" data-v="2">📣 2.0x Mạnh</button></div><button class="btn" data-a="afixvol" style="width:100%;min-height:36px;font-size:12.5px;margin-bottom:6px">🔧 Khôi phục âm lượng Loa ngoài / Bluetooth</button><div class="row"><button class="btn" data-a="cloudpull" style="min-height:36px;font-size:12.5px">📥 Kéo Cloud</button><button class="btn" data-a="cloudpush" style="min-height:36px;font-size:12.5px">⬆️ Đẩy Cloud</button></div></details><details class="kgrp"><summary><span>🔑 API Keys &amp; Firebase (AI &amp; Cloud)</span></summary><div class="mu" style="margin-top:4px">Groq API Key (miễn phí — console.groq.com/keys, để trống vẫn dùng được Whisper PC)</div><input id="qtxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Gemini API Key (Gia sư AI — aistudio.google.com/apikey)</div><input id="gtxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Mã đồng bộ cá nhân (Sync ID)</div><input id="stxt" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Firebase apiKey</div><input id="fkey" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="mu" style="margin-top:8px">Firebase appId</div><input id="fapp" autocapitalize="off" autocorrect="off" spellcheck="false"><div id="kmsg" class="mu" style="margin-top:6px"></div></details><details class="kgrp"><summary><span>📘 Giáo án 120 Ngày (.json)</span></summary><div id="cur-kstat" class="mu" style="font-size:12px;margin:2px 0 6px">Đang dùng giáo án chuẩn 120 ngày tích hợp sẵn</div><div class="row"><button class="btn pri" data-a="curimp" style="min-height:36px;font-size:12.5px">📂 Nhập file .json</button><button class="btn" data-a="curexp" style="min-height:36px;font-size:12.5px">💾 Xuất giáo án</button></div><button class="btn" data-a="currestart1" style="width:100%;margin-top:6px;min-height:36px;font-size:12.5px">🔄 Về học lại từ Ngày 1 / Ghép lại chuẩn giáo trình</button><button class="btn" id="cur-rst" data-a="curreset" style="width:100%;margin-top:6px;min-height:36px;font-size:12.5px;display:none">↩️ Khôi phục giáo án 120 ngày gốc</button><input type="file" id="curfile" accept=".json,application/json" style="display:none"></details><details class="kgrp"><summary><span>🛟 Sao lưu Backup &amp; Dọn dữ liệu</span></summary><div class="row"><button class="btn" data-a="bkexp" style="min-height:36px;font-size:12.5px">💾 Xuất Backup (.json)</button><button class="btn" data-a="bkimp" style="min-height:36px;font-size:12.5px">📂 Khôi phục từ file</button></div><input type="file" id="bkfile" accept=".json,application/json" style="display:none"><button class="btn" data-a="clh" style="width:100%;margin-top:8px;min-height:36px;font-size:12.5px;color:var(--bad)">🗑️ Xóa dữ liệu thống kê</button></details><div class="row" style="margin-top:10px"><button class="btn pri" data-a="ksave">Lưu</button><button class="btn" data-a="kclose">Đóng</button></div></div>
 </section>
 <section id="s-cards">
   <h2>🃏 Kho Thẻ Nhớ</h2>
@@ -835,7 +837,7 @@ body.shd-gm #sttopbtn,body:has(#gm.on) #sttopbtn,body:has(#md.on) #sttopbtn,body
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const K='shadow_v1';let S=null;
-let cardFil='day',cardQ='',cardPg={},cardOpen={},libOpen={},PL=null,BG=null,cqT=null;const FB={},FC=new WeakMap(),SGC={},DLC={};let LOWQ=[];const APP_VERSION='2026.12.23-shd120-studio-ui-v14.29';let bonusMin=10,fitOpen=false,SEG=null,apT=null,HV=null,SH=null,RS=null,_gl={t:0,n:1},_asLast='';
+let cardFil='day',cardQ='',cardPg={},cardOpen={},libOpen={},PL=null,BG=null,cqT=null;const FB={},FC=new WeakMap(),SGC={},DLC={};let LOWQ=[];const APP_VERSION='2026.12.24-shd120-studio-ui-v14.30';let bonusMin=10,fitOpen=false,SEG=null,apT=null,HV=null,SH=null,RS=null,_gl={t:0,n:1},_asLast='';
 function init(){return{videos:[],cur:'day_001',lines:{},cards:[],hist:[],kid:false,folders:[],offMedia:[]}}
 try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
 if(!S||!S.videos)S=init();
@@ -850,7 +852,7 @@ try{const pri=typeof _cloudPriIds==='function'?_cloudPriIds():[],priSet=new Set(
 const slimV=v=>{const o={id:v.id,title:String(v.title||'').slice(0,90),date:v.date||0};if(v.ch)o.ch=String(v.ch).slice(0,40);if(v.dur)o.dur=v.dur;if(v.subSrc)o.subSrc=v.subSrc;if(v.cls)o.cls={stage:v.cls.stage,wpm:v.cls.wpm,isSong:!!v.cls.isSong};return o};
 pri.forEach(id=>{const v=byId.get(id);if(v)compactV.push(slimV(v))});
 for(let i=(S.videos||[]).length-1;i>=0&&compactV.length<180;i--){const v=S.videos[i];if(v&&!priSet.has(v.id))compactV.push(slimV(v))}
-const m={_ts:S._ts||Date.now(),_idb:1,cur:S.cur,kid:S.kid,kidMode:S.kidMode||0,rollWin:S.rollWin||20,preferRollMp3:!!S.preferRollMp3,rollLocal:S.rollLocal||{},videos:compactV,lines:{},cards:(S.cards||[]).slice(-350),fcSchemaV:S.fcSchemaV||0,fcResetAt:S.fcResetAt||0,fcCap:S.fcCap||null,fcDel:(S.fcDel||[]).slice(-400),hist:(S.hist||[]).slice(-150),stats:typeof _compactStats==='function'?_compactStats(S.stats):(S.stats||{days:{},words:{}}),goal:S.goal||null,pod:S.pod||null,hvr:typeof _compactHvr==='function'?_compactHvr(S.hvr):{},curState:S.curState||{},curMeta:S.curMeta||null,lineComp:S.lineComp||{},everFuzzy:S.everFuzzy||{},sosLog:S.sosLog||{},earPass:S.earPass||{},offPins:S.offPins||{},offMedia:(S.offMedia||[]).slice(0,30),delv:(S.delv||[]).slice(-3000),delf:(S.delf||[]).slice(-60),folders:(S.folders||[]).slice(0,15)};
+const m={_ts:S._ts||Date.now(),_idb:1,cur:S.cur,kid:S.kid,kidMode:S.kidMode||0,rollWin:S.rollWin||20,preferRollMp3:!!S.preferRollMp3,bgAudioMode:!!S.bgAudioMode,rollLocal:S.rollLocal||{},videos:compactV,lines:{},cards:(S.cards||[]).slice(-350),fcSchemaV:S.fcSchemaV||0,fcResetAt:S.fcResetAt||0,fcCap:S.fcCap||null,fcDel:(S.fcDel||[]).slice(-400),hist:(S.hist||[]).slice(-150),stats:typeof _compactStats==='function'?_compactStats(S.stats):(S.stats||{days:{},words:{}}),goal:S.goal||null,pod:S.pod||null,hvr:typeof _compactHvr==='function'?_compactHvr(S.hvr):{},curState:S.curState||{},curMeta:S.curMeta||null,lineComp:S.lineComp||{},everFuzzy:S.everFuzzy||{},sosLog:S.sosLog||{},earPass:S.earPass||{},offPins:S.offPins||{},offMedia:(S.offMedia||[]).slice(0,30),delv:(S.delv||[]).slice(-3000),delf:(S.delf||[]).slice(-60),folders:(S.folders||[]).slice(0,15)};
 localStorage.setItem(K,JSON.stringify(m))}catch(e){try{localStorage.removeItem(K);localStorage.setItem(K,JSON.stringify({_ts:S._ts||Date.now(),_idb:1,cur:S.cur,curState:S.curState||{},curMeta:S.curMeta||null}))}catch(e2){}}};
 const save=()=>{S._ts=Date.now();saveLocal();if(typeof cloudPush==='function')cloudPush()};
 let tm;const toast=(m,d)=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tm);tm=setTimeout(()=>t.style.display='none',d||2600)};
@@ -2577,7 +2579,7 @@ const pickedV=[];pri.forEach(id=>{const v=byId.get(id);if(v)pickedV.push(_compac
 for(let i=allV.length-1;i>=0&&pickedV.length<260;i--){const v=allV[i];if(v&&!priSet.has(v.id)&&(S.lines[v.id]&&S.lines[v.id].length>=2)&&!(v.cls&&v.cls.isSong))pickedV.push(_compactCloudVid(v))}
 const pickedSet=new Set(pickedV.map(v=>v.id));
 const isFromPC=!!(typeof _BR_INFO==='object'&&_BR_INFO&&_BR_INFO.ok);
-const o={cleanList:true,fromPC:isFromPC,videos:pickedV,cur:S.cur,kid:S.kid,kidMode:S.kidMode||0,rollWin:S.rollWin||20,cards:_compactCards(S.cards),fcSchemaV:S.fcSchemaV||0,fcResetAt:S.fcResetAt||0,fcCap:S.fcCap||null,fcDel:(S.fcDel||[]).slice(-400),hist:(S.hist||[]).slice(-150),lines:{},keys:{sd:getKey()||(window._ckeys||{}).sd||'',gem:getGem()||(window._ckeys||{}).gem||'',groq:getGroq()||(window._ckeys||{}).groq||''},stats:_compactStats(S.stats),goal:S.goal||null,pod:S.pod||null,hvr:_compactHvr(S.hvr),vp:{},plan:null,folders:(S.folders||[]).slice(0,12).map(f=>({id:f.id,name:f.name,type:f.type,vids:(f.vids||[]).filter(id=>pickedSet.has(id)).slice(0,60)})).filter(f=>f.vids.length),lm:S.libMode||'ch',av:S.appVer||'',ls:S.lastScannedLevel||0,as:null,ph:[],bs:[],dv:(S.delv||[]).filter(id=>!priSet.has(id)).slice(-120),df:(S.delf||[]).slice(-30),curState:S.curState||{},curMeta:S.curMeta||null,lineComp:S.lineComp||{},everFuzzy:S.everFuzzy||{},sosLog:S.sosLog||{},earPass:S.earPass||{},offPins:S.offPins||{},om:(S.offMedia||[]).slice(0,30)};
+const o={cleanList:true,fromPC:isFromPC,videos:pickedV,cur:S.cur,kid:S.kid,kidMode:S.kidMode||0,rollWin:S.rollWin||20,bgAudioMode:!!S.bgAudioMode,cards:_compactCards(S.cards),fcSchemaV:S.fcSchemaV||0,fcResetAt:S.fcResetAt||0,fcCap:S.fcCap||null,fcDel:(S.fcDel||[]).slice(-400),hist:(S.hist||[]).slice(-150),lines:{},keys:{sd:getKey()||(window._ckeys||{}).sd||'',gem:getGem()||(window._ckeys||{}).gem||'',groq:getGroq()||(window._ckeys||{}).groq||''},stats:_compactStats(S.stats),goal:S.goal||null,pod:S.pod||null,hvr:_compactHvr(S.hvr),vp:{},plan:null,folders:(S.folders||[]).slice(0,12).map(f=>({id:f.id,name:f.name,type:f.type,vids:(f.vids||[]).filter(id=>pickedSet.has(id)).slice(0,60)})).filter(f=>f.vids.length),lm:S.libMode||'ch',av:S.appVer||'',ls:S.lastScannedLevel||0,as:null,ph:[],bs:[],dv:(S.delv||[]).filter(id=>!priSet.has(id)).slice(-120),df:(S.delf||[]).slice(-30),curState:S.curState||{},curMeta:S.curMeta||null,lineComp:S.lineComp||{},everFuzzy:S.everFuzzy||{},sosLog:S.sosLog||{},earPass:S.earPass||{},offPins:S.offPins||{},om:(S.offMedia||[]).slice(0,30)};
 if(byteLen(JSON.stringify(o))>480000){o.hvr={};o.hist=o.hist.slice(-60);o.cards=o.cards.slice(-200);o.videos=pickedV.filter(v=>priSet.has(v.id))}
 let room=Math.max(0,620000-byteLen(JSON.stringify(o))),omit=0;_overflowLineIds=[];
 const ord=pri.concat(pickedV.map(v=>v.id).filter(x=>!priSet.has(x)));
@@ -2610,7 +2612,7 @@ if(r.videos&&r.videos.length){
 }
 remBound.forEach(id=>{if(typeof isYtId==='function'&&isYtId(id)&&!(S.videos||[]).some(v=>v.id===id)){S.videos=S.videos||[];S.videos.push({id,title:remTitles[id]||('Video '+id),date:Date.now()})}});
 const _maxPosTs=cs=>{let mx=0;Object.values(cs||{}).forEach(st=>{if(st&&(st.activeDayAt||0)>mx)mx=st.activeDayAt||0});return mx};
-if(r.cur&&(!S.cur||_maxPosTs(remCS0)>=_maxPosTs(S.curState)))S.cur=r.cur;S.kid=!!r.kid;if(r.kidMode!=null)S.kidMode=r.kidMode;if(r.rollWin)S.rollWin=r.rollWin;{const _rfv=r.fcSchemaV||0,_lfv=S.fcSchemaV||0,_rfr=r.fcResetAt||0,_lfr=S.fcResetAt||0;if(_rfv>_lfv||(_rfv===_lfv&&_rfr>_lfr)){S.cards=Array.isArray(r.cards)?r.cards:[];S.fcSchemaV=_rfv;S.fcResetAt=_rfr;S.fcCap=r.fcCap||null;S.fcDel=Array.isArray(r.fcDel)?r.fcDel.slice(-400):[]}else if(_lfv>_rfv||(_lfv===_rfv&&_lfr>_rfr)){try{setTimeout(()=>{if(typeof cloudPush==='function')cloudPush(true)},400)}catch(e){}}else{S.cards=(r.cards&&r.cards.length)?r.cards:(S.cards||[]);if(Array.isArray(r.fcDel)){const _ds=new Set((S.fcDel||[]).concat(r.fcDel));S.fcDel=[..._ds].slice(-400)}if(r.fcCap){if(!S.fcCap||r.fcCap.dk>S.fcCap.dk)S.fcCap=r.fcCap;else if(r.fcCap.dk===S.fcCap.dk)S.fcCap={dk:r.fcCap.dk,used:Math.max(S.fcCap.used||0,r.fcCap.used||0),extra:Math.max(S.fcCap.extra||0,r.fcCap.extra||0)}}}}S.hist=(r.hist&&r.hist.length)?r.hist:(S.hist||[]);S.stats=r.stats||S.stats||{days:{},words:{}};S.goal=r.goal||S.goal;S.pod=r.pod||S.pod;if(r.vp&&Object.keys(r.vp).length)S.videoProgress=Object.assign({},S.videoProgress||{},r.vp);if(r.plan)S.plan=r.plan;{const rf=(r.folders||[]).filter(f=>!df.has(f.id)),ids=new Set(rf.map(f=>f.id));S.folders=rf.concat((S.folders||[]).filter(f=>!ids.has(f.id)&&!df.has(f.id)))}S.libMode=r.lm||S.libMode;S.appVer=r.av||S.appVer;S.lastScannedLevel=r.ls||S.lastScannedLevel;S.activeSeg=r.as||S.activeSeg||null;
+if(r.cur&&(!S.cur||_maxPosTs(remCS0)>=_maxPosTs(S.curState)))S.cur=r.cur;S.kid=!!r.kid;if(r.kidMode!=null)S.kidMode=r.kidMode;if(r.rollWin)S.rollWin=r.rollWin;if(r.bgAudioMode!=null)S.bgAudioMode=!!r.bgAudioMode;{const _rfv=r.fcSchemaV||0,_lfv=S.fcSchemaV||0,_rfr=r.fcResetAt||0,_lfr=S.fcResetAt||0;if(_rfv>_lfv||(_rfv===_lfv&&_rfr>_lfr)){S.cards=Array.isArray(r.cards)?r.cards:[];S.fcSchemaV=_rfv;S.fcResetAt=_rfr;S.fcCap=r.fcCap||null;S.fcDel=Array.isArray(r.fcDel)?r.fcDel.slice(-400):[]}else if(_lfv>_rfv||(_lfv===_rfv&&_lfr>_rfr)){try{setTimeout(()=>{if(typeof cloudPush==='function')cloudPush(true)},400)}catch(e){}}else{S.cards=(r.cards&&r.cards.length)?r.cards:(S.cards||[]);if(Array.isArray(r.fcDel)){const _ds=new Set((S.fcDel||[]).concat(r.fcDel));S.fcDel=[..._ds].slice(-400)}if(r.fcCap){if(!S.fcCap||r.fcCap.dk>S.fcCap.dk)S.fcCap=r.fcCap;else if(r.fcCap.dk===S.fcCap.dk)S.fcCap={dk:r.fcCap.dk,used:Math.max(S.fcCap.used||0,r.fcCap.used||0),extra:Math.max(S.fcCap.extra||0,r.fcCap.extra||0)}}}}S.hist=(r.hist&&r.hist.length)?r.hist:(S.hist||[]);S.stats=r.stats||S.stats||{days:{},words:{}};S.goal=r.goal||S.goal;S.pod=r.pod||S.pod;if(r.vp&&Object.keys(r.vp).length)S.videoProgress=Object.assign({},S.videoProgress||{},r.vp);if(r.plan)S.plan=r.plan;{const rf=(r.folders||[]).filter(f=>!df.has(f.id)),ids=new Set(rf.map(f=>f.id));S.folders=rf.concat((S.folders||[]).filter(f=>!ids.has(f.id)&&!df.has(f.id)))}S.libMode=r.lm||S.libMode;S.appVer=r.av||S.appVer;S.lastScannedLevel=r.ls||S.lastScannedLevel;S.activeSeg=r.as||S.activeSeg||null;
 const _curResetMax=cs=>{let mx=0;Object.values(cs||{}).forEach(st=>{if(st&&(st.resetAt||0)>mx)mx=st.resetAt||0});return mx};
 const _curActMax=cs=>{let mx=0;Object.values(cs||{}).forEach(st=>{const a=(typeof curLatestActivityTs==='function')?curLatestActivityTs(st):((st&&st.activeDayAt)||0);if(a>mx)mx=a});return mx};
 const _prevResetMax=_curResetMax(S.curState),_locActMax=_curActMax(S.curState);
@@ -2918,20 +2920,25 @@ function audioCreateAndStartRecorder(stream, mimes, timeslice, wireFn){
   throw lastErr || new Error('MediaRecorder failed');
 }
 
+function bgIsPlayingNative(){
+  const el = $('#offmedia');
+  return !!(el && !el.paused && !el.ended);
+}
+
 function audioRestorePlaybackSession(forceHard){
   if(forceHard) audioReleaseAllMics();
   if(!forceHard && audioHasActiveMic()) return;
   try{
-    if(navigator.audioSession && (forceHard || _audioUsedMicOnce)){
+    if(navigator.audioSession && (forceHard || _audioUsedMicOnce || S.bgAudioMode || bgIsPlayingNative())){
       if(navigator.audioSession.type !== 'playback'){
         navigator.audioSession.type = 'playback';
       }
-      if(_audioIsStandalonePwa()){
+      if(_audioIsStandalonePwa() && !S.bgAudioMode && !bgIsPlayingNative()){
         clearTimeout(_audioPwaResetT);
         _audioPwaResetT = setTimeout(() => {
           _audioPwaResetT = null;
           try{
-            if(!audioHasActiveMic() && navigator.audioSession && navigator.audioSession.type === 'playback'){
+            if(!audioHasActiveMic() && !S.bgAudioMode && !bgIsPlayingNative() && navigator.audioSession && navigator.audioSession.type === 'playback'){
               navigator.audioSession.type = 'auto';
             }
           }catch(_){}
@@ -2963,8 +2970,17 @@ function audioRestorePlaybackSession(forceHard){
 
 try{
   document.addEventListener('visibilitychange', () => {
-    if(document.visibilityState === 'visible' && !audioHasActiveMic() && _audioIsStandalonePwa()){
-      try{ if(navigator.audioSession) navigator.audioSession.type = 'auto'; }catch(_){}
+    if(document.visibilityState === 'visible'){
+      if(!audioHasActiveMic() && _audioIsStandalonePwa() && !S.bgAudioMode && !bgIsPlayingNative()){
+        try{ if(navigator.audioSession) navigator.audioSession.type = 'auto'; }catch(_){}
+      }
+      const el = $('#offmedia');
+      if(el && !el.paused && !el.ended){
+        const curT = (el._bgOffSec || 0) + (el.currentTime || 0);
+        try{ if(typeof _shdClockSet === 'function') _shdClockSet(curT); else T = curT; }catch(_){}
+        try{ if(typeof sync === 'function') sync(); }catch(_){}
+        try{ if(typeof bgUpdateMediaSession === 'function') bgUpdateMediaSession(el, el._bgMeta, el._bgOffSec || 0); }catch(_){}
+      }
     }
   });
 }catch(e){}
@@ -2983,6 +2999,7 @@ function audioAttachBoost(el, targetGain){
   if(!el) return;
   try{ el.muted = false; el.volume = 1.0; }catch(e){}
   if(!_BOOST_MAP || !_audioIsSameOriginMedia(el)) return;
+  if(el.id === 'offmedia' && (S.bgAudioMode || _audioIsStandalonePwa())) return;
   const g = Math.max(1.0, Math.min(2.4, +targetGain || 1.0));
   const existing = _BOOST_MAP.get(el);
   if(existing){
@@ -3908,6 +3925,135 @@ function offMountTtsPlayer(id, meta, a){
   };
 }
 
+const _BG_ART_SVG = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#0d9488"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#g)"/><text x="256" y="295" text-anchor="middle" font-size="220" fill="#fff">🎧</text></svg>');
+let _bgResumeAt = null, _bgPosLastTs = 0;
+
+function bgSyncUi(){
+  const b = $('#bgbtn');
+  if(!b) return;
+  const on = !!S.bgAudioMode;
+  b.classList.toggle('on', on);
+  b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  b.title = on ? 'Đang bật Nghe nền iPhone (tự lặp đoạn & màn hình khóa) — bấm để tắt' : 'Nghe nền tắt màn hình (iPhone Safari / PWA)';
+}
+
+function bgUpdateMediaSession(el, meta, offsetSec){
+  try{
+    if(!('mediaSession' in navigator) || !el) return;
+    const st = typeof curStateOf === 'function' ? curStateOf() : null;
+    const dNum = (typeof SEG !== 'undefined' && SEG && SEG.curDay) ? SEG.curDay : ((st && st.activeDay) || 0);
+    const title = (dNum ? ('Ngày ' + dNum + ' · ') : '') + String((meta && meta.title) || 'Shadowing English');
+    if(typeof MediaMetadata === 'function'){
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title,
+        artist: 'Shadowing English 120N · Nghe nền',
+        album: el.loop ? 'Lặp đoạn tự động · iPhone PWA' : 'Bài nghe Shadowing',
+        artwork: [{src: _BG_ART_SVG, sizes: '512x512', type: 'image/svg+xml'}]
+      });
+    }
+    const safeH = (act, fn) => { try{ navigator.mediaSession.setActionHandler(act, fn); }catch(_){} };
+    safeH('play', () => {
+      try{ if(navigator.audioSession && !audioHasActiveMic()) navigator.audioSession.type = 'playback'; }catch(_){}
+      el.play().catch(()=>{});
+    });
+    safeH('pause', () => { try{ el.pause(); }catch(_){} });
+    safeH('seekbackward', d => {
+      const step = (d && d.seekOffset) || 5;
+      try{ el.currentTime = Math.max(0, (el.currentTime || 0) - step); }catch(_){}
+    });
+    safeH('seekforward', d => {
+      const step = (d && d.seekOffset) || 5;
+      const dur = isFinite(el.duration) && el.duration > 0 ? el.duration : 9999;
+      try{ el.currentTime = Math.min(dur, (el.currentTime || 0) + step); }catch(_){}
+    });
+    safeH('seekto', d => {
+      if(d && d.seekTime != null && isFinite(d.seekTime)){
+        try{ el.currentTime = Math.max(0, d.seekTime); }catch(_){}
+      }
+    });
+    navigator.mediaSession.playbackState = el.paused ? 'paused' : 'playing';
+    if(typeof navigator.mediaSession.setPositionState === 'function' && isFinite(el.duration) && el.duration > 0){
+      try{
+        navigator.mediaSession.setPositionState({
+          duration: el.duration,
+          playbackRate: el.playbackRate || 1,
+          position: Math.max(0, Math.min(el.duration, el.currentTime || 0))
+        });
+      }catch(_){}
+    }
+  }catch(e){}
+}
+
+function bgApplyToEl(el, meta, offsetSec){
+  if(!el) return;
+  el._bgOffSec = +offsetSec || 0;
+  el._bgMeta = meta || null;
+  el.loop = !!S.bgAudioMode;
+  bgSyncUi();
+  bgUpdateMediaSession(el, meta, offsetSec);
+}
+
+async function bgToggleMode(){
+  S.bgAudioMode = !S.bgAudioMode;
+  if(S.bgAudioMode){
+    S.preferRollMp3 = true;
+    save();
+    bgSyncUi();
+    if(S.cur && isYtId(S.cur)){
+      _bgResumeAt = (typeof T === 'number' && isFinite(T)) ? T : 0;
+      try{ yt('pauseVideo'); }catch(e){}
+      const hit = typeof rollFindCachedForVid === 'function' ? rollFindCachedForVid(S.cur) : null;
+      if(hit){
+        player();
+        toast('🌙 Đã bật Nghe nền iPhone (MP3 đoạn học · tự lặp khi tắt màn hình!)', 3400);
+        return;
+      }
+      if(typeof cloud !== 'undefined' && cloud && cloud.db && cloud.fs){
+        toast('📥 Đang kéo bản MP3 đoạn học từ Cloud để nghe tắt màn hình…', 2800);
+        try{ await rollPullPhone({quiet: true}); }catch(e){}
+        const hit2 = typeof rollFindCachedForVid === 'function' ? rollFindCachedForVid(S.cur) : null;
+        if(hit2){
+          player();
+          toast('🌙 Đã tải xong MP3 — bấm ▶ rồi tắt màn hình nghe nền ngay!', 3600);
+          return;
+        }
+        toast('🌙 Bài này chưa có MP3 trên Cloud — mở mo_app.bat trên PC 1 lần để tự cắt MP3 đẩy Cloud, sau đó iPhone nghe tắt màn hình 100%!', 4600);
+        return;
+      }
+      if(_BR_INFO && _BR_INFO.ok && _BR_INFO.roll_audio){
+        toast('⚡ Đang tạo bản MP3 đoạn học từ Trạm PC…', 2800);
+        try{ rollSyncPC({quiet: false}); }catch(e){}
+        return;
+      }
+      toast('🌙 Đã bật Nghe nền! (Video YT cần kéo MP3 cuốn chiếu từ Cloud/PC để phát khi tắt màn hình; bài Offline MP3 nghe nền được ngay!)', 4200);
+      return;
+    }
+    const el = $('#offmedia');
+    if(el){
+      bgApplyToEl(el, el._bgMeta, el._bgOffSec || 0);
+      try{ if(navigator.audioSession && !audioHasActiveMic()) navigator.audioSession.type = 'playback'; }catch(_){}
+      el.play().catch(()=>{});
+      toast('🌙 Đã bật Nghe nền iPhone (tự lặp đoạn & điều khiển trên Màn hình khóa!)', 3400);
+    } else {
+      toast('🌙 Đã bật Nghe nền iPhone — mở bài MP3/Offline rồi bấm ▶ để nghe tắt màn hình!', 3200);
+    }
+  } else {
+    save();
+    bgSyncUi();
+    const el = $('#offmedia');
+    if(el){
+      el.loop = false;
+      bgUpdateMediaSession(el, el._bgMeta, el._bgOffSec || 0);
+      if(!el.paused && _audioIsStandalonePwa() && !audioHasActiveMic()){
+        try{ if(navigator.audioSession) navigator.audioSession.type = 'playback'; }catch(_){}
+      } else if(el.paused && _audioIsStandalonePwa() && !audioHasActiveMic()){
+        try{ if(navigator.audioSession) navigator.audioSession.type = 'auto'; }catch(_){}
+      }
+    }
+    toast('☀️ Đã tắt chế độ Nghe nền tự lặp', 2200);
+  }
+}
+
 function offMountHtmlMedia(id, meta, srcUrl, isVideo, badgeText, offsetSec){
   offStopTts();
   const offS = +offsetSec || 0;
@@ -3922,32 +4068,63 @@ function offMountHtmlMedia(id, meta, srcUrl, isVideo, badgeText, offsetSec){
       + '<div class="au-title">' + esc((meta && meta.title) || id) + '</div>'
       + '<div class="au-sub" id="offtime">00:00 / ' + fmt((meta && meta.duration) || 30) + (meta && meta.accents ? (' · ' + esc(meta.accents.join(' + '))) : '') + '</div>'
       + '<span class="au-badge">' + esc(badgeText) + '</span>'
+      + (S.bgAudioMode ? '<span class="bg-pill">🌙 Lặp nền iPhone</span>' : '')
       + (isYtId(id) ? ' <button class="chip" data-a="rolluseyt" style="min-height:22px;padding:1px 7px;font-size:11px;margin-left:4px">🎬 Video YT</button>' : '')
       + '</div></div>'
       + '<audio id="offmedia" controls playsinline preload="metadata" src="' + srcUrl + '" style="width:100%;height:34px"></audio>';
   }
   const el = $('#offmedia');
   try{ el.muted = false; el.volume = 1.0; }catch(e){}
+  bgApplyToEl(el, meta, offS);
   const syncBtn = () => {
     const b = $('#offpbtn'), tm = $('#offtime');
     if(b) b.textContent = el.paused ? '▶' : '⏸';
     if(tm) tm.textContent = fmt(el.currentTime || 0) + ' / ' + fmt(isFinite(el.duration) ? el.duration : ((meta && meta.duration) || 30)) + (meta && meta.accents ? (' · ' + esc(meta.accents.join(' + '))) : '');
   };
-  el.onloadedmetadata = () => { if(isFinite(el.duration) && el.duration > 0){ DUR = offS + el.duration; renderPins(); syncBtn(); } };
+  el.onloadedmetadata = () => {
+    if(isFinite(el.duration) && el.duration > 0){
+      DUR = offS + el.duration; renderPins(); syncBtn();
+      if(_bgResumeAt != null && !isVideo){
+        const target = Math.max(0, Math.min(Math.max(0, el.duration - 0.5), _bgResumeAt - offS));
+        _bgResumeAt = null;
+        try{ el.currentTime = target; }catch(e){}
+      }
+      bgUpdateMediaSession(el, meta, offS);
+    }
+  };
   el.onplay = () => {
     PS = 1;
+    try{ if(navigator.audioSession && !audioHasActiveMic() && (S.bgAudioMode || _audioIsStandalonePwa())) navigator.audioSession.type = 'playback'; }catch(_){}
     audioRestorePlaybackSession(false);
     audioAttachBoost(el, _audioBoostVal);
     syncBtn();
+    bgUpdateMediaSession(el, meta, offS);
     if(typeof _shdOnPlayStart === 'function') _shdOnPlayStart();
   };
-  el.onpause = () => { PS = 2; syncBtn(); };
-  el.onended = () => { PS = 0; syncBtn(); };
+  el.onpause = () => {
+    PS = 2; syncBtn();
+    bgUpdateMediaSession(el, meta, offS);
+    if(_audioIsStandalonePwa() && !S.bgAudioMode && !audioHasActiveMic()){
+      try{ if(navigator.audioSession) navigator.audioSession.type = 'auto'; }catch(_){}
+    }
+  };
+  el.onended = () => {
+    PS = 0; syncBtn();
+    bgUpdateMediaSession(el, meta, offS);
+    if(_audioIsStandalonePwa() && !S.bgAudioMode && !audioHasActiveMic()){
+      try{ if(navigator.audioSession) navigator.audioSession.type = 'auto'; }catch(_){}
+    }
+  };
   el.ontimeupdate = () => {
     const curT = offS + (el.currentTime || 0);
     if(typeof _shdClockSet === 'function') _shdClockSet(curT); else T = curT;
     syncBtn();
     if(typeof sync === 'function') sync();
+    const nowTs = Date.now();
+    if(nowTs - _bgPosLastTs > 950){
+      _bgPosLastTs = nowTs;
+      bgUpdateMediaSession(el, meta, offS);
+    }
   };
   el.onerror = () => {
     if(meta && meta.builtin){
@@ -7037,6 +7214,7 @@ function offMountPlayer(id){
   T = 0; PS = 2; loop = null; DUR = 0; pz.until = 0; pz.prev = -1; rate = 1; ytp = null; act = -1;
   if($('#spd')) $('#spd').textContent = '🐢 1.0x';
   if($('#lp')) $('#lp').classList.remove('on');
+  if(typeof bgSyncUi === 'function') bgSyncUi();
 
   // Case 0: Real YouTube Video — seamlessly play cached Rolling-Window MP3 when offline or when user prefers Offline MP3!
   if(isYtId(id)){
@@ -11698,6 +11876,7 @@ document.addEventListener('click', e => {
     toast('🎧 Đã đặt cửa sổ cuốn chiếu: ' + S.rollWin + ' ngày!', 2600);
     if(_BR_INFO && _BR_INFO.ok && _BR_INFO.roll_audio) rollSyncPC({quiet: false});
   }
+  else if(a === 'bgmode'){ bgToggleMode(); }
   else if(a === 'rollpref'){
     S.preferRollMp3 = !S.preferRollMp3;
     save(); lib(); player();
